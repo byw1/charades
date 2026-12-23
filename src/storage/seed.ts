@@ -1,7 +1,10 @@
 import { bundledDeckDocuments } from '@/decks/bundled';
+import { loadDeckTranslations, translateDeck } from '@/decks/translations';
 import { validateDeck } from '@/decks/validate';
+import { getLocale, type Locale } from '@/i18n';
 import { getDeck, upsertDeck } from './deckRepo';
 import type { Sql } from './sql';
+import type { Deck } from '@/decks/types';
 
 /**
  * Installs the bundled decks.
@@ -11,6 +14,10 @@ import type { Sql } from './sql';
  *   - A bundled deck the device has never seen is inserted.
  *   - A bundled deck whose updatedAt has moved forward in an app update is
  *     rewritten, so content fixes reach existing installs.
+ *   - A bundled deck stored in another language than the phone's is
+ *     rewritten in the phone's language (see src/decks/translations.ts).
+ *     Card ids do not change with the language, so hidden cards, added cards
+ *     and seen-card history all carry over.
  *   - Anything else is left alone.
  *
  * Only rows already marked `bundled` are ever rewritten. A custom deck cannot
@@ -26,8 +33,9 @@ export type SeedReport = {
   rejected: { name: string; problems: string[] }[];
 };
 
-export async function seedBundledDecks(db: Sql): Promise<SeedReport> {
+export async function seedBundledDecks(db: Sql, locale: Locale = getLocale()): Promise<SeedReport> {
   const report: SeedReport = { inserted: [], updated: [], unchanged: [], rejected: [] };
+  const translations = loadDeckTranslations(locale);
 
   for (const document of bundledDeckDocuments) {
     const result = validateDeck(document);
@@ -43,7 +51,7 @@ export async function seedBundledDecks(db: Sql): Promise<SeedReport> {
       continue;
     }
 
-    const deck = result.deck;
+    const deck = localized(result.deck, locale, translations);
     const existing = await getDeck(db, deck.id);
 
     if (!existing) {
@@ -59,7 +67,7 @@ export async function seedBundledDecks(db: Sql): Promise<SeedReport> {
       continue;
     }
 
-    if (Date.parse(deck.updatedAt) > Date.parse(existing.updatedAt)) {
+    if (Date.parse(deck.updatedAt) > Date.parse(existing.updatedAt) || existing.language !== deck.language) {
       await upsertDeck(db, deck, 'bundled');
       report.updated.push(deck.id);
     } else {
@@ -68,4 +76,19 @@ export async function seedBundledDecks(db: Sql): Promise<SeedReport> {
   }
 
   return report;
+}
+
+/**
+ * The deck in the phone's language, checked by the same validator. A
+ * translation that fails it is a build problem; the English deck is used
+ * rather than leaving the deck out.
+ */
+function localized(
+  deck: Deck,
+  locale: Locale,
+  translations: ReturnType<typeof loadDeckTranslations>,
+): Deck {
+  if (!translations) return deck;
+  const result = validateDeck(translateDeck(deck, locale, translations));
+  return result.ok ? result.deck : deck;
 }

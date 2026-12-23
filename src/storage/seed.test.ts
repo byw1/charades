@@ -1,7 +1,7 @@
 import { bundledDeckDocuments } from '@/decks/bundled';
 import { CARD_TEXT_SOFT_CAP, MIN_PLAYABLE_CARDS } from '@/decks/types';
 import { validateDeck } from '@/decks/validate';
-import { countDecks, getDeck, listDeckSummaries, upsertDeck } from './deckRepo';
+import { countDecks, getDeck, listDeckSummaries, saveDeckChanges, upsertDeck } from './deckRepo';
 import { migrate } from './migrations';
 import { seedBundledDecks } from './seed';
 import { createTestDriver, type TestDriver } from './testDriver';
@@ -249,5 +249,69 @@ describe('seeding', () => {
 
     jest.dontMock('@/decks/bundled');
     jest.resetModules();
+  });
+});
+
+describe('seeding in the phone language', () => {
+  let db: TestDriver;
+
+  beforeEach(async () => {
+    db = createTestDriver();
+    await migrate(db);
+  });
+
+  afterEach(() => db.close());
+
+  const english = bundledDeckDocuments.map((d) => {
+    const result = validateDeck(d);
+    if (!result.ok) throw new Error('invalid deck');
+    return result.deck;
+  });
+  const films = english.find((d) => d.name === 'Films') ?? english[0]!;
+
+  it('installs the decks translated', async () => {
+    const report = await seedBundledDecks(db, 'es');
+    expect(report.rejected).toEqual([]);
+
+    const stored = await getDeck(db, films.id);
+    expect(stored?.language).toBe('es');
+    expect(stored?.name).not.toBe(films.name);
+    expect(stored?.cards.map((c) => c.id)).toEqual(films.cards.map((c) => c.id));
+  });
+
+  it('changes nothing on the next launch in the same language', async () => {
+    await seedBundledDecks(db, 'ja');
+    const second = await seedBundledDecks(db, 'ja');
+    expect(second.updated).toEqual([]);
+    expect(second.inserted).toEqual([]);
+  });
+
+  it('rewrites the decks when the phone language changes, keeping your changes', async () => {
+    await seedBundledDecks(db, 'en');
+    const hiddenId = films.cards[3]!.id;
+    const mine = { id: 'crd_22222222', text: 'Our movie', note: null, mine: true };
+    await saveDeckChanges(db, films.id, { hidden: [hiddenId], mine: [mine] });
+
+    const report = await seedBundledDecks(db, 'fr');
+    expect(report.updated).toHaveLength(bundledDeckDocuments.length);
+
+    const french = await getDeck(db, films.id, { withHidden: true });
+    expect(french?.language).toBe('fr');
+    expect(french?.cards.find((c) => c.id === hiddenId)?.hidden).toBe(true);
+    expect(french?.cards.find((c) => c.id === mine.id)?.text).toBe('Our movie');
+
+    await seedBundledDecks(db, 'en');
+    const back = await getDeck(db, films.id);
+    expect(back?.language).toBe('en');
+    expect(back?.name).toBe(films.name);
+    expect(back?.cards.map((c) => c.text)).not.toContain(films.cards[3]!.text);
+  });
+
+  it('never touches a custom deck in any language', async () => {
+    const mine = { ...films, id: 'dck_33333333', name: 'My films' };
+    await upsertDeck(db, mine, 'custom');
+    await seedBundledDecks(db, 'de');
+    expect((await getDeck(db, mine.id))?.name).toBe('My films');
+    expect((await getDeck(db, mine.id))?.cards[0]?.text).toBe(films.cards[0]!.text);
   });
 });
