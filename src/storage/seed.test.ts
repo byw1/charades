@@ -5,6 +5,8 @@ import { validateDeck } from '@/decks/validate';
 import { countDecks, getDeck, listDeckSummaries, saveDeckChanges, upsertDeck } from './deckRepo';
 import { migrate } from './migrations';
 import { seedBundledDecks } from './seed';
+import { loadTranslationFile } from '@/decks/testTranslations';
+import type { Locale } from '@/i18n';
 import { createTestDriver, type TestDriver } from './testDriver';
 
 /**
@@ -258,6 +260,9 @@ describe('seeding', () => {
   });
 });
 
+const loadTranslations = async (locale: Locale) => loadTranslationFile(locale);
+const seedIn = (db: TestDriver, locale: Locale) => seedBundledDecks(db, { locale, loadTranslations });
+
 describe('seeding in the phone language', () => {
   let db: TestDriver;
 
@@ -276,7 +281,7 @@ describe('seeding in the phone language', () => {
   const films = english.find((d) => d.name === 'Films') ?? english[0]!;
 
   it('installs the decks translated', async () => {
-    const report = await seedBundledDecks(db, 'es');
+    const report = await seedIn(db, 'es');
     expect(report.rejected).toEqual([]);
 
     const stored = await getDeck(db, films.id);
@@ -285,20 +290,30 @@ describe('seeding in the phone language', () => {
     expect(stored?.cards.map((c) => c.id)).toEqual(films.cards.map((c) => c.id));
   });
 
-  it('changes nothing on the next launch in the same language', async () => {
-    await seedBundledDecks(db, 'ja');
-    const second = await seedBundledDecks(db, 'ja');
+  it('changes nothing on the next launch in the same language, and reads no file', async () => {
+    await seedIn(db, 'ja');
+    const load = jest.fn(loadTranslations);
+    const second = await seedBundledDecks(db, { locale: 'ja', loadTranslations: load });
     expect(second.updated).toEqual([]);
     expect(second.inserted).toEqual([]);
+    expect(load).not.toHaveBeenCalled();
+  });
+
+  it('installs in English when the file cannot be read, and tries again next launch', async () => {
+    await seedBundledDecks(db, { locale: 'ko', loadTranslations: async () => null });
+    expect((await getDeck(db, films.id))?.language).toBe('en');
+    const report = await seedIn(db, 'ko');
+    expect(report.updated).toContain(films.id);
+    expect((await getDeck(db, films.id))?.language).toBe('ko');
   });
 
   it('rewrites the decks when the phone language changes, keeping your changes', async () => {
-    await seedBundledDecks(db, 'en');
+    await seedIn(db, 'en');
     const hiddenId = films.cards[3]!.id;
     const mine = { id: 'crd_22222222', text: 'Our movie', note: null, mine: true };
     await saveDeckChanges(db, films.id, { hidden: [hiddenId], mine: [mine] });
 
-    const report = await seedBundledDecks(db, 'fr');
+    const report = await seedIn(db, 'fr');
     expect(report.updated).toHaveLength(bundledDeckDocuments.length);
 
     const french = await getDeck(db, films.id, { withHidden: true });
@@ -306,7 +321,7 @@ describe('seeding in the phone language', () => {
     expect(french?.cards.find((c) => c.id === hiddenId)?.hidden).toBe(true);
     expect(french?.cards.find((c) => c.id === mine.id)?.text).toBe('Our movie');
 
-    await seedBundledDecks(db, 'en');
+    await seedIn(db, 'en');
     const back = await getDeck(db, films.id);
     expect(back?.language).toBe('en');
     expect(back?.name).toBe(films.name);
@@ -316,7 +331,7 @@ describe('seeding in the phone language', () => {
   it('never touches a custom deck in any language', async () => {
     const mine = { ...films, id: 'dck_33333333', name: 'My films' };
     await upsertDeck(db, mine, 'custom');
-    await seedBundledDecks(db, 'de');
+    await seedIn(db, 'de');
     expect((await getDeck(db, mine.id))?.name).toBe('My films');
     expect((await getDeck(db, mine.id))?.cards[0]?.text).toBe(films.cards[0]!.text);
   });

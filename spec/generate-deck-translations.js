@@ -20,10 +20,21 @@
  * translates only the answer. A card left out stays in English, so a new
  * English card never breaks a build: it shows in English until translated.
  *
- * Output is one file per language, assets/decks/i18n/<locale>.json, keyed by
- * bundled deck id and then card id. Card ids are the English ones, so a
- * translated card keeps its seen-card history, and a hidden card stays
- * hidden when the phone's language changes.
+ * Output, kept out of the JavaScript bundle so the app stays light:
+ *
+ *   assets/decks/i18n/<locale>.txt   one per language, shipped as a plain
+ *       file and read only when decks are installed in that language. One
+ *       header line per deck, `@<deck id>\t<fingerprint>\t<name>\t<description>`,
+ *       then one line per English card in order: the text, then the note if
+ *       the English card has one, then the banned words, tab separated. An
+ *       empty line is a card left in English. The fingerprint is a hash of
+ *       the English card ids, so a file built from older English is ignored
+ *       rather than put on the wrong cards.
+ *   assets/decks/i18n/index.json     which decks each language translates,
+ *       so the app can tell without opening a file whether a deck needs one.
+ *
+ * Cards keep their English ids, so a translated card keeps its seen-card
+ * history, and a hidden card stays hidden when the phone's language changes.
  *
  * Run: node spec/generate-deck-translations.js
  * List what is untranslated: node spec/generate-deck-translations.js --missing [locale]
@@ -60,6 +71,23 @@ function parseCard(entry) {
   if (parts.length > 2) throw new Error(`stray separator in "${entry}"`);
   const taboo = parts[1] ? parts[1].split(',').map((t) => t.trim()).filter(Boolean) : [];
   return { text: parts[0].trim(), note: null, taboo };
+}
+
+/** FNV-1a over the card ids. Same function as fingerprintCards in src/decks/translations.ts. */
+function fingerprint(cardIds) {
+  let hash = 0x811c9dc5;
+  const input = cardIds.join(',');
+  for (let i = 0; i < input.length; i++) {
+    hash ^= input.charCodeAt(i);
+    hash = Math.imul(hash, 0x01000193) >>> 0;
+  }
+  return hash.toString(16).padStart(8, '0');
+}
+
+/** Tabs and line breaks are the file's separators, so no field may hold one. */
+function clean(value, label, problems) {
+  if (/[\t\r\n]/.test(value)) problems.push(`${label} contains a tab or line break`);
+  return value;
 }
 
 function isEmoji(text) {
@@ -101,7 +129,7 @@ function buildLocale(locale, decks, problems, missing) {
       continue;
     }
 
-    const entry = { name: deck.source.name, description: deck.source.description, cards: {} };
+    const entry = { name: deck.source.name, description: deck.source.description, lines: [] };
     if (typeof data.name === 'string' && data.name.trim()) {
       if ([...data.name].length > NAME_MAX) problems.push(`${where}: name over ${NAME_MAX} characters`);
       entry.name = data.name.trim();
@@ -127,6 +155,7 @@ function buildLocale(locale, decks, problems, missing) {
       const value = translated[english.text];
       if (value === undefined || value === null || value === '') {
         untranslated.push(english.text);
+        entry.lines.push('');
         continue;
       }
       let card;
@@ -163,12 +192,14 @@ function buildLocale(locale, decks, problems, missing) {
       }
       seenText.set(textKey, english.text);
 
-      const cardId = id('crd_', deck.slug, english.text);
-      const outCard = { text: card.text };
-      if (card.note !== null) outCard.note = card.note;
-      if (card.taboo.length > 0) outCard.taboo = card.taboo;
-      entry.cards[cardId] = outCard;
+      const fields = [card.text];
+      if (english.note !== null) fields.push(card.note ?? '');
+      fields.push(...card.taboo);
+      entry.lines.push(fields.map((f) => clean(f, label, problems)).join('\t'));
     }
+    clean(entry.name, `${where} name`, problems);
+    clean(entry.description, `${where} description`, problems);
+    entry.fingerprint = fingerprint(deck.cards.map((c) => id('crd_', deck.slug, c.text)));
     if (untranslated.length > 0) missing.push({ locale, slug: deck.slug, cards: untranslated });
     out[deck.deckId] = entry;
   }
@@ -206,13 +237,23 @@ function main() {
   }
 
   fs.mkdirSync(OUT, { recursive: true });
+  const index = {};
+  const total = decks.reduce((n, d) => n + d.cards.length, 0);
   for (const locale of LOCALES) {
-    const file = path.join(OUT, `${locale}.json`);
-    fs.writeFileSync(file, JSON.stringify(built[locale]) + '\n');
-    const count = Object.values(built[locale]).reduce((n, d) => n + Object.keys(d.cards).length, 0);
-    const total = decks.reduce((n, d) => n + d.cards.length, 0);
+    const file = path.join(OUT, `${locale}.txt`);
+    const lines = [];
+    for (const [deckId, d] of Object.entries(built[locale])) {
+      lines.push(`@${deckId}\t${d.fingerprint}\t${d.name}\t${d.description}`, ...d.lines);
+    }
+    fs.writeFileSync(file, lines.join('\n') + '\n');
+    index[locale] = Object.keys(built[locale]);
+    const count = Object.values(built[locale]).reduce((n, d) => n + d.lines.filter(Boolean).length, 0);
     const kb = (fs.statSync(file).size / 1024).toFixed(0);
     console.log(`${locale.padEnd(8)} ${String(count).padStart(5)} of ${total} cards translated  ${kb} KB`);
+  }
+  fs.writeFileSync(path.join(OUT, 'index.json'), JSON.stringify(index) + '\n');
+  for (const file of fs.readdirSync(OUT)) {
+    if (file !== 'index.json' && !LOCALES.some((l) => file === `${l}.txt`)) fs.unlinkSync(path.join(OUT, file));
   }
 }
 
