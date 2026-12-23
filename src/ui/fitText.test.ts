@@ -149,8 +149,8 @@ describe('upright', () => {
   });
 
   it('draws a title bigger when it may stack onto more lines', () => {
-    const three = fitCardText('Honey, I Shrunk the Kids', UP_W, UP_H).fontSize;
-    const five = fitCardText('Honey, I Shrunk the Kids', UP_W, UP_H, { maxLines: 5 }).fontSize;
+    const three = fitCardText('Honey, I Shrunk the Kids', UP_W, UP_H, { fewerLinesAt: 1 }).fontSize;
+    const five = fitCardText('Honey, I Shrunk the Kids', UP_W, UP_H, { maxLines: 5, fewerLinesAt: 1 }).fontSize;
     expect(five).toBeGreaterThan(three);
   });
 
@@ -164,5 +164,20 @@ describe('upright', () => {
         expect(measureCard(line) * fit.fontSize).toBeLessThanOrEqual(width);
       }
     }
+  });
+
+  it('takes fewer lines when they cost little size', () => {
+    // An upright card: narrow and tall, room for five lines.
+    const stacked = fitCardText('You know nothing, Jon Snow', 331, 475, { maxLines: 5, fewerLinesAt: 1 });
+    const balanced = fitCardText('You know nothing, Jon Snow', 331, 475, { maxLines: 5 });
+    expect(balanced.lines.length).toBeLessThan(stacked.lines.length);
+    expect(balanced.fontSize).toBeGreaterThanOrEqual(stacked.fontSize * 0.85);
+  });
+
+  it('balances lines rather than stranding a short word', () => {
+    const fit = fitCardText('Miming through a window', 331, 475, { maxLines: 5 });
+    const widths = fit.lines.map((line) => measureCard(line));
+    expect(Math.min(...widths) / Math.max(...widths)).toBeGreaterThan(0.4);
+    expect(fit.lines.join(' ')).toBe('Miming through a window');
   });
 });

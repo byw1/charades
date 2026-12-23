@@ -1,0 +1,739 @@
+{
+  "schemaVersion": 1,
+  "id": "dck_9eb7ee7f",
+  "name": "Halloween",
+  "description": "Jack-o’-lanterns, haunted houses and the candy you trade after. Featured every October.",
+  "author": "Deckhead",
+  "language": "en",
+  "accentColor": "#FF6D00",
+  "emoji": "🎃",
+  "tags": [
+    "seasonal",
+    "halloween",
+    "holidays"
+  ],
+  "createdAt": "2026-12-23T00:00:00Z",
+  "updatedAt": "2026-12-23T00:00:00Z",
+  "cards": [
+    {
+      "id": "crd_91a792fc",
+      "text": "Trick or treat",
+      "note": null,
+      "taboo": [
+        "candy",
+        "door",
+        "knock",
+        "costume"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_5ae4c56f",
+      "text": "Jack-o’-lantern",
+      "note": null,
+      "taboo": [
+        "pumpkin",
+        "carve",
+        "candle",
+        "face"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_96ebe381",
+      "text": "Ghost",
+      "note": null,
+      "taboo": [
+        "sheet",
+        "boo",
+        "spirit",
+        "haunt"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_e32d7a08",
+      "text": "Witch",
+      "note": null,
+      "taboo": [
+        "broom",
+        "hat",
+        "cauldron",
+        "spell"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_0eec2e37",
+      "text": "Vampire",
+      "note": null,
+      "taboo": [
+        "fangs",
+        "blood",
+        "Dracula",
+        "bite"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_ffb7abc2",
+      "text": "Zombie",
+      "note": null,
+      "taboo": [
+        "undead",
+        "brains",
+        "walk",
+        "apocalypse"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_339bb164",
+      "text": "Werewolf",
+      "note": null,
+      "taboo": [
+        "full moon",
+        "howl",
+        "transform",
+        "fur"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_623b6b30",
+      "text": "Mummy",
+      "note": null,
+      "taboo": [
+        "bandages",
+        "Egypt",
+        "wrapped",
+        "tomb"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_e52f9d84",
+      "text": "Skeleton",
+      "note": null,
+      "taboo": [
+        "bones",
+        "skull",
+        "spooky",
+        "rattle"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_4a22db53",
+      "text": "Black cat",
+      "note": null,
+      "taboo": [
+        "unlucky",
+        "witch",
+        "cross",
+        "path"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_4d05b1d1",
+      "text": "Haunted house",
+      "note": null,
+      "taboo": [
+        "ghosts",
+        "scary",
+        "creaky",
+        "mansion"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_8c411b30",
+      "text": "Candy corn",
+      "note": null,
+      "taboo": [
+        "orange",
+        "yellow",
+        "triangle",
+        "sweet"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_1965a072",
+      "text": "Costume party",
+      "note": null,
+      "taboo": [
+        "dress up",
+        "outfit",
+        "mask",
+        "fancy dress"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_2db85d4b",
+      "text": "Pumpkin patch",
+      "note": null,
+      "taboo": [
+        "field",
+        "farm",
+        "pick",
+        "orange"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_30ead206",
+      "text": "Bobbing for apples",
+      "note": null,
+      "taboo": [
+        "water",
+        "bucket",
+        "mouth",
+        "game"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_b0debb2d",
+      "text": "Spider web",
+      "note": null,
+      "taboo": [
+        "silk",
+        "cobweb",
+        "sticky",
+        "eight legs"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_c492185c",
+      "text": "Bat",
+      "note": null,
+      "taboo": [
+        "fly",
+        "cave",
+        "night",
+        "wings"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_ba8df9d8",
+      "text": "Frankenstein",
+      "note": null,
+      "taboo": [
+        "monster",
+        "bolts",
+        "green",
+        "scientist"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_ca4e4fb8",
+      "text": "Graveyard",
+      "note": null,
+      "taboo": [
+        "tombstone",
+        "cemetery",
+        "buried",
+        "RIP"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_5607b674",
+      "text": "Cauldron",
+      "note": null,
+      "taboo": [
+        "pot",
+        "bubble",
+        "brew",
+        "witch"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_b2bf1888",
+      "text": "Broomstick",
+      "note": null,
+      "taboo": [
+        "fly",
+        "witch",
+        "sweep",
+        "ride"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_bd89d29e",
+      "text": "Full moon",
+      "note": null,
+      "taboo": [
+        "night",
+        "werewolf",
+        "round",
+        "sky"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_2073cc98",
+      "text": "Candy bucket",
+      "note": null,
+      "taboo": [
+        "pail",
+        "trick or treat",
+        "collect",
+        "pumpkin"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_64dab686",
+      "text": "Fake blood",
+      "note": null,
+      "taboo": [
+        "red",
+        "makeup",
+        "drip",
+        "gore"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_90fddcfb",
+      "text": "Scarecrow",
+      "note": null,
+      "taboo": [
+        "straw",
+        "field",
+        "crows",
+        "hay"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_12fbcd47",
+      "text": "Corn maze",
+      "note": null,
+      "taboo": [
+        "lost",
+        "field",
+        "paths",
+        "autumn"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_1e4780e1",
+      "text": "Hayride",
+      "note": null,
+      "taboo": [
+        "tractor",
+        "wagon",
+        "farm",
+        "bumpy"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_257c13ef",
+      "text": "Ouija board",
+      "note": null,
+      "taboo": [
+        "spirits",
+        "planchette",
+        "talk",
+        "seance"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_19e6d9b8",
+      "text": "Crystal ball",
+      "note": null,
+      "taboo": [
+        "fortune teller",
+        "future",
+        "glass",
+        "see"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_5e0a76d5",
+      "text": "Spell book",
+      "note": null,
+      "taboo": [
+        "magic",
+        "witch",
+        "pages",
+        "curse"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_983ef716",
+      "text": "Grim Reaper",
+      "note": null,
+      "taboo": [
+        "death",
+        "scythe",
+        "hooded",
+        "cloak"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_45151d03",
+      "text": "Haunted hayride",
+      "note": null,
+      "taboo": [
+        "spooky",
+        "tractor",
+        "jump scare",
+        "farm"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_051a462e",
+      "text": "Jump scare",
+      "note": null,
+      "taboo": [
+        "startle",
+        "horror",
+        "sudden",
+        "scream"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_98fb630a",
+      "text": "Scream mask",
+      "note": null,
+      "taboo": [
+        "Ghostface",
+        "horror",
+        "movie",
+        "knife"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_866030c7",
+      "text": "Monster Mash",
+      "note": null,
+      "taboo": [
+        "song",
+        "dance",
+        "graveyard smash",
+        "Halloween"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_dbc14bd6",
+      "text": "Thriller dance",
+      "note": null,
+      "taboo": [
+        "Michael Jackson",
+        "zombies",
+        "music video",
+        "moves"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_bd7052e4",
+      "text": "Hocus Pocus",
+      "note": null,
+      "taboo": [
+        "Sanderson sisters",
+        "Salem",
+        "Disney",
+        "witches"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_71a89601",
+      "text": "The Nightmare Before Christmas",
+      "note": null,
+      "taboo": [
+        "Jack Skellington",
+        "Tim Burton",
+        "Halloween Town",
+        "Sally"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_d5c85e6f",
+      "text": "Ghostbusters",
+      "note": null,
+      "taboo": [
+        "proton pack",
+        "slime",
+        "who you gonna call",
+        "Marshmallow Man"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_38673579",
+      "text": "Casper",
+      "note": null,
+      "taboo": [
+        "friendly",
+        "ghost",
+        "cartoon",
+        "movie"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_5caee6c7",
+      "text": "Addams Family",
+      "note": null,
+      "taboo": [
+        "Wednesday",
+        "Gomez",
+        "snap",
+        "Morticia"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_669b1b5a",
+      "text": "Carving a pumpkin",
+      "note": null,
+      "taboo": [
+        "knife",
+        "seeds",
+        "face",
+        "jack-o’-lantern"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_6b867241",
+      "text": "Toilet papering a house",
+      "note": null,
+      "taboo": [
+        "prank",
+        "trees",
+        "roll",
+        "mischief"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_8df09d73",
+      "text": "Full-size candy bar",
+      "note": null,
+      "taboo": [
+        "best house",
+        "jumbo",
+        "chocolate",
+        "generous"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_e13371c2",
+      "text": "Candy trade",
+      "note": null,
+      "taboo": [
+        "swap",
+        "kids",
+        "deal",
+        "favorite"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_ef963a52",
+      "text": "Zombie walk",
+      "note": null,
+      "taboo": [
+        "undead",
+        "shuffle",
+        "arms out",
+        "groan"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_fe8b42ec",
+      "text": "Haunted mirror",
+      "note": null,
+      "taboo": [
+        "reflection",
+        "ghost",
+        "Bloody Mary",
+        "glass"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_7c236fba",
+      "text": "Bloody Mary",
+      "note": null,
+      "taboo": [
+        "mirror",
+        "say three times",
+        "legend",
+        "bathroom"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_3ba0cbd3",
+      "text": "Creaky door",
+      "note": null,
+      "taboo": [
+        "squeak",
+        "hinge",
+        "slow",
+        "open"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_6aae4371",
+      "text": "Fog machine",
+      "note": null,
+      "taboo": [
+        "smoke",
+        "mist",
+        "party",
+        "spooky"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_e46d105e",
+      "text": "Glow stick",
+      "note": null,
+      "taboo": [
+        "light",
+        "crack",
+        "neon",
+        "dark"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_4b2609f3",
+      "text": "Werewolf howl",
+      "note": null,
+      "taboo": [
+        "moon",
+        "wolf",
+        "awoo",
+        "night"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_788e5d4d",
+      "text": "Witch’s cackle",
+      "note": null,
+      "taboo": [
+        "laugh",
+        "evil",
+        "hehehe",
+        "cauldron"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_fc285e7e",
+      "text": "Spooky story",
+      "note": null,
+      "taboo": [
+        "campfire",
+        "tell",
+        "flashlight",
+        "scary"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_9acdeb33",
+      "text": "Day of the Dead",
+      "note": null,
+      "taboo": [
+        "Día de Muertos",
+        "Mexico",
+        "ofrenda",
+        "skulls"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_a0ac3637",
+      "text": "Sugar skull",
+      "note": null,
+      "taboo": [
+        "calavera",
+        "Mexico",
+        "painted",
+        "Día de Muertos"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_740dda6f",
+      "text": "Caramel apple",
+      "note": null,
+      "taboo": [
+        "sticky",
+        "stick",
+        "sweet",
+        "fall"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_f288177e",
+      "text": "Pumpkin spice",
+      "note": null,
+      "taboo": [
+        "latte",
+        "fall",
+        "Starbucks",
+        "cinnamon"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_12c2741c",
+      "text": "Halloween decorations",
+      "note": null,
+      "taboo": [
+        "spooky",
+        "yard",
+        "cobwebs",
+        "inflatable"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_c5fa56ff",
+      "text": "Dressing up your pet",
+      "note": null,
+      "taboo": [
+        "dog",
+        "costume",
+        "cute",
+        "outfit"
+      ],
+      "difficulty": "medium"
+    }
+  ]
+}

@@ -12,7 +12,7 @@
     "pop culture"
   ],
   "createdAt": "2026-10-07T20:00:00Z",
-  "updatedAt": "2026-10-07T22:00:00Z",
+  "updatedAt": "2026-12-23T00:00:00Z",
   "cards": [
     {
       "id": "crd_68da12fe",
@@ -23,7 +23,8 @@
         "Eras Tour",
         "Shake It Off",
         "Love Story"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_4abfb6f6",
@@ -34,7 +35,8 @@
         "Single Ladies",
         "Destiny's Child",
         "Beyhive"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_8d297ca2",
@@ -45,7 +47,8 @@
         "Hotline Bling",
         "OVO",
         "rapper"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_10e8d51f",
@@ -56,7 +59,8 @@
         "reggaeton",
         "Spanish",
         "Benito"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_543e288f",
@@ -67,7 +71,8 @@
         "Finneas",
         "whisper",
         "Ocean Eyes"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_2af183bd",
@@ -78,7 +83,8 @@
         "Watermelon Sugar",
         "As It Was",
         "British"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_7dae3082",
@@ -89,7 +95,8 @@
         "Wicked",
         "high notes",
         "thank u next"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_36c14339",
@@ -100,7 +107,8 @@
         "Sour",
         "Disney",
         "Guts"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_88b05fa5",
@@ -111,7 +119,8 @@
         "Abel",
         "Super Bowl",
         "Canadian"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_49c8612d",
@@ -122,7 +131,8 @@
         "Barbados",
         "Fenty",
         "Diamonds"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_43b8a67b",
@@ -133,7 +143,8 @@
         "Not Like Us",
         "Pulitzer",
         "rapper"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_b5292f63",
@@ -144,7 +155,8 @@
         "Planet Her",
         "rapper",
         "Mooo"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_100d37fa",
@@ -155,7 +167,8 @@
         "SOS",
         "Snooze",
         "R&B"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_42a52df7",
@@ -166,7 +179,8 @@
         "New Rules",
         "Barbie",
         "British"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_9716fa82",
@@ -177,7 +191,8 @@
         "Shape of You",
         "guitar",
         "loop pedal"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_8f91b75c",
@@ -188,7 +203,8 @@
         "Silk Sonic",
         "24K Magic",
         "Hawaii"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_3088c14a",
@@ -199,7 +215,8 @@
         "Little Monsters",
         "meat dress",
         "A Star Is Born"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_1fa7dac9",
@@ -210,7 +227,8 @@
         "Circles",
         "Sunflower",
         "Posty"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_59b7ae20",
@@ -221,7 +239,8 @@
         "Beliebers",
         "Canada",
         "YouTube"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_74624134",
@@ -232,7 +251,8 @@
         "Someone Like You",
         "British",
         "ballads"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_745defaa",
@@ -243,7 +263,8 @@
         "ARMY",
         "Dynamite",
         "Korean"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_fe943a8b",
@@ -254,7 +275,8 @@
         "Jennie",
         "Lisa",
         "Blinks"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_ea20d5ac",
@@ -265,7 +287,8 @@
         "Please Please Please",
         "Short n' Sweet",
         "Disney"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_8138a3f2",
@@ -276,7 +299,8 @@
         "HOT TO GO",
         "Midwest Princess",
         "Good Luck Babe"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_fcb4567e",
@@ -287,7 +311,8 @@
         "Super Bass",
         "Starships",
         "rapper"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_07fafa59",
@@ -298,7 +323,8 @@
         "Lose Yourself",
         "8 Mile",
         "Detroit"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_7c008845",
@@ -309,7 +335,8 @@
         "Savage",
         "Houston",
         "rapper"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_13235420",
@@ -320,7 +347,8 @@
         "cowboy",
         "horses",
         "Montero"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_7c9de705",
@@ -331,7 +359,8 @@
         "Waka Waka",
         "Hips Don't Lie",
         "World Cup"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_fd808767",
@@ -342,7 +371,8 @@
         "Flowers",
         "Wrecking Ball",
         "Disney"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_bc818271",
@@ -353,7 +383,8 @@
         "Wizards of Waverly Place",
         "Rare Beauty",
         "Only Murders"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_042456d8",
@@ -364,7 +395,8 @@
         "Roar",
         "Teenage Dream",
         "American Idol"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_3b6e043c",
@@ -375,7 +407,8 @@
         "Baby One More Time",
         "Oops",
         "pop princess"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_87b0abb0",
@@ -386,7 +419,8 @@
         "whistle notes",
         "December",
         "diva"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_e3551244",
@@ -397,7 +431,8 @@
         "The Bodyguard",
         "diva",
         "ballad"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_a148ed2c",
@@ -408,7 +443,8 @@
         "Sweden",
         "Dancing Queen",
         "Eurovision"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_ebcb7d52",
@@ -419,7 +455,8 @@
         "Bohemian Rhapsody",
         "We Will Rock You",
         "band"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_72f42437",
@@ -430,7 +467,8 @@
         "Paul",
         "John",
         "Yellow Submarine"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_feef1eca",
@@ -441,7 +479,8 @@
         "rock and roll",
         "Graceland",
         "hips"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_f0feeb2d",
@@ -452,7 +491,8 @@
         "Vogue",
         "Queen of Pop",
         "Like a Prayer"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_95151705",
@@ -463,7 +503,8 @@
         "Jamaica",
         "dreadlocks",
         "One Love"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_0039280a",
@@ -474,7 +515,8 @@
         "Channel Orange",
         "R&B",
         "mysterious"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_8d7db1f1",
@@ -485,7 +527,8 @@
         "IGOR",
         "Golf",
         "rapper"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_5a3ac6b5",
@@ -496,7 +539,8 @@
         "Summertime Sadness",
         "Video Games",
         "vintage"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_d4ea5195",
@@ -507,7 +551,8 @@
         "green",
         "360",
         "Von Dutch"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_aaa066ff",
@@ -518,7 +563,8 @@
         "Harry",
         "Niall",
         "X Factor"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_dcad5e45",
@@ -529,7 +575,8 @@
         "Yellow",
         "Viva la Vida",
         "wristbands"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_cb459f5a",
@@ -540,7 +587,8 @@
         "Believer",
         "Las Vegas",
         "band"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_6eb403a9",
@@ -551,7 +599,8 @@
         "Bronx",
         "orange hair",
         "rapper"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_e337ffe3",
@@ -562,7 +611,8 @@
         "Vermont",
         "folk",
         "guitar"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_5c469812",
@@ -573,7 +623,8 @@
         "Minneapolis",
         "symbol",
         "purple"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_cc564f4b",
@@ -584,7 +635,8 @@
         "glasses",
         "piano",
         "Tiny Dancer"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_1e66ab61",
@@ -595,7 +647,8 @@
         "lightning bolt",
         "Starman",
         "glam"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_55929b3f",
@@ -606,7 +659,8 @@
         "harmonica",
         "Motown",
         "sunglasses"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_c5bedb95",
@@ -617,7 +671,8 @@
         "Queen of Soul",
         "Detroit",
         "gospel"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_add9d797",
@@ -628,7 +683,8 @@
         "country",
         "9 to 5",
         "Dollywood"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_a4a34f89",
@@ -639,7 +695,8 @@
         "country",
         "Ring of Fire",
         "Folsom"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_6f91aefa",
@@ -650,7 +707,8 @@
         "My Way",
         "crooner",
         "Fly Me to the Moon"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_8c4448aa",
@@ -661,7 +719,8 @@
         "California Love",
         "West Coast",
         "rapper"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_bdbb81da",
@@ -672,7 +731,8 @@
         "Martha Stewart",
         "Long Beach",
         "rapper"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_0cbfcc2a",
@@ -683,7 +743,8 @@
         "Beyoncé",
         "Brooklyn",
         "Empire State of Mind"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_d0916309",
@@ -694,7 +755,8 @@
         "Lollipop",
         "New Orleans",
         "rapper"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_6a0efc5a",
@@ -705,7 +767,8 @@
         "hat",
         "Neptunes",
         "Get Lucky"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_1314bf7f",
@@ -716,7 +779,8 @@
         "Work It",
         "Virginia",
         "rapper"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_da4ae064",
@@ -727,7 +791,8 @@
         "Confessions",
         "Super Bowl",
         "R&B"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_f294b2c4",
@@ -738,7 +803,8 @@
         "piano",
         "Empire State of Mind",
         "New York"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_9d889a66",
@@ -749,7 +815,8 @@
         "Titanic",
         "Canada",
         "ballad"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_871be0d6",
@@ -760,7 +827,8 @@
         "country",
         "Canada",
         "That Don't Impress Me Much"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_d6503289",
@@ -771,7 +839,8 @@
         "Sk8er Boi",
         "pop punk",
         "Canada"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_8724d980",
@@ -782,7 +851,8 @@
         "Misery Business",
         "pop punk",
         "band"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_d88643fb",
@@ -793,7 +863,8 @@
         "Billie Joe",
         "punk",
         "Basket Case"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_611641f6",
@@ -804,7 +875,8 @@
         "Numb",
         "Chester",
         "band"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_666fa738",
@@ -815,7 +887,8 @@
         "Smells Like Teen Spirit",
         "grunge",
         "Seattle"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_f33396a3",
@@ -826,7 +899,8 @@
         "Patrick Stump",
         "emo",
         "band"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_9ed5b673",
@@ -837,7 +911,8 @@
         "Welcome to the Black Parade",
         "Gerard Way",
         "band"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_b68f148f",
@@ -848,7 +923,8 @@
         "I Write Sins",
         "emo",
         "High Hopes"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_a1c1d885",
@@ -859,7 +935,8 @@
         "Alex Turner",
         "British",
         "band"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_22c297d4",
@@ -870,7 +947,8 @@
         "Moves Like Jagger",
         "band",
         "Payphone"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_480b6316",
@@ -881,7 +959,8 @@
         "Joe",
         "Kevin",
         "Disney"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_37cc2063",
@@ -892,7 +971,8 @@
         "Nick Carter",
         "90s",
         "Everybody"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_2a1922fe",
@@ -903,7 +983,8 @@
         "boy band",
         "Bye Bye Bye",
         "It's Gonna Be Me"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_ade69c39",
@@ -914,7 +995,8 @@
         "Scary",
         "Wannabe",
         "Baby"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_4c726918",
@@ -925,7 +1007,8 @@
         "Fifth Harmony",
         "Señorita",
         "Cuba"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_7ee0fcf2",
@@ -936,7 +1019,8 @@
         "Stitches",
         "Señorita",
         "guitar"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_9962ac3b",
@@ -947,7 +1031,8 @@
         "New Zealand",
         "Melodrama",
         "teenager"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_7da361bc",
@@ -958,7 +1043,8 @@
         "Irish",
         "Too Sweet",
         "deep voice"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_f4e78fc4",
@@ -969,7 +1055,8 @@
         "Unholy",
         "British",
         "ballad"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_06df74e2",
@@ -980,7 +1067,8 @@
         "reggaeton",
         "Despacito",
         "Puerto Rico"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_9b71fc07",
@@ -991,7 +1079,8 @@
         "Colombia",
         "reggaeton",
         "blue hair"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_e449c5b7",
@@ -1002,7 +1091,8 @@
         "flamenco",
         "Motomami",
         "Despechá"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_3c1ee1c1",
@@ -1013,7 +1103,8 @@
         "bald",
         "dale",
         "Miami"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_00853f06",
@@ -1024,7 +1115,8 @@
         "Scotland",
         "Summer",
         "This Is What You Came For"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_f0180bc6",
@@ -1035,7 +1127,8 @@
         "DJ",
         "Levels",
         "Sweden"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_4b453325",
@@ -1046,7 +1139,8 @@
         "robots",
         "French",
         "Get Lucky"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_799a1258",
@@ -1057,7 +1151,8 @@
         "DJ duo",
         "Roses",
         "EDM"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_a3a23d07",
@@ -1068,7 +1163,8 @@
         "glitter",
         "party",
         "dollar sign"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_6ec0ca67",
@@ -1079,7 +1175,8 @@
         "Hollaback Girl",
         "The Voice",
         "bananas"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_894010f3",
@@ -1090,7 +1187,8 @@
         "André 3000",
         "Atlanta",
         "duo"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_4e691d5e",
@@ -1101,7 +1199,8 @@
         "This Is America",
         "Redbone",
         "rapper"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_f25a08ec",
@@ -1112,7 +1211,8 @@
         "Bronx",
         "okurrr",
         "rapper"
-      ]
+      ],
+      "difficulty": "easy"
     }
   ]
 }

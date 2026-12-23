@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, View } from 'react-native';
 import { recentPlayers } from '@/game/friends';
 import { areTeamsReady, MAX_TEAMS, MIN_TEAMS } from '@/game/teams';
+import { canHaveTournament } from '@/game/tournament';
 import { useDatabase } from '@/hooks/useDatabase';
 import { useNewGameStore } from '@/hooks/useNewGameStore';
 import { t } from '@/i18n';
@@ -35,6 +36,9 @@ export default function NewGameTeamsScreen() {
   const renameTeam = useNewGameStore((s) => s.renameTeam);
   const setTeamPlayers = useNewGameStore((s) => s.setTeamPlayers);
   const setSoloPlayers = useNewGameStore((s) => s.setSoloPlayers);
+  const tournament = useNewGameStore((s) => s.tournament);
+  const setTournament = useNewGameStore((s) => s.setTournament);
+  const bracketable = canHaveTournament(teams.length);
 
   const ready = mode === 'justPlay' || areTeamsReady(teams);
 
@@ -118,6 +122,29 @@ export default function NewGameTeamsScreen() {
                     />
                   ))}
               </View>
+
+              {/* Three or more teams can knock each other out instead of
+                  all playing one long game. */}
+              {bracketable ? (
+                <View style={styles.pad}>
+                  <View style={styles.tournamentRow}>
+                    <Chip
+                      grow
+                      emoji="🏟️"
+                      label={t('tournament.setup.label')}
+                      detail={t('tournament.setup.detail')}
+                      selected={tournament}
+                      onPress={() => setTournament(!tournament)}
+                      accessibilityLabel={t(tournament ? 'tournament.setup.a11yOn' : 'tournament.setup.a11yOff')}
+                    />
+                  </View>
+                  {tournament ? (
+                    <Text variant="caption" tone="muted">
+                      {t('tournament.setup.hint', { count: teams.length - 1 })}
+                    </Text>
+                  ) : null}
+                </View>
+              ) : null}
 
               {teams.map((team) => (
                 <View key={team.id} style={[styles.team, { borderColor: team.color }]}>
@@ -221,6 +248,7 @@ const styles = StyleSheet.create({
   fill: { flex: 1 },
   body: { paddingTop: space.xs, paddingBottom: space.xl, gap: space.lg },
   row: { flexDirection: 'row', gap: 10, paddingHorizontal: gutter },
+  tournamentRow: { flexDirection: 'row' },
   section: { gap: space.md },
   pad: { paddingHorizontal: gutter, gap: space.sm },
   team: {

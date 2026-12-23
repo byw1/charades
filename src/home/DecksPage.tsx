@@ -27,6 +27,8 @@ export type DecksPageProps = {
   onGroup: () => void;
   /** The on-device AI deck maker, when this phone can run it. */
   bottomInset: number;
+  /** Seasonal decks in season today: shown in their own row at the top. */
+  featured?: ReadonlySet<string>;
 };
 
 const GAP = 12;
@@ -43,7 +45,7 @@ export function gridColumns(available: number): number {
  * Every deck, as a feed of cover tiles, two across upright and more sideways. Yours first — the decks you
  * made are the reason the app is worth keeping — then the free ones.
  */
-export function DecksPage({ decks, error, query, onQuery, onOpen, onNew, onImport, onGroup, bottomInset }: DecksPageProps) {
+export function DecksPage({ decks, error, query, onQuery, onOpen, onNew, onImport, onGroup, bottomInset, featured }: DecksPageProps) {
   const { width, short } = useLayout();
   const insets = useSafeAreaInsets();
   const available = width - insets.left - insets.right - gutter * 2;
@@ -52,12 +54,13 @@ export function DecksPage({ decks, error, query, onQuery, onOpen, onNew, onImpor
   const sides = { paddingLeft: insets.left, paddingRight: insets.right };
   const searching = query.trim().length > 0;
 
-  const { mine, bundled } = useMemo(
+  const { mine, seasonal, bundled } = useMemo(
     () => ({
       mine: (decks ?? []).filter((d) => d.source === 'custom'),
-      bundled: (decks ?? []).filter((d) => d.source === 'bundled'),
+      seasonal: (decks ?? []).filter((d) => d.source === 'bundled' && featured?.has(d.id)),
+      bundled: (decks ?? []).filter((d) => d.source === 'bundled' && !featured?.has(d.id)),
     }),
-    [decks],
+    [decks, featured],
   );
 
   return (
@@ -92,6 +95,17 @@ export function DecksPage({ decks, error, query, onQuery, onOpen, onNew, onImpor
         >
           {searching && decks.length === 0 ? (
             <EmptyState title={t('home.decks.noMatchesTitle')} body={t('home.decks.noMatchesBody', { query: query.trim() })} />
+          ) : null}
+
+          {seasonal.length > 0 ? (
+            <View>
+              <SectionLabel>{t('home.decks.inSeason')}</SectionLabel>
+              <View style={styles.grid}>
+                {seasonal.map((deck) => (
+                  <DeckCard key={deck.id} deck={deck} onPress={() => onOpen(deck.id)} style={{ width: tile }} />
+                ))}
+              </View>
+            </View>
           ) : null}
 
           {!searching || mine.length > 0 ? (

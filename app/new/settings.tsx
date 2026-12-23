@@ -1,7 +1,9 @@
 import { useRouter } from 'expo-router';
 import { ScrollView, StyleSheet, View } from 'react-native';
-import { HAT_SIZES, ROUND_SECONDS_PRESETS, type GameMode, type WinCondition } from '@/game/types';
+import { DIFFICULTY_CHOICES, HAT_SIZES, ROUND_SECONDS_PRESETS, type DifficultyChoice, type GameMode, type WinCondition } from '@/game/types';
+import { canHaveTournament, createTournament, makeTournamentId } from '@/game/tournament';
 import { useDatabase } from '@/hooks/useDatabase';
+import { useTournamentStore } from '@/hooks/useTournamentStore';
 import { useNewGameStore } from '@/hooks/useNewGameStore';
 import { useStartGame } from '@/hooks/useStartGame';
 import { t, type MessageKey } from '@/i18n';
@@ -11,6 +13,7 @@ import { useLayout } from '@/ui/layout';
 import { Footer, Screen } from '@/ui/Screen';
 import { SectionLabel } from '@/ui/Section';
 import { StepHeader } from '@/ui/StepHeader';
+import { Text } from '@/ui/Text';
 import { gutter, space } from '@/ui/tokens';
 
 // Labels are catalog keys, translated while rendering.
@@ -27,7 +30,17 @@ const MODES: { mode: GameMode; label: MessageKey; emoji: string; help: MessageKe
   { mode: 'threeRounds', label: 'newGame.settings.modes.threeRounds.label', emoji: '🎩', help: 'newGame.settings.modes.threeRounds.help' },
 ];
 
+const DIFFICULTY: Record<DifficultyChoice, { label: MessageKey; emoji: string }> = {
+  any: { label: 'newGame.settings.difficulty.any', emoji: '🎲' },
+  easy: { label: 'newGame.settings.difficulty.easy', emoji: '🙂' },
+  medium: { label: 'newGame.settings.difficulty.medium', emoji: '😅' },
+  hard: { label: 'newGame.settings.difficulty.hard', emoji: '🔥' },
+};
+
 const ROUND_COUNTS = [2, 3, 4, 6, 8];
+
+/** A knockout match has to end, and has to have a winner. */
+const TOURNAMENT_ENDINGS = new Set<WinCondition['kind']>(['rounds', 'score']);
 const SCORE_TARGETS = [10, 15, 20, 30];
 
 /** Step three of three: how the game is played and how it ends. */
@@ -44,14 +57,35 @@ export default function NewGameSettingsScreen() {
   const setGameMode = useNewGameStore((s) => s.setGameMode);
   const setChaos = useNewGameStore((s) => s.setChaos);
   const setForfeits = useNewGameStore((s) => s.setForfeits);
+  const setStreakBonus = useNewGameStore((s) => s.setStreakBonus);
   const setHatSize = useNewGameStore((s) => s.setHatSize);
+  const setDifficulty = useNewGameStore((s) => s.setDifficulty);
   const threeRounds = settings.mode === 'threeRounds';
   const resolvedTeams = useNewGameStore((s) => s.resolvedTeams);
   const resetDraft = useNewGameStore((s) => s.reset);
+  const tournament = useNewGameStore((s) => s.tournament && s.mode === 'teams' && canHaveTournament(s.teams.length));
+  const startTournament = useTournamentStore((s) => s.start);
 
   const { start, starting } = useStartGame();
 
   const go = async () => {
+    if (tournament) {
+      // The bracket comes first; each match is started from there.
+      startTournament(
+        createTournament({
+          id: makeTournamentId(),
+          teams: resolvedTeams(),
+          deckIds,
+          settings,
+          now: new Date().toISOString(),
+          random: Math.random,
+        }),
+      );
+      resetDraft();
+      if (router.canDismiss()) router.dismissAll();
+      router.push('/tournament');
+      return;
+    }
     const started = await start({ deckIds, teams: resolvedTeams(), settings });
     if (started) resetDraft();
   };
@@ -71,7 +105,7 @@ export default function NewGameSettingsScreen() {
         <View>
           <SectionLabel>{t('newGame.settings.modeSection')}</SectionLabel>
           <View style={styles.row}>
-            {MODES.map((option) => (
+            {MODES.filter((option) => !(tournament && option.mode === 'threeRounds')).map((option) => (
               <Chip
                 key={option.mode}
                 grow
@@ -101,6 +135,25 @@ export default function NewGameSettingsScreen() {
         </View>
 
         <View>
+          <SectionLabel>{t('newGame.settings.difficulty.heading')}</SectionLabel>
+          <View style={styles.row}>
+            {DIFFICULTY_CHOICES.map((choice) => (
+              <Chip
+                key={choice}
+                grow
+                emoji={DIFFICULTY[choice].emoji}
+                label={t(DIFFICULTY[choice].label)}
+                selected={settings.difficulty === choice}
+                onPress={() => setDifficulty(choice)}
+              />
+            ))}
+          </View>
+          <Text variant="caption" tone="muted" style={styles.note}>
+            {t('newGame.settings.difficulty.note')}
+          </Text>
+        </View>
+
+        <View>
           <SectionLabel>{t('newGame.settings.roundLength')}</SectionLabel>
           <View style={styles.row}>
             {ROUND_SECONDS_PRESETS.map((preset) => (
@@ -120,7 +173,7 @@ export default function NewGameSettingsScreen() {
           <View>
             <SectionLabel>{t('newGame.settings.endsOn')}</SectionLabel>
             <View style={styles.row}>
-              {WIN_CONDITIONS.map((option) => (
+              {WIN_CONDITIONS.filter((option) => !tournament || TOURNAMENT_ENDINGS.has(option.value.kind)).map((option) => (
                 <Chip
                   key={option.label}
                   grow
@@ -213,13 +266,28 @@ export default function NewGameSettingsScreen() {
               onPress={() => setForfeits(!settings.forfeits)}
               accessibilityLabel={t(settings.forfeits ? 'newGame.settings.forfeits.a11yOn' : 'newGame.settings.forfeits.a11yOff')}
             />
+            <Chip
+              grow
+              emoji="🔥"
+              label={t('newGame.settings.streakBonus.label')}
+              detail={t('newGame.settings.streakBonus.detail')}
+              selected={settings.streakBonus}
+              onPress={() => setStreakBonus(!settings.streakBonus)}
+              accessibilityLabel={t(settings.streakBonus ? 'newGame.settings.streakBonus.a11yOn' : 'newGame.settings.streakBonus.a11yOff')}
+            />
           </View>
         </View>
       </ScrollView>
 
       <Footer>
         <Button
-          label={starting ? t('newGame.settings.starting') : t('newGame.settings.start')}
+          label={
+            starting
+              ? t('newGame.settings.starting')
+              : tournament
+                ? t('tournament.setup.start')
+                : t('newGame.settings.start')
+          }
           variant="primary"
           size="lg"
           icon="play"
@@ -236,4 +304,5 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', gap: space.sm + 2, paddingHorizontal: gutter, flexWrap: 'wrap' },
   half: { minWidth: '45%' },
   sub: { paddingTop: space.sm + 4 },
+  note: { paddingHorizontal: gutter, paddingTop: space.sm },
 });

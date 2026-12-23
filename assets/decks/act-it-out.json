@@ -12,507 +12,607 @@
     "charades"
   ],
   "createdAt": "2026-07-26T18:00:00Z",
-  "updatedAt": "2026-10-07T22:00:00Z",
+  "updatedAt": "2026-12-23T00:00:00Z",
   "cards": [
     {
       "id": "crd_d51b6165",
       "text": "Stepping on a Lego",
-      "note": null
+      "note": null,
+      "difficulty": "easy"
     },
     {
       "id": "crd_06ce77dd",
       "text": "Parallel parking",
-      "note": null
+      "note": null,
+      "difficulty": "hard"
     },
     {
       "id": "crd_533114a2",
       "text": "Losing your keys",
-      "note": null
+      "note": null,
+      "difficulty": "medium"
     },
     {
       "id": "crd_74d418eb",
       "text": "Winning the lottery",
-      "note": null
+      "note": null,
+      "difficulty": "medium"
     },
     {
       "id": "crd_3b547ac2",
       "text": "Sneezing",
-      "note": null
+      "note": null,
+      "difficulty": "easy"
     },
     {
       "id": "crd_2631937e",
       "text": "Running for a bus",
-      "note": null
+      "note": null,
+      "difficulty": "medium"
     },
     {
       "id": "crd_460c2b95",
       "text": "Blowing out candles",
-      "note": null
+      "note": null,
+      "difficulty": "easy"
     },
     {
       "id": "crd_c8d9e755",
       "text": "Stubbing your toe",
-      "note": null
+      "note": null,
+      "difficulty": "easy"
     },
     {
       "id": "crd_aeddadf9",
       "text": "Taking a selfie",
-      "note": null
+      "note": null,
+      "difficulty": "easy"
     },
     {
       "id": "crd_8f273067",
       "text": "Waking up late",
-      "note": null
+      "note": null,
+      "difficulty": "medium"
     },
     {
       "id": "crd_d5fae433",
       "text": "Riding a horse",
-      "note": null
+      "note": null,
+      "difficulty": "easy"
     },
     {
       "id": "crd_17eff8be",
       "text": "Getting a haircut",
-      "note": null
+      "note": null,
+      "difficulty": "medium"
     },
     {
       "id": "crd_bab62089",
       "text": "Being tickled",
-      "note": null
+      "note": null,
+      "difficulty": "easy"
     },
     {
       "id": "crd_75f5b421",
       "text": "Swatting a fly",
-      "note": null
+      "note": null,
+      "difficulty": "easy"
     },
     {
       "id": "crd_35b3edb3",
       "text": "Falling asleep in a meeting",
-      "note": null
+      "note": null,
+      "difficulty": "hard"
     },
     {
       "id": "crd_5ab642ff",
       "text": "Opening a stuck jar",
-      "note": null
+      "note": null,
+      "difficulty": "medium"
     },
     {
       "id": "crd_e5dc35a5",
       "text": "Brushing your teeth",
-      "note": null
+      "note": null,
+      "difficulty": "easy"
     },
     {
       "id": "crd_56856507",
       "text": "Juggling",
-      "note": null
+      "note": null,
+      "difficulty": "easy"
     },
     {
       "id": "crd_27bfe2c1",
       "text": "Eating something too hot",
-      "note": null
+      "note": null,
+      "difficulty": "medium"
     },
     {
       "id": "crd_4682877e",
       "text": "Pretending to like a gift",
-      "note": null
+      "note": null,
+      "difficulty": "hard"
     },
     {
       "id": "crd_aea9b4fc",
       "text": "Sneaking in late",
-      "note": null
+      "note": null,
+      "difficulty": "hard"
     },
     {
       "id": "crd_2770c5bd",
       "text": "Getting caught in the rain",
-      "note": null
+      "note": null,
+      "difficulty": "medium"
     },
     {
       "id": "crd_c8179db1",
       "text": "Arm wrestling",
-      "note": null
+      "note": null,
+      "difficulty": "medium"
     },
     {
       "id": "crd_8c12d599",
       "text": "Chasing a runaway dog",
-      "note": null
+      "note": null,
+      "difficulty": "medium"
     },
     {
       "id": "crd_d4f4e512",
       "text": "Applying sunscreen",
-      "note": null
+      "note": null,
+      "difficulty": "medium"
     },
     {
       "id": "crd_3ffb690e",
       "text": "Blowing up a balloon",
-      "note": null
+      "note": null,
+      "difficulty": "easy"
     },
     {
       "id": "crd_2ca6a7d9",
       "text": "Wrapping a present badly",
-      "note": null
+      "note": null,
+      "difficulty": "hard"
     },
     {
       "id": "crd_1a289c1b",
       "text": "Trying to open a door that says pull",
-      "note": null
+      "note": null,
+      "difficulty": "hard"
     },
     {
       "id": "crd_ae859266",
       "text": "Untangling headphones",
-      "note": null
+      "note": null,
+      "difficulty": "hard"
     },
     {
       "id": "crd_350557e9",
       "text": "Playing air guitar",
-      "note": null
+      "note": null,
+      "difficulty": "easy"
     },
     {
       "id": "crd_8863ad95",
       "text": "Miming through a window",
-      "note": null
+      "note": null,
+      "difficulty": "hard"
     },
     {
       "id": "crd_3f7a992c",
       "text": "Pretending to be asleep",
-      "note": null
+      "note": null,
+      "difficulty": "hard"
     },
     {
       "id": "crd_3ef6fc96",
       "text": "Doing a TikTok dance",
-      "note": null
+      "note": null,
+      "difficulty": "medium"
     },
     {
       "id": "crd_817ab320",
       "text": "Taking a BeReal",
-      "note": null
+      "note": null,
+      "difficulty": "hard"
     },
     {
       "id": "crd_939becd8",
       "text": "Getting left on read",
-      "note": null
+      "note": null,
+      "difficulty": "hard"
     },
     {
       "id": "crd_96607a69",
       "text": "Walking into a glass door",
-      "note": null
+      "note": null,
+      "difficulty": "medium"
     },
     {
       "id": "crd_f7eb79e9",
       "text": "Getting brain freeze",
-      "note": null
+      "note": null,
+      "difficulty": "easy"
     },
     {
       "id": "crd_7c8234e8",
       "text": "Doing the worm",
-      "note": null
+      "note": null,
+      "difficulty": "medium"
     },
     {
       "id": "crd_3d24e2c3",
       "text": "Moonwalking",
-      "note": null
+      "note": null,
+      "difficulty": "easy"
     },
     {
       "id": "crd_cfa82699",
       "text": "Losing your phone in your bed",
-      "note": null
+      "note": null,
+      "difficulty": "hard"
     },
     {
       "id": "crd_152bd047",
       "text": "Hitting snooze five times",
-      "note": null
+      "note": null,
+      "difficulty": "hard"
     },
     {
       "id": "crd_3e0bd81b",
       "text": "Pretending to text to avoid someone",
-      "note": null
+      "note": null,
+      "difficulty": "hard"
     },
     {
       "id": "crd_bdc23e98",
       "text": "Building IKEA furniture",
-      "note": null
+      "note": null,
+      "difficulty": "medium"
     },
     {
       "id": "crd_927a0a14",
       "text": "Riding a mechanical bull",
-      "note": null
+      "note": null,
+      "difficulty": "medium"
     },
     {
       "id": "crd_aa71c807",
       "text": "Surfing a huge wave",
-      "note": null
+      "note": null,
+      "difficulty": "medium"
     },
     {
       "id": "crd_5c57a5f2",
       "text": "Skateboarding",
-      "note": null
+      "note": null,
+      "difficulty": "easy"
     },
     {
       "id": "crd_9663a284",
       "text": "Snowboarding",
-      "note": null
+      "note": null,
+      "difficulty": "medium"
     },
     {
       "id": "crd_146d29a0",
       "text": "Ice skating for the first time",
-      "note": null
+      "note": null,
+      "difficulty": "hard"
     },
     {
       "id": "crd_d9628838",
       "text": "Riding a roller coaster",
-      "note": null
+      "note": null,
+      "difficulty": "easy"
     },
     {
       "id": "crd_1321e1df",
       "text": "Walking through a haunted house",
-      "note": null
+      "note": null,
+      "difficulty": "medium"
     },
     {
       "id": "crd_4b015ef0",
       "text": "Doing a cartwheel",
-      "note": null
+      "note": null,
+      "difficulty": "easy"
     },
     {
       "id": "crd_893293af",
       "text": "Doing yoga",
-      "note": null
+      "note": null,
+      "difficulty": "easy"
     },
     {
       "id": "crd_b8e27b77",
       "text": "Lifting weights at the gym",
-      "note": null
+      "note": null,
+      "difficulty": "easy"
     },
     {
       "id": "crd_29f0162c",
       "text": "Running on a treadmill",
-      "note": null
+      "note": null,
+      "difficulty": "easy"
     },
     {
       "id": "crd_e477c1f9",
       "text": "Sumo wrestling",
-      "note": null
+      "note": null,
+      "difficulty": "medium"
     },
     {
       "id": "crd_f2df0f81",
       "text": "Bowling a strike",
-      "note": null
+      "note": null,
+      "difficulty": "easy"
     },
     {
       "id": "crd_d0387307",
       "text": "Swinging a golf club",
-      "note": null
+      "note": null,
+      "difficulty": "easy"
     },
     {
       "id": "crd_e98e52fb",
       "text": "Shooting a free throw",
-      "note": null
+      "note": null,
+      "difficulty": "easy"
     },
     {
       "id": "crd_efdfc07a",
       "text": "Taking a penalty kick",
-      "note": null
+      "note": null,
+      "difficulty": "medium"
     },
     {
       "id": "crd_2a289a37",
       "text": "Rock climbing",
-      "note": null
+      "note": null,
+      "difficulty": "medium"
     },
     {
       "id": "crd_efbaa66b",
       "text": "Bungee jumping",
-      "note": null
+      "note": null,
+      "difficulty": "medium"
     },
     {
       "id": "crd_e67d0bec",
       "text": "Skydiving",
-      "note": null
+      "note": null,
+      "difficulty": "medium"
     },
     {
       "id": "crd_dc761a7b",
       "text": "Milking a cow",
-      "note": null
+      "note": null,
+      "difficulty": "medium"
     },
     {
       "id": "crd_9db340ab",
       "text": "Walking a dog that won’t move",
-      "note": null
+      "note": null,
+      "difficulty": "hard"
     },
     {
       "id": "crd_2af57925",
       "text": "Giving a cat a bath",
-      "note": null
+      "note": null,
+      "difficulty": "medium"
     },
     {
       "id": "crd_d32de82e",
       "text": "Changing a diaper",
-      "note": null
+      "note": null,
+      "difficulty": "medium"
     },
     {
       "id": "crd_07e903cd",
       "text": "Putting on skinny jeans",
-      "note": null
+      "note": null,
+      "difficulty": "medium"
     },
     {
       "id": "crd_e7ba9f46",
       "text": "Doing makeup in a moving car",
-      "note": null
+      "note": null,
+      "difficulty": "hard"
     },
     {
       "id": "crd_c7927e1b",
       "text": "Blowing a bubble with gum",
-      "note": null
+      "note": null,
+      "difficulty": "medium"
     },
     {
       "id": "crd_04171315",
       "text": "Doing a magic trick",
-      "note": null
+      "note": null,
+      "difficulty": "medium"
     },
     {
       "id": "crd_7320b2d5",
       "text": "A mime trapped in a box",
-      "note": null
+      "note": null,
+      "difficulty": "medium"
     },
     {
       "id": "crd_04c08f42",
       "text": "Conducting an orchestra",
-      "note": null
+      "note": null,
+      "difficulty": "hard"
     },
     {
       "id": "crd_37287eb6",
       "text": "DJing at a party",
-      "note": null
+      "note": null,
+      "difficulty": "medium"
     },
     {
       "id": "crd_10f1146f",
       "text": "Playing the drums",
-      "note": null
+      "note": null,
+      "difficulty": "easy"
     },
     {
       "id": "crd_bdd869db",
       "text": "Singing opera",
-      "note": null
+      "note": null,
+      "difficulty": "medium"
     },
     {
       "id": "crd_2e7c8b2e",
       "text": "Walking a runway",
-      "note": null
+      "note": null,
+      "difficulty": "medium"
     },
     {
       "id": "crd_d8517946",
       "text": "Taking a group photo",
-      "note": null
+      "note": null,
+      "difficulty": "medium"
     },
     {
       "id": "crd_83fb258d",
       "text": "Photobombing",
-      "note": null
+      "note": null,
+      "difficulty": "medium"
     },
     {
       "id": "crd_eacc129a",
       "text": "Proposing on one knee",
-      "note": null
+      "note": null,
+      "difficulty": "medium"
     },
     {
       "id": "crd_cd613f42",
       "text": "Catching the bouquet",
-      "note": null
+      "note": null,
+      "difficulty": "medium"
     },
     {
       "id": "crd_ab24cee4",
       "text": "Running from a bee",
-      "note": null
+      "note": null,
+      "difficulty": "medium"
     },
     {
       "id": "crd_5eee562c",
       "text": "Walking like a zombie",
-      "note": null
+      "note": null,
+      "difficulty": "easy"
     },
     {
       "id": "crd_b8b8f7e8",
       "text": "Being a T. rex",
-      "note": null
+      "note": null,
+      "difficulty": "easy"
     },
     {
       "id": "crd_a4c4f80b",
       "text": "Doing the robot",
-      "note": null
+      "note": null,
+      "difficulty": "easy"
     },
     {
       "id": "crd_384939a7",
       "text": "Studying the night before finals",
-      "note": null
+      "note": null,
+      "difficulty": "hard"
     },
     {
       "id": "crd_805729f6",
       "text": "Waiting for your food to arrive",
-      "note": null
+      "note": null,
+      "difficulty": "hard"
     },
     {
       "id": "crd_2b12ccb2",
       "text": "Scrolling your phone at 3am",
-      "note": null
+      "note": null,
+      "difficulty": "hard"
     },
     {
       "id": "crd_727bc482",
       "text": "Looking for phone signal",
-      "note": null
+      "note": null,
+      "difficulty": "hard"
     },
     {
       "id": "crd_c06c8bef",
       "text": "Rage quitting a video game",
-      "note": null
+      "note": null,
+      "difficulty": "medium"
     },
     {
       "id": "crd_cbfa35f1",
       "text": "Giving an award speech",
-      "note": null
+      "note": null,
+      "difficulty": "medium"
     },
     {
       "id": "crd_f8a4280e",
       "text": "Dodging the paparazzi",
-      "note": null
+      "note": null,
+      "difficulty": "hard"
     },
     {
       "id": "crd_9b3882dd",
       "text": "Eating a really sour candy",
-      "note": null
+      "note": null,
+      "difficulty": "easy"
     },
     {
       "id": "crd_ac57116a",
       "text": "Opening a ketchup packet",
-      "note": null
+      "note": null,
+      "difficulty": "medium"
     },
     {
       "id": "crd_c3109e9a",
       "text": "Getting caught singing in the car",
-      "note": null
+      "note": null,
+      "difficulty": "hard"
     },
     {
       "id": "crd_c21e1d87",
       "text": "Fainting dramatically",
-      "note": null
+      "note": null,
+      "difficulty": "medium"
     },
     {
       "id": "crd_dd9bd085",
       "text": "Slipping on a banana peel",
-      "note": null
+      "note": null,
+      "difficulty": "easy"
     },
     {
       "id": "crd_008bec1f",
       "text": "Walking on hot sand",
-      "note": null
+      "note": null,
+      "difficulty": "medium"
     },
     {
       "id": "crd_692ffcff",
       "text": "Jumping into a cold pool",
-      "note": null
+      "note": null,
+      "difficulty": "medium"
     },
     {
       "id": "crd_5bc05e84",
       "text": "Finding a spider in the shower",
-      "note": null
+      "note": null,
+      "difficulty": "medium"
     },
     {
       "id": "crd_db51bdd1",
       "text": "Carrying every grocery bag in one trip",
-      "note": null
+      "note": null,
+      "difficulty": "hard"
     }
   ]
 }

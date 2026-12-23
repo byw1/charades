@@ -12,7 +12,7 @@
     "easy"
   ],
   "createdAt": "2026-07-26T18:00:00Z",
-  "updatedAt": "2026-10-07T22:00:00Z",
+  "updatedAt": "2026-12-23T00:00:00Z",
   "cards": [
     {
       "id": "crd_1f2c2c41",
@@ -23,7 +23,8 @@
         "giant rodent",
         "South America",
         "hot tub"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_7facdd36",
@@ -34,7 +35,8 @@
         "tusks",
         "big",
         "grey"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_508bf018",
@@ -45,7 +47,8 @@
         "ice",
         "waddle",
         "Antarctica"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_1e7a860e",
@@ -56,7 +59,8 @@
         "eight",
         "ink",
         "sea"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_fa4cf1f8",
@@ -67,7 +71,8 @@
         "jump",
         "pouch",
         "joey"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_4c38c232",
@@ -78,7 +83,8 @@
         "tree",
         "lazy",
         "hang"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_4821eb0a",
@@ -89,7 +95,8 @@
         "one leg",
         "bird",
         "lawn"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_8a474568",
@@ -100,7 +107,8 @@
         "prickly",
         "Sonic",
         "ball"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_18a1aede",
@@ -111,7 +119,8 @@
         "tall",
         "spots",
         "leaves"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_11908afb",
@@ -122,7 +131,8 @@
         "beaver",
         "Australia",
         "eggs"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_61c0818f",
@@ -133,7 +143,8 @@
         "sea",
         "wobbly",
         "see-through"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_242da050",
@@ -144,7 +155,8 @@
         "change",
         "lizard",
         "tongue"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_c4af234b",
@@ -155,7 +167,8 @@
         "moustache",
         "Arctic",
         "flippers"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_9d3986ea",
@@ -166,7 +179,8 @@
         "desert",
         "Timon",
         "lookout"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_392fd9e6",
@@ -177,7 +191,8 @@
         "spikes",
         "prickly",
         "rodent"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_cb0e6a70",
@@ -188,7 +203,8 @@
         "hold hands",
         "swim",
         "cute"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_dc2b7f47",
@@ -199,7 +215,8 @@
         "grey",
         "Africa",
         "charge"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_26382aca",
@@ -210,7 +227,8 @@
         "tail",
         "fan",
         "blue"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_d6c6e29b",
@@ -221,7 +239,8 @@
         "armour",
         "ball",
         "Texas"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_6f91ead5",
@@ -232,7 +251,8 @@
         "huge",
         "mouth",
         "Africa"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_0dbab9fe",
@@ -243,7 +263,8 @@
         "eucalyptus",
         "bear",
         "tree"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_c9f6658a",
@@ -254,7 +275,8 @@
         "hairy",
         "eight legs",
         "scary"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_6a47a10c",
@@ -265,7 +287,8 @@
         "sea",
         "father",
         "tail"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_3b34dcfa",
@@ -276,7 +299,8 @@
         "fast",
         "head in sand",
         "egg"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_4666aa57",
@@ -287,7 +311,8 @@
         "black and white",
         "China",
         "bear"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_62577865",
@@ -298,7 +323,8 @@
         "river",
         "snap",
         "alligator"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_be77cfcb",
@@ -309,7 +335,8 @@
         "wings",
         "cave",
         "vampire"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_acb0bdcc",
@@ -320,7 +347,8 @@
         "slow",
         "slime",
         "garden"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_e9585315",
@@ -331,7 +359,8 @@
         "desert",
         "water",
         "ride"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_e86791be",
@@ -342,7 +371,8 @@
         "stink",
         "black and white",
         "spray"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_19b768cc",
@@ -353,7 +383,8 @@
         "red",
         "seafood",
         "pinch"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_4b757f08",
@@ -364,7 +395,8 @@
         "colourful",
         "bird",
         "rainforest"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_d201876c",
@@ -375,7 +407,8 @@
         "ink",
         "calamari",
         "sea"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_8ff46c62",
@@ -386,7 +419,8 @@
         "chest",
         "silverback",
         "King Kong"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_338d6623",
@@ -397,7 +431,8 @@
         "Canada",
         "elk",
         "big"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_0b1f7e59",
@@ -408,7 +443,8 @@
         "arms",
         "beach",
         "Patrick"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_37d04043",
@@ -419,7 +455,8 @@
         "teeth",
         "wood",
         "tail"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_5031baa9",
@@ -430,7 +467,8 @@
         "wool",
         "Peru",
         "alpaca"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_8f864892",
@@ -441,7 +479,8 @@
         "spots",
         "run",
         "cat"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_57a6813a",
@@ -452,7 +491,8 @@
         "pet",
         "cheeks",
         "cage"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_6a61ab2c",
@@ -463,7 +503,8 @@
         "night",
         "wise",
         "Hedwig"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_c84a6407",
@@ -474,7 +515,8 @@
         "smart",
         "sea",
         "clicks"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_f1d0c65c",
@@ -485,7 +527,8 @@
         "burrow",
         "cube",
         "marsupial"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_729820bb",
@@ -496,7 +539,8 @@
         "green",
         "insect",
         "arms"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_9090ec1a",
@@ -507,7 +551,8 @@
         "smile",
         "salamander",
         "Mexico"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_36980ad5",
@@ -518,7 +563,8 @@
         "smile",
         "Australia",
         "selfie"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_f0afcf67",
@@ -529,7 +575,8 @@
         "doesn’t care",
         "snakes",
         "Africa"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_5ca24368",
@@ -540,7 +587,8 @@
         "horn",
         "whale",
         "Arctic"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_a9a4690d",
@@ -551,7 +599,8 @@
         "bamboo",
         "Firefox",
         "orange"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_39098e10",
@@ -562,7 +611,8 @@
         "spiky",
         "balloon",
         "poison"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_699ab41e",
@@ -573,7 +623,8 @@
         "coo",
         "bread",
         "statue"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_9943bff2",
@@ -584,7 +635,8 @@
         "angry",
         "Canada",
         "chase"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_02365e3b",
@@ -595,7 +647,8 @@
         "bins",
         "mask",
         "night"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_12fbf4d3",
@@ -606,7 +659,8 @@
         "teeth",
         "fin",
         "ocean"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_b455bf48",
@@ -617,7 +671,8 @@
         "deep sea",
         "pink",
         "sad"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_c771a4eb",
@@ -628,7 +683,8 @@
         "Queen",
         "fluffy",
         "dog"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_0ebb7dea",
@@ -639,7 +695,8 @@
         "fetch",
         "loyal",
         "boyfriend"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_f64d65a2",
@@ -650,7 +707,8 @@
         "snort",
         "flat face",
         "dog"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_266bdb6c",
@@ -661,7 +719,8 @@
         "pet",
         "rodent",
         "cage"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_aa7758d8",
@@ -672,7 +731,8 @@
         "llama",
         "wool",
         "fluffy"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_0180d8d6",
@@ -683,7 +743,8 @@
         "clap",
         "ball",
         "ocean"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_4a67d595",
@@ -694,7 +755,8 @@
         "white",
         "ice",
         "Coca-Cola"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_0acb4f0d",
@@ -705,7 +767,8 @@
         "bird",
         "wings",
         "symbol"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_4191160c",
@@ -716,7 +779,8 @@
         "pirate",
         "colourful",
         "copy"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_50f665f8",
@@ -727,7 +791,8 @@
         "Geico",
         "wall",
         "sticky"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_421ebfac",
@@ -738,7 +803,8 @@
         "Indonesia",
         "giant",
         "venom"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_889b89d0",
@@ -749,7 +815,8 @@
         "Tony",
         "big cat",
         "orange"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_eacfba6b",
@@ -760,7 +827,8 @@
         "mane",
         "king",
         "Simba"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_776b7e52",
@@ -771,7 +839,8 @@
         "horse",
         "black and white",
         "Africa"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_968298c9",
@@ -782,7 +851,8 @@
         "moon",
         "pack",
         "husky"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_90ab7e46",
@@ -793,7 +863,8 @@
         "sly",
         "tail",
         "ring-ding-ding"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_fac86b25",
@@ -804,7 +875,8 @@
         "hop",
         "carrot",
         "rabbit"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_fa966825",
@@ -815,7 +887,8 @@
         "tree",
         "tail",
         "acorn"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_c0eb4aac",
@@ -826,7 +899,8 @@
         "dog",
         "Mexico",
         "shaking"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_8a3cbb8d",
@@ -837,7 +911,8 @@
         "lily pad",
         "green",
         "prince"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_bc12e6eb",
@@ -848,7 +923,8 @@
         "egg",
         "farm",
         "nuggets"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_6c56b79d",
@@ -859,7 +935,8 @@
         "milk",
         "farm",
         "spots"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_b197b2d9",
@@ -870,7 +947,8 @@
         "mud",
         "bacon",
         "farm"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_d1514073",
@@ -881,7 +959,8 @@
         "horns",
         "cheese",
         "farm"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_742abed1",
@@ -892,7 +971,8 @@
         "ears",
         "hee-haw",
         "stubborn"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_4e133f99",
@@ -903,7 +983,8 @@
         "pond",
         "bread",
         "feathers"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_37999252",
@@ -914,7 +995,8 @@
         "honey",
         "sting",
         "hive"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_a38147dd",
@@ -925,7 +1007,8 @@
         "caterpillar",
         "colourful",
         "flutter"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_ee165a94",
@@ -936,7 +1019,8 @@
         "itchy",
         "buzz",
         "summer"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_a444922b",
@@ -947,7 +1031,8 @@
         "survive",
         "kitchen",
         "bug"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_53146ad1",
@@ -958,7 +1043,8 @@
         "sting",
         "desert",
         "claws"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_731dc089",
@@ -969,7 +1055,8 @@
         "wings",
         "fast",
         "nectar"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_4f1df5f9",
@@ -980,7 +1067,8 @@
         "spots",
         "bug",
         "lucky"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_7c1fc132",
@@ -991,7 +1079,8 @@
         "slow",
         "Florida",
         "chubby"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_45b4a24f",
@@ -1002,7 +1091,8 @@
         "Free Willy",
         "black and white",
         "ocean"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_52095767",
@@ -1013,7 +1103,8 @@
         "tail",
         "sting",
         "ocean"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_c2a8ed67",
@@ -1024,7 +1115,8 @@
         "sideways",
         "beach",
         "Sebastian"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_97d52c1a",
@@ -1035,7 +1127,8 @@
         "orange",
         "anemone",
         "stripes"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_a2714f8a",
@@ -1046,7 +1139,8 @@
         "scavenger",
         "Lion King",
         "spots"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_3098a51b",
@@ -1057,7 +1151,8 @@
         "ocean",
         "beach",
         "slow"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_78afd2ac",
@@ -1068,7 +1163,8 @@
         "long",
         "short legs",
         "wiener"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_7160d481",
@@ -1079,7 +1175,8 @@
         "snow",
         "sled",
         "howl"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_198b1fc5",
@@ -1090,7 +1187,8 @@
         "ride",
         "gallop",
         "saddle"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_a92751a0",
@@ -1101,7 +1199,8 @@
         "wool",
         "flock",
         "count"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_cc0d9f63",
@@ -1112,7 +1211,8 @@
         "squeak",
         "tiny",
         "Mickey"
-      ]
+      ],
+      "difficulty": "easy"
     }
   ]
 }

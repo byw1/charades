@@ -9,6 +9,7 @@ import {
   MAX_TABOO_WORD_LENGTH,
   MAX_TABOO_WORDS,
   MIN_PLAYABLE_CARDS,
+  isDifficulty,
 } from './types';
 import { parseHexColor } from '@/ui/contrast';
 import { t } from '@/i18n';
@@ -290,10 +291,15 @@ export function validateDeck(input: unknown): ValidationResult {
         }
       }
 
+      // An unknown difficulty is dropped rather than failing the deck: it is a
+      // hint for filtering, and a newer build may add levels this one lacks.
+      const difficulty = isDifficulty(raw.difficulty) ? raw.difficulty : null;
+
       if (cardId && text) {
         const card: Card = { id: cardId, text, note };
         if (taboo.length > 0) card.taboo = taboo;
         if (image) card.image = image;
+        if (difficulty) card.difficulty = difficulty;
         cards.push(card);
       }
     });

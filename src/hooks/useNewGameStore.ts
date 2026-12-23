@@ -1,7 +1,8 @@
 import { create } from 'zustand';
+import { TOURNAMENT_WIN_CONDITION, tournamentSettings } from '@/game/tournament';
 import { makeJustPlayTeam, makeTeams, normalisePlayerNames } from '@/game/teams';
 import { defaultTeamName } from '@/i18n/gameText';
-import { clampHatSize, defaultSettings, type GameMode, type SessionSettings, type Team, type WinCondition } from '@/game/types';
+import { clampHatSize, defaultSettings, type DifficultyChoice, type GameMode, type SessionSettings, type Team, type WinCondition } from '@/game/types';
 
 /**
  * Draft state for the three-step new game flow.
@@ -20,6 +21,8 @@ export type NewGameStore = {
   /** Just-play players. Kept separate so switching modes does not lose either. */
   soloPlayers: string[];
   settings: SessionSettings;
+  /** Three or more teams can play a knockout bracket instead of one game. */
+  tournament: boolean;
 
   toggleDeck(deckId: string): void;
   setMode(mode: TeamMode): void;
@@ -35,7 +38,10 @@ export type NewGameStore = {
   setGameMode(mode: GameMode): void;
   setChaos(on: boolean): void;
   setForfeits(on: boolean): void;
+  setStreakBonus(on: boolean): void;
   setHatSize(size: number): void;
+  setDifficulty(difficulty: DifficultyChoice): void;
+  setTournament(on: boolean): void;
 
   /** The teams a session would actually be created with. */
   resolvedTeams(): Team[];
@@ -53,6 +59,7 @@ const initial = {
   teams: makeTeams(2),
   soloPlayers: [] as string[],
   settings: defaultSettings,
+  tournament: false,
 };
 
 export const useNewGameStore = create<NewGameStore>((set, get) => ({
@@ -138,8 +145,25 @@ export const useNewGameStore = create<NewGameStore>((set, get) => ({
     set((s) => ({ settings: { ...s.settings, forfeits } }));
   },
 
+  setStreakBonus(streakBonus) {
+    set((s) => ({ settings: { ...s.settings, streakBonus } }));
+  },
+
   setHatSize(size) {
     set((s) => ({ settings: { ...s.settings, hatSize: clampHatSize(size) } }));
+  },
+
+  setDifficulty(difficulty) {
+    set((s) => ({ settings: { ...s.settings, difficulty } }));
+  },
+
+  setTournament(tournament) {
+    set((s) => ({
+      tournament,
+      // A match has to end with a winner, and a short one keeps a whole
+      // bracket to an evening: two rounds a team unless they choose otherwise.
+      settings: tournament ? tournamentSettings({ ...s.settings, winCondition: TOURNAMENT_WIN_CONDITION }) : s.settings,
+    }));
   },
 
   resolvedTeams() {

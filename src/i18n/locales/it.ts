@@ -1,4 +1,5 @@
 import type { Messages } from '../en';
+import { tournamentIt } from './tournament';
 
 export const it: Messages = {
   common: {
@@ -55,6 +56,7 @@ export const it: Messages = {
       noMatchesBody: 'Nessun mazzo o carta contiene “{query}”.',
       yours: 'I tuoi',
       free: 'Mazzi gratis',
+      inSeason: 'Di stagione',
       makeDeck: 'Crea un mazzo',
       makeDeckDetail: 'Scrivi le carte, incolla una lista o aggiungi foto',
       groupDeckLabel: 'Crea un mazzo sul tuo gruppo',
@@ -69,6 +71,7 @@ export const it: Messages = {
       deckCount_one: '{count} mazzo',
       deckCount_other: '{count} mazzi',
       mixMeta: '{decks} · {cards}',
+      inSeasonMeta: 'Di stagione · {cards}',
       peek: 'Sbircia',
       pickDecks: 'Scegli mazzi',
       fave: 'Salva',
@@ -163,6 +166,9 @@ export const it: Messages = {
       tilt: {
         caption: 'Abbassalo se hai indovinato',
         detail: 'Alzalo per passare. Vince chi indovina più carte prima del tempo.',
+        tryIt: 'Prova: tieni il telefono dritto, poi inclinalo in giù',
+        triedGot: '✅ Indovinata! Così si fa punto',
+        triedPass: 'Quello è passare. Inclina in giù per fare punto',
       },
       swipe: {
         caption: 'Scorri su se hai indovinato',
@@ -238,10 +244,18 @@ export const it: Messages = {
       brightnessDetail: 'Così la carta si legge anche al buio.',
     },
 
+    family: {
+      heading: 'Famiglia',
+      mode: 'Modalità famiglia',
+      modeDetail: 'Nasconde i mazzi pensati per ragazzi e adulti e mette per primo il mazzo Bambini. I tuoi mazzi si vedono sempre.',
+    },
+
     more: {
       heading: 'Altro',
       howToPlay: 'Come si gioca',
       reset: 'Ripristina impostazioni',
+      contact: 'Contatti e assistenza',
+      privacyPolicy: 'Informativa sulla privacy',
       errorLog: 'Condividi registro errori',
     },
     errorLog: {
@@ -258,11 +272,24 @@ export const it: Messages = {
     emptyTitle: 'Ancora niente da riepilogare',
     emptyBody: 'Gioca un round e la tua serata comparirà qui.',
     making: 'Lo sto creando…',
+    shareVideo: 'Condividi video',
+    shareImage: 'Condividi immagine',
+    makingVideo: 'Creo il video…',
+    videoFailedTitle: 'Impossibile creare il video',
+    videoFailedBody: 'Riprova, oppure condividi l’immagine.',
     shareDialogTitle: 'Condividi la tua serata',
     unavailableTitle: 'Condivisione non disponibile',
     failedTitle: 'Impossibile creare l’immagine',
     screenshotHint: 'Fai uno screenshot: tasto laterale + volume su.',
 
+    misses: {
+      button_one: 'Fai un mazzo con la carta mancata',
+      button_other: 'Fai un mazzo con le {count} carte mancate',
+      deckName: 'Le mancate di stasera',
+      deckNameOn: 'Mancate di {when}',
+      deckDescription: 'Tutte le carte che nessuno ha indovinato. È ora della rivincita.',
+      failedTitle: 'Impossibile creare il mazzo',
+    },
     story: {
       tonight: 'STASERA',
       overline: '{when} IN PILLOLE',
@@ -357,6 +384,14 @@ export const it: Messages = {
       hatSize_other: '{count} carte',
       hatSizeA11y_one: '{count} carta nel cappello',
       hatSizeA11y_other: '{count} carte nel cappello',
+      difficulty: {
+        heading: 'Difficoltà',
+        any: 'Tutte',
+        easy: 'Facile',
+        medium: 'Media',
+        hard: 'Difficile',
+        note: 'Usa le carte di questo livello dei mazzi gratis. Le tue carte escono a ogni livello.',
+      },
       roundLength: 'Durata del round',
       seconds_one: '{count}s',
       seconds_other: '{count}s',
@@ -384,6 +419,12 @@ export const it: Messages = {
         detail: 'Una regola folle ogni tanto',
         a11yOn: 'Imprevisti caos, attivi',
         a11yOff: 'Imprevisti caos, disattivi',
+      },
+      streakBonus: {
+        label: 'Bonus serie',
+        detail: '5 di fila valgono +1',
+        a11yOn: 'Bonus serie, attivo',
+        a11yOff: 'Bonus serie, disattivo',
       },
       forfeits: {
         label: 'Penitenze',
@@ -538,6 +579,7 @@ export const it: Messages = {
       phaseOverline: 'FASE {phase} DI 3',
       chaosOverline: '🌀 ROUND CAOS',
       bannedOverline: 'PAROLE VIETATE',
+      warmUp: 'Turno di riscaldamento: {seconds} secondi',
       bannedTitle: 'Non dire queste parole',
       bannedRule: 'Nessuno può dire le parole sotto la carta. Se ne scappa una, beccati: la carta salta e costa un punto.',
     },
@@ -558,6 +600,9 @@ export const it: Messages = {
       pass: 'Passo',
       swipeA11y: 'Scorri su per indovinata, giù per passare',
       hatEmpty: 'Cappello vuoto!',
+      buzzerBadge: '⏰ Ultima occasione!',
+      buzzerBeater: 'Sulla sirena!',
+      streakBonusPill: '+1 bonus',
       timesUp: 'Tempo scaduto!',
     },
 
@@ -567,11 +612,16 @@ export const it: Messages = {
       passesLabel_one: 'passata',
       passesLabel_other: 'passate',
       twistDouble: '{emoji} {title}: ogni carta vale doppio.',
+      streakBonus_one: '🔥 Bonus serie: +{count} punto per cinque di fila.',
+      streakBonus_other: '🔥 Bonus serie: +{count} punti per cinque di fila.',
+      buzzerBeater: '⏰ Sulla sirena! L’ultima carta conta.',
       twistPlain: '{emoji} {title}.',
       clearedGameOver: '🎩 Cappello svuotato. Partita finita!',
       clearedPhase: '🎩 Cappello svuotato per questa fase.',
       listLabelFix: 'TOCCANE UNA PER CORREGGERE',
       listLabelEmpty: 'QUESTO ROUND',
+      pileGot: 'INDOVINATE',
+      pilePassed: 'PASSATE',
       emptyTitle: 'Niente in questo round',
       emptyBody: 'Il timer vi ha battuti tutti. Sarà per la prossima.',
       cardFallback: 'Carta',
@@ -1030,4 +1080,5 @@ export const it: Messages = {
       migrationFailed: 'Impossibile aggiornare il database dei mazzi (passo {step}, {name}).',
     },
   },
+  tournament: tournamentIt,
 };

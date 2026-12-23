@@ -11,6 +11,7 @@ import {
   start,
   tick,
   type RoundState,
+  BUZZER_BEATER_MS,
 } from './round';
 
 const SIXTY = 60_000;
@@ -249,5 +250,50 @@ describe('ending', () => {
     round = end(round, 5_000);
 
     expect(round.results).toHaveLength(1);
+  });
+});
+
+describe('buzzer beater', () => {
+  const buzzerRound = (cards = pool()) =>
+    start(createRound(SIXTY, emptyDrawerState, { buzzerMs: BUZZER_BEATER_MS }), cards, 0);
+
+  it('opens a window, rather than ending, when time runs out on a card', () => {
+    const round = tick(buzzerRound(), SIXTY + 10);
+    expect(round.phase).toBe('buzzer');
+    expect(round.card).not.toBeNull();
+    expect(round.buzzerUntil).toBe(SIXTY + 10 + BUZZER_BEATER_MS);
+    expect(remainingMs(round, SIXTY + 500)).toBe(0);
+  });
+
+  it('counts a got it in the window, flagged, and ends', () => {
+    const cards = pool();
+    const window = tick(buzzerRound(cards), SIXTY);
+    const done = resolveCard(window, cards, 'correct', SIXTY + 1_500);
+    expect(done.phase).toBe('ended');
+    expect(done.results).toEqual([{ cardId: poolCardKey(window.card!), outcome: 'correct', atMs: SIXTY, buzzerBeater: true }]);
+  });
+
+  it('ends on a pass in the window without scoring it', () => {
+    const cards = pool();
+    const done = resolveCard(tick(buzzerRound(cards), SIXTY), cards, 'pass', SIXTY + 100);
+    expect(done.phase).toBe('ended');
+    expect(done.results).toEqual([]);
+  });
+
+  it('closes once the window runs out', () => {
+    const window = tick(buzzerRound(), SIXTY);
+    expect(tick(window, SIXTY + BUZZER_BEATER_MS - 1).phase).toBe('buzzer');
+    const closed = tick(window, SIXTY + BUZZER_BEATER_MS);
+    expect(closed.phase).toBe('ended');
+    expect(closed.card).toBeNull();
+    expect(closed.buzzerUntil).toBeNull();
+  });
+
+  it('closes if the app goes away in the window', () => {
+    expect(pause(tick(buzzerRound(), SIXTY), SIXTY + 100).phase).toBe('ended');
+  });
+
+  it('is off unless asked for', () => {
+    expect(tick(started(), SIXTY).phase).toBe('ended');
   });
 });
