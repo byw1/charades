@@ -12,3 +12,29 @@ export function currentStreak(results: readonly RoundResult[]): number {
   }
   return run;
 }
+
+/** The streak-bonus house rule: every run of this many earns a point. */
+export const STREAK_BONUS_EVERY = 5;
+
+/**
+ * Bonus points a round's results earn under the streak-bonus house rule:
+ * one for every five in a row, so a run of ten earns two. A pass breaks the
+ * run and the count starts again.
+ */
+export function streakBonusPoints(results: readonly RoundResult[]): number {
+  let bonus = 0;
+  let run = 0;
+  for (const result of results) {
+    if (result.outcome === 'correct') {
+      run += 1;
+      if (run % STREAK_BONUS_EVERY === 0) bonus += 1;
+    } else run = 0;
+  }
+  return bonus;
+}
+
+/** Whether the latest card just completed a bonus run. */
+export function justEarnedStreakBonus(results: readonly RoundResult[]): boolean {
+  const run = currentStreak(results);
+  return run > 0 && run % STREAK_BONUS_EVERY === 0;
+}

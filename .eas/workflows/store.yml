@@ -1,25 +1,23 @@
 # Builds Charades for iOS in the cloud and sends it to App Store Connect
-# (TestFlight) on every merge to main. Runs on Expo's servers, so nothing has
-# to run on a laptop. The build number goes up by one each time, because
-# eas.json uses remote versioning with autoIncrement on the production profile.
+# (TestFlight). Runs on Expo's servers, so nothing has to run on a laptop.
 #
-# Merges that only touch docs or the website copy are skipped to save builds.
-# To ship one by hand, open the project's Workflows page on expo.dev and run
-# this workflow, or put "[eas skip]" in a commit message to skip one.
+# It runs only when you publish a release on GitHub (a tag such as v0.2.0),
+# not on every merge. Expo's free plan has 60 build minutes a month and each
+# run uses about 7, so building on every merge ran the allowance out. Merge as
+# much as you like, then release once when you want a new TestFlight build.
+#
+# To release: on GitHub open Releases, then "Draft a new release", type a new
+# tag such as v0.2.0, and press "Publish release". You can also run this
+# workflow by hand from the project's Workflows page on expo.dev.
+#
+# The build number goes up by one each time, because eas.json uses remote
+# versioning with autoIncrement on the production profile. The version people
+# see in the App Store comes from "version" in app.json, not from the tag.
 name: Ship to App Store Connect
 
 on:
   push:
-    branches: ['main']
-    paths:
-      - 'app/**'
-      - 'src/**'
-      - 'assets/**'
-      - 'app.json'
-      - 'eas.json'
-      - 'package.json'
-      - 'package-lock.json'
-      - '.eas/workflows/**'
+    tags: ['v*']
   workflow_dispatch: {}
 
 jobs:

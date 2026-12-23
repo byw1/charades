@@ -1,4 +1,5 @@
 import { seededRandom, shuffle, type Random } from './random';
+import type { DifficultyChoice } from './types';
 
 /**
  * Card drawing with no repeats.
@@ -27,8 +28,36 @@ export type PoolCard = {
 export type PoolSourceDeck = {
   id: string;
   accentColor: string;
-  cards: readonly { id: string; text: string; note: string | null; taboo?: readonly string[]; image?: string }[];
+  cards: readonly {
+    id: string;
+    text: string;
+    note: string | null;
+    taboo?: readonly string[];
+    image?: string;
+    difficulty?: string;
+  }[];
 };
+
+/**
+ * Keeps the cards at the chosen difficulty, and every card nobody rated.
+ *
+ * If that leaves fewer than `minimum` cards across all the decks, the decks
+ * are returned whole: a game that cannot start is worse than one with a few
+ * cards that are easier or harder than asked.
+ */
+export function filterByDifficulty<T extends PoolSourceDeck>(
+  decks: readonly T[],
+  choice: DifficultyChoice,
+  minimum: number,
+): readonly T[] {
+  if (choice === 'any') return decks;
+  const filtered = decks.map((deck) => ({
+    ...deck,
+    cards: deck.cards.filter((card) => !card.difficulty || card.difficulty === choice),
+  }));
+  const total = filtered.reduce((sum, deck) => sum + deck.cards.length, 0);
+  return total >= minimum ? filtered : decks;
+}
 
 export type DrawerState = {
   /** Composite deckId/cardId keys. */

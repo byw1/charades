@@ -9,10 +9,11 @@
   "emoji": "🌹",
   "tags": [
     "tv",
-    "pop culture"
+    "pop culture",
+    "teen"
   ],
   "createdAt": "2026-10-07T20:00:00Z",
-  "updatedAt": "2026-10-07T22:00:00Z",
+  "updatedAt": "2026-12-23T00:00:00Z",
   "cards": [
     {
       "id": "crd_9c6513d3",
@@ -23,7 +24,8 @@
         "tribe",
         "vote",
         "torch"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_0e7d0454",
@@ -34,7 +36,8 @@
         "evict",
         "cameras",
         "houseguests"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_676307fe",
@@ -45,7 +48,8 @@
         "dating",
         "proposal",
         "final"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_986bb0eb",
@@ -56,7 +60,8 @@
         "couples",
         "islanders",
         "recoupling"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_88e966ed",
@@ -67,7 +72,8 @@
         "Kris",
         "family",
         "E!"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_6b0f9937",
@@ -78,7 +84,8 @@
         "baking",
         "Paul Hollywood",
         "handshake"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_6b5ea266",
@@ -89,7 +96,8 @@
         "pitch",
         "deal",
         "business"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_6d08dc8a",
@@ -100,7 +108,8 @@
         "audition",
         "judges",
         "Simon"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_d6bffa39",
@@ -111,7 +120,8 @@
         "coaches",
         "blind audition",
         "singing"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_e0c45509",
@@ -122,7 +132,8 @@
         "gym tan laundry",
         "beach",
         "the Situation"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_9c599ef3",
@@ -133,7 +144,8 @@
         "LA",
         "houses",
         "Netflix"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_543fead9",
@@ -144,7 +156,8 @@
         "engaged",
         "Netflix",
         "dating"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_8efe79fb",
@@ -155,7 +168,8 @@
         "lip sync",
         "sashay",
         "wigs"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_e04fcb45",
@@ -166,7 +180,8 @@
         "makeover",
         "Netflix",
         "Jonathan"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_06f46502",
@@ -177,7 +192,8 @@
         "crew",
         "captain",
         "charter"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_577a3d12",
@@ -188,7 +204,8 @@
         "reunion",
         "drama",
         "wives"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_c6f22f79",
@@ -199,7 +216,8 @@
         "chefs",
         "raw",
         "shouting"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_2f9501a5",
@@ -210,7 +228,8 @@
         "judges",
         "apron",
         "mystery box"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_b164467d",
@@ -221,7 +240,8 @@
         "cake",
         "funny",
         "Netflix"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_5cc63bab",
@@ -232,7 +252,8 @@
         "mystery ingredients",
         "chef",
         "judges"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_43715af9",
@@ -243,7 +264,8 @@
         "pit stop",
         "travel",
         "world"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_361c002c",
@@ -254,7 +276,8 @@
         "golden buzzer",
         "judges",
         "Simon"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_3b1d70b6",
@@ -265,7 +288,8 @@
         "mask",
         "guess",
         "celebrity"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_8ed201a9",
@@ -276,7 +300,8 @@
         "pyramid",
         "competition",
         "mothers"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_89802674",
@@ -287,7 +312,8 @@
         "wedding",
         "experts",
         "marriage"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_e38e3230",
@@ -298,7 +324,8 @@
         "faithfuls",
         "banished",
         "round table"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_f803bffd",
@@ -309,7 +336,8 @@
         "money",
         "green light",
         "Netflix"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_c3543e19",
@@ -320,7 +348,8 @@
         "contestants",
         "prize",
         "Amazon"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_0346ddb9",
@@ -331,7 +360,8 @@
         "Korea",
         "torso",
         "strongest"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_8807c80f",
@@ -342,7 +372,8 @@
         "big balls",
         "fall",
         "water"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_590daca3",
@@ -353,7 +384,8 @@
         "warped wall",
         "climbing",
         "buzzer"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_d3b7a700",
@@ -364,7 +396,8 @@
         "stunts",
         "scary",
         "dare"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_0786001e",
@@ -375,7 +408,8 @@
         "bakery",
         "Hoboken",
         "TLC"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_7b3634df",
@@ -386,7 +420,8 @@
         "bride",
         "gown",
         "shop"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_86b791a4",
@@ -397,7 +432,8 @@
         "kids",
         "crowns",
         "glitz"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_31cf9a60",
@@ -408,7 +444,8 @@
         "celebrity",
         "fridge",
         "mansion"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_52ba17d5",
@@ -419,7 +456,8 @@
         "sell",
         "Las Vegas",
         "Rick"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_a1283f1e",
@@ -430,7 +468,8 @@
         "units",
         "bid",
         "lockers"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_80a68106",
@@ -441,7 +480,8 @@
         "Joanna",
         "renovate",
         "Waco"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_cfb4098d",
@@ -452,7 +492,8 @@
         "online",
         "Nev",
         "meet"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_cf5504b9",
@@ -463,7 +504,8 @@
         "apartments",
         "influencer",
         "messaging"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_bd0437d2",
@@ -474,7 +516,8 @@
         "cut",
         "knife",
         "illusion"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_7031c3c6",
@@ -485,7 +528,8 @@
         "CEO",
         "employees",
         "company"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_d557f069",
@@ -496,7 +540,8 @@
         "interview",
         "alone",
         "talk"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_c7ec0c95",
@@ -507,7 +552,8 @@
         "producers",
         "mean",
         "editing"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_0c688b10",
@@ -518,7 +564,8 @@
         "back",
         "drama",
         "host"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_cb1221c9",
@@ -529,7 +576,8 @@
         "out",
         "leave",
         "goodbye"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_48a1e3bc",
@@ -540,7 +588,8 @@
         "unexpected",
         "turn",
         "shock"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_d5e18fb2",
@@ -551,7 +600,8 @@
         "vote",
         "torch",
         "Jeff Probst"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_ad08364f",
@@ -562,7 +612,8 @@
         "next week",
         "suspense",
         "episode"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_2923b1e9",
@@ -573,7 +624,8 @@
         "suitors",
         "final",
         "proposal"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_e41a8aa9",
@@ -584,7 +636,8 @@
         "Mexico",
         "roses",
         "couples"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_65d1b882",
@@ -595,7 +648,8 @@
         "SUR",
         "Lisa",
         "Stassi"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_347c83b0",
@@ -606,7 +660,8 @@
         "Bravo",
         "friends",
         "weekends"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_208ab225",
@@ -617,7 +672,8 @@
         "eliminations",
         "CT",
         "competitors"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_4fd59eea",
@@ -628,7 +684,8 @@
         "designers",
         "Heidi Klum",
         "make it work"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_28e5be72",
@@ -639,7 +696,8 @@
         "Bravo",
         "Padma",
         "pack your knives"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_e272a4c4",
@@ -650,7 +708,8 @@
         "restaurant",
         "rescue",
         "disaster"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_530a3931",
@@ -661,7 +720,8 @@
         "downsizing",
         "home",
         "build"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_86dd2e8b",
@@ -672,7 +732,8 @@
         "buyers",
         "HGTV",
         "pick one"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_8da16ae8",
@@ -683,7 +744,8 @@
         "Drew",
         "Jonathan",
         "renovate"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_b2e83f34",
@@ -694,7 +756,8 @@
         "celebrities",
         "mirror ball",
         "judges"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_88894948",
@@ -705,7 +768,8 @@
         "choreography",
         "dancers",
         "contest"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_3f509680",
@@ -716,7 +780,8 @@
         "smize",
         "photo shoot",
         "runway"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_dc6d5165",
@@ -727,7 +792,8 @@
         "survival",
         "solo",
         "tap out"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_b5b6c4fd",
@@ -738,7 +804,8 @@
         "Alaska",
         "boats",
         "fishermen"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_d983a026",
@@ -749,7 +816,8 @@
         "camo",
         "Louisiana",
         "family"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_113af3c5",
@@ -760,7 +828,8 @@
         "K-1",
         "love",
         "international"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_7d0d8b12",
@@ -771,7 +840,8 @@
         "cleanup",
         "house",
         "piles"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_d2dca858",
@@ -782,7 +852,8 @@
         "savings",
         "stockpile",
         "checkout"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_9e41ce49",
@@ -793,7 +864,8 @@
         "couples",
         "Netflix",
         "swap"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_d2653f4e",
@@ -804,7 +876,8 @@
         "MTV",
         "friends",
         "beach"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_3927b3b0",
@@ -815,7 +888,8 @@
         "Lauren Conrad",
         "Orange County",
         "Kristin"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_b45c5b0e",
@@ -826,7 +900,8 @@
         "Lauren Conrad",
         "LA",
         "Speidi"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_f0035ac7",
@@ -837,7 +912,8 @@
         "Nicole Richie",
         "farm",
         "that's hot"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_e7fe59de",
@@ -848,7 +924,8 @@
         "Orange County",
         "Netflix",
         "agents"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_723c15e7",
@@ -859,7 +936,8 @@
         "Los Angeles",
         "Netflix",
         "luxury"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_69a23e30",
@@ -870,7 +948,8 @@
         "build",
         "Will Arnett",
         "teams"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_aada850a",
@@ -881,7 +960,8 @@
         "furniture",
         "Netflix",
         "obstacle"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_52d52798",
@@ -892,7 +972,8 @@
         "obstacles",
         "celebrity host",
         "wipeout"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_fc65a511",
@@ -903,7 +984,8 @@
         "frosting",
         "Food Network",
         "judges"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_f85bdac6",
@@ -914,7 +996,8 @@
         "supermarket",
         "cooking",
         "shopping"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_f3009983",
@@ -925,7 +1008,8 @@
         "terrible",
         "kitchen",
         "recruits"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_9ca020fc",
@@ -936,7 +1020,8 @@
         "desserts",
         "Food Network",
         "judges"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_bebebdc8",
@@ -947,7 +1032,8 @@
         "Ronald",
         "James Marsden",
         "prank"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_1f614eeb",
@@ -958,7 +1044,8 @@
         "autism",
         "Netflix",
         "heartfelt"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_d4b73171",
@@ -969,7 +1056,8 @@
         "arranged",
         "Mumbai",
         "Netflix"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_c92a1b6d",
@@ -980,7 +1068,8 @@
         "road trip",
         "barns",
         "Mike and Frank"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_360bbe53",
@@ -991,7 +1080,8 @@
         "friends",
         "punishment",
         "hidden camera"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_4c43d580",
@@ -1002,7 +1092,8 @@
         "Bachelor",
         "will you accept",
         "elimination"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_92cedf70",
@@ -1013,7 +1104,8 @@
         "Bachelor",
         "visits",
         "parents"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_ec2952a6",
@@ -1024,7 +1116,8 @@
         "villa",
         "temptation",
         "recoupling"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_d97ba322",
@@ -1035,7 +1128,8 @@
         "new arrival",
         "villa",
         "entrance"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_10a9087a",
@@ -1046,7 +1140,8 @@
         "safe",
         "search",
         "tribal council"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_40bfa3d7",
@@ -1057,7 +1152,8 @@
         "HOH",
         "nominate",
         "power"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_ec064a3d",
@@ -1068,7 +1164,8 @@
         "surprise",
         "voted out",
         "vote"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_c98dd130",
@@ -1079,7 +1176,8 @@
         "show",
         "couple",
         "cameras"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_6950dd63",
@@ -1090,7 +1188,8 @@
         "strategy",
         "Survivor",
         "trust"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_76537816",
@@ -1101,7 +1200,8 @@
         "gold confetti",
         "straight through",
         "judges"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_b56570e5",
@@ -1112,7 +1212,8 @@
         "ending",
         "winner",
         "cliffhanger"
-      ]
+      ],
+      "difficulty": "easy"
     }
   ]
 }

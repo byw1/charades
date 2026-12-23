@@ -1,0 +1,406 @@
+{
+  "name": "影视经典台词",
+  "description": "照原样说出来！大家表演台词，猜的人大声喊出来。鼓励模仿腔调。",
+  "cards": {
+    "May the Force be with you": [
+      "愿原力与你同在",
+      "星球大战"
+    ],
+    "I'll be back": [
+      "我会回来的",
+      "终结者"
+    ],
+    "You can't handle the truth!": [
+      "我命由我不由天！",
+      "哪吒之魔童降世"
+    ],
+    "Here's Johnny!": [
+      "做人如果没有梦想，跟咸鱼有什么分别？",
+      "少林足球"
+    ],
+    "Houston, we have a problem": [
+      "休斯敦，我们遇到麻烦了",
+      "阿波罗13号"
+    ],
+    "I'm the king of the world!": [
+      "我是世界之王！",
+      "泰坦尼克号"
+    ],
+    "Life is like a box of chocolates": [
+      "生活就像一盒巧克力",
+      "阿甘正传"
+    ],
+    "Just keep swimming": [
+      "一直游一直游",
+      "海底总动员"
+    ],
+    "To infinity and beyond!": [
+      "飞向宇宙，浩瀚无垠！",
+      "玩具总动员"
+    ],
+    "Hakuna matata": [
+      "哈库拉玛塔塔",
+      "狮子王"
+    ],
+    "You're a wizard, Harry": [
+      "你是个巫师，哈利",
+      "哈利·波特"
+    ],
+    "I see dead people": [
+      "我看见死人了",
+      "第六感"
+    ],
+    "There's no place like home": [
+      "哪里都不如家好",
+      "绿野仙踪"
+    ],
+    "E.T. phone home": [
+      "E.T.打电话回家",
+      "E.T.外星人"
+    ],
+    "No, I am your father": [
+      "不，我是你父亲",
+      "星球大战：帝国反击战"
+    ],
+    "Show me the money!": [
+      "其实，我是一个演员",
+      "喜剧之王"
+    ],
+    "Why so serious?": [
+      "为什么这么严肃？",
+      "蝙蝠侠：黑暗骑士"
+    ],
+    "I feel the need for speed": [
+      "我渴望速度",
+      "壮志凌云"
+    ],
+    "On Wednesdays we wear pink": [
+      "每周三我们穿粉色",
+      "贱女孩"
+    ],
+    "Stop trying to make fetch happen": [
+      "21世纪什么最贵？人才！",
+      "天下无贼"
+    ],
+    "As if!": [
+      "我要打十个！",
+      "叶问"
+    ],
+    "You had me at hello": [
+      "曾经有一份真挚的爱情放在我面前",
+      "大话西游"
+    ],
+    "Keep the change, ya filthy animal": [
+      "零钱不用找了，你这个肮脏的畜生",
+      "小鬼当家"
+    ],
+    "Bond. James Bond.": [
+      "邦德，詹姆斯·邦德",
+      "007"
+    ],
+    "Wakanda forever!": [
+      "瓦坎达万岁！",
+      "黑豹"
+    ],
+    "I am Groot": [
+      "我是格鲁特",
+      "银河护卫队"
+    ],
+    "I am Iron Man": [
+      "我是钢铁侠",
+      "钢铁侠"
+    ],
+    "Avengers, assemble!": [
+      "复仇者，集结！",
+      "复仇者联盟4：终局之战"
+    ],
+    "Do you wanna build a snowman?": [
+      "你想堆雪人吗？",
+      "冰雪奇缘"
+    ],
+    "Ohana means family": [
+      "Ohana就是一家人",
+      "星际宝贝"
+    ],
+    "Hasta la vista, baby": [
+      "再见了，宝贝",
+      "终结者2：审判日"
+    ],
+    "Nobody puts Baby in a corner": [
+      "我不要你觉得，我要我觉得",
+      "中餐厅"
+    ],
+    "Run, Forrest, run!": [
+      "跑，阿甘，快跑！",
+      "阿甘正传"
+    ],
+    "Wax on, wax off": [
+      "打蜡，除蜡",
+      "龙威小子"
+    ],
+    "You're gonna need a bigger boat": [
+      "我们需要一艘更大的船",
+      "大白鲨"
+    ],
+    "Life, uh, finds a way": [
+      "生命总会找到出路",
+      "侏罗纪公园"
+    ],
+    "Freedom!": [
+      "自由！",
+      "勇敢的心"
+    ],
+    "This is Sparta!": [
+      "这就是斯巴达！",
+      "斯巴达300勇士"
+    ],
+    "Are you not entertained?": [
+      "你们还不满意吗？",
+      "角斗士"
+    ],
+    "My precious": [
+      "我的宝贝",
+      "指环王"
+    ],
+    "You shall not pass!": [
+      "你不能过去！",
+      "指环王"
+    ],
+    "Inconceivable!": [
+      "我想做个好人",
+      "无间道"
+    ],
+    "We're not in Kansas anymore": [
+      "我们已经不在堪萨斯了",
+      "绿野仙踪"
+    ],
+    "Carpe diem": [
+      "及时行乐",
+      "死亡诗社"
+    ],
+    "Dobby is a free elf!": [
+      "多比是自由的小精灵！",
+      "哈利·波特"
+    ],
+    "It's LeviOsa, not LevioSA": [
+      "是羽加迪姆勒维奥萨，不是勒维奥萨",
+      "哈利·波特"
+    ],
+    "Ogres are like onions": [
+      "怪物就像洋葱",
+      "怪物史瑞克"
+    ],
+    "Do you know the Muffin Man?": [
+      "你认识松饼人吗？",
+      "怪物史瑞克"
+    ],
+    "Why'd it have to be snakes?": [
+      "为什么偏偏是蛇？",
+      "夺宝奇兵"
+    ],
+    "You talkin' to me?": [
+      "你在跟我说话吗？",
+      "出租车司机"
+    ],
+    "An offer he can't refuse": [
+      "一个他无法拒绝的条件",
+      "教父"
+    ],
+    "Bueller? Bueller?": [
+      "元芳，你怎么看？",
+      "神探狄仁杰"
+    ],
+    "They're here!": [
+      "皇上，您还记得大明湖畔的夏雨荷吗？",
+      "还珠格格"
+    ],
+    "Hey, you guys!": [
+      "贱人就是矫情",
+      "甄嬛传"
+    ],
+    "Adventure is out there!": [
+      "冒险就在那里！",
+      "飞屋环游记"
+    ],
+    "Squirrel!": [
+      "松鼠！",
+      "飞屋环游记"
+    ],
+    "Fish are friends, not food": [
+      "鱼是朋友，不是食物",
+      "海底总动员"
+    ],
+    "P. Sherman, 42 Wallaby Way, Sydney": [
+      "悉尼袋鼠路42号，P·谢尔曼",
+      "海底总动员"
+    ],
+    "Ka-chow!": [
+      "我养你啊！",
+      "喜剧之王"
+    ],
+    "Where's my super suit?": [
+      "我的超级战衣在哪？",
+      "超人总动员"
+    ],
+    "No capes!": [
+      "不要披风！",
+      "超人总动员"
+    ],
+    "I volunteer as tribute!": [
+      "我自愿成为贡品！",
+      "饥饿游戏"
+    ],
+    "May the odds be ever in your favor": [
+      "愿好运永远眷顾你",
+      "饥饿游戏"
+    ],
+    "Hi Barbie! Hi Ken!": [
+      "嗨，芭比！嗨，肯！",
+      "芭比"
+    ],
+    "I'm just Ken": [
+      "我只是肯",
+      "芭比"
+    ],
+    "I'm the captain now": [
+      "现在我是船长",
+      "菲利普船长"
+    ],
+    "Wilson!": [
+      "威尔逊！",
+      "荒岛余生"
+    ],
+    "I'll never let go, Jack": [
+      "我永远不会放手，杰克",
+      "泰坦尼克号"
+    ],
+    "Mischief managed": [
+      "恶作剧完毕",
+      "哈利·波特"
+    ],
+    "Expecto Patronum!": [
+      "呼神护卫！",
+      "哈利·波特"
+    ],
+    "I don't have friends, I got family": [
+      "我没有朋友，我只有家人",
+      "速度与激情5"
+    ],
+    "It's over, Anakin, I have the high ground": [
+      "结束了，安纳金，我占据了高地",
+      "星球大战前传3：西斯的复仇"
+    ],
+    "Hello there": [
+      "你好啊",
+      "星球大战前传3：西斯的复仇"
+    ],
+    "Do or do not, there is no try": [
+      "要么做，要么不做，没有试试看",
+      "星球大战：帝国反击战"
+    ],
+    "It's a trap!": [
+      "这是陷阱！",
+      "星球大战：绝地归来"
+    ],
+    "Mr. Stark, I don't feel so good": [
+      "斯塔克先生，我感觉不太好",
+      "复仇者联盟3：无限战争"
+    ],
+    "I can do this all day": [
+      "我可以跟你耗一整天",
+      "美国队长"
+    ],
+    "I am inevitable": [
+      "我是不可避免的",
+      "复仇者联盟4：终局之战"
+    ],
+    "Love you 3000": [
+      "爱你三千遍",
+      "复仇者联盟4：终局之战"
+    ],
+    "We were on a break!": [
+      "我们当时在分手期！",
+      "老友记"
+    ],
+    "How you doin'?": [
+      "你好吗？",
+      "老友记"
+    ],
+    "Pivot!": [
+      "转！转！",
+      "老友记"
+    ],
+    "Bazinga!": [
+      "逗你玩！",
+      "生活大爆炸"
+    ],
+    "D'oh!": [
+      "D'oh!",
+      "辛普森一家"
+    ],
+    "Winter is coming": [
+      "凛冬将至",
+      "权力的游戏"
+    ],
+    "Yada yada yada": [
+      "臣妾做不到啊！",
+      "甄嬛传"
+    ],
+    "Bears. Beets. Battlestar Galactica.": [
+      "你是猴子请来的救兵吗？",
+      "西游记"
+    ],
+    "Treat yo self!": [
+      "我胡汉三又回来了！",
+      "闪闪的红星"
+    ],
+    "Cool cool cool cool cool": [
+      "酷酷酷酷酷",
+      "神烦警探"
+    ],
+    "Is mayonnaise an instrument?": [
+      "蛋黄酱是乐器吗？",
+      "海绵宝宝"
+    ],
+    "I'm ready!": [
+      "我准备好了！",
+      "海绵宝宝"
+    ],
+    "Cowabunga!": [
+      "你这瓜保熟吗？",
+      "征服"
+    ],
+    "Yabba dabba doo!": [
+      "吃俺老孙一棒！",
+      "西游记"
+    ],
+    "What's up, Doc?": [
+      "怎么了，老兄？",
+      "兔八哥"
+    ],
+    "Live long and prosper": [
+      "生生不息，繁荣昌盛",
+      "星际迷航"
+    ],
+    "Wubba lubba dub dub": [
+      "Wubba lubba dub dub",
+      "瑞克和莫蒂"
+    ],
+    "This is the way": [
+      "这就是道",
+      "曼达洛人"
+    ],
+    "You know nothing, Jon Snow": [
+      "你什么都不懂，琼恩·雪诺",
+      "权力的游戏"
+    ],
+    "Shut up and take my money!": [
+      "闭嘴，快拿走我的钱！",
+      "飞出个未来"
+    ],
+    "Legen—wait for it—dary!": [
+      "传——等着——奇！",
+      "老爸老妈的浪漫史"
+    ]
+  }
+}

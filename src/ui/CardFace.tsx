@@ -68,7 +68,14 @@ export const CardFace = memo(function CardFace({ text, accentColor, note, taboo,
   // Upright, width is what runs out and height is plentiful, so a title can
   // stack onto more lines and stay bigger than three wide ones would allow.
   const maxLines = upright ? UPRIGHT_MAX_LINES : undefined;
-  const fit = fitCardText(text, textW, textH, { ...(image ? { maxSize: 120 } : null), ...(maxLines ? { maxLines } : null) });
+  // A touch more line spacing than the default: three or more lines of the
+  // extra-bold face at 1.05 run into each other and read as one block.
+  // Fewer, slightly smaller lines beat one word per line.
+  const fit = fitCardText(text, textW, textH, {
+    lineHeight: 1.1,
+    ...(image ? { maxSize: 120 } : null),
+    ...(maxLines ? { maxLines } : null),
+  });
   const answerFit = answer ? fitCardText(answer, textW, innerH * 0.24, { maxSize: 48, minSize: 20, maxLines: 2 }) : null;
 
   return (

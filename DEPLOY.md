@@ -206,19 +206,33 @@ and it uploads with one command.
 
 ### Shipping an update
 
-Every merge to `main` that changes the app builds it on Expo's servers and
-sends it to App Store Connect, with the next build number, usually within an
+Merging to `main` does not build anything. When you want a new TestFlight
+build, publish a release on GitHub: open the repository's **Releases** page,
+press **Draft a new release**, type a new tag such as `v0.2.0` under **Choose a
+tag**, and press **Publish release**. That builds the app on Expo's servers and
+sends it to App Store Connect with the next build number, usually within an
 hour. Nothing runs on your computer. The workflow is
 [`.eas/workflows/store.yml`](./.eas/workflows/store.yml); you can watch it, or
 run it by hand, on the project's **Workflows** page at
-[expo.dev](https://expo.dev). Merges that only touch docs are skipped.
+[expo.dev](https://expo.dev).
+
+Building only on releases keeps you inside Expo's free plan, which allows 60
+build minutes a month. Each build takes about 7, so that is roughly eight
+releases a month.
+
+Before you release, check that the **Simulator test** is green on the latest
+commit to `main` (the green tick next to it on GitHub). It builds the real app
+for the iPhone Simulator on GitHub's machines and taps through the first
+screens, so a build that would not open never reaches TestFlight. It runs on
+every pull request too, and costs none of Expo's minutes.
 
 This needs the repository linked to the Expo project once: on expo.dev open the
 **charades** project → **Project settings** → **GitHub**, install the Expo
 GitHub app, and connect `byw1/charades`.
 
-For a new version number, bump `"version"` in `app.json` (for example `0.1.0`
-→ `0.2.0`) in the same change. When the build shows up in TestFlight, pick it
+For a new version number people see in the App Store, bump `"version"` in
+`app.json` (for example `0.1.0` → `0.2.0`) before you release. The tag name is
+just a label and does not change it. When the build shows up in TestFlight, pick it
 in App Store Connect and submit it for review.
 
 `npm run store` still builds and uploads from your computer if you ever need to.
@@ -233,7 +247,7 @@ in App Store Connect and submit it for review.
 | `npm run setup` | Choose your app ID (once) |
 | `npm run phone:add` | Register an iPhone for direct installs |
 | `npm run phone` | Build an installable copy for your registered phones |
-| `npm run store` | Build and upload from your computer (merges to `main` do this automatically) |
+| `npm run store` | Build and upload from your computer (publishing a GitHub release does this for you) |
 | `npm run store:listing` | Upload the description, keywords and age rating |
 | `npm test` | Run the tests |
 

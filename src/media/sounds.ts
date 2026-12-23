@@ -3,16 +3,20 @@ import { createAudioPlayer, setAudioModeAsync, type AudioPlayer } from 'expo-aud
 /**
  * Sound effects.
  *
- * Seven short sounds, synthesised by spec/generate-sounds.js and bundled with
+ * Eight short sounds, synthesised by spec/generate-sounds.js and bundled with
  * the app, so they play offline and instantly. Each gets one player, loaded
- * once and rewound to replay. Sounds mix with whatever music is playing and
- * respect the phone's silent switch, so a muted phone stays muted.
+ * once and rewound to replay. Sounds mix with whatever music is playing.
+ *
+ * They play with the ring/silent switch on silent too. Most phones at a party
+ * sit on silent, and a game whose sound effects never play reads as broken;
+ * the Sound effects switch in Settings is the way to turn them off, and the
+ * volume buttons still set how loud they are.
  *
  * A sound that fails to load or play is skipped: it is never worth breaking
  * a round over.
  */
 
-export type SoundName = 'correct' | 'pass' | 'busted' | 'tick' | 'go' | 'timeup' | 'win';
+export type SoundName = 'correct' | 'pass' | 'busted' | 'tick' | 'go' | 'timeup' | 'win' | 'cheer';
 
 const SOURCES: Record<SoundName, number> = {
   correct: require('../../assets/sounds/correct.wav') as number,
@@ -22,19 +26,23 @@ const SOURCES: Record<SoundName, number> = {
   go: require('../../assets/sounds/go.wav') as number,
   timeup: require('../../assets/sounds/timeup.wav') as number,
   win: require('../../assets/sounds/win.wav') as number,
+  cheer: require('../../assets/sounds/cheer.wav') as number,
 };
 
 const players = new Map<SoundName, AudioPlayer>();
-let configured = false;
+let audioMode: Promise<void> | null = null;
+
+/** Sets the app's audio session once, before the first sound is made. */
+function configureAudio(): Promise<void> {
+  audioMode ??= setAudioModeAsync({ playsInSilentMode: true, interruptionMode: 'mixWithOthers' }).catch(() => undefined);
+  return audioMode;
+}
 
 function playerFor(name: SoundName): AudioPlayer | null {
   const existing = players.get(name);
   if (existing) return existing;
   try {
-    if (!configured) {
-      configured = true;
-      void setAudioModeAsync({ playsInSilentMode: false, interruptionMode: 'mixWithOthers' }).catch(() => undefined);
-    }
+    void configureAudio();
     const player = createAudioPlayer(SOURCES[name]);
     player.volume = name === 'tick' ? 0.6 : 0.9;
     players.set(name, player);
@@ -54,8 +62,10 @@ export function playSound(name: SoundName): void {
   const player = playerFor(name);
   if (!player) return;
   try {
-    void player
-      .seekTo(0)
+    // Rewind only a sound that has played before, and play whether or not the
+    // rewind worked: a failed seek must not swallow the sound.
+    const rewind = player.currentTime > 0 ? player.seekTo(0).catch(() => undefined) : Promise.resolve();
+    void Promise.all([configureAudio(), rewind])
       .then(() => player.play())
       .catch(() => undefined);
   } catch {

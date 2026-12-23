@@ -1,0 +1,619 @@
+{
+  "schemaVersion": 1,
+  "id": "dck_2ec716e4",
+  "name": "Kids",
+  "description": "Dinosaurs, bubbles, brushing your teeth and pretending to be a robot. Easy to act, made for little players.",
+  "author": "Deckhead",
+  "language": "en",
+  "accentColor": "#FFB300",
+  "emoji": "🧸",
+  "tags": [
+    "kids",
+    "family",
+    "easy"
+  ],
+  "createdAt": "2026-12-23T00:00:00Z",
+  "updatedAt": "2026-12-23T00:00:00Z",
+  "cards": [
+    {
+      "id": "crd_db05ffc0",
+      "text": "Dog",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_a531085f",
+      "text": "Cat",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_42f22f62",
+      "text": "Fish",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_b1483c11",
+      "text": "Bird",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_31ace21f",
+      "text": "Frog",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_6bd2e22e",
+      "text": "Bunny",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_11b7870b",
+      "text": "Monkey",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_6680c662",
+      "text": "Elephant",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_5fade769",
+      "text": "Snake",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_4df4fc5c",
+      "text": "Lion",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_79d04108",
+      "text": "Duck",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_bd8df7b0",
+      "text": "Cow",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_7a401a2d",
+      "text": "Pig",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_c0862a57",
+      "text": "Horse",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_698cff5d",
+      "text": "Chicken",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_ff1a1c02",
+      "text": "Bear",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_921cc05d",
+      "text": "Dinosaur",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_79eee85f",
+      "text": "Butterfly",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_34faf778",
+      "text": "Spider",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_f7a30f0a",
+      "text": "Penguin",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_6ffb57df",
+      "text": "Shark",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_f31b32b0",
+      "text": "Owl",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_50c1814a",
+      "text": "Turtle",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_feca9bad",
+      "text": "Kangaroo",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_010f71f1",
+      "text": "Giraffe",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_f576d3e4",
+      "text": "Robot",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_9d7c853c",
+      "text": "Pirate",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_f34d1b59",
+      "text": "Princess",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_b8247c23",
+      "text": "Superhero",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_23535522",
+      "text": "Astronaut",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_5f8472dc",
+      "text": "Firefighter",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_fbdeb293",
+      "text": "Doctor",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_e3feeeba",
+      "text": "Teacher",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_50c0e3bb",
+      "text": "Chef",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_0a16957d",
+      "text": "Magician",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_773ac899",
+      "text": "Ghost",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_c75d3f0f",
+      "text": "Dragon",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_e2ad0d40",
+      "text": "Mermaid",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_28bae1db",
+      "text": "Ballerina",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_817748ed",
+      "text": "Clown",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_81d9ffcc",
+      "text": "Ice cream",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_db6abb70",
+      "text": "Pizza",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_12e8aa05",
+      "text": "Banana",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_bb227074",
+      "text": "Apple",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_a12e0990",
+      "text": "Cookie",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_c6f369ef",
+      "text": "Birthday cake",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_e437858c",
+      "text": "Popcorn",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_4c9b3b56",
+      "text": "Spaghetti",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_fba411a3",
+      "text": "Sandwich",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_5784b57c",
+      "text": "Lollipop",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_30cd8e51",
+      "text": "Brushing your teeth",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_43128ee5",
+      "text": "Taking a bath",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_67ceb716",
+      "text": "Going to sleep",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_79e6b673",
+      "text": "Eating cereal",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_0cdbcfe2",
+      "text": "Getting dressed",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_862263c8",
+      "text": "Tying your shoes",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_cbc87bf9",
+      "text": "Washing your hands",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_bdb2ca98",
+      "text": "Reading a book",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_4eaaa0f6",
+      "text": "Riding a bike",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_9cf7a5be",
+      "text": "Swimming",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_93d3ca7a",
+      "text": "Jumping rope",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_8cd57975",
+      "text": "Playing soccer",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_42edcdd0",
+      "text": "Throwing a ball",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_a93fb1f4",
+      "text": "Hide and seek",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_f490739c",
+      "text": "Swinging on a swing",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_0bfaee92",
+      "text": "Going down a slide",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_348aec71",
+      "text": "Blowing bubbles",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_dda2910f",
+      "text": "Flying a kite",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_fc31c56b",
+      "text": "Building a sandcastle",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_9a3aaa18",
+      "text": "Making a snowman",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_d6394117",
+      "text": "Jumping in puddles",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_8fa47830",
+      "text": "Hopscotch",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_018c79cc",
+      "text": "Dancing",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_feb0c178",
+      "text": "Singing",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_318d3c8a",
+      "text": "Drawing a picture",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_70373995",
+      "text": "Playing the drums",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_54fbab2c",
+      "text": "Playing the guitar",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_8d7eee9c",
+      "text": "Sneezing",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_1cf4285e",
+      "text": "Yawning",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_cac1f971",
+      "text": "Laughing",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_697ccbd0",
+      "text": "Crying baby",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_2e1b4199",
+      "text": "Being angry",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_ab353e81",
+      "text": "Being scared",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_86fb77d0",
+      "text": "Tickling",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_1c33ed6a",
+      "text": "Hugging",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_2405306e",
+      "text": "Waving hello",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_a81ccfca",
+      "text": "Car",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_6ba2954d",
+      "text": "Airplane",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_40e8ea92",
+      "text": "Train",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_76d9d0b1",
+      "text": "Boat",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_ee4568dc",
+      "text": "Rocket",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_83dfa563",
+      "text": "Fire truck",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_156f4e49",
+      "text": "Bus",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_6e9b06f1",
+      "text": "Rainbow",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_4aa3f5bd",
+      "text": "Rain",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_12808330",
+      "text": "Snow",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_c6df1347",
+      "text": "Sun",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_31bde3b8",
+      "text": "Moon",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_55f81ad6",
+      "text": "Tree",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_daf847ce",
+      "text": "Flower",
+      "note": null,
+      "difficulty": "easy"
+    }
+  ]
+}

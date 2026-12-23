@@ -1,12 +1,14 @@
 import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { FlatList, StyleSheet, View } from 'react-native';
+import { visibleDecks } from '@/decks/audience';
 import { MIN_PLAYABLE_CARDS, summaryIsPlayable, type DeckSummary } from '@/decks/types';
 import { useDatabase } from '@/hooks/useDatabase';
 import { withDecks } from '@/game/session';
 import { useNewGameStore } from '@/hooks/useNewGameStore';
 import { t } from '@/i18n';
 import { useSessionStore } from '@/hooks/useSessionStore';
+import { useSettingsStore } from '@/hooks/useSettings';
 import { getDeck, listDeckSummaries } from '@/storage/deckRepo';
 import { saveSession } from '@/storage/sessionRepo';
 import { Loader } from '@/ui/Loader';
@@ -37,6 +39,7 @@ export default function NewGameDecksScreen() {
   const toggleDraft = useNewGameStore((s) => s.toggleDeck);
   const session = useSessionStore((s) => s.session);
   const resumeSession = useSessionStore((s) => s.resumeSession);
+  const familyMode = useSettingsStore((s) => s.familyMode);
   const [picked, setPicked] = useState<string[]>(() => (changing ? [...(session?.deckIds ?? [])] : []));
   const [applying, setApplying] = useState(false);
 
@@ -75,13 +78,18 @@ export default function NewGameDecksScreen() {
 
       void (async () => {
         const all = await listDeckSummaries(db);
-        if (!cancelled) setDecks(all);
+        // Family mode leaves out the teen decks, unless the game already has one.
+        const shown = visibleDecks(all, familyMode);
+        const kept = all.filter((d) => !shown.includes(d) && (changing ? picked : draftIds).includes(d.id));
+        if (!cancelled) setDecks([...shown, ...kept]);
       })();
 
       return () => {
         cancelled = true;
       };
-    }, [database]),
+      // Picks are read once per visit: a change of pick should not reload the list.
+      // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [database, familyMode]),
   );
 
   const chosen = (decks ?? []).filter((d) => deckIds.includes(d.id));

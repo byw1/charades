@@ -1,4 +1,5 @@
 import type { Messages } from '../en';
+import { tournamentEs } from './tournament';
 
 export const es: Messages = {
   common: {
@@ -55,6 +56,7 @@ export const es: Messages = {
       noMatchesBody: 'Ningún mazo ni carta menciona “{query}”.',
       yours: 'Tuyos',
       free: 'Mazos gratis',
+      inSeason: 'De temporada',
       makeDeck: 'Crea un mazo',
       makeDeckDetail: 'Escribe cartas, pega una lista o añade fotos',
       groupDeckLabel: 'Crea un mazo sobre tu grupo',
@@ -69,6 +71,7 @@ export const es: Messages = {
       deckCount_one: '{count} mazo',
       deckCount_other: '{count} mazos',
       mixMeta: '{decks} · {cards}',
+      inSeasonMeta: 'De temporada · {cards}',
       peek: 'Ver',
       pickDecks: 'Elegir mazos',
       fave: 'Favorito',
@@ -163,6 +166,9 @@ export const es: Messages = {
       tilt: {
         caption: 'Inclínalo hacia abajo si aciertas',
         detail: 'Hacia arriba para pasar. Gana quien acierte más cartas antes de que acabe el tiempo.',
+        tryIt: 'Pruébalo: sostén el móvil y inclínalo hacia abajo',
+        triedGot: '✅ ¡Acertada! Así se puntúa',
+        triedPass: 'Eso es pasar. Inclínalo hacia abajo para puntuar',
       },
       swipe: {
         caption: 'Desliza hacia arriba si aciertas',
@@ -238,10 +244,23 @@ export const es: Messages = {
       brightnessDetail: 'Para leer la carta en un cuarto oscuro.',
     },
 
+    family: {
+      heading: 'Familia',
+      mode: 'Modo familiar',
+      modeDetail: 'Oculta los mazos pensados para adolescentes y adultos, y pone primero el mazo Niños. Tus propios mazos siempre se muestran.',
+    },
+
     more: {
       heading: 'Más',
       howToPlay: 'Cómo se juega',
       reset: 'Restablecer ajustes',
+      contact: 'Contacto y ayuda',
+      privacyPolicy: 'Política de privacidad',
+      errorLog: 'Compartir registro de errores',
+    },
+    errorLog: {
+      emptyTitle: 'Sin errores',
+      emptyMessage: 'No ha fallado nada en este teléfono. Si algo falla, aparecerá aquí para que lo envíes.',
     },
 
     version: '{appName} {version}',
@@ -253,11 +272,24 @@ export const es: Messages = {
     emptyTitle: 'Aún no hay nada que resumir',
     emptyBody: 'Juega una ronda y tu noche aparecerá aquí.',
     making: 'Creando…',
+    shareVideo: 'Compartir vídeo',
+    shareImage: 'Compartir imagen',
+    makingVideo: 'Creando vídeo…',
+    videoFailedTitle: 'No se pudo crear el vídeo',
+    videoFailedBody: 'Inténtalo de nuevo o comparte la imagen.',
     shareDialogTitle: 'Comparte tu noche',
     unavailableTitle: 'No se puede compartir',
     failedTitle: 'No se pudo crear la imagen',
     screenshotHint: 'Haz una captura: botón lateral + subir volumen.',
 
+    misses: {
+      button_one: 'Convertir la carta fallada en un mazo',
+      button_other: 'Convertir las {count} cartas falladas en un mazo',
+      deckName: 'Las falladas de esta noche',
+      deckNameOn: 'Falladas del {when}',
+      deckDescription: 'Todas las cartas que nadie adivinó. Hora de la revancha.',
+      failedTitle: 'No se pudo crear el mazo',
+    },
     story: {
       tonight: 'ESTA NOCHE',
       overline: '{when}, EN RESUMEN',
@@ -352,6 +384,14 @@ export const es: Messages = {
       hatSize_other: '{count} cartas',
       hatSizeA11y_one: '{count} carta en el sombrero',
       hatSizeA11y_other: '{count} cartas en el sombrero',
+      difficulty: {
+        heading: 'Dificultad',
+        any: 'Todas',
+        easy: 'Fácil',
+        medium: 'Media',
+        hard: 'Difícil',
+        note: 'Usa las cartas de este nivel de los mazos gratis. Tus propias cartas salen en todos los niveles.',
+      },
       roundLength: 'Duración de la ronda',
       seconds_one: '{count}s',
       seconds_other: '{count}s',
@@ -379,6 +419,12 @@ export const es: Messages = {
         detail: 'Una regla loca en algunas rondas',
         a11yOn: 'Giros de caos, activados',
         a11yOff: 'Giros de caos, desactivados',
+      },
+      streakBonus: {
+        label: 'Bonus de racha',
+        detail: '5 seguidas dan +1',
+        a11yOn: 'Bonus de racha, activado',
+        a11yOff: 'Bonus de racha, desactivado',
       },
       forfeits: {
         label: 'Castigos',
@@ -533,6 +579,7 @@ export const es: Messages = {
       phaseOverline: 'FASE {phase} DE 3',
       chaosOverline: '🌀 RONDA DE CAOS',
       bannedOverline: 'PALABRAS PROHIBIDAS',
+      warmUp: 'Ronda de calentamiento: {seconds} segundos',
       bannedTitle: 'No digas estas palabras',
       bannedRule:
         'Nadie puede decir lo que aparece bajo la carta. Si alguien lo dice, ¡pillado!: la carta se pierde y cuesta un punto.',
@@ -554,6 +601,9 @@ export const es: Messages = {
       pass: 'Paso',
       swipeA11y: 'Desliza arriba si aciertas, abajo para pasar',
       hatEmpty: '¡Sombrero vacío!',
+      buzzerBadge: '⏰ ¡Última oportunidad!',
+      buzzerBeater: '¡Sobre la bocina!',
+      streakBonusPill: '+1 extra',
       timesUp: '¡Tiempo!',
     },
 
@@ -563,11 +613,16 @@ export const es: Messages = {
       passesLabel_one: 'pase',
       passesLabel_other: 'pases',
       twistDouble: '{emoji} {title}: cada carta contó doble.',
+      streakBonus_one: '🔥 Bonus de racha: +{count} punto por cinco seguidas.',
+      streakBonus_other: '🔥 Bonus de racha: +{count} puntos por cinco seguidas.',
+      buzzerBeater: '⏰ ¡Sobre la bocina! La última carta contó.',
       twistPlain: '{emoji} {title}.',
       clearedGameOver: '🎩 Sombrero vacío. ¡Fin de la partida!',
       clearedPhase: '🎩 Sombrero vacío en esta fase.',
       listLabelFix: 'TOCA UNA PARA CORREGIR UN ERROR',
       listLabelEmpty: 'ESTA RONDA',
+      pileGot: 'ACERTADAS',
+      pilePassed: 'PASADAS',
       emptyTitle: 'Nada esta ronda',
       emptyBody: 'El reloj les ganó a todos. La próxima será.',
       cardFallback: 'Carta',
@@ -1031,4 +1086,5 @@ export const es: Messages = {
       migrationFailed: 'No se pudo actualizar la base de datos de mazos (paso {step}, {name}).',
     },
   },
+  tournament: tournamentEs,
 };

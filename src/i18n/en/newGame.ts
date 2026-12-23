@@ -78,6 +78,15 @@ export const newGame = {
     hatSize_other: '{count} cards',
     hatSizeA11y_one: '{count} card in the hat',
     hatSizeA11y_other: '{count} cards in the hat',
+    /** Which cards a game draws, by how hard they are. Chips, keep short. */
+    difficulty: {
+      heading: 'Difficulty',
+      any: 'Any',
+      easy: 'Easy',
+      medium: 'Medium',
+      hard: 'Hard',
+      note: 'Plays the free decks’ cards at this level. Your own cards play at every level.',
+    },
     roundLength: 'Round length',
     /** Round length chip, abbreviated seconds, e.g. "60s". Keep very short. */
     seconds_one: '{count}s',
@@ -108,6 +117,13 @@ export const newGame = {
       detail: 'A wild rule some rounds',
       a11yOn: 'Chaos twists, on',
       a11yOff: 'Chaos twists, off',
+    },
+    streakBonus: {
+      /** House rule: five correct in a row earns a bonus point. */
+      label: 'Streak bonus',
+      detail: '5 in a row earns +1',
+      a11yOn: 'Streak bonus, on',
+      a11yOff: 'Streak bonus, off',
     },
     forfeits: {
       /** Option: whoever comes last does a light dare. */

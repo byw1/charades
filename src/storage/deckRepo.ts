@@ -1,4 +1,4 @@
-import type { Card, Deck, DeckSource, DeckSummary, StoredDeck } from '@/decks/types';
+import { isDifficulty, type Card, type Deck, type DeckSource, type DeckSummary, type StoredDeck } from '@/decks/types';
 import type { Sql, SqlValue } from './sql';
 
 /**
@@ -39,6 +39,7 @@ type CardRow = {
   note: string | null;
   taboo: string | null;
   image: string | null;
+  difficulty: string | null;
   mine: number;
   hidden: number;
 };
@@ -67,6 +68,7 @@ function toCard(row: CardRow): Card {
   const taboo = row.taboo ? parseStringList(row.taboo) : [];
   if (taboo.length > 0) card.taboo = taboo;
   if (row.image) card.image = row.image;
+  if (isDifficulty(row.difficulty)) card.difficulty = row.difficulty;
   if (row.mine) card.mine = true;
   if (row.hidden) card.hidden = true;
   return card;
@@ -149,7 +151,7 @@ export async function getDeck(
   if (!row) return null;
 
   const cards = await db.getAllAsync<CardRow>(
-    `SELECT id, text, note, taboo, image, mine, hidden FROM cards
+    `SELECT id, text, note, taboo, image, difficulty, mine, hidden FROM cards
      WHERE deckId = ? ${withHidden ? '' : 'AND hidden = 0'} ORDER BY position`,
     [deckId],
   );
@@ -235,7 +237,7 @@ export async function upsertDeck(db: Sql, deck: Deck, source: DeckSource): Promi
 
     for (const [position, card] of deck.cards.filter((c) => !c.mine).entries()) {
       await db.runAsync(
-        'INSERT INTO cards (id, deckId, text, note, taboo, image, position) VALUES (?, ?, ?, ?, ?, ?, ?)',
+        'INSERT INTO cards (id, deckId, text, note, taboo, image, difficulty, position) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
         [
           card.id,
           deck.id,
@@ -243,6 +245,7 @@ export async function upsertDeck(db: Sql, deck: Deck, source: DeckSource): Promi
           card.note,
           card.taboo && card.taboo.length > 0 ? JSON.stringify(card.taboo) : null,
           card.image ?? null,
+          card.difficulty ?? null,
           position,
         ] satisfies SqlValue[],
       );
@@ -273,7 +276,7 @@ export async function saveDeckChanges(
     await db.runAsync('DELETE FROM cards WHERE deckId = ? AND mine = 1', [deckId]);
     for (const [index, card] of changes.mine.entries()) {
       await db.runAsync(
-        'INSERT INTO cards (id, deckId, text, note, taboo, image, position, mine) VALUES (?, ?, ?, ?, ?, ?, ?, 1)',
+        'INSERT INTO cards (id, deckId, text, note, taboo, image, difficulty, position, mine) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 1)',
         [
           card.id,
           deckId,
@@ -281,6 +284,7 @@ export async function saveDeckChanges(
           card.note,
           card.taboo && card.taboo.length > 0 ? JSON.stringify(card.taboo) : null,
           card.image ?? null,
+          card.difficulty ?? null,
           MINE_POSITION + index,
         ] satisfies SqlValue[],
       );

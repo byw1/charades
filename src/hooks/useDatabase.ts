@@ -5,6 +5,7 @@ import { t } from '@/i18n';
 import { openDatabase } from '@/storage/database';
 import { MigrationError } from '@/storage/migrations';
 import { seedBundledDecks } from '@/storage/seed';
+import { loadDeckTranslationFile } from '@/decks/translationAssets';
 
 /**
  * Opens the database, migrates it and installs the bundled decks.
@@ -32,7 +33,7 @@ let startup: Promise<SQLiteDatabase> | null = null;
 function start(): Promise<SQLiteDatabase> {
   startup ??= (async () => {
     const db = await openDatabase();
-    const report = await seedBundledDecks(db);
+    const report = await seedBundledDecks(db, { loadTranslations: loadDeckTranslationFile });
     removeLeftovers();
 
     if (report.rejected.length > 0) {

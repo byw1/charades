@@ -1,4 +1,5 @@
 import type { Messages } from '../en';
+import { tournamentZhHans } from './tournament';
 
 export const zhHans: Messages = {
   common: {
@@ -55,6 +56,7 @@ export const zhHans: Messages = {
       noMatchesBody: '没有卡组或卡片包含“{query}”。',
       yours: '我做的',
       free: '免费卡组',
+      inSeason: '应季卡组',
       makeDeck: '做一副卡组',
       makeDeckDetail: '手动输入、粘贴列表或添加照片',
       groupDeckLabel: '做一副关于你们这群人的卡组',
@@ -69,6 +71,7 @@ export const zhHans: Messages = {
       deckCount_one: '{count} 副卡组',
       deckCount_other: '{count} 副卡组',
       mixMeta: '{decks} · {cards}',
+      inSeasonMeta: '应季 · {cards}',
       peek: '偷看',
       pickDecks: '选卡组',
       fave: '收藏',
@@ -163,6 +166,9 @@ export const zhHans: Messages = {
       tilt: {
         caption: '猜中了就往下翻',
         detail: '往上翻就跳过。时间到之前猜中最多的人赢。',
+        tryIt: '试试看：竖起手机，然后向下倾斜',
+        triedGot: '✅ 猜对了！这样就能得分',
+        triedPass: '这是跳过。向下倾斜才能得分',
       },
       swipe: {
         caption: '猜中了就往上滑',
@@ -238,10 +244,23 @@ export const zhHans: Messages = {
       brightnessDetail: '暗的房间里也能看清卡片。',
     },
 
+    family: {
+      heading: '家庭',
+      mode: '家庭模式',
+      modeDetail: '隐藏面向青少年和成人的卡组，并把儿童卡组放在最前面。你自己的卡组始终显示。',
+    },
+
     more: {
       heading: '更多',
       howToPlay: '玩法说明',
       reset: '重置设置',
+      contact: '联系与支持',
+      privacyPolicy: '隐私政策',
+      errorLog: '分享错误日志',
+    },
+    errorLog: {
+      emptyTitle: '没有错误',
+      emptyMessage: '这部手机上还没有出过错。如果出错，会记录在这里，方便你发送。',
     },
 
     version: '{appName} {version}',
@@ -253,11 +272,24 @@ export const zhHans: Messages = {
     emptyTitle: '还没什么可回顾的',
     emptyBody: '玩一轮，今晚的精彩就会出现在这里。',
     making: '生成中…',
+    shareVideo: '分享视频',
+    shareImage: '分享图片',
+    makingVideo: '正在生成视频…',
+    videoFailedTitle: '无法生成视频',
+    videoFailedBody: '请重试，或改为分享图片。',
     shareDialogTitle: '分享你的今晚',
     unavailableTitle: '暂时无法分享',
     failedTitle: '图片生成失败',
     screenshotHint: '改成截图吧：同时按侧边按钮和音量加键。',
 
+    misses: {
+      button_one: '用没猜出的 1 张卡做一副卡组',
+      button_other: '用没猜出的 {count} 张卡做一副卡组',
+      deckName: '今晚没猜出的卡',
+      deckNameOn: '{when}没猜出的卡',
+      deckDescription: '所有没人猜出的卡。来一场复仇赛吧。',
+      failedTitle: '无法创建卡组',
+    },
     story: {
       tonight: '今晚',
       overline: '{when}回顾',
@@ -352,6 +384,14 @@ export const zhHans: Messages = {
       hatSize_other: '{count} 张',
       hatSizeA11y_one: '帽子里 {count} 张卡',
       hatSizeA11y_other: '帽子里 {count} 张卡',
+      difficulty: {
+        heading: '难度',
+        any: '全部',
+        easy: '简单',
+        medium: '中等',
+        hard: '困难',
+        note: '从免费卡组中抽取此难度的卡片。你自己的卡片在任何难度下都会出现。',
+      },
       roundLength: '每轮时长',
       seconds_one: '{count}秒',
       seconds_other: '{count}秒',
@@ -379,6 +419,12 @@ export const zhHans: Messages = {
         detail: '某些轮加一条怪规则',
         a11yOn: '混乱规则，开',
         a11yOff: '混乱规则，关',
+      },
+      streakBonus: {
+        label: '连胜奖励',
+        detail: '连对 5 张 +1 分',
+        a11yOn: '连胜奖励，开',
+        a11yOff: '连胜奖励，关',
       },
       forfeits: {
         label: '惩罚',
@@ -533,6 +579,7 @@ export const zhHans: Messages = {
       phaseOverline: '第 {phase}/3 阶段',
       chaosOverline: '🌀 混乱轮',
       bannedOverline: '禁词',
+      warmUp: '热身回合：{seconds} 秒',
       bannedTitle: '这些词不能说',
       bannedRule: '卡片下方列出的词，大家都不能说。说漏嘴就算踩雷：这张卡作废，还要扣 1 分。',
     },
@@ -553,6 +600,9 @@ export const zhHans: Messages = {
       pass: '跳过',
       swipeA11y: '上滑猜中，下滑跳过',
       hatEmpty: '帽子空啦！',
+      buzzerBadge: '⏰ 最后机会！',
+      buzzerBeater: '压哨绝杀！',
+      streakBonusPill: '+1 奖励',
       timesUp: '时间到！',
     },
 
@@ -562,11 +612,16 @@ export const zhHans: Messages = {
       passesLabel_one: '跳过',
       passesLabel_other: '跳过',
       twistDouble: '{emoji} {title}：每张卡算两次。',
+      streakBonus_one: '🔥 连胜奖励：连续五张 +{count} 分。',
+      streakBonus_other: '🔥 连胜奖励：连续五张 +{count} 分。',
+      buzzerBeater: '⏰ 压哨绝杀！最后一张也算。',
       twistPlain: '{emoji} {title}。',
       clearedGameOver: '🎩 帽子清空了。游戏结束！',
       clearedPhase: '🎩 本阶段的帽子清空了。',
       listLabelFix: '点错了？点一下改回来',
       listLabelEmpty: '本轮',
+      pileGot: '猜对',
+      pilePassed: '跳过',
       emptyTitle: '这轮颗粒无收',
       emptyBody: '时间跑赢了所有人。下次加油。',
       cardFallback: '卡片',
@@ -1026,4 +1081,5 @@ export const zhHans: Messages = {
       migrationFailed: '卡组数据库更新失败（步骤 {step}，{name}）。',
     },
   },
+  tournament: tournamentZhHans,
 };

@@ -1,4 +1,5 @@
 import type { Messages } from '../en';
+import { tournamentKo } from './tournament';
 
 export const ko: Messages = {
   common: {
@@ -55,6 +56,7 @@ export const ko: Messages = {
       noMatchesBody: '“{query}” 관련 덱이나 카드가 없어요.',
       yours: '내 덱',
       free: '무료 덱',
+      inSeason: '시즌 덱',
       makeDeck: '덱 만들기',
       makeDeckDetail: '카드를 입력하거나, 목록을 붙여넣거나, 사진을 추가해요',
       groupDeckLabel: '우리 모임 덱 만들기',
@@ -69,6 +71,7 @@ export const ko: Messages = {
       deckCount_one: '덱 {count}개',
       deckCount_other: '덱 {count}개',
       mixMeta: '{decks} · {cards}',
+      inSeasonMeta: '시즌 한정 · {cards}',
       peek: '미리보기',
       pickDecks: '덱 선택',
       fave: '찜',
@@ -163,6 +166,9 @@ export const ko: Messages = {
       tilt: {
         caption: '맞혔으면 아래로 숙여요',
         detail: '패스는 위로 젖혀요. 시간 안에 가장 많이 맞히면 승리!',
+        tryIt: '해 보세요: 폰을 세워 든 뒤 아래로 기울이세요',
+        triedGot: '✅ 정답! 이렇게 점수를 얻어요',
+        triedPass: '그건 패스예요. 아래로 기울여야 점수예요',
       },
       swipe: {
         caption: '맞혔으면 위로 밀어요',
@@ -238,10 +244,23 @@ export const ko: Messages = {
       brightnessDetail: '어두운 방에서도 카드가 잘 보이게.',
     },
 
+    family: {
+      heading: '가족',
+      mode: '가족 모드',
+      modeDetail: '10대와 성인용 덱을 숨기고 어린이 덱을 맨 앞에 보여 줍니다. 내 덱은 항상 보입니다.',
+    },
+
     more: {
       heading: '더 보기',
       howToPlay: '게임 방법',
       reset: '설정 초기화',
+      contact: '문의 및 지원',
+      privacyPolicy: '개인정보 처리방침',
+      errorLog: '오류 기록 공유',
+    },
+    errorLog: {
+      emptyTitle: '오류 없음',
+      emptyMessage: '이 기기에서 문제가 발생하지 않았어요. 문제가 생기면 여기에 기록되어 보낼 수 있어요.',
     },
 
     version: '{appName} {version}',
@@ -253,11 +272,24 @@ export const ko: Messages = {
     emptyTitle: '아직 결산할 게 없어요',
     emptyBody: '한 라운드만 해도 오늘 밤 기록이 여기 나타나요.',
     making: '만드는 중…',
+    shareVideo: '동영상 공유',
+    shareImage: '이미지 공유',
+    makingVideo: '동영상 만드는 중…',
+    videoFailedTitle: '동영상을 만들 수 없어요',
+    videoFailedBody: '다시 시도하거나 이미지를 공유해 보세요.',
     shareDialogTitle: '오늘 밤 공유하기',
     unavailableTitle: '공유를 할 수 없어요',
     failedTitle: '이미지를 만들 수 없어요',
     screenshotHint: '대신 스크린샷을 찍어 주세요: 측면 버튼 + 볼륨 업.',
 
+    misses: {
+      button_one: '못 맞힌 카드 1장으로 덱 만들기',
+      button_other: '못 맞힌 카드 {count}장으로 덱 만들기',
+      deckName: '오늘 밤 못 맞힌 카드',
+      deckNameOn: '{when} 못 맞힌 카드',
+      deckDescription: '아무도 못 맞힌 카드 모음. 설욕전 시간이에요.',
+      failedTitle: '덱을 만들 수 없어요',
+    },
     story: {
       tonight: '오늘 밤',
       overline: '{when} 결산',
@@ -352,6 +384,14 @@ export const ko: Messages = {
       hatSize_other: '카드 {count}장',
       hatSizeA11y_one: '모자 속 카드 {count}장',
       hatSizeA11y_other: '모자 속 카드 {count}장',
+      difficulty: {
+        heading: '난이도',
+        any: '전체',
+        easy: '쉬움',
+        medium: '보통',
+        hard: '어려움',
+        note: '무료 덱에서 이 난이도의 카드를 냅니다. 내 카드는 모든 난이도에서 나옵니다.',
+      },
       roundLength: '라운드 시간',
       seconds_one: '{count}초',
       seconds_other: '{count}초',
@@ -379,6 +419,12 @@ export const ko: Messages = {
         detail: '가끔 엉뚱한 규칙',
         a11yOn: '카오스 규칙, 켬',
         a11yOff: '카오스 규칙, 끔',
+      },
+      streakBonus: {
+        label: '연속 보너스',
+        detail: '5연속이면 +1점',
+        a11yOn: '연속 보너스, 켜짐',
+        a11yOff: '연속 보너스, 꺼짐',
       },
       forfeits: {
         label: '벌칙',
@@ -533,6 +579,7 @@ export const ko: Messages = {
       phaseOverline: '{phase}/3단계',
       chaosOverline: '🌀 카오스 라운드',
       bannedOverline: '금지어',
+      warmUp: '워밍업 라운드: {seconds}초',
       bannedTitle: '이 단어들은 말하지 마세요',
       bannedRule:
         '카드 아래 적힌 단어는 아무도 말하면 안 돼요. 말해 버리면 적발! 카드는 사라지고 1점 감점이에요.',
@@ -554,6 +601,9 @@ export const ko: Messages = {
       pass: '패스',
       swipeA11y: '위로 밀면 정답, 아래로 밀면 패스',
       hatEmpty: '모자가 비었어요!',
+      buzzerBadge: '⏰ 마지막 기회!',
+      buzzerBeater: '버저비터!',
+      streakBonusPill: '+1 보너스',
       timesUp: '시간 끝!',
     },
 
@@ -563,11 +613,16 @@ export const ko: Messages = {
       passesLabel_one: '패스',
       passesLabel_other: '패스',
       twistDouble: '{emoji} {title}: 모든 카드 2배.',
+      streakBonus_one: '🔥 연속 보너스: 5연속으로 +{count}점.',
+      streakBonus_other: '🔥 연속 보너스: 5연속으로 +{count}점.',
+      buzzerBeater: '⏰ 버저비터! 마지막 카드도 인정.',
       twistPlain: '{emoji} {title}.',
       clearedGameOver: '🎩 모자가 비었어요. 게임 끝!',
       clearedPhase: '🎩 이번 단계의 모자가 비었어요.',
       listLabelFix: '잘못 눌렀다면 탭해서 고치기',
       listLabelEmpty: '이번 라운드',
+      pileGot: '맞힘',
+      pilePassed: '패스',
       emptyTitle: '이번 라운드는 0장',
       emptyBody: '타이머가 한발 빨랐네요. 다음엔 꼭!',
       cardFallback: '카드',
@@ -1031,4 +1086,5 @@ export const ko: Messages = {
       migrationFailed: '덱 데이터베이스를 업데이트하지 못했어요({step}단계, {name}).',
     },
   },
+  tournament: tournamentKo,
 };
