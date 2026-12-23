@@ -163,6 +163,9 @@ export const es: Messages = {
       tilt: {
         caption: 'Inclínalo hacia abajo si aciertas',
         detail: 'Hacia arriba para pasar. Gana quien acierte más cartas antes de que acabe el tiempo.',
+        tryIt: 'Pruébalo: sostén el móvil y inclínalo hacia abajo',
+        triedGot: '✅ ¡Acertada! Así se puntúa',
+        triedPass: 'Eso es pasar. Inclínalo hacia abajo para puntuar',
       },
       swipe: {
         caption: 'Desliza hacia arriba si aciertas',
@@ -242,6 +245,8 @@ export const es: Messages = {
       heading: 'Más',
       howToPlay: 'Cómo se juega',
       reset: 'Restablecer ajustes',
+      contact: 'Contacto y ayuda',
+      privacyPolicy: 'Política de privacidad',
     },
 
     version: '{appName} {version}',

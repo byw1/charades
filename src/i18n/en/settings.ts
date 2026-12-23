@@ -64,6 +64,8 @@ export const settings = {
     heading: 'More',
     howToPlay: 'How to play',
     reset: 'Reset settings',
+    contact: 'Contact and support',
+    privacyPolicy: 'Privacy policy',
   },
 
   // App name and version number, e.g. "Charades 1.2.0".

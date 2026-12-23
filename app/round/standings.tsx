@@ -11,6 +11,7 @@ import { hatProgress, phaseInfo } from '@/game/threeRounds';
 import { useDatabase } from '@/hooks/useDatabase';
 import { useRoundScreenMode } from '@/hooks/useRoundScreenMode';
 import { useSessionStore } from '@/hooks/useSessionStore';
+import { useReviewPrompt } from '@/hooks/useReviewPrompt';
 import { useSounds } from '@/hooks/useSounds';
 import { t } from '@/i18n';
 import { forfeitText, phaseTitle, teamName } from '@/i18n/gameText';
@@ -75,6 +76,9 @@ export default function StandingsScreen() {
   useEffect(() => {
     if (winState.over) sound('win');
   }, [sound, winState.over]);
+
+  // A finished game counts toward asking for a rating, now and then.
+  useReviewPrompt(winState.over);
 
   useEffect(() => {
     if (!winState.over || !session || session.completedAt || database.status !== 'ready') return;

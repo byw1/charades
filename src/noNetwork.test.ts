@@ -25,7 +25,8 @@ const BANNED: { pattern: RegExp; why: string }[] = [
 ];
 
 /** Web addresses that may appear in source because they are never requested. */
-const ALLOWED_URLS = [/github\.com\/byw1\/Deckhead/, /developer\.apple\.com/, /react\.dev/, /docs\.expo\.dev/];
+/** Links in src/links.ts open in Safari on a tap; the app never requests them. */
+const ALLOWED_URLS = [/github\.com\/byw1\/(Deckhead|charades)/, /bywilliaml\.com\/charades/, /developer\.apple\.com/, /react\.dev/, /docs\.expo\.dev/];
 
 function sourceFiles(dir: string): string[] {
   return readdirSync(dir).flatMap((name) => {
