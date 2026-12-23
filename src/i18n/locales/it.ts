@@ -1,4 +1,5 @@
 import type { Messages } from '../en';
+import { tournamentIt } from './tournament';
 
 export const it: Messages = {
   common: {
@@ -1025,4 +1026,5 @@ export const it: Messages = {
       migrationFailed: 'Impossibile aggiornare il database dei mazzi (passo {step}, {name}).',
     },
   },
+  tournament: tournamentIt,
 };

@@ -1,4 +1,5 @@
 import type { Messages } from '../en';
+import { tournamentJa } from './tournament';
 
 export const ja: Messages = {
   common: {
@@ -1025,4 +1026,5 @@ export const ja: Messages = {
       migrationFailed: 'デッキのデータベースを更新できませんでした（ステップ{step}、{name}）。',
     },
   },
+  tournament: tournamentJa,
 };

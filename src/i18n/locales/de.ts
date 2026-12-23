@@ -1,4 +1,5 @@
 import type { Messages } from '../en';
+import { tournamentDe } from './tournament';
 
 export const de: Messages = {
   common: {
@@ -1030,4 +1031,5 @@ export const de: Messages = {
       migrationFailed: 'Die Deck-Datenbank konnte nicht aktualisiert werden (Schritt {step}, {name}).',
     },
   },
+  tournament: tournamentDe,
 };

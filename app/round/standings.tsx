@@ -8,10 +8,12 @@ import { canChangeDecks, rematch, sessionWinState, whoseTurn } from '@/game/sess
 import { isJustPlay } from '@/game/teams';
 import { nextRoundSeconds } from '@/game/types';
 import { hatProgress, phaseInfo } from '@/game/threeRounds';
+import { matchForSession, roundCount, withTiebreak } from '@/game/tournament';
 import { useDatabase } from '@/hooks/useDatabase';
 import { useRoundScreenMode } from '@/hooks/useRoundScreenMode';
 import { useSessionStore } from '@/hooks/useSessionStore';
 import { useSounds } from '@/hooks/useSounds';
+import { useTournamentStore } from '@/hooks/useTournamentStore';
 import { t } from '@/i18n';
 import { forfeitText, phaseTitle, teamName } from '@/i18n/gameText';
 import { getDeck } from '@/storage/deckRepo';
@@ -50,6 +52,8 @@ export default function StandingsScreen() {
   const completeSessionInStore = useSessionStore((s) => s.completeSession);
   const startSession = useSessionStore((s) => s.startSession);
   const reset = useSessionStore((s) => s.reset);
+  const tournament = useTournamentStore((s) => s.tournament);
+  const recordMatch = useTournamentStore((s) => s.recordMatch);
 
   const [busy, setBusy] = useState(false);
 
@@ -68,18 +72,28 @@ export default function StandingsScreen() {
   const solo = session ? isJustPlay(session.teams) : false;
   const hat = useMemo(() => (session?.hat ? hatProgress(session) : null), [session]);
 
+  // A tournament match: the winner goes through, and a draw is played off.
+  const match = session && tournament ? matchForSession(tournament, session.id) : null;
+  const tiedMatch = match !== null && winState.over && winState.winners.length !== 1;
+  const isFinal = match !== null && tournament !== null && match.round === roundCount(tournament) - 1;
+
   // Stamp the session complete as soon as it is over, so quitting from here
   // does not leave a finished game offering to resume.
   // A fanfare as the final standings land.
   const sound = useSounds();
   useEffect(() => {
-    if (winState.over) sound('win');
-  }, [sound, winState.over]);
+    if (winState.over && !tiedMatch) sound('win');
+  }, [sound, winState.over, tiedMatch]);
 
   useEffect(() => {
-    if (!winState.over || !session || session.completedAt || database.status !== 'ready') return;
+    if (match && winState.over && !tiedMatch && session) recordMatch(session, new Date().toISOString());
+  }, [match, winState.over, tiedMatch, session, recordMatch]);
+
+  useEffect(() => {
+    // A tied tournament match is not over: it goes to a tiebreak.
+    if (!winState.over || tiedMatch || !session || session.completedAt || database.status !== 'ready') return;
     void completeSessionInStore(database.db, new Date().toISOString());
-  }, [winState.over, session, database, completeSessionInStore]);
+  }, [winState.over, tiedMatch, session, database, completeSessionInStore]);
 
   if (!session) {
     return (
@@ -127,6 +141,19 @@ export default function StandingsScreen() {
     }
   };
 
+  const tiebreak = async () => {
+    if (database.status !== 'ready' || busy) return;
+    setBusy(true);
+    try {
+      const next = withTiebreak(session);
+      useSessionStore.setState({ session: next });
+      await saveSession(database.db, next);
+      router.replace('/round/intro');
+    } finally {
+      setBusy(false);
+    }
+  };
+
   const confirmRestart = () =>
     Alert.alert(t('round.standings.restartTitle'), t('round.standings.restartMessage'), [
       { text: t('round.standings.keepGoing'), style: 'cancel' },
@@ -140,7 +167,11 @@ export default function StandingsScreen() {
   };
 
   const headline = winState.over
-    ? solo
+    ? match && winState.winners.length === 1
+      ? t(isFinal ? 'tournament.standings.champions' : 'tournament.standings.through', {
+          team: nameOf(winState.winners[0]!.teamName),
+        })
+      : solo
       ? t('round.standings.headlineSolo')
       : winState.winners.length === 1
         ? t('round.standings.headlineWinner', { team: nameOf(winState.winners[0]!.teamName) })
@@ -148,7 +179,13 @@ export default function StandingsScreen() {
     : t('round.standings.headlineStandings');
 
   const bubble = winState.over
-    ? solo
+    ? match
+      ? tiedMatch
+        ? t('tournament.standings.tiedBubble')
+        : isFinal
+          ? t('tournament.bracket.championBubble')
+          : t('tournament.standings.throughBubble')
+      : solo
       ? t('round.standings.bubbleSolo', { count: table[0]?.score ?? 0 })
       : winState.winners.length === 1
         ? (table[0]?.score ?? 0) - (table[1]?.score ?? 0) <= 3
@@ -321,7 +358,29 @@ export default function StandingsScreen() {
       </ScrollView>
 
       <Footer>
-        {winState.over ? (
+        {winState.over && match ? (
+          <>
+            {tiedMatch ? (
+              <Button
+                label={t('tournament.standings.tiebreak')}
+                variant="primary"
+                size="lg"
+                icon="play"
+                disabled={busy}
+                onPress={() => void tiebreak()}
+              />
+            ) : (
+              <Button
+                label={t('tournament.standings.backToBracket')}
+                variant="primary"
+                size="lg"
+                icon="trophy"
+                onPress={() => router.replace('/tournament')}
+              />
+            )}
+            <Button label={t('round.standings.home')} icon="home" onPress={goHome} />
+          </>
+        ) : winState.over ? (
           <>
             <Button
               label={busy ? t('round.standings.starting') : t('round.standings.runItBack')}
@@ -347,7 +406,7 @@ export default function StandingsScreen() {
             />
             {/* Someone's miles ahead, or the decks are getting stale: fix it
                 without leaving the game. */}
-            {short ? (
+            {match ? null : short ? (
               // Sideways the footer is already a row, so these join it.
               <Button label={t('round.standings.startOver')} icon="reset" onPress={confirmRestart} />
             ) : (
@@ -366,7 +425,7 @@ export default function StandingsScreen() {
         )}
       </Footer>
 
-      {winState.over ? <Confetti /> : null}
+      {winState.over && !tiedMatch ? <Confetti /> : null}
     </Screen>
   );
 }
