@@ -430,8 +430,9 @@ export default function RoundPlayScreen() {
       {/* A finger always works, in every mode and either way up: swipe up
           anywhere for got it, down to pass. In tap mode a tap on the top or
           bottom half answers too. Tilt games leave taps off, so a palm
-          resting on the screen does nothing. */}
-      {state.phase === 'running' ? <TouchLayer onAnswer={(outcome) => onResolve(outcome)} taps={!tilting && !swiping} /> : null}
+          resting on the screen does nothing. It stays up through the
+          buzzer-beater window, so a last-second swipe or tap still counts. */}
+      {state.phase === 'running' || atTheBuzzer ? <TouchLayer onAnswer={(outcome) => onResolve(outcome)} taps={!tilting && !swiping} /> : null}
 
       {flash ? <FlashOverlay key={flash.id} outcome={flash.outcome} busted={flash.busted} /> : null}
 
