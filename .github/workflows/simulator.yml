@@ -24,10 +24,8 @@ concurrency:
 
 jobs:
   ios:
-    # macos-15 machines are easier to get than macos-26 ones (runs on
-    # macos-26 sat in GitHub's queue until cancelled). Its image also has
-    # Xcode 26, which Expo SDK 57 needs for Swift 6.2; the step below picks it.
-    runs-on: macos-15
+    # Expo SDK 57 packages need Swift 6.2, which ships with Xcode 26.
+    runs-on: macos-26
     timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4

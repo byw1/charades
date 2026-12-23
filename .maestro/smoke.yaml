@@ -11,6 +11,13 @@ appId: com.bywilliaml.charades
     visible: 'Skip'
     timeout: 60000
 - tapOn: 'Skip'
+# If the tap landed on the story instead, it moved to the last story; its
+# button finishes the intro the same way.
+- runFlow:
+    when:
+      visible: 'Let.s play'
+    commands:
+      - tapOn: 'Let.s play'
 # Home, with its three tabs.
 - extendedWaitUntil:
     visible: 'Play'
