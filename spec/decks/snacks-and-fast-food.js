@@ -6,7 +6,8 @@ module.exports = {
   emoji: '🍟',
   tags: ['food', 'snacks'],
   createdAt: '2026-10-07T20:00:00Z',
-  updatedAt: '2026-10-07T22:00:00Z',
+  updatedAt: '2026-12-23T00:00:00Z',
+  level: 'easy',
   cards: [
     'Takis | rolled, spicy, purple bag, lime',
     "Flamin' Hot Cheetos | red, spicy, dust, fingers",

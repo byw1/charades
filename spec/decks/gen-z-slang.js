@@ -4,9 +4,12 @@ module.exports = {
   description: 'Explain it without saying it. Harder than it sounds, and the older people in the room are in trouble.',
   accentColor: '#E040FB',
   emoji: '💅',
-  tags: ['slang', 'internet'],
+  tags: ['slang', 'internet', 'teen'],
   createdAt: '2026-10-07T20:00:00Z',
-  updatedAt: '2026-10-07T22:00:00Z',
+  updatedAt: '2026-12-23T00:00:00Z',
+  level: 'hard',
+  /** Hidden in family mode. */
+  audience: 'teen',
   cards: [
     'Rizz | charm, flirt, game, charisma',
     'No cap | lie, serious, truth, for real',

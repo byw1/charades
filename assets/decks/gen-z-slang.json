@@ -9,10 +9,11 @@
   "emoji": "💅",
   "tags": [
     "slang",
-    "internet"
+    "internet",
+    "teen"
   ],
   "createdAt": "2026-10-07T20:00:00Z",
-  "updatedAt": "2026-10-07T22:00:00Z",
+  "updatedAt": "2026-12-23T00:00:00Z",
   "cards": [
     {
       "id": "crd_b1c37a24",
@@ -23,7 +24,8 @@
         "flirt",
         "game",
         "charisma"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_0f61c1f2",
@@ -34,7 +36,8 @@
         "serious",
         "truth",
         "for real"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_afb5cf19",
@@ -45,7 +48,8 @@
         "food",
         "tasty",
         "good"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_620da659",
@@ -56,7 +60,8 @@
         "killed it",
         "amazing",
         "outfit"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_19bb07cc",
@@ -67,7 +72,8 @@
         "energy",
         "looks like",
         "serving"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_3cd3f225",
@@ -78,7 +84,8 @@
         "dream",
         "fantasy",
         "crazy"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_56f3ab48",
@@ -89,7 +96,8 @@
         "star",
         "movie",
         "energy"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_09b14d93",
@@ -100,7 +108,8 @@
         "robot",
         "background",
         "character"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_9e21e8ce",
@@ -111,7 +120,8 @@
         "turn-off",
         "cringe",
         "ew"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_95b6230e",
@@ -122,7 +132,8 @@
         "better",
         "before",
         "after"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_f831f2f4",
@@ -133,7 +144,8 @@
         "online",
         "offline",
         "nature"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_d5d97226",
@@ -144,7 +156,8 @@
         "okay",
         "meh",
         "middle"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_7dcb4bd0",
@@ -155,7 +168,8 @@
         "quiet",
         "kind of",
         "highkey"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_42feb255",
@@ -166,7 +180,8 @@
         "energy",
         "test",
         "feel"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_ce9e7204",
@@ -177,7 +192,8 @@
         "all time",
         "best",
         "animal"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_bd5e9d84",
@@ -188,7 +204,8 @@
         "likes",
         "tweet",
         "more"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_97d7793d",
@@ -199,7 +216,8 @@
         "obsessed",
         "Eminem",
         "support"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_cece38f4",
@@ -210,7 +228,8 @@
         "impressive",
         "long",
         "drip"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_90fd15ca",
@@ -221,7 +240,8 @@
         "really",
         "disappointed",
         "dude"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_152c9796",
@@ -232,7 +252,8 @@
         "proof",
         "busted",
         "video"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_e75907df",
@@ -243,7 +264,8 @@
         "did well",
         "task",
         "perfect"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_13e6f01e",
@@ -254,7 +276,8 @@
         "period",
         "Taylor Swift",
         "current"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_9514b848",
@@ -265,7 +288,8 @@
         "judging",
         "glance",
         "suspicious"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_612e0917",
@@ -276,7 +300,8 @@
         "bad sign",
         "dating",
         "danger"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_875a62b8",
@@ -287,7 +312,8 @@
         "secret",
         "keep",
         "hide"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_bdfc428b",
@@ -298,7 +324,8 @@
         "fear",
         "party",
         "left out"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_e99df612",
@@ -309,7 +336,8 @@
         "thinking",
         "can’t stop",
         "live"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_941f97fe",
@@ -320,7 +348,8 @@
         "tell",
         "drama",
         "news"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_edeac9c9",
@@ -331,7 +360,8 @@
         "surprised",
         "stunned",
         "scared"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_52ecbd8d",
@@ -342,7 +372,8 @@
         "embarrassing",
         "ew",
         "uncomfortable"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_68c814fa",
@@ -353,7 +384,8 @@
         "energy",
         "vibe",
         "presence"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_3abf2dfb",
@@ -364,7 +396,8 @@
         "TikTok",
         "brain",
         "memes"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_e6993c03",
@@ -375,7 +408,8 @@
         "lone wolf",
         "male",
         "grindset"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_8a8f6c3b",
@@ -386,7 +420,8 @@
         "tongue",
         "face",
         "quiet"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_c44c8f61",
@@ -397,7 +432,8 @@
         "food",
         "bite",
         "streamer"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_de0a6c5f",
@@ -408,7 +444,8 @@
         "devoted",
         "too much",
         "nice"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_66c1b057",
@@ -419,7 +456,8 @@
         "ignore",
         "texts",
         "vanish"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_e5fde41e",
@@ -430,7 +468,8 @@
         "harmless",
         "warning",
         "weird"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_ead03c7d",
@@ -441,7 +480,8 @@
         "brag",
         "muscles",
         "money"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_009d6aad",
@@ -452,7 +492,8 @@
         "upset",
         "sore loser",
         "annoyed"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_3f389aae",
@@ -463,7 +504,8 @@
         "toss",
         "launch",
         "hard"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_e2d6680d",
@@ -474,7 +516,8 @@
         "deal",
         "sure",
         "agree"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_ad32e245",
@@ -485,7 +528,8 @@
         "final",
         "period",
         "that’s it"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_2a2dbdb9",
@@ -496,7 +540,8 @@
         "inside joke",
         "secret",
         "letters"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_6c609f1b",
@@ -507,7 +552,8 @@
         "bad",
         "oops",
         "cringe"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_7d947ca7",
@@ -518,7 +564,8 @@
         "style",
         "clothes",
         "fresh"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_0144cb9e",
@@ -529,7 +576,8 @@
         "better",
         "unique",
         "feel"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_f97f6d72",
@@ -540,7 +588,8 @@
         "legit",
         "true",
         "okay"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_aaf3fbe1",
@@ -551,7 +600,8 @@
         "wild",
         "chaotic",
         "out of control"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_6cc86d04",
@@ -562,7 +612,8 @@
         "often",
         "history",
         "men"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_98ba7851",
@@ -573,7 +624,8 @@
         "BFF",
         "girl",
         "babe"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_08f2e38e",
@@ -584,7 +636,8 @@
         "banger",
         "good",
         "hits"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_820868ad",
@@ -595,7 +648,8 @@
         "best",
         "legend",
         "GOAT"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_4ddf2c40",
@@ -606,7 +660,8 @@
         "queen",
         "slay",
         "served"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_76c6bec8",
@@ -617,7 +672,8 @@
         "perfect",
         "killed it",
         "devoured"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_b23bd12b",
@@ -628,7 +684,8 @@
         "looking good",
         "fit",
         "outfit"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_606dce17",
@@ -639,7 +696,8 @@
         "Among Us",
         "sketchy",
         "impostor"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_f273b5af",
@@ -650,7 +708,8 @@
         "nickname",
         "babe",
         "sweetie"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_8122c3f4",
@@ -661,7 +720,8 @@
         "CEO",
         "girl power",
         "gaslight"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_5e640fc8",
@@ -672,7 +732,8 @@
         "manipulate",
         "crazy",
         "gatekeep"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_59ba2c57",
@@ -683,7 +744,8 @@
         "partner",
         "Instagram",
         "hand"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_fa37dd64",
@@ -694,7 +756,8 @@
         "official",
         "post",
         "couple"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_62354d5e",
@@ -705,7 +768,8 @@
         "texting",
         "not official",
         "crush"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_736c6ba9",
@@ -716,7 +780,8 @@
         "not like other girls",
         "boys",
         "try hard"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_23087d15",
@@ -727,7 +792,8 @@
         "trust",
         "chef",
         "process"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_7fc6b8ac",
@@ -738,7 +804,8 @@
         "deal",
         "got it",
         "done"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_882ef128",
@@ -749,7 +816,8 @@
         "roast",
         "reply",
         "savage"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_eef66caa",
@@ -760,7 +828,8 @@
         "screenshots",
         "evidence",
         "exposed"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_07bbdda8",
@@ -771,7 +840,8 @@
         "suck up",
         "overhype",
         "donut"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_171f0eae",
@@ -782,7 +852,8 @@
         "too much",
         "chatter",
         "blah blah"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_5c8e216a",
@@ -793,7 +864,8 @@
         "farm",
         "aesthetic",
         "frog"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_72bcc820",
@@ -804,7 +876,8 @@
         "minimal",
         "makeup",
         "aesthetic"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_0a608f94",
@@ -815,7 +888,8 @@
         "plate",
         "random food",
         "TikTok"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_2d743dcb",
@@ -826,7 +900,8 @@
         "podcast",
         "exercise",
         "TikTok"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_62d9c91d",
@@ -837,7 +912,8 @@
         "green",
         "party",
         "album"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_5dc8e8dd",
@@ -848,7 +924,8 @@
         "over",
         "finished",
         "doomed"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_9390a226",
@@ -859,7 +936,8 @@
         "freak out",
         "angry",
         "meltdown"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_b5741eac",
@@ -870,7 +948,8 @@
         "comments",
         "engagement",
         "trolling"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_ff46a268",
@@ -881,7 +960,8 @@
         "better looking",
         "jawline",
         "dominate"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_8146627c",
@@ -892,7 +972,8 @@
         "mission",
         "adventure",
         "game"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_296fa9a3",
@@ -903,7 +984,8 @@
         "history",
         "story",
         "deep"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_2dacaaa2",
@@ -914,7 +996,8 @@
         "must happen",
         "Spider-Verse",
         "fate"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_93cb2931",
@@ -925,7 +1008,8 @@
         "opponent",
         "rival",
         "hater"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_44b99131",
@@ -936,7 +1020,8 @@
         "promise",
         "for real",
         "truth"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_b55dbf39",
@@ -947,7 +1032,8 @@
         "for real",
         "honest",
         "no joke"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_77b484e3",
@@ -958,7 +1044,8 @@
         "ignored",
         "missed",
         "overlooked"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_d318b33d",
@@ -969,7 +1056,8 @@
         "wild",
         "overreacting",
         "bugging"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_cb7b4a92",
@@ -980,7 +1068,8 @@
         "lazy",
         "phone",
         "all day"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_ae0c7d27",
@@ -991,7 +1080,8 @@
         "unhinged",
         "animal",
         "chaotic"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_0f1a529a",
@@ -1002,7 +1092,8 @@
         "show",
         "clothes",
         "mirror"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_35f6c19c",
@@ -1013,7 +1104,8 @@
         "cat",
         "agree",
         "slay"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_6170ded4",
@@ -1024,7 +1116,8 @@
         "dumb",
         "clueless",
         "vibing"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_a8eb7f5e",
@@ -1035,7 +1128,8 @@
         "laughing",
         "dying",
         "hilarious"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_3fb0788f",
@@ -1046,7 +1140,8 @@
         "funny",
         "dying",
         "LOL"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_526db74f",
@@ -1057,7 +1152,8 @@
         "Hydro Flask",
         "sksksk",
         "save the turtles"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_1d114b8e",
@@ -1068,7 +1164,8 @@
         "hearts",
         "TikTok",
         "pigtails"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_059d34f2",
@@ -1079,7 +1176,8 @@
         "friends",
         "online",
         "followers"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_b37d8c2a",
@@ -1090,7 +1188,8 @@
         "celebrity",
         "fan",
         "relationship"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_d8ca53fe",
@@ -1101,7 +1200,8 @@
         "vibe",
         "look good",
         "points"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_d2e009dd",
@@ -1112,7 +1212,8 @@
         "kids",
         "numbers",
         "hand motion"
-      ]
+      ],
+      "difficulty": "hard"
     }
   ]
 }

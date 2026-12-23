@@ -6,7 +6,7 @@ module.exports = {
   emoji: '📼',
   tags: ['nostalgia', 'internet'],
   createdAt: '2026-10-07T20:00:00Z',
-  updatedAt: '2026-10-07T22:00:00Z',
+  updatedAt: '2026-12-23T00:00:00Z',
   cards: [
     'Vine | six seconds, loop, app, Twitter',
     'Fidget spinner | spin, toy, bearings, hand',

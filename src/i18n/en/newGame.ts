@@ -78,6 +78,15 @@ export const newGame = {
     hatSize_other: '{count} cards',
     hatSizeA11y_one: '{count} card in the hat',
     hatSizeA11y_other: '{count} cards in the hat',
+    /** Which cards a game draws, by how hard they are. Chips, keep short. */
+    difficulty: {
+      heading: 'Difficulty',
+      any: 'Any',
+      easy: 'Easy',
+      medium: 'Medium',
+      hard: 'Hard',
+      note: 'Plays the free decks’ cards at this level. Your own cards play at every level.',
+    },
     roundLength: 'Round length',
     /** Round length chip, abbreviated seconds, e.g. "60s". Keep very short. */
     seconds_one: '{count}s',

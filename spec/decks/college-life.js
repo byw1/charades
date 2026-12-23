@@ -4,9 +4,11 @@ module.exports = {
   description: 'Dorms, deadlines and the dining hall. Everyone has a story for at least half of these.',
   accentColor: '#FFE500',
   emoji: '🎓',
-  tags: ['college', 'school'],
+  tags: ['college', 'school', 'teen'],
   createdAt: '2026-10-07T20:00:00Z',
-  updatedAt: '2026-10-07T22:00:00Z',
+  updatedAt: '2026-12-23T00:00:00Z',
+  /** Hidden in family mode. */
+  audience: 'teen',
   cards: [
     'Dorm room | bed, roommate, residence, small',
     'Roommate | share, room, live with, dorm',

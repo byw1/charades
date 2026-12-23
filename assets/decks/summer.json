@@ -1,0 +1,739 @@
+{
+  "schemaVersion": 1,
+  "id": "dck_e8366425",
+  "name": "Summer",
+  "description": "Beach days, brain freeze, road trips and fireworks. Featured June through August.",
+  "author": "Deckhead",
+  "language": "en",
+  "accentColor": "#00ACC1",
+  "emoji": "🏖️",
+  "tags": [
+    "seasonal",
+    "summer",
+    "outdoors"
+  ],
+  "createdAt": "2026-12-23T00:00:00Z",
+  "updatedAt": "2026-12-23T00:00:00Z",
+  "cards": [
+    {
+      "id": "crd_9a06be46",
+      "text": "Beach",
+      "note": null,
+      "taboo": [
+        "sand",
+        "ocean",
+        "waves",
+        "towel"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_239c19b3",
+      "text": "Sunscreen",
+      "note": null,
+      "taboo": [
+        "SPF",
+        "burn",
+        "lotion",
+        "protect"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_5fceb5b6",
+      "text": "Sunburn",
+      "note": null,
+      "taboo": [
+        "red",
+        "peeling",
+        "ouch",
+        "forgot"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_54130622",
+      "text": "Ice cream truck",
+      "note": null,
+      "taboo": [
+        "music",
+        "chase",
+        "popsicles",
+        "van"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_8fdeeaa1",
+      "text": "Brain freeze",
+      "note": null,
+      "taboo": [
+        "cold",
+        "headache",
+        "slushie",
+        "ouch"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_cfe9e8a9",
+      "text": "Water balloon fight",
+      "note": null,
+      "taboo": [
+        "throw",
+        "splash",
+        "soak",
+        "burst"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_a1213a3d",
+      "text": "Sandcastle",
+      "note": null,
+      "taboo": [
+        "bucket",
+        "shovel",
+        "beach",
+        "build"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_1ff2895d",
+      "text": "Surfing",
+      "note": null,
+      "taboo": [
+        "waves",
+        "board",
+        "ride",
+        "wipeout"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_73839654",
+      "text": "Pool party",
+      "note": null,
+      "taboo": [
+        "swim",
+        "splash",
+        "floaties",
+        "cannonball"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_d7304e49",
+      "text": "Cannonball",
+      "note": null,
+      "taboo": [
+        "jump",
+        "splash",
+        "pool",
+        "knees"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_07b76f4d",
+      "text": "Road trip",
+      "note": null,
+      "taboo": [
+        "car",
+        "drive",
+        "snacks",
+        "are we there yet"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_225a1d16",
+      "text": "Camping",
+      "note": null,
+      "taboo": [
+        "tent",
+        "outdoors",
+        "campfire",
+        "sleeping bag"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_1281075b",
+      "text": "S’mores",
+      "note": null,
+      "taboo": [
+        "marshmallow",
+        "chocolate",
+        "graham cracker",
+        "campfire"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_6a6cbb5b",
+      "text": "Barbecue",
+      "note": null,
+      "taboo": [
+        "grill",
+        "burgers",
+        "smoke",
+        "backyard"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_536c95be",
+      "text": "Fourth of July",
+      "note": null,
+      "taboo": [
+        "fireworks",
+        "America",
+        "independence",
+        "flag"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_0260b04d",
+      "text": "Fireworks show",
+      "note": null,
+      "taboo": [
+        "sky",
+        "boom",
+        "sparkle",
+        "celebrate"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_918a7104",
+      "text": "Sparkler",
+      "note": null,
+      "taboo": [
+        "hand",
+        "sparks",
+        "write",
+        "night"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_3ff1ae59",
+      "text": "Lemonade stand",
+      "note": null,
+      "taboo": [
+        "kids",
+        "sell",
+        "cups",
+        "sign"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_06e76763",
+      "text": "Popsicle",
+      "note": null,
+      "taboo": [
+        "melt",
+        "stick",
+        "frozen",
+        "lick"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_c5ee436c",
+      "text": "Watermelon",
+      "note": null,
+      "taboo": [
+        "seeds",
+        "slice",
+        "juicy",
+        "green"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_5d77e6bc",
+      "text": "Flip-flops",
+      "note": null,
+      "taboo": [
+        "sandals",
+        "toes",
+        "slap",
+        "beach"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_7ba3ab19",
+      "text": "Sunglasses",
+      "note": null,
+      "taboo": [
+        "shades",
+        "eyes",
+        "cool",
+        "UV"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_c7639896",
+      "text": "Beach volleyball",
+      "note": null,
+      "taboo": [
+        "net",
+        "sand",
+        "spike",
+        "bump"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_f92cc59a",
+      "text": "Frisbee",
+      "note": null,
+      "taboo": [
+        "throw",
+        "disc",
+        "catch",
+        "park"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_474e9d30",
+      "text": "Slip ’N Slide",
+      "note": null,
+      "taboo": [
+        "wet",
+        "yard",
+        "tarp",
+        "belly"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_83650fdf",
+      "text": "Sprinkler",
+      "note": null,
+      "taboo": [
+        "lawn",
+        "spray",
+        "water",
+        "run through"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_74039ae1",
+      "text": "Summer camp",
+      "note": null,
+      "taboo": [
+        "cabin",
+        "counselors",
+        "kids",
+        "bunk"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_e27b9d7a",
+      "text": "Lifeguard",
+      "note": null,
+      "taboo": [
+        "whistle",
+        "rescue",
+        "chair",
+        "red"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_3ce7cc84",
+      "text": "Shark sighting",
+      "note": null,
+      "taboo": [
+        "fin",
+        "ocean",
+        "Jaws",
+        "panic"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_c9b685b9",
+      "text": "Jellyfish sting",
+      "note": null,
+      "taboo": [
+        "ouch",
+        "beach",
+        "ocean",
+        "swell"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_851b67d5",
+      "text": "Inflatable flamingo",
+      "note": null,
+      "taboo": [
+        "float",
+        "pool",
+        "pink",
+        "ride"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_20408493",
+      "text": "Kayaking",
+      "note": null,
+      "taboo": [
+        "paddle",
+        "river",
+        "boat",
+        "row"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_ff229bcd",
+      "text": "Snorkeling",
+      "note": null,
+      "taboo": [
+        "mask",
+        "tube",
+        "fish",
+        "reef"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_06b2c923",
+      "text": "Fishing trip",
+      "note": null,
+      "taboo": [
+        "rod",
+        "lake",
+        "catch",
+        "boat"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_316c16e7",
+      "text": "Mosquito bite",
+      "note": null,
+      "taboo": [
+        "itch",
+        "scratch",
+        "bug",
+        "bump"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_c67af6d8",
+      "text": "Heat wave",
+      "note": null,
+      "taboo": [
+        "hot",
+        "sweat",
+        "temperature",
+        "fan"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_846050df",
+      "text": "Air conditioning",
+      "note": null,
+      "taboo": [
+        "cool",
+        "AC",
+        "vent",
+        "blast"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_fbd0c5a7",
+      "text": "Fireflies",
+      "note": null,
+      "taboo": [
+        "glow",
+        "jar",
+        "catch",
+        "night"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_f8a06f56",
+      "text": "Hammock",
+      "note": null,
+      "taboo": [
+        "swing",
+        "relax",
+        "nap",
+        "trees"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_4469ba3c",
+      "text": "Picnic blanket",
+      "note": null,
+      "taboo": [
+        "park",
+        "ants",
+        "sit",
+        "lunch"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_b369fd64",
+      "text": "Corn on the cob",
+      "note": null,
+      "taboo": [
+        "butter",
+        "yellow",
+        "eat",
+        "teeth"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_65b5a3b2",
+      "text": "Hot dog eating contest",
+      "note": null,
+      "taboo": [
+        "Nathan’s",
+        "stuff",
+        "Coney Island",
+        "fast"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_97b2a066",
+      "text": "Music festival",
+      "note": null,
+      "taboo": [
+        "stage",
+        "crowd",
+        "Coachella",
+        "bands"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_f7e02798",
+      "text": "Outdoor movie",
+      "note": null,
+      "taboo": [
+        "screen",
+        "park",
+        "blanket",
+        "night"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_4070a05e",
+      "text": "Mini golf",
+      "note": null,
+      "taboo": [
+        "putt",
+        "windmill",
+        "course",
+        "hole"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_bd869767",
+      "text": "Amusement park",
+      "note": null,
+      "taboo": [
+        "rides",
+        "roller coaster",
+        "tickets",
+        "cotton candy"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_fba3cbf7",
+      "text": "Roller coaster",
+      "note": null,
+      "taboo": [
+        "loop",
+        "scream",
+        "drop",
+        "ride"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_f1248f0d",
+      "text": "Water park",
+      "note": null,
+      "taboo": [
+        "slides",
+        "wave pool",
+        "lazy river",
+        "splash"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_fde65b0f",
+      "text": "Lazy river",
+      "note": null,
+      "taboo": [
+        "float",
+        "tube",
+        "slow",
+        "current"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_60f3fa4d",
+      "text": "Tan lines",
+      "note": null,
+      "taboo": [
+        "sun",
+        "skin",
+        "swimsuit",
+        "marks"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_052dd1f3",
+      "text": "Beach umbrella",
+      "note": null,
+      "taboo": [
+        "shade",
+        "sand",
+        "stick",
+        "wind"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_091d197d",
+      "text": "Seagull stealing fries",
+      "note": null,
+      "taboo": [
+        "bird",
+        "food",
+        "beach",
+        "snatch"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_a631bac4",
+      "text": "Building a fort",
+      "note": null,
+      "taboo": [
+        "sticks",
+        "blankets",
+        "hideout",
+        "kids"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_82f9848b",
+      "text": "Bike ride",
+      "note": null,
+      "taboo": [
+        "pedal",
+        "wheels",
+        "helmet",
+        "cycle"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_349bfbb0",
+      "text": "Skateboarding",
+      "note": null,
+      "taboo": [
+        "ollie",
+        "board",
+        "ramp",
+        "tricks"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_d44d929b",
+      "text": "Summer vacation",
+      "note": null,
+      "taboo": [
+        "holiday",
+        "school’s out",
+        "travel",
+        "break"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_545eab89",
+      "text": "Last day of school",
+      "note": null,
+      "taboo": [
+        "bell",
+        "summer",
+        "freedom",
+        "yearbook"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_a9931674",
+      "text": "Boat ride",
+      "note": null,
+      "taboo": [
+        "lake",
+        "sail",
+        "deck",
+        "waves"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_e30f809c",
+      "text": "Melting ice cream",
+      "note": null,
+      "taboo": [
+        "drip",
+        "cone",
+        "hot",
+        "lick"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_f5204603",
+      "text": "Bonfire",
+      "note": null,
+      "taboo": [
+        "flames",
+        "beach",
+        "logs",
+        "night"
+      ],
+      "difficulty": "medium"
+    }
+  ]
+}

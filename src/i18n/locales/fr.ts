@@ -51,6 +51,7 @@ export const fr: Messages = {
       noMatchesBody: 'Aucun paquet ni aucune carte ne contient « {query} ».',
       yours: 'Les tiens',
       free: 'Paquets gratuits',
+      inSeason: 'De saison',
       makeDeck: 'Crée un paquet',
       makeDeckDetail: 'Écris des cartes, colle une liste ou ajoute des photos',
       groupDeckLabel: 'Crée un paquet sur ta bande',
@@ -64,6 +65,7 @@ export const fr: Messages = {
       deckCount_one: '{count} paquet',
       deckCount_other: '{count} paquets',
       mixMeta: '{decks} · {cards}',
+      inSeasonMeta: 'De saison · {cards}',
       peek: 'Aperçu',
       pickDecks: 'Choisir',
       fave: 'Favori',
@@ -223,6 +225,12 @@ export const fr: Messages = {
       brightness: 'Luminosité max',
       brightnessDetail: 'Pour lire la carte dans une pièce sombre.',
     },
+    family: {
+      heading: 'Famille',
+      mode: 'Mode famille',
+      modeDetail: 'Masque les paquets destinés aux ados et aux adultes, et met le paquet Enfants en premier. Tes propres paquets restent visibles.',
+    },
+
     more: {
       heading: 'Plus',
       howToPlay: 'Comment jouer',
@@ -333,6 +341,14 @@ export const fr: Messages = {
       hatSize_other: '{count} cartes',
       hatSizeA11y_one: '{count} carte dans le chapeau',
       hatSizeA11y_other: '{count} cartes dans le chapeau',
+      difficulty: {
+        heading: 'Difficulté',
+        any: 'Toutes',
+        easy: 'Facile',
+        medium: 'Moyen',
+        hard: 'Difficile',
+        note: 'Joue les cartes de ce niveau des paquets gratuits. Tes propres cartes sortent à tous les niveaux.',
+      },
       roundLength: 'Durée de manche',
       seconds_one: '{count} s',
       seconds_other: '{count} s',

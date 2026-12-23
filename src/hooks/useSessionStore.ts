@@ -1,6 +1,6 @@
 import type { SQLiteDatabase } from 'expo-sqlite';
 import { create } from 'zustand';
-import { createPool, poolCardKey, type PoolCard, type PoolSourceDeck } from '@/game/cardDrawer';
+import { createPool, filterByDifficulty, poolCardKey, type PoolCard, type PoolSourceDeck } from '@/game/cardDrawer';
 import { seededRandom, shuffle } from '@/game/random';
 import * as round from '@/game/round';
 import type { RoundState } from '@/game/round';
@@ -9,6 +9,7 @@ import * as session from '@/game/session';
 import { fillHat, hatProgress } from '@/game/threeRounds';
 import { pickTwist, roundSeconds } from '@/game/twists';
 import type { Outcome, Session, SessionSettings, Team } from '@/game/types';
+import { MIN_PLAYABLE_CARDS } from '@/decks/types';
 import { saveSession } from '@/storage/sessionRepo';
 
 /**
@@ -72,7 +73,8 @@ export type SessionStore = {
 const emptyRound: RoundState = round.createRound(60_000, { seen: [], reshuffleCount: 0 });
 
 function poolFor(decks: readonly PlayableDeck[], settings: SessionSettings, seed: number) {
-  return createPool(decks, { seed, shuffleAcrossDecks: settings.shuffleAcrossDecks });
+  const playable = filterByDifficulty(decks, settings.difficulty, MIN_PLAYABLE_CARDS);
+  return createPool(playable, { seed, shuffleAcrossDecks: settings.shuffleAcrossDecks });
 }
 
 /** The cards in a hat, in hat order. */

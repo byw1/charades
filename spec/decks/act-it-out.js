@@ -10,7 +10,7 @@ module.exports = {
   emoji: '🎭',
   tags: ['actions', 'charades'],
   createdAt: '2026-07-26T18:00:00Z',
-  updatedAt: '2026-10-07T22:00:00Z',
+  updatedAt: '2026-12-23T00:00:00Z',
   cards: [
     'Stepping on a Lego',
     'Parallel parking', 'Losing your keys', 'Winning the lottery', 'Sneezing',

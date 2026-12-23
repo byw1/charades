@@ -6,7 +6,8 @@ module.exports = {
   emoji: '🦁',
   tags: ['nature', 'easy'],
   createdAt: '2026-07-26T18:00:00Z',
-  updatedAt: '2026-10-07T22:00:00Z',
+  updatedAt: '2026-12-23T00:00:00Z',
+  level: 'easy',
   cards: [
     'Capybara | chill, giant rodent, South America, hot tub',
     'Elephant | trunk, tusks, big, grey',

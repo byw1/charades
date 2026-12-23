@@ -1,0 +1,740 @@
+{
+  "schemaVersion": 1,
+  "id": "dck_2788fedb",
+  "name": "Winter Holidays",
+  "description": "Snowmen, ugly sweaters, latkes and the countdown to midnight. Featured all December.",
+  "author": "Deckhead",
+  "language": "en",
+  "accentColor": "#D32F2F",
+  "emoji": "⛄",
+  "tags": [
+    "seasonal",
+    "christmas",
+    "holidays",
+    "winter"
+  ],
+  "createdAt": "2026-12-23T00:00:00Z",
+  "updatedAt": "2026-12-23T00:00:00Z",
+  "cards": [
+    {
+      "id": "crd_aa675273",
+      "text": "Santa Claus",
+      "note": null,
+      "taboo": [
+        "North Pole",
+        "beard",
+        "presents",
+        "ho ho ho"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_b8b953bf",
+      "text": "Snowman",
+      "note": null,
+      "taboo": [
+        "carrot",
+        "Frosty",
+        "build",
+        "coal"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_38120e0e",
+      "text": "Christmas tree",
+      "note": null,
+      "taboo": [
+        "decorate",
+        "ornaments",
+        "pine",
+        "lights"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_ae720f4c",
+      "text": "Reindeer",
+      "note": null,
+      "taboo": [
+        "Rudolph",
+        "antlers",
+        "sleigh",
+        "fly"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_e6258dd5",
+      "text": "Elf on the Shelf",
+      "note": null,
+      "taboo": [
+        "doll",
+        "watching",
+        "move",
+        "mischief"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_e78db13c",
+      "text": "Ugly sweater",
+      "note": null,
+      "taboo": [
+        "knit",
+        "tacky",
+        "party",
+        "festive"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_f987f160",
+      "text": "Gingerbread house",
+      "note": null,
+      "taboo": [
+        "candy",
+        "icing",
+        "build",
+        "cookie"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_72e43bd8",
+      "text": "Hot chocolate",
+      "note": null,
+      "taboo": [
+        "cocoa",
+        "marshmallows",
+        "warm",
+        "mug"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_676b97e3",
+      "text": "Snowball fight",
+      "note": null,
+      "taboo": [
+        "throw",
+        "cold",
+        "winter",
+        "dodge"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_49479c64",
+      "text": "Mistletoe",
+      "note": null,
+      "taboo": [
+        "kiss",
+        "hang",
+        "doorway",
+        "plant"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_eacda236",
+      "text": "Stocking",
+      "note": null,
+      "taboo": [
+        "fireplace",
+        "hang",
+        "stuffed",
+        "sock"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_b47ae6d1",
+      "text": "Wrapping presents",
+      "note": null,
+      "taboo": [
+        "paper",
+        "tape",
+        "gift",
+        "bow"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_c9884c0e",
+      "text": "Christmas lights",
+      "note": null,
+      "taboo": [
+        "string",
+        "house",
+        "twinkle",
+        "decorate"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_069562bf",
+      "text": "Candy cane",
+      "note": null,
+      "taboo": [
+        "peppermint",
+        "striped",
+        "red",
+        "hook"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_cbcc13c0",
+      "text": "Sledding",
+      "note": null,
+      "taboo": [
+        "hill",
+        "snow",
+        "slide",
+        "ride"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_b5a84111",
+      "text": "Ice skating",
+      "note": null,
+      "taboo": [
+        "rink",
+        "blades",
+        "spin",
+        "glide"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_04f857dc",
+      "text": "Menorah",
+      "note": null,
+      "taboo": [
+        "Hanukkah",
+        "candles",
+        "eight",
+        "light"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_8fe40441",
+      "text": "Dreidel",
+      "note": null,
+      "taboo": [
+        "spin",
+        "Hanukkah",
+        "top",
+        "gelt"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_14a29b2e",
+      "text": "Latkes",
+      "note": null,
+      "taboo": [
+        "potato",
+        "pancakes",
+        "fried",
+        "Hanukkah"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_d097f9bd",
+      "text": "Kwanzaa",
+      "note": null,
+      "taboo": [
+        "kinara",
+        "candles",
+        "seven",
+        "principles"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_e31061af",
+      "text": "New Year’s countdown",
+      "note": null,
+      "taboo": [
+        "ten",
+        "midnight",
+        "ball drop",
+        "clock"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_a3e96b66",
+      "text": "New Year’s kiss",
+      "note": null,
+      "taboo": [
+        "midnight",
+        "couple",
+        "countdown",
+        "smooch"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_7c5c21e8",
+      "text": "Champagne toast",
+      "note": null,
+      "taboo": [
+        "cheers",
+        "bubbly",
+        "glass",
+        "celebrate"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_8303bfdf",
+      "text": "New Year’s resolution",
+      "note": null,
+      "taboo": [
+        "promise",
+        "goal",
+        "gym",
+        "January"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_6036c2c0",
+      "text": "Fireworks",
+      "note": null,
+      "taboo": [
+        "explode",
+        "sky",
+        "bang",
+        "colors"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_5660f336",
+      "text": "Caroling",
+      "note": null,
+      "taboo": [
+        "sing",
+        "door to door",
+        "songs",
+        "group"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_3dc678d6",
+      "text": "Jingle Bells",
+      "note": null,
+      "taboo": [
+        "song",
+        "sleigh",
+        "ring",
+        "one horse"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_46baa27d",
+      "text": "All I Want for Christmas Is You",
+      "note": null,
+      "taboo": [
+        "Mariah Carey",
+        "song",
+        "defrosting",
+        "December"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_b586bc72",
+      "text": "Home Alone",
+      "note": null,
+      "taboo": [
+        "Kevin",
+        "burglars",
+        "traps",
+        "Macaulay Culkin"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_65c9259e",
+      "text": "Elf",
+      "note": null,
+      "taboo": [
+        "Will Ferrell",
+        "Buddy",
+        "syrup",
+        "North Pole"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_8fd9ae55",
+      "text": "The Grinch",
+      "note": null,
+      "taboo": [
+        "green",
+        "stole",
+        "Whoville",
+        "heart"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_b0f0501f",
+      "text": "A Christmas Carol",
+      "note": null,
+      "taboo": [
+        "Scrooge",
+        "ghosts",
+        "Dickens",
+        "bah humbug"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_855ae9ab",
+      "text": "Rudolph",
+      "note": null,
+      "taboo": [
+        "red nose",
+        "reindeer",
+        "glowing",
+        "lead"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_d95f687e",
+      "text": "Frosty the Snowman",
+      "note": null,
+      "taboo": [
+        "hat",
+        "magic",
+        "song",
+        "melt"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_d3d09a99",
+      "text": "Nutcracker",
+      "note": null,
+      "taboo": [
+        "ballet",
+        "soldier",
+        "Tchaikovsky",
+        "sugar plum"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_4d880f74",
+      "text": "Secret Santa",
+      "note": null,
+      "taboo": [
+        "gift exchange",
+        "draw names",
+        "office",
+        "anonymous"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_b0cf0282",
+      "text": "White elephant",
+      "note": null,
+      "taboo": [
+        "gift swap",
+        "steal",
+        "party",
+        "funny"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_79afcd3f",
+      "text": "Advent calendar",
+      "note": null,
+      "taboo": [
+        "doors",
+        "countdown",
+        "chocolate",
+        "daily"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_5b5f4f44",
+      "text": "Christmas cookies",
+      "note": null,
+      "taboo": [
+        "bake",
+        "sprinkles",
+        "cutters",
+        "frosting"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_607a9ac1",
+      "text": "Leaving milk and cookies",
+      "note": null,
+      "taboo": [
+        "Santa",
+        "plate",
+        "night",
+        "fireplace"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_d7a3b958",
+      "text": "Chimney",
+      "note": null,
+      "taboo": [
+        "Santa",
+        "roof",
+        "fireplace",
+        "climb down"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_46b2469c",
+      "text": "Sleigh",
+      "note": null,
+      "taboo": [
+        "Santa",
+        "reindeer",
+        "ride",
+        "bells"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_4fc8a6ac",
+      "text": "North Pole",
+      "note": null,
+      "taboo": [
+        "Santa",
+        "workshop",
+        "ice",
+        "top of the world"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_62ceed23",
+      "text": "Snow angel",
+      "note": null,
+      "taboo": [
+        "lie down",
+        "arms",
+        "legs",
+        "flap"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_522e47a1",
+      "text": "Building an igloo",
+      "note": null,
+      "taboo": [
+        "ice",
+        "blocks",
+        "snow",
+        "dome"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_e0c05d78",
+      "text": "Shoveling snow",
+      "note": null,
+      "taboo": [
+        "driveway",
+        "scoop",
+        "cold",
+        "back"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_953ab7d9",
+      "text": "Icicle",
+      "note": null,
+      "taboo": [
+        "hanging",
+        "frozen",
+        "drip",
+        "sharp"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_fa445f1b",
+      "text": "Fireplace",
+      "note": null,
+      "taboo": [
+        "logs",
+        "flames",
+        "cozy",
+        "warm"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_4dc31279",
+      "text": "Opening presents",
+      "note": null,
+      "taboo": [
+        "unwrap",
+        "morning",
+        "gifts",
+        "tear"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_e25992e4",
+      "text": "Holiday shopping",
+      "note": null,
+      "taboo": [
+        "mall",
+        "crowds",
+        "gifts",
+        "lists"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_48ae4973",
+      "text": "Tangled Christmas lights",
+      "note": null,
+      "taboo": [
+        "knot",
+        "untangle",
+        "frustrating",
+        "string"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_1600d313",
+      "text": "Ornament",
+      "note": null,
+      "taboo": [
+        "ball",
+        "hang",
+        "tree",
+        "glass"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_12d57e48",
+      "text": "Wreath",
+      "note": null,
+      "taboo": [
+        "door",
+        "circle",
+        "pine",
+        "hang"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_1c90d9a3",
+      "text": "Eggnog",
+      "note": null,
+      "taboo": [
+        "drink",
+        "creamy",
+        "holiday",
+        "nutmeg"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_48448b53",
+      "text": "Polar Express",
+      "note": null,
+      "taboo": [
+        "train",
+        "bell",
+        "Tom Hanks",
+        "believe"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_4808b273",
+      "text": "Snow day",
+      "note": null,
+      "taboo": [
+        "school canceled",
+        "stay home",
+        "sledding",
+        "blizzard"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_b640dd5f",
+      "text": "Mittens",
+      "note": null,
+      "taboo": [
+        "hands",
+        "warm",
+        "knit",
+        "gloves"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_da50988a",
+      "text": "Ice fishing",
+      "note": null,
+      "taboo": [
+        "hole",
+        "frozen lake",
+        "rod",
+        "cold"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_77e73e62",
+      "text": "Skiing",
+      "note": null,
+      "taboo": [
+        "slopes",
+        "poles",
+        "mountain",
+        "downhill"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_47d82233",
+      "text": "Hanging stockings",
+      "note": null,
+      "taboo": [
+        "fireplace",
+        "names",
+        "Christmas Eve",
+        "sock"
+      ],
+      "difficulty": "hard"
+    }
+  ]
+}

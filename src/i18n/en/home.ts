@@ -45,6 +45,8 @@ export const home = {
     yours: 'Yours',
     // Section heading: decks that come with the app.
     free: 'Free decks',
+    // Section heading: seasonal decks featured today.
+    inSeason: 'In season',
     makeDeck: 'Make a deck',
     makeDeckDetail: 'Type cards, paste a list or add photos',
     groupDeckLabel: 'Make a deck about your group',
@@ -61,6 +63,8 @@ export const home = {
     deckCount_other: '{count} decks',
     // Under the mixed lens: "{decks}" and "{cards}" are the two counts above.
     mixMeta: '{decks} · {cards}',
+    // Under a seasonal deck that is featured today.
+    inSeasonMeta: 'In season · {cards}',
     // Small pill buttons on the deck. Keep very short.
     peek: 'Peek',
     pickDecks: 'Pick decks',

@@ -6,7 +6,7 @@ module.exports = {
   emoji: '⭐',
   tags: ['celebrities', 'pop culture'],
   createdAt: '2026-10-07T22:00:00Z',
-  updatedAt: '2026-10-07T22:00:00Z',
+  updatedAt: '2026-12-23T00:00:00Z',
   cards: [
     'Zendaya | Euphoria, Spider-Man, Dune, Disney',
     'Timothée Chalamet | Dune, Wonka, Call Me by Your Name, French',

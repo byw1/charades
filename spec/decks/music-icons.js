@@ -6,7 +6,7 @@ module.exports = {
   emoji: '🎤',
   tags: ['music', 'pop culture'],
   createdAt: '2026-10-07T20:00:00Z',
-  updatedAt: '2026-10-07T22:00:00Z',
+  updatedAt: '2026-12-23T00:00:00Z',
   cards: [
     'Taylor Swift | Swifties, Eras Tour, Shake It Off, Love Story',
     "Beyoncé | Queen B, Single Ladies, Destiny's Child, Beyhive",

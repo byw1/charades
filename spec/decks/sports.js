@@ -6,7 +6,7 @@ module.exports = {
   emoji: '🏀',
   tags: ['sports', 'athletes'],
   createdAt: '2026-10-07T22:00:00Z',
-  updatedAt: '2026-10-07T22:00:00Z',
+  updatedAt: '2026-12-23T00:00:00Z',
   cards: [
     'Slam dunk | basketball, hoop, jump, rim',
     'LeBron James | Lakers, Miami, Cleveland, basketball',

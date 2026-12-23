@@ -6,7 +6,7 @@ module.exports = {
   emoji: '📱',
   tags: ['memes', 'internet'],
   createdAt: '2026-10-07T20:00:00Z',
-  updatedAt: '2026-10-07T22:00:00Z',
+  updatedAt: '2026-12-23T00:00:00Z',
   cards: [
     'Rickroll | never gonna give you up, trick, link, Rick Astley',
     'Distracted boyfriend | meme, girlfriend, looking, stock photo',

@@ -16,6 +16,13 @@
  *   'Text | taboo, words, here'   a card with Taboo words
  *   ['🦁👑', 'The Lion King']     a card with a note (for emoji: the answer)
  *
+ * Every card gets a difficulty. A deck sets its usual level with
+ * `level: 'easy' | 'medium' | 'hard'` (medium when left out), and
+ * cards are spread across the three levels by their place in the list and
+ * their length; see guessDifficulties. `difficulty: { 'Card text': 'hard' }`
+ * overrides the guess for any card. A deck marked `audience: 'kids'` is easy
+ * throughout.
+ *
  * Run: node spec/generate-bundled-decks.js
  */
 const fs = require('node:fs');
@@ -63,6 +70,39 @@ function parseCard(entry, slug) {
   return { text: text.trim(), note: null, taboo };
 }
 
+const LEVELS = ['easy', 'medium', 'hard'];
+
+/** Share of a deck's cards at each level, by the deck's usual level. */
+const SPLITS = { easy: [0.5, 0.35, 0.15], medium: [0.3, 0.45, 0.25], hard: [0.15, 0.35, 0.5] };
+
+/**
+ * A first guess at each card's difficulty, for cards with no override.
+ *
+ * Decks are written with the best-known cards first, and a longer card has
+ * more to get across, so cards are ranked by both (place in the list counts
+ * a little more) and split across the levels in the deck's proportions.
+ */
+function guessDifficulties(texts, level) {
+  const size = (text) => {
+    const plain = text.replace(/[^\p{L}\p{N}\s]/gu, '').trim();
+    return plain.length + 6 * (plain ? plain.split(/\s+/).length : 0);
+  };
+  const bySize = texts.map((text, i) => ({ i, size: size(text) })).sort((a, b) => a.size - b.size || a.i - b.i);
+  const sizeRank = new Array(texts.length);
+  bySize.forEach((entry, rank) => (sizeRank[entry.i] = rank));
+  const order = texts
+    .map((_, i) => ({ i, score: 0.6 * i + 0.4 * sizeRank[i] }))
+    .sort((a, b) => a.score - b.score || a.i - b.i);
+  const [easyShare, mediumShare] = SPLITS[level];
+  const easyUpTo = Math.round(texts.length * easyShare);
+  const mediumUpTo = Math.round(texts.length * (easyShare + mediumShare));
+  const out = new Array(texts.length);
+  order.forEach((entry, rank) => {
+    out[entry.i] = rank < easyUpTo ? 'easy' : rank < mediumUpTo ? 'medium' : 'hard';
+  });
+  return out;
+}
+
 function checkTaboo(card, slug) {
   if (card.taboo.length === 0) return;
   if (card.taboo.length > MAX_TABOO) throw new Error(`${slug}: too many taboo words on "${card.text}"`);
@@ -83,10 +123,18 @@ function checkTaboo(card, slug) {
 
 function deck(source) {
   const { slug, name, description, accentColor, emoji, tags, createdAt, updatedAt, cards } = source;
+  const level = source.level ?? 'medium';
+  const overrides = source.difficulty ?? {};
   const seen = new Set();
   if (!emoji) throw new Error(`${slug}: every bundled deck needs a cover emoji`);
+  if (!LEVELS.includes(level)) throw new Error(`${slug}: unknown level ${level}`);
+  for (const [text, value] of Object.entries(overrides)) {
+    if (!LEVELS.includes(value)) throw new Error(`${slug}: unknown difficulty ${value} for "${text}"`);
+  }
+  const kids = source.audience === 'kids';
+  const guesses = guessDifficulties(cards.map((entry) => parseCard(entry, slug).text), level);
 
-  return {
+  const result = {
     schemaVersion: 1,
     id: id('dck_', slug),
     name,
@@ -98,7 +146,7 @@ function deck(source) {
     tags,
     createdAt,
     updatedAt,
-    cards: cards.map((entry) => {
+    cards: cards.map((entry, index) => {
       const card = parseCard(entry, slug);
       const cardId = id('crd_', slug, card.text);
       if (seen.has(cardId)) throw new Error(`duplicate card in ${slug}: ${card.text}`);
@@ -109,9 +157,13 @@ function deck(source) {
 
       const out = { id: cardId, text: card.text, note: card.note };
       if (card.taboo.length > 0) out.taboo = card.taboo;
+      out.difficulty = kids ? 'easy' : overrides[card.text] ?? guesses[index];
       return out;
     }),
   };
+  const unused = Object.keys(overrides).filter((text) => !result.cards.some((c) => c.text === text));
+  if (unused.length > 0) problems.push(`${slug}: difficulty set for cards it doesn't have: ${unused.join(', ')}`);
+  return result;
 }
 
 /** Collected rather than thrown, so one run lists every clash to fix. */
@@ -135,7 +187,8 @@ decks.forEach((d, i) => {
   written.add(file);
   fs.writeFileSync(path.join(OUT, file), JSON.stringify(d, null, 2) + '\n');
   const taboo = d.cards.filter((c) => c.taboo).length;
-  console.log(`${file.padEnd(28)} ${String(d.cards.length).padStart(3)} cards  ${String(taboo).padStart(3)} with banned words  ${d.emoji}  ${d.name}`);
+  const levels = LEVELS.map((l) => d.cards.filter((c) => c.difficulty === l).length).join('/');
+  console.log(`${file.padEnd(28)} ${String(d.cards.length).padStart(3)} cards  ${String(taboo).padStart(3)} with banned words  ${levels.padStart(8)} e/m/h  ${d.emoji}  ${d.name}  ${d.id}`);
 });
 for (const file of fs.readdirSync(OUT)) {
   if (file.endsWith('.json') && !written.has(file)) {

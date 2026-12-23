@@ -12,7 +12,7 @@
     "internet"
   ],
   "createdAt": "2026-10-07T20:00:00Z",
-  "updatedAt": "2026-10-07T22:00:00Z",
+  "updatedAt": "2026-12-23T00:00:00Z",
   "cards": [
     {
       "id": "crd_6258f539",
@@ -23,7 +23,8 @@
         "loop",
         "app",
         "Twitter"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_e7ab7915",
@@ -34,7 +35,8 @@
         "toy",
         "bearings",
         "hand"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_24bb45dd",
@@ -45,7 +47,8 @@
         "shapes",
         "rubber",
         "wrist"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_f7256aa0",
@@ -56,7 +59,8 @@
         "wheels",
         "ride",
         "fire"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_5aef75e3",
@@ -67,7 +71,8 @@
         "phone",
         "photo",
         "tourists"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_f6e9413f",
@@ -78,7 +83,8 @@
         "music",
         "tiny",
         "click wheel"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_05eca92b",
@@ -89,7 +95,8 @@
         "puffle",
         "Disney",
         "waddle"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_a457c150",
@@ -100,7 +107,8 @@
         "code",
         "online",
         "pets"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_442c553f",
@@ -111,7 +119,8 @@
         "reblog",
         "aesthetic",
         "GIFs"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_e569261c",
@@ -122,7 +131,8 @@
         "TikTok",
         "app",
         "videos"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_0d3f0451",
@@ -133,7 +143,8 @@
         "photo",
         "edit",
         "vintage"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_4c3b1436",
@@ -144,7 +155,8 @@
         "ears",
         "face",
         "puppy"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_bc7cc271",
@@ -155,7 +167,8 @@
         "Despicable Me",
         "banana",
         "goggles"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_80baafef",
@@ -166,7 +179,8 @@
         "District 12",
         "mockingjay",
         "arena"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_35ab4d57",
@@ -177,7 +191,8 @@
         "Edward",
         "Bella",
         "sparkle"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_ebc19f36",
@@ -188,7 +203,8 @@
         "Tris",
         "Dauntless",
         "books"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_52edccaa",
@@ -199,7 +215,8 @@
         "slushie",
         "Don't Stop Believin'",
         "Ohio"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_70a4fe7d",
@@ -210,7 +227,8 @@
         "dragons",
         "Jon Snow",
         "winter is coming"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_98b2e265",
@@ -221,7 +239,8 @@
         "Eleven",
         "Hawkins",
         "Demogorgon"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_60475905",
@@ -232,7 +251,8 @@
         "plush",
         "Ty",
         "glitter"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_77c3b4cd",
@@ -243,7 +263,8 @@
         "Drake",
         "motto",
         "life"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_6bbfbd1a",
@@ -254,7 +275,8 @@
         "style",
         "Bieber",
         "swagger"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_2f9de00b",
@@ -265,7 +287,8 @@
         "lips",
         "selfie",
         "pose"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_1736b14e",
@@ -276,7 +299,8 @@
         "end of the world",
         "calendar",
         "December"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_e380dec8",
@@ -287,7 +311,8 @@
         "perfect",
         "on point",
         "2014"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_adb981b2",
@@ -298,7 +323,8 @@
         "here’s my number",
         "crazy",
         "song"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_f26a27c9",
@@ -309,7 +335,8 @@
         "clap along",
         "hat",
         "song"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_17e8c4c3",
@@ -320,7 +347,8 @@
         "Spanish",
         "Justin Bieber",
         "slowly"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_ae340b10",
@@ -331,7 +359,8 @@
         "Norwegian",
         "ring-ding-ding",
         "song"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_3d9278f7",
@@ -342,7 +371,8 @@
         "weekend",
         "front seat",
         "YouTube"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_ffc16d9a",
@@ -353,7 +383,8 @@
         "camera",
         "wearable",
         "flop"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_b4afe7d4",
@@ -364,7 +395,8 @@
         "app",
         "monkeys",
         "swipe"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_bc1fbb57",
@@ -375,7 +407,8 @@
         "swipe",
         "app",
         "watermelon"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_defd71c7",
@@ -386,7 +419,8 @@
         "jumping",
         "platforms",
         "green creature"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_5a86f71b",
@@ -397,7 +431,8 @@
         "guess",
         "words",
         "friends"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_177880a0",
@@ -408,7 +443,8 @@
         "app",
         "letters",
         "play"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_7697a403",
@@ -419,7 +455,8 @@
         "crops",
         "farming",
         "Zynga"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_aa200a9a",
@@ -430,7 +467,8 @@
         "Skrillex",
         "wub",
         "bass"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_428ddfbd",
@@ -441,7 +479,8 @@
         "before anyone else",
         "partner",
         "darling"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_7ec16fa3",
@@ -452,7 +491,8 @@
         "DJ Snake",
         "party",
         "song"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_cf2e4cc3",
@@ -463,7 +503,8 @@
         "tennis",
         "Nintendo",
         "remote"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_5703d819",
@@ -474,7 +515,8 @@
         "rhythm",
         "notes",
         "Rock Band"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_25667d02",
@@ -485,7 +527,8 @@
         "moves",
         "score",
         "Ubisoft"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_325bfd87",
@@ -496,7 +539,8 @@
         "motion",
         "camera",
         "body"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_7dc75560",
@@ -507,7 +551,8 @@
         "side fringe",
         "straightened",
         "coloured"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_c170591c",
@@ -518,7 +563,8 @@
         "denim",
         "legs",
         "trousers"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_709774b6",
@@ -529,7 +575,8 @@
         "rubber bands",
         "hook",
         "craft"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_5da7ad3b",
@@ -540,7 +587,8 @@
         "toys",
         "collect",
         "shopping"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_7d3e8dca",
@@ -551,7 +599,8 @@
         "slow rising",
         "foam",
         "toy"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_90e0b1ed",
@@ -562,7 +611,8 @@
         "borax",
         "gooey",
         "DIY"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_30c5e700",
@@ -573,7 +623,8 @@
         "twenty dollars",
         "popping tags",
         "song"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_067ed423",
@@ -584,7 +635,8 @@
         "Mark Ronson",
         "don’t believe me just watch",
         "song"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_88cc92ae",
@@ -595,7 +647,8 @@
         "New Zealand",
         "song",
         "teenage"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_6c80256c",
@@ -606,7 +659,8 @@
         "Elsa",
         "Idina Menzel",
         "snow queen"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_bb166809",
@@ -617,7 +671,8 @@
         "Adam Levine",
         "Christina Aguilera",
         "whistle"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_ef2b3218",
@@ -628,7 +683,8 @@
         "shuffling",
         "everyday",
         "song"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_b24d9224",
@@ -639,7 +695,8 @@
         "scars of your love",
         "song",
         "breakup"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_85fbcdb2",
@@ -650,7 +707,8 @@
         "painted",
         "Kimbra",
         "song"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_79cc1c9f",
@@ -661,7 +719,8 @@
         "song",
         "she said",
         "wedding"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_0d98c6a0",
@@ -672,7 +731,8 @@
         "phone",
         "dance",
         "cell"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_a3a39cf4",
@@ -683,7 +743,8 @@
         "covers",
         "clean lyrics",
         "albums"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_fbede0c9",
@@ -694,7 +755,8 @@
         "Cartoon Network",
         "superheroes",
         "Beast Boy"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_8be8b49d",
@@ -705,7 +767,8 @@
         "web show",
         "Spencer",
         "Nickelodeon"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_a39d78db",
@@ -716,7 +779,8 @@
         "Hollywood Arts",
         "Nickelodeon",
         "Tori"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_25651442",
@@ -727,7 +791,8 @@
         "wig",
         "best of both worlds",
         "Disney"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_e9d1c60c",
@@ -738,7 +803,8 @@
         "baby",
         "video diary",
         "Teddy"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_cd5833a4",
@@ -749,7 +815,8 @@
         "Disney",
         "music",
         "duo"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_6761c725",
@@ -760,7 +827,8 @@
         "Perry the Platypus",
         "Doofenshmirtz",
         "Disney"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_37a6cfa4",
@@ -771,7 +839,8 @@
         "Jake",
         "Cartoon Network",
         "Ooo"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_c5689649",
@@ -782,7 +851,8 @@
         "Mabel",
         "Oregon",
         "Disney"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_15c9d217",
@@ -793,7 +863,8 @@
         "Nickelodeon",
         "hockey",
         "Los Angeles"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_060d13ce",
@@ -804,7 +875,8 @@
         "Jennette McCurdy",
         "babysitting",
         "Nickelodeon"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_67e5d91b",
@@ -815,7 +887,8 @@
         "Bella Thorne",
         "dance",
         "Disney"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_721c1103",
@@ -826,7 +899,8 @@
         "Rosewood",
         "secrets",
         "Spencer"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_80a43889",
@@ -837,7 +911,8 @@
         "Damon",
         "Stefan",
         "Mystic Falls"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_8165cec2",
@@ -848,7 +923,8 @@
         "Upper East Side",
         "Blair",
         "Serena"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_dd9eb672",
@@ -859,7 +935,8 @@
         "werewolf",
         "Beacon Hills",
         "MTV"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_3da7beff",
@@ -870,7 +947,8 @@
         "Dunder Mifflin",
         "Dwight",
         "paper"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_f15d3e05",
@@ -881,7 +959,8 @@
         "Pawnee",
         "Ron Swanson",
         "Treat Yo Self"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_1f32eb0e",
@@ -892,7 +971,8 @@
         "Phil Dunphy",
         "mockumentary",
         "Gloria"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_3e772484",
@@ -903,7 +983,8 @@
         "Nick",
         "roommates",
         "loft"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_d47f21b8",
@@ -914,7 +995,8 @@
         "precinct",
         "cool cool cool",
         "Captain Holt"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_a73c5396",
@@ -925,7 +1007,8 @@
         "Thomas",
         "walls",
         "Gladers"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_925c3274",
@@ -936,7 +1019,8 @@
         "Poseidon",
         "Camp Half-Blood",
         "Lightning Thief"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_bb1a844f",
@@ -947,7 +1031,8 @@
         "Super Bowl",
         "dancing",
         "costume"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_fd597b6d",
@@ -958,7 +1043,8 @@
         "famous photo",
         "retweets",
         "2014"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_b1ca02e4",
@@ -969,7 +1055,8 @@
         "Me Gusta",
         "meme faces",
         "Forever Alone"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_bcbd741d",
@@ -980,7 +1067,8 @@
         "winter",
         "fashion",
         "cozy"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_569b6fd7",
@@ -991,7 +1079,8 @@
         "sheepskin",
         "basic",
         "winter"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_8f4f0db1",
@@ -1002,7 +1091,8 @@
         "dark store",
         "cologne",
         "mall"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_5b1ab6da",
@@ -1013,7 +1103,8 @@
         "red b",
         "Apple",
         "bass"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_63f16e71",
@@ -1024,7 +1115,8 @@
         "purple",
         "Tumblr",
         "tights"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_05f6a45a",
@@ -1035,7 +1127,8 @@
         "indie",
         "beanie",
         "before it was cool"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_412a18e9",
@@ -1046,7 +1139,8 @@
         "username",
         "chat",
         "Canadian"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_2a82b27d",
@@ -1057,7 +1151,8 @@
         "questions",
         "profile",
         "teens"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_cf5f74f0",
@@ -1068,7 +1163,8 @@
         "FaceTime",
         "Apple",
         "2010"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_78f27833",
@@ -1079,7 +1175,8 @@
         "challenge",
         "2016",
         "Zay Hilfigerrr"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_575c3e8b",
@@ -1090,7 +1187,8 @@
         "dance",
         "watch me",
         "2015"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_6bf3997a",
@@ -1101,7 +1199,8 @@
         "Cali Swag District",
         "teach me how",
         "2010"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_b10d8dc6",
@@ -1112,7 +1211,8 @@
         "Naturally",
         "band",
         "Disney"
-      ]
+      ],
+      "difficulty": "hard"
     }
   ]
 }

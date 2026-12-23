@@ -12,7 +12,7 @@
     "games"
   ],
   "createdAt": "2026-10-07T20:00:00Z",
-  "updatedAt": "2026-10-07T22:00:00Z",
+  "updatedAt": "2026-12-23T00:00:00Z",
   "cards": [
     {
       "id": "crd_c077c342",
@@ -23,7 +23,8 @@
         "yellow",
         "electric",
         "Ash"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_257a2b45",
@@ -34,7 +35,8 @@
         "Hokage",
         "orange",
         "Sasuke"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_c2170e27",
@@ -45,7 +47,8 @@
         "Saiyan",
         "Kamehameha",
         "spiky hair"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_be36ed17",
@@ -56,7 +59,8 @@
         "pirates",
         "straw hat",
         "treasure"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_453c214d",
@@ -67,7 +71,8 @@
         "walls",
         "Eren",
         "Survey Corps"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_4d7dd725",
@@ -78,7 +83,8 @@
         "Miyazaki",
         "Spirited Away",
         "animation"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_f8580a3c",
@@ -89,7 +95,8 @@
         "forest spirit",
         "Catbus",
         "umbrella"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_a09c5e65",
@@ -100,7 +107,8 @@
         "Usagi",
         "tiara",
         "transformation"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_c36860dd",
@@ -111,7 +119,8 @@
         "sword",
         "Nezuko",
         "breathing"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_6e081351",
@@ -122,7 +131,8 @@
         "curses",
         "Yuji",
         "sorcerers"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_6168b610",
@@ -133,7 +143,8 @@
         "Light",
         "Ryuk",
         "Kira"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_7b838e1a",
@@ -144,7 +155,8 @@
         "Loid",
         "Yor",
         "telepath"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_c89c7e98",
@@ -155,7 +167,8 @@
         "Creeper",
         "Steve",
         "crafting"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_b1bae7ae",
@@ -166,7 +179,8 @@
         "Victory Royale",
         "building",
         "emotes"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_8c048a31",
@@ -177,7 +191,8 @@
         "blue shell",
         "Rainbow Road",
         "Nintendo"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_a7446845",
@@ -188,7 +203,8 @@
         "Luigi",
         "Princess Peach",
         "jump"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_b1557f7c",
@@ -199,7 +215,8 @@
         "Hyrule",
         "sword",
         "Triforce"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_803a88dd",
@@ -210,7 +227,8 @@
         "yellow",
         "dots",
         "maze"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_e89e8baa",
@@ -221,7 +239,8 @@
         "falling",
         "lines",
         "Russia"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_89a58b8c",
@@ -232,7 +251,8 @@
         "Tom Nook",
         "villagers",
         "bells"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_1f864227",
@@ -243,7 +263,8 @@
         "Robux",
         "avatar",
         "games"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_e70e2866",
@@ -254,7 +275,8 @@
         "champions",
         "Riot",
         "lanes"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_d601a838",
@@ -265,7 +287,8 @@
         "Charizard",
         "holo",
         "collect"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_480af6e7",
@@ -276,7 +299,8 @@
         "fast",
         "rings",
         "Sega"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_20a8b3a5",
@@ -287,7 +311,8 @@
         "barrels",
         "Nintendo",
         "bananas"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_082580e3",
@@ -298,7 +323,8 @@
         "puffball",
         "inhale",
         "Nintendo"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_57dc167e",
@@ -309,7 +335,8 @@
         "Simlish",
         "life",
         "plumbob"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_64206214",
@@ -320,7 +347,8 @@
         "crops",
         "Pelican Town",
         "cozy"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_cd99ca93",
@@ -331,7 +359,8 @@
         "obstacles",
         "crown",
         "colourful"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_7cb366eb",
@@ -342,7 +371,8 @@
         "football",
         "boost",
         "goal"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_c7a80280",
@@ -353,7 +383,8 @@
         "sweets",
         "phone",
         "levels"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_00b019cf",
@@ -364,7 +395,8 @@
         "pigs",
         "red",
         "Rovio"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_3aa647f8",
@@ -375,7 +407,8 @@
         "tap",
         "wings",
         "impossible"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_9da94b2d",
@@ -386,7 +419,8 @@
         "catch",
         "phone",
         "augmented reality"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_e4476ec2",
@@ -397,7 +431,8 @@
         "handheld",
         "cartridge",
         "grey"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_46b61f84",
@@ -408,7 +443,8 @@
         "buttons",
         "PlayStation",
         "hold"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_cdeced33",
@@ -419,7 +455,8 @@
         "leave",
         "lose",
         "game"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_4f3473d5",
@@ -430,7 +467,8 @@
         "enemy",
         "level",
         "health bar"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_bdfbc3e1",
@@ -441,7 +479,8 @@
         "again",
         "checkpoint",
         "life"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_d1529715",
@@ -452,7 +491,8 @@
         "dress up",
         "convention",
         "character"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_92b1a8f7",
@@ -463,7 +503,8 @@
         "chat",
         "gaming",
         "subs"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_156a20e6",
@@ -474,7 +515,8 @@
         "tournament",
         "pro gamers",
         "arena"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_33789865",
@@ -485,7 +527,8 @@
         "prize",
         "crate",
         "open"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_ae0dfd3e",
@@ -496,7 +539,8 @@
         "secret",
         "game",
         "bunny"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_18de1c44",
@@ -507,7 +551,8 @@
         "internet",
         "delay",
         "ping"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_de7a16d2",
@@ -518,7 +563,8 @@
         "Cloud",
         "Square Enix",
         "Chocobo"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_aad07f97",
@@ -529,7 +575,8 @@
         "souls",
         "open world",
         "die"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_bcc3c206",
@@ -540,7 +587,8 @@
         "bow",
         "cat",
         "Japan"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_16255ab4",
@@ -551,7 +599,8 @@
         "quirks",
         "All Might",
         "heroes"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_8634568f",
@@ -562,7 +611,8 @@
         "Japanese",
         "adorable",
         "pink"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_0a9100eb",
@@ -573,7 +623,8 @@
         "Killua",
         "Hisoka",
         "anime"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_f64b1b2c",
@@ -584,7 +635,8 @@
         "alchemy",
         "brothers",
         "automail"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_b5855933",
@@ -595,7 +647,8 @@
         "bald",
         "hero",
         "strongest"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_635dfce5",
@@ -606,7 +659,8 @@
         "Hinata",
         "crows",
         "anime"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_a652a4e2",
@@ -617,7 +671,8 @@
         "comet",
         "Makoto Shinkai",
         "anime film"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_21543981",
@@ -628,7 +683,8 @@
         "No-Face",
         "bathhouse",
         "Ghibli"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_8f266860",
@@ -639,7 +695,8 @@
         "wizard",
         "walking house",
         "Ghibli"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_f6c346cd",
@@ -650,7 +707,8 @@
         "cards",
         "millennium puzzle",
         "Kaiba"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_5ebfda56",
@@ -661,7 +719,8 @@
         "Agumon",
         "digivolve",
         "Pokémon rival"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_1466b681",
@@ -672,7 +731,8 @@
         "space",
         "bounty hunters",
         "jazz"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_5dd313e9",
@@ -683,7 +743,8 @@
         "hunter",
         "dungeon",
         "level up"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_f1c044c6",
@@ -694,7 +755,8 @@
         "mage",
         "journey",
         "funeral"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_0295dd7d",
@@ -705,7 +767,8 @@
         "striker",
         "ego",
         "anime"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_165356c7",
@@ -716,7 +779,8 @@
         "board",
         "stars",
         "friends"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_2feb01a9",
@@ -727,7 +791,8 @@
         "Nintendo",
         "Mario",
         "characters"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_05b77091",
@@ -738,7 +803,8 @@
         "squid",
         "Nintendo",
         "turf war"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_52b4308d",
@@ -749,7 +815,8 @@
         "jump",
         "rhythm",
         "spikes"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_b7aa8f7c",
@@ -760,7 +827,8 @@
         "train",
         "graffiti",
         "phone"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_9dcb41fa",
@@ -771,7 +839,8 @@
         "barbarian",
         "attack",
         "troops"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_feff0db7",
@@ -782,7 +851,8 @@
         "towers",
         "elixir",
         "arena"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_77f0cba7",
@@ -793,7 +863,8 @@
         "Supercell",
         "mobile",
         "gems"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_5be95d97",
@@ -804,7 +875,8 @@
         "gacha",
         "Teyvat",
         "anime game"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_1dd09c12",
@@ -815,7 +887,8 @@
         "sword",
         "Hallownest",
         "indie"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_f9f36223",
@@ -826,7 +899,8 @@
         "Frisk",
         "determination",
         "indie"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_26a9db66",
@@ -837,7 +911,8 @@
         "cups",
         "boss",
         "1930s"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_d4ac602b",
@@ -848,7 +923,8 @@
         "cake",
         "GLaDOS",
         "puzzle"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_45a580c0",
@@ -859,7 +935,8 @@
         "bounty hunter",
         "power suit",
         "Nintendo"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_7f1efbb1",
@@ -870,7 +947,8 @@
         "hadouken",
         "arcade",
         "Chun-Li"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_016b2a33",
@@ -881,7 +959,8 @@
         "spin",
         "Aku Aku",
         "PlayStation"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_34faf90f",
@@ -892,7 +971,8 @@
         "gems",
         "PlayStation",
         "fire"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_53dbf8f7",
@@ -903,7 +983,8 @@
         "arcade",
         "shoot",
         "retro"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_3503d5ac",
@@ -914,7 +995,8 @@
         "arcade",
         "feet",
         "rhythm"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_ab8aad34",
@@ -925,7 +1007,8 @@
         "console",
         "handheld",
         "dock"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_d8414b60",
@@ -936,7 +1019,8 @@
         "console",
         "controller",
         "PS5"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_13a32d7f",
@@ -947,7 +1031,8 @@
         "console",
         "Halo",
         "green"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_5d461745",
@@ -958,7 +1043,8 @@
         "handheld",
         "PC",
         "gaming"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_36ca93e6",
@@ -969,7 +1055,8 @@
         "goggles",
         "Oculus",
         "Meta Quest"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_7ed3c0c6",
@@ -980,7 +1067,8 @@
         "chat",
         "gamers",
         "voice call"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_fb39d42e",
@@ -991,7 +1079,8 @@
         "newbie",
         "bad",
         "gamer"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_6800a45d",
@@ -1002,7 +1091,8 @@
         "game",
         "badge",
         "complete"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_ef242c38",
@@ -1013,7 +1103,8 @@
         "red bottle",
         "HP",
         "RPG"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_7cadee8a",
@@ -1024,7 +1115,8 @@
         "evolutions",
         "fox",
         "brown"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_8ffb0d48",
@@ -1035,7 +1127,8 @@
         "psychic",
         "clone",
         "legendary"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_e5228b02",
@@ -1046,7 +1139,8 @@
         "pink",
         "sing",
         "sleep"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_94964dea",
@@ -1057,7 +1151,8 @@
         "sleepy",
         "big",
         "blocks the road"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_ee7ced5e",
@@ -1068,7 +1163,8 @@
         "pink dress",
         "Mushroom Kingdom",
         "crown"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_100f6d66",
@@ -1079,7 +1175,8 @@
         "turtle",
         "Koopa",
         "castle"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_10396639",
@@ -1090,7 +1187,8 @@
         "Mario",
         "tongue",
         "eggs"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_7e5671d6",
@@ -1101,7 +1199,8 @@
         "green",
         "mansion",
         "plumber"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_2248cc47",
@@ -1112,7 +1211,8 @@
         "mask",
         "ghost",
         "gold"
-      ]
+      ],
+      "difficulty": "hard"
     }
   ]
 }

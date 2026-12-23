@@ -11,7 +11,8 @@ module.exports = {
   emoji: '💬',
   tags: ['film', 'tv', 'acting'],
   createdAt: '2026-10-07T22:00:00Z',
-  updatedAt: '2026-10-07T22:00:00Z',
+  updatedAt: '2026-12-23T00:00:00Z',
+  level: 'hard',
   cards: [
     ["May the Force be with you", "Star Wars"],
     ["I'll be back", "The Terminator"],

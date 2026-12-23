@@ -3,6 +3,7 @@ import {
   cardKey,
   createPool,
   drawNext,
+  filterByDifficulty,
   emptyDrawerState,
   poolCardKey,
   remainingInPool,
@@ -197,5 +198,32 @@ describe('card keys', () => {
 
   it('composes deck and card id', () => {
     expect(cardKey('dck_1', 'crd_2')).toBe('dck_1/crd_2');
+  });
+});
+
+describe('filterByDifficulty', () => {
+  const deck = {
+    id: 'dck_1',
+    accentColor: '#000000',
+    cards: [
+      ...Array.from({ length: 12 }, (_, i) => ({ id: `e${i}`, text: `e${i}`, note: null, difficulty: 'easy' })),
+      ...Array.from({ length: 3 }, (_, i) => ({ id: `h${i}`, text: `h${i}`, note: null, difficulty: 'hard' })),
+      { id: 'mine', text: 'mine', note: null, difficulty: undefined },
+    ],
+  };
+
+  it('keeps the chosen level and unrated cards', () => {
+    const [easy] = filterByDifficulty([deck], 'easy', 10);
+    expect(easy!.cards).toHaveLength(13);
+    expect(easy!.cards.some((c) => c.difficulty === 'hard')).toBe(false);
+  });
+
+  it('plays everything when the level would leave too few cards', () => {
+    const [hard] = filterByDifficulty([deck], 'hard', 10);
+    expect(hard!.cards).toHaveLength(16);
+  });
+
+  it('leaves any alone', () => {
+    expect(filterByDifficulty([deck], 'any', 10)[0]).toBe(deck);
   });
 });

@@ -6,7 +6,8 @@ module.exports = {
   emoji: '🍕',
   tags: ['food', 'easy'],
   createdAt: '2026-07-26T18:00:00Z',
-  updatedAt: '2026-10-07T22:00:00Z',
+  updatedAt: '2026-12-23T00:00:00Z',
+  level: 'easy',
   cards: [
     'Pizza | cheese, slice, Italian, pepperoni',
     'Spaghetti | pasta, Italian, meatballs, long',

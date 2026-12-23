@@ -4,9 +4,11 @@ module.exports = {
   description: 'Villas, tribes, bake-offs and reunions. Somebody in the room has watched all of these.',
   accentColor: '#FF3D8B',
   emoji: '🌹',
-  tags: ['tv', 'pop culture'],
+  tags: ['tv', 'pop culture', 'teen'],
   createdAt: '2026-10-07T20:00:00Z',
-  updatedAt: '2026-10-07T22:00:00Z',
+  updatedAt: '2026-12-23T00:00:00Z',
+  /** Hidden in family mode. */
+  audience: 'teen',
   cards: [
     'Survivor | island, tribe, vote, torch',
     'Big Brother | house, evict, cameras, houseguests',
