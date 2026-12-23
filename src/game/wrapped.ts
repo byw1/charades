@@ -24,6 +24,11 @@ export type Wrapped = {
   /** The quickest correct card, from the moment it appeared. */
   fastest: { cardId: string; seconds: number; name: string | null } | null;
   mostPassed: { cardId: string; times: number } | null;
+  /**
+   * Every card passed tonight and never guessed, most-passed first: the raw
+   * material for a deck of the night's misses.
+   */
+  missedCardIds: string[];
   deckIds: string[];
   streak: number;
 };
@@ -54,6 +59,7 @@ export function wrapNight(sessions: readonly Session[], now: Date): Wrapped | nu
   let busted = 0;
   const byPlayer = new Map<string, { name: string; cards: number }>();
   const passCounts = new Map<string, number>();
+  const guessed = new Set<string>();
   const deckIds = new Set<string>();
   let bestRound: Wrapped['bestRound'] = null;
   let fastest: Wrapped['fastest'] = null;
@@ -76,6 +82,7 @@ export function wrapNight(sessions: readonly Session[], now: Date): Wrapped | nu
       for (const result of round.results) {
         if (result.outcome === 'correct') {
           correct += 1;
+          guessed.add(result.cardId);
           const seconds = Math.max(0, result.atMs - previous) / 1000;
           if (!fastest || seconds < fastest.seconds) fastest = { cardId: result.cardId, seconds, name: who };
         } else {
@@ -110,6 +117,12 @@ export function wrapNight(sessions: readonly Session[], now: Date): Wrapped | nu
     if (!mostPassed || times > mostPassed.times) mostPassed = { cardId, times };
   }
 
+  // A stable sort keeps first-passed first among cards passed equally often.
+  const missedCardIds = [...passCounts]
+    .filter(([cardId]) => !guessed.has(cardId))
+    .sort((a, b) => b[1] - a[1])
+    .map(([cardId]) => cardId);
+
   return {
     day,
     isToday: day === today,
@@ -122,6 +135,7 @@ export function wrapNight(sessions: readonly Session[], now: Date): Wrapped | nu
     bestRound,
     fastest,
     mostPassed,
+    missedCardIds,
     deckIds: [...deckIds],
     streak: streakFrom(days, now),
   };
