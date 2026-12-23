@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { Image, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { isEmojiCard } from '@/decks/types';
 import { cardTextOn } from './contrast';
@@ -43,8 +44,11 @@ const UPRIGHT_MAX_LINES = 5;
  * words. An emoji card draws the emoji huge and the answer underneath, since
  * the room has to know what it is acting out. In Taboo mode the forbidden
  * words sit under the card in a dark strip that reads on any deck colour.
+ *
+ * Memoised: fitting the word is the most expensive thing on the round screen,
+ * so it runs once per card rather than on every redraw around it.
  */
-export function CardFace({ text, accentColor, note, taboo, image }: CardFaceProps) {
+export const CardFace = memo(function CardFace({ text, accentColor, note, taboo, image }: CardFaceProps) {
   const { width, height } = useWindowDimensions();
   const color = cardTextOn(accentColor);
   // An upright photo card stacks the photo over the word.
@@ -127,7 +131,7 @@ export function CardFace({ text, accentColor, note, taboo, image }: CardFaceProp
       </View>
     </View>
   );
-}
+});
 
 const styles = StyleSheet.create({
   face: {
