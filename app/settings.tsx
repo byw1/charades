@@ -165,9 +165,9 @@ export default function SettingsScreen() {
           <SectionLabel>{t('settings.more.heading')}</SectionLabel>
           <Group>
             <NavRow icon="help" tint={palette.blue} title={t('settings.more.howToPlay')} onPress={() => router.push('/welcome?replay=1')} />
-            <NavRow icon="share" tint={palette.pink} title={t('settings.more.errorLog')} onPress={shareLog} />
             <NavRow icon="link" tint={palette.green} title={t('settings.more.contact')} onPress={() => openLink(SUPPORT_URL)} />
-            <NavRow icon="eye" tint={palette.pink} title={t('settings.more.privacyPolicy')} onPress={() => openLink(PRIVACY_POLICY_URL)} />
+            <NavRow icon="eye" tint={palette.blue} title={t('settings.more.privacyPolicy')} onPress={() => openLink(PRIVACY_POLICY_URL)} />
+            <NavRow icon="share" tint={palette.pink} title={t('settings.more.errorLog')} onPress={shareLog} />
             <NavRow icon="reset" tint={palette.red} title={t('settings.more.reset')} onPress={confirmReset} last />
           </Group>
         </View>
