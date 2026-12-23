@@ -1,0 +1,28 @@
+# The simulator smoke test: a fresh install opens, gets past the intro, and
+# the main screens load. Run by .github/workflows/simulator.yml.
+# Steps match on the English text a person sees, so the simulator must be in
+# English (it is by default).
+appId: com.bywilliaml.charades
+---
+- launchApp:
+    clearState: true
+# First launch shows the how-to-play stories. The close button is "Skip".
+- extendedWaitUntil:
+    visible: 'Skip'
+    timeout: 60000
+- tapOn: 'Skip'
+# Home, with its three tabs.
+- extendedWaitUntil:
+    visible: 'Play'
+    timeout: 20000
+- assertVisible: 'Decks'
+- tapOn: 'You'
+- tapOn:
+    text: 'Settings'
+    index: 0
+- assertVisible: 'Share error log'
+# A fresh install has no errors, so this explains that instead of sharing.
+- tapOn: 'Share error log'
+- assertVisible: 'No errors'
+- tapOn: 'OK'
+- assertVisible: 'Share error log'

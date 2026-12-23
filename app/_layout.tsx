@@ -5,9 +5,14 @@ import { StatusBar } from 'expo-status-bar';
 import { Appearance } from 'react-native';
 import { useEffect } from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { installErrorLog } from '@/diagnostics/install';
 import { useAppFonts } from '@/hooks/useAppFonts';
 import { initLocale } from '@/i18n';
 import { color, scheme } from '@/ui/tokens';
+
+// Uncaught errors are kept on the phone so a tester can share them from
+// Settings. Installed first so even a crash during launch is recorded.
+installErrorLog();
 
 // Held until the typefaces are ready, so the first frame anyone sees is the
 // real one rather than a flash of system text.

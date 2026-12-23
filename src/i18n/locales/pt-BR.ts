@@ -247,6 +247,11 @@ export const ptBR: Messages = {
       reset: 'Redefinir ajustes',
       contact: 'Contato e suporte',
       privacyPolicy: 'Política de privacidade',
+      errorLog: 'Compartilhar registro de erros',
+    },
+    errorLog: {
+      emptyTitle: 'Nenhum erro',
+      emptyMessage: 'Nada deu errado neste celular. Se algo der, vai aparecer aqui para você enviar.',
     },
 
     version: '{appName} {version}',

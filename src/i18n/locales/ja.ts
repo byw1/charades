@@ -247,6 +247,11 @@ export const ja: Messages = {
       reset: '設定をリセット',
       contact: 'お問い合わせとサポート',
       privacyPolicy: 'プライバシーポリシー',
+      errorLog: 'エラーログを共有',
+    },
+    errorLog: {
+      emptyTitle: 'エラーはありません',
+      emptyMessage: 'この端末ではエラーは起きていません。起きた場合はここに記録され、送信できます。',
     },
 
     version: '{appName} {version}',

@@ -247,6 +247,11 @@ export const de: Messages = {
       reset: 'Einstellungen zurücksetzen',
       contact: 'Kontakt und Hilfe',
       privacyPolicy: 'Datenschutzerklärung',
+      errorLog: 'Fehlerprotokoll teilen',
+    },
+    errorLog: {
+      emptyTitle: 'Keine Fehler',
+      emptyMessage: 'Auf diesem iPhone ist nichts schiefgegangen. Falls doch, steht es hier, damit du es senden kannst.',
     },
 
     version: '{appName} {version}',

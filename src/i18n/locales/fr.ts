@@ -232,6 +232,11 @@ export const fr: Messages = {
       reset: 'Réinitialiser les réglages',
       contact: 'Contact et aide',
       privacyPolicy: 'Politique de confidentialité',
+      errorLog: 'Partager le journal d’erreurs',
+    },
+    errorLog: {
+      emptyTitle: 'Aucune erreur',
+      emptyMessage: 'Rien n’a planté sur ce téléphone. Si un problème survient, il sera listé ici pour que vous puissiez l’envoyer.',
     },
     version: '{appName} {version}',
     privacy: 'Fonctionne hors ligne. Pas de compte, pas de pub, pas de pistage.\nRien de ce que tu crées ne quitte ton téléphone, sauf si tu le partages.',

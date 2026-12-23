@@ -247,6 +247,11 @@ export const it: Messages = {
       reset: 'Ripristina impostazioni',
       contact: 'Contatti e assistenza',
       privacyPolicy: 'Informativa sulla privacy',
+      errorLog: 'Condividi registro errori',
+    },
+    errorLog: {
+      emptyTitle: 'Nessun errore',
+      emptyMessage: 'Su questo telefono non è andato storto niente. Se succede, lo troverai qui da inviare.',
     },
 
     version: '{appName} {version}',

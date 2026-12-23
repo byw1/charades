@@ -247,6 +247,11 @@ export const es: Messages = {
       reset: 'Restablecer ajustes',
       contact: 'Contacto y ayuda',
       privacyPolicy: 'Política de privacidad',
+      errorLog: 'Compartir registro de errores',
+    },
+    errorLog: {
+      emptyTitle: 'Sin errores',
+      emptyMessage: 'No ha fallado nada en este teléfono. Si algo falla, aparecerá aquí para que lo envíes.',
     },
 
     version: '{appName} {version}',

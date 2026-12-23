@@ -66,6 +66,13 @@ export const settings = {
     reset: 'Reset settings',
     contact: 'Contact and support',
     privacyPolicy: 'Privacy policy',
+    errorLog: 'Share error log',
+  },
+
+  // The error log stays on the phone until the person shares it.
+  errorLog: {
+    emptyTitle: 'No errors',
+    emptyMessage: 'Nothing has gone wrong on this phone. If something does, it will be listed here for you to send.',
   },
 
   // App name and version number, e.g. "Charades 1.2.0".

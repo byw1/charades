@@ -247,6 +247,11 @@ export const zhHans: Messages = {
       reset: '重置设置',
       contact: '联系与支持',
       privacyPolicy: '隐私政策',
+      errorLog: '分享错误日志',
+    },
+    errorLog: {
+      emptyTitle: '没有错误',
+      emptyMessage: '这部手机上还没有出过错。如果出错，会记录在这里，方便你发送。',
     },
 
     version: '{appName} {version}',
