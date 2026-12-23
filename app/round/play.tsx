@@ -2,12 +2,13 @@ import { useRouter } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AppState, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { clockBeat, TICK_FROM_SECONDS } from '@/game/clock';
 import { remainingMs } from '@/game/round';
+import { currentStreak, STREAK_SHOWN_FROM } from '@/game/streak';
 import { swipeOutcome } from '@/game/swipe';
 import { phaseInfo } from '@/game/threeRounds';
 import { twistById } from '@/game/twists';
 import type { Outcome } from '@/game/types';
-import { WARNING_SECONDS } from '@/game/types';
 import { useHaptics } from '@/hooks/useHaptics';
 import { useRoundScreenMode } from '@/hooks/useRoundScreenMode';
 import { useSessionStore } from '@/hooks/useSessionStore';
@@ -25,11 +26,10 @@ import { FlashOverlay } from '@/ui/FlashOverlay';
 import { Icon } from '@/ui/Icon';
 import { useLayout } from '@/ui/layout';
 import { Mascot } from '@/ui/Mascot';
-import { PopIn } from '@/ui/motion';
+import { CardEnter, PopIn } from '@/ui/motion';
 import { TimerBar } from '@/ui/TimerBar';
 import { color, flashMs, font, radius, space } from '@/ui/tokens';
 
-const TICK_MS = 100;
 const TIME_UP_MASCOT = 150;
 
 /**
@@ -54,6 +54,7 @@ export default function RoundPlayScreen() {
   const pauseRound = useSessionStore((s) => s.pauseRound);
   const resumeRound = useSessionStore((s) => s.resumeRound);
   const tick = useSessionStore((s) => s.tick);
+  const readRound = useSessionStore.getState;
   const endRound = useSessionStore((s) => s.endRound);
   const resetSession = useSessionStore((s) => s.reset);
   // The round plays whichever way the phone is held; only the full-screen
@@ -64,12 +65,15 @@ export default function RoundPlayScreen() {
   const insets = useSafeAreaInsets();
   const pillTop = upright ? { top: insets.top + 16 } : null;
 
-  const [now, setNow] = useState(() => Date.now());
+  /** Whole seconds left once the closing seconds start; null before then. */
+  const [closingSecond, setClosingSecond] = useState<number | null>(null);
   // Each flash gets its own id, so a quick second answer is not cut short by
   // the first flash's timer clearing it.
   const [flash, setFlash] = useState<{ outcome: Outcome; id: number; busted?: string } | null>(null);
   const flashId = useRef(0);
   const warned = useRef(false);
+  /** Flash timers, cleared if the screen goes before they fire. */
+  const flashTimers = useRef<ReturnType<typeof setTimeout>[]>([]);
   const endSignalled = useRef(false);
   /** Paused with the pause button, rather than by the app going away. */
   const pausedByHand = useRef(false);
@@ -84,14 +88,30 @@ export default function RoundPlayScreen() {
     if (state.phase === 'intro') begin(Date.now());
   }, [begin, state.phase]);
 
+  /**
+   * The clock. Rather than redrawing the screen ten times a second, it sleeps
+   * until the next moment that matters (the warning, each closing second,
+   * time up) and wakes only then. The timer bar animates on its own.
+   */
   useEffect(() => {
-    const id = setInterval(() => {
+    if (state.phase !== 'running') return;
+    let id: ReturnType<typeof setTimeout> | undefined;
+    const step = () => {
       const at = Date.now();
-      setNow(at);
-      tick(at);
-    }, TICK_MS);
-    return () => clearInterval(id);
-  }, [tick]);
+      const beat = clockBeat(remainingMs(readRound().roundState, at));
+      if (beat.nextInMs <= 0) {
+        tick(at);
+        return;
+      }
+      setClosingSecond(beat.closingSecond);
+      // A few ms late is fine; early would wake to nothing and loop.
+      id = setTimeout(step, beat.nextInMs + 5);
+    };
+    step();
+    return () => clearTimeout(id);
+  }, [readRound, state.phase, state.runningSince, tick]);
+
+  useEffect(() => () => flashTimers.current.forEach(clearTimeout), []);
 
   /**
    * An incoming call backgrounds the app. The timer pauses rather than running
@@ -107,16 +127,21 @@ export default function RoundPlayScreen() {
     return () => subscription.remove();
   }, [pauseRound, resumeRound]);
 
-  const left = remainingMs(state, now);
+  // Time banked so far. Only the paused screen shows it, and paused the clock
+  // is not running, so no reading of the current time is needed.
+  const left = remainingMs(state, state.runningSince ?? 0);
 
+  // Ten seconds out the phone buzzes; the last five tick out loud.
   useEffect(() => {
-    if (state.phase !== 'running') return;
-    if (warned.current) return;
-    if (left <= WARNING_SECONDS * 1_000) {
+    if (closingSecond === null || closingSecond <= 0 || state.phase !== 'running') return;
+    if (!warned.current) {
       warned.current = true;
       haptics.warning();
     }
-  }, [haptics, left, state.phase]);
+    if (closingSecond <= TICK_FROM_SECONDS) sound('tick');
+    // Only a new second should sound, not a pause and resume on the same one.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [closingSecond]);
 
   useEffect(() => {
     if (state.phase !== 'ended' || endSignalled.current) return;
@@ -148,7 +173,8 @@ export default function RoundPlayScreen() {
       const id = flashId.current;
       setFlash(busted ? { outcome, id, busted } : { outcome, id });
       // A bust stays up a little longer: the room needs to see who said what.
-      setTimeout(() => setFlash((current) => (current?.id === id ? null : current)), busted ? flashMs * 2 : flashMs);
+      const timer = setTimeout(() => setFlash((current) => (current?.id === id ? null : current)), busted ? flashMs * 2 : flashMs);
+      flashTimers.current = [...flashTimers.current.slice(-4), timer];
     },
     [haptics, resolve, sound, state.phase],
   );
@@ -238,9 +264,9 @@ export default function RoundPlayScreen() {
 
   const card = state.card;
   const accent = card?.accentColor ?? color.brand;
-  const fraction = state.durationMs === 0 ? 0 : left / state.durationMs;
-  const warning = left <= WARNING_SECONDS * 1_000;
+  const warning = closingSecond !== null && state.phase === 'running';
   const got = state.results.filter((result) => result.outcome === 'correct').length;
+  const streak = currentStreak(state.results);
   const onAccent = cardTextOn(accent);
   const twist = twistById(openRound?.twist);
   const phase = openRound?.phase ? phaseInfo(openRound.phase) : null;
@@ -255,15 +281,24 @@ export default function RoundPlayScreen() {
   return (
     <View style={styles.screen}>
       <View style={[styles.card, { backgroundColor: accent }]}>
-        <TimerBar fraction={fraction} warning={warning} top={upright ? insets.top + 2 : undefined} />
+        <TimerBar
+          durationMs={state.durationMs}
+          bankedMs={state.bankedMs}
+          runningSince={state.phase === 'running' ? state.runningSince : null}
+          warning={warning}
+          top={upright ? insets.top + 2 : undefined}
+        />
         {card ? (
-          <CardFace
-            text={card.text}
-            accentColor={accent}
-            note={card.note}
-            image={card.image}
-            taboo={mode === 'taboo' ? card.taboo : undefined}
-          />
+          // Keyed per deal, so each new card drops in, even a repeat.
+          <CardEnter key={state.results.length} style={styles.blank}>
+            <CardFace
+              text={card.text}
+              accentColor={accent}
+              note={card.note}
+              image={card.image}
+              taboo={mode === 'taboo' ? card.taboo : undefined}
+            />
+          </CardEnter>
         ) : (
           <View style={styles.blank} />
         )}
@@ -283,6 +318,14 @@ export default function RoundPlayScreen() {
         <Text style={[styles.tallyText, { color: onAccent }]} allowFontScaling={false}>
           {got}
         </Text>
+        {/* On a roll: a fire pill that pops again with every card added. */}
+        {streak >= STREAK_SHOWN_FROM ? (
+          <PopIn key={streak} style={styles.streak}>
+            <Text style={styles.streakText} allowFontScaling={false}>
+              🔥{streak}
+            </Text>
+          </PopIn>
+        ) : null}
       </View>
 
       {/* The rule in force, for the room: a chaos twist or the hat's phase. */}
@@ -418,6 +461,18 @@ const styles = StyleSheet.create({
     fontFamily: font.heavy,
     fontSize: 15,
     lineHeight: 22,
+  },
+  streak: {
+    marginLeft: 4,
+    paddingHorizontal: 8,
+    borderRadius: radius.pill,
+    backgroundColor: color.ink,
+  },
+  streakText: {
+    fontFamily: font.display,
+    fontSize: 16,
+    lineHeight: 22,
+    color: color.bone,
   },
   tallyText: {
     fontFamily: font.display,

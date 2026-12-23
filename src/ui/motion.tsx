@@ -151,3 +151,39 @@ export function Float({
     </Animated.View>
   );
 }
+
+/**
+ * Deals a card onto the screen: it drops in from slightly above, a touch
+ * small, and snaps to size. Give it a new `key` per card so each one deals.
+ *
+ * Quick on purpose. The word is readable from the first frame and settled in
+ * about 200ms, so a fast room never waits on the animation.
+ */
+export function CardEnter({ children, style }: { children: ReactNode; style?: StyleProp<ViewStyle> }) {
+  const reduced = useReducedMotion();
+  const [value] = useState(() => new Animated.Value(reduced ? 1 : 0));
+
+  useEffect(() => {
+    if (reduced) return;
+    const animation = Animated.spring(value, { toValue: 1, friction: 7, tension: 260, useNativeDriver: true });
+    animation.start();
+    return () => animation.stop();
+  }, [reduced, value]);
+
+  return (
+    <Animated.View
+      style={[
+        style,
+        {
+          opacity: value.interpolate({ inputRange: [0, 0.25, 1], outputRange: [0.4, 1, 1] }),
+          transform: [
+            { translateY: value.interpolate({ inputRange: [0, 1], outputRange: [-36, 0] }) },
+            { scale: value.interpolate({ inputRange: [0, 1], outputRange: [0.9, 1] }) },
+          ],
+        },
+      ]}
+    >
+      {children}
+    </Animated.View>
+  );
+}
