@@ -242,6 +242,11 @@ export const zhHans: Messages = {
       heading: '更多',
       howToPlay: '玩法说明',
       reset: '重置设置',
+      errorLog: '分享错误日志',
+    },
+    errorLog: {
+      emptyTitle: '没有错误',
+      emptyMessage: '这部手机上还没有出过错。如果出错，会记录在这里，方便你发送。',
     },
 
     version: '{appName} {version}',

@@ -1,6 +1,7 @@
 import Constants from 'expo-constants';
 import { useRouter } from 'expo-router';
 import { Alert, ScrollView, StyleSheet, View } from 'react-native';
+import { errorLogEntries, shareErrorLog } from '@/diagnostics/install';
 import { useHaptics } from '@/hooks/useHaptics';
 import { type InputMode, useSettings, useSettingsStore } from '@/hooks/useSettings';
 import { t, type MessageKey } from '@/i18n';
@@ -29,6 +30,14 @@ export default function SettingsScreen() {
   const set = useSettingsStore((s) => s.set);
   const resetAll = useSettingsStore((s) => s.resetAll);
 
+
+  const shareLog = () => {
+    if (errorLogEntries().length === 0) {
+      Alert.alert(t('settings.errorLog.emptyTitle'), t('settings.errorLog.emptyMessage'));
+      return;
+    }
+    void shareErrorLog().catch(() => undefined);
+  };
 
   const setTheme = useSettingsStore((s) => s.setTheme);
   const switchTheme = (next: ThemeChoice) => {
@@ -140,6 +149,7 @@ export default function SettingsScreen() {
           <SectionLabel>{t('settings.more.heading')}</SectionLabel>
           <Group>
             <NavRow icon="help" tint={palette.blue} title={t('settings.more.howToPlay')} onPress={() => router.push('/welcome?replay=1')} />
+            <NavRow icon="share" tint={palette.pink} title={t('settings.more.errorLog')} onPress={shareLog} />
             <NavRow icon="reset" tint={palette.red} title={t('settings.more.reset')} onPress={confirmReset} last />
           </Group>
         </View>

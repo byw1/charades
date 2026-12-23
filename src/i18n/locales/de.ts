@@ -242,6 +242,11 @@ export const de: Messages = {
       heading: 'Mehr',
       howToPlay: 'So geht’s',
       reset: 'Einstellungen zurücksetzen',
+      errorLog: 'Fehlerprotokoll teilen',
+    },
+    errorLog: {
+      emptyTitle: 'Keine Fehler',
+      emptyMessage: 'Auf diesem iPhone ist nichts schiefgegangen. Falls doch, steht es hier, damit du es senden kannst.',
     },
 
     version: '{appName} {version}',

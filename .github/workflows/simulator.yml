@@ -1,0 +1,92 @@
+# Builds the real iPhone app for the iOS Simulator and drives it with Maestro
+# (.maestro/), so a pull request that breaks launch or the main screens shows
+# a red check before it merges, and well before a TestFlight build.
+#
+# Runs on GitHub's macOS machines, not on Expo, so it uses none of Expo's 60
+# free build minutes. macOS minutes are free on public repositories.
+#
+# Before publishing a release (which starts the TestFlight build, see
+# DEPLOY.md), check that this test is green on the latest commit to main.
+name: Simulator test
+
+on:
+  pull_request:
+    paths-ignore: ['**/*.md', 'docs/**', 'spec/**', 'scripts/store-art/**']
+  push:
+    branches: ['main']
+    paths-ignore: ['**/*.md', 'docs/**', 'spec/**', 'scripts/store-art/**']
+  workflow_dispatch: {}
+
+concurrency:
+  # A new push to the same pull request replaces the run in progress.
+  group: simulator-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ios:
+    # Expo SDK 57 packages need Swift 6.2, which ships with Xcode 26.
+    runs-on: macos-26
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Use the newest stable Xcode
+        uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Generate the iOS project
+        # The ios/ folder is not committed; Expo generates it from app.json,
+        # the same way EAS does before a store build.
+        run: npx expo prebuild --platform ios --no-install
+
+      - name: Install CocoaPods dependencies
+        run: cd ios && pod install
+
+      - name: Build for the simulator
+        run: |
+          set -o pipefail
+          xcodebuild \
+            -workspace ios/Charades.xcworkspace \
+            -scheme Charades \
+            -configuration Release \
+            -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            -quiet
+
+      - name: Start an iPhone simulator
+        run: |
+          udid=$(xcrun simctl list devices available -j \
+            | jq -r '[.devices | to_entries[] | select(.key | test("iOS")) | .value[] | select(.name | test("^iPhone"))] | last | .udid')
+          echo "Using simulator $udid"
+          xcrun simctl boot "$udid"
+          xcrun simctl bootstatus "$udid" -b
+          xcrun simctl install "$udid" build/Build/Products/Release-iphonesimulator/Charades.app
+
+      - name: Install Maestro
+        run: |
+          curl -fsSL "https://get.maestro.mobile.dev" | bash
+          echo "$HOME/.maestro/bin" >> "$GITHUB_PATH"
+
+      - name: Run the smoke test
+        run: maestro test .maestro/ --format junit --output maestro-report.xml --test-output-dir maestro-output
+
+      - name: Keep screenshots of a failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: simulator-test-output
+          path: |
+            maestro-report.xml
+            maestro-output
+            ~/.maestro/tests
+          if-no-files-found: ignore
