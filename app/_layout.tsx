@@ -8,6 +8,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { installErrorLog } from '@/diagnostics/install';
 import { useAppFonts } from '@/hooks/useAppFonts';
 import { initLocale } from '@/i18n';
+import { TvScoreboard } from '@/tv/useTvScoreboard';
 import { color, scheme } from '@/ui/tokens';
 
 // Uncaught errors are kept on the phone so a tester can share them from
@@ -62,6 +63,8 @@ export default function RootLayout() {
         <Stack.Screen name="wrapped" options={{ presentation: 'modal', animation: 'slide_from_bottom' }} />
         <Stack.Screen name="round" options={{ animation: 'fade', gestureEnabled: false }} />
       </Stack>
+      {/* Puts the score on a TV when the phone is mirrored to one. */}
+      <TvScoreboard />
     </SafeAreaProvider>
   );
 }

@@ -1,7 +1,9 @@
 import { useRouter } from 'expo-router';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { DIFFICULTY_CHOICES, HAT_SIZES, ROUND_SECONDS_PRESETS, type DifficultyChoice, type GameMode, type WinCondition } from '@/game/types';
+import { canHaveTournament, createTournament, makeTournamentId } from '@/game/tournament';
 import { useDatabase } from '@/hooks/useDatabase';
+import { useTournamentStore } from '@/hooks/useTournamentStore';
 import { useNewGameStore } from '@/hooks/useNewGameStore';
 import { useStartGame } from '@/hooks/useStartGame';
 import { t, type MessageKey } from '@/i18n';
@@ -36,6 +38,9 @@ const DIFFICULTY: Record<DifficultyChoice, { label: MessageKey; emoji: string }>
 };
 
 const ROUND_COUNTS = [2, 3, 4, 6, 8];
+
+/** A knockout match has to end, and has to have a winner. */
+const TOURNAMENT_ENDINGS = new Set<WinCondition['kind']>(['rounds', 'score']);
 const SCORE_TARGETS = [10, 15, 20, 30];
 
 /** Step three of three: how the game is played and how it ends. */
@@ -58,10 +63,29 @@ export default function NewGameSettingsScreen() {
   const threeRounds = settings.mode === 'threeRounds';
   const resolvedTeams = useNewGameStore((s) => s.resolvedTeams);
   const resetDraft = useNewGameStore((s) => s.reset);
+  const tournament = useNewGameStore((s) => s.tournament && s.mode === 'teams' && canHaveTournament(s.teams.length));
+  const startTournament = useTournamentStore((s) => s.start);
 
   const { start, starting } = useStartGame();
 
   const go = async () => {
+    if (tournament) {
+      // The bracket comes first; each match is started from there.
+      startTournament(
+        createTournament({
+          id: makeTournamentId(),
+          teams: resolvedTeams(),
+          deckIds,
+          settings,
+          now: new Date().toISOString(),
+          random: Math.random,
+        }),
+      );
+      resetDraft();
+      if (router.canDismiss()) router.dismissAll();
+      router.push('/tournament');
+      return;
+    }
     const started = await start({ deckIds, teams: resolvedTeams(), settings });
     if (started) resetDraft();
   };
@@ -81,7 +105,7 @@ export default function NewGameSettingsScreen() {
         <View>
           <SectionLabel>{t('newGame.settings.modeSection')}</SectionLabel>
           <View style={styles.row}>
-            {MODES.map((option) => (
+            {MODES.filter((option) => !(tournament && option.mode === 'threeRounds')).map((option) => (
               <Chip
                 key={option.mode}
                 grow
@@ -149,7 +173,7 @@ export default function NewGameSettingsScreen() {
           <View>
             <SectionLabel>{t('newGame.settings.endsOn')}</SectionLabel>
             <View style={styles.row}>
-              {WIN_CONDITIONS.map((option) => (
+              {WIN_CONDITIONS.filter((option) => !tournament || TOURNAMENT_ENDINGS.has(option.value.kind)).map((option) => (
                 <Chip
                   key={option.label}
                   grow
@@ -257,7 +281,13 @@ export default function NewGameSettingsScreen() {
 
       <Footer>
         <Button
-          label={starting ? t('newGame.settings.starting') : t('newGame.settings.start')}
+          label={
+            starting
+              ? t('newGame.settings.starting')
+              : tournament
+                ? t('tournament.setup.start')
+                : t('newGame.settings.start')
+          }
           variant="primary"
           size="lg"
           icon="play"

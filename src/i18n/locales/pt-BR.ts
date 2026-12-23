@@ -1,4 +1,5 @@
 import type { Messages } from '../en';
+import { tournamentPtBR } from './tournament';
 
 export const ptBR: Messages = {
   common: {
@@ -1084,4 +1085,5 @@ export const ptBR: Messages = {
       migrationFailed: 'Não foi possível atualizar o banco de baralhos (etapa {step}, {name}).',
     },
   },
+  tournament: tournamentPtBR,
 };

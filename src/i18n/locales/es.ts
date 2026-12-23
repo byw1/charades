@@ -1,4 +1,5 @@
 import type { Messages } from '../en';
+import { tournamentEs } from './tournament';
 
 export const es: Messages = {
   common: {
@@ -1084,4 +1085,5 @@ export const es: Messages = {
       migrationFailed: 'No se pudo actualizar la base de datos de mazos (paso {step}, {name}).',
     },
   },
+  tournament: tournamentEs,
 };

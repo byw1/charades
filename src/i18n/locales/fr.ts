@@ -1,4 +1,5 @@
 import type { Messages } from '../en';
+import { tournamentFr } from './tournament';
 
 export const fr: Messages = {
   common: {
@@ -1039,4 +1040,5 @@ export const fr: Messages = {
       migrationFailed: 'Impossible de mettre à jour la base de paquets (étape {step}, {name}).',
     },
   },
+  tournament: tournamentFr,
 };
