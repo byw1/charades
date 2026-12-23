@@ -76,6 +76,13 @@ export type FitOptions = {
    * subpixel rounding — that a table of advances cannot know about.
    */
   safety?: number;
+  /**
+   * Take fewer lines when they cost little size. A title stacked one word to
+   * a line reads badly ("You / know / nothing, / Jon / Snow"), so a fit with
+   * fewer lines wins if its size is at least this fraction of the biggest.
+   * 0.85 by default; 1 always takes the biggest.
+   */
+  fewerLinesAt?: number;
 };
 
 export type Fit = {
@@ -91,6 +98,7 @@ const DEFAULTS = {
   maxSize: 180,
   minSize: 24,
   safety: 0.94,
+  fewerLinesAt: 0.85,
 };
 
 /**
@@ -133,21 +141,68 @@ export function wrap(text: string, charsPerLine: number): string[] | null {
  */
 export function fitCardText(text: string, width: number, height: number, options: FitOptions = {}): Fit {
   const o = { ...DEFAULTS, ...options };
-  const usable = width * o.safety;
+  const best = largestFit(text, width, height, o, o.maxLines);
+  if (!best || o.fewerLinesAt >= 1) return best ?? smallest(text, width, o);
 
+  // Try fewer lines than the biggest fit used, fewest first. A word like "a"
+  // alone on a line reads as a mistake, so that is worth more size to avoid.
+  const worth = stranded(best.lines) ? o.fewerLinesAt * 0.8 : o.fewerLinesAt;
+  for (let lines = 1; lines < best.lines.length; lines++) {
+    const fewer = largestFit(text, width, height, o, lines);
+    if (fewer && fewer.fontSize >= best.fontSize * worth) return fewer;
+  }
+  return best;
+}
+
+/** A line of one or two characters among others: "Miming / through / a / window". */
+function stranded(lines: string[]): boolean {
+  return lines.length > 1 && lines.some((line) => [...line].length <= 2);
+}
+
+/** The largest size that fits in at most `maxLines`, or null if none does. */
+function largestFit(text: string, width: number, height: number, o: typeof DEFAULTS, maxLines: number): Fit | null {
+  const usable = width * o.safety;
   for (let size = o.maxSize; size >= o.minSize; size -= 2) {
     const lines = wrapToWidth(text, usable / size, o.measure);
-    if (!lines || lines.length > o.maxLines) continue;
+    if (!lines || lines.length > maxLines) continue;
     if (lines.length * size * o.lineHeight > height) continue;
 
-    return { fontSize: size, lineHeight: Math.round(size * o.lineHeight), lines };
+    return { fontSize: size, lineHeight: Math.round(size * o.lineHeight), lines: balance(text, lines, usable / size, o.measure) };
   }
+  return null;
+}
 
-  // Nothing fits at the minimum: return the minimum and let the platform's
-  // shrink-to-fit take the last step. Only a pathological card gets here.
+/**
+ * Evens out a greedy wrap: the narrowest width that still takes the same
+ * number of lines, so "Miming through / a / window" becomes "Miming /
+ * through a / window" rather than leaving a word stranded.
+ */
+function balance(text: string, lines: string[], maxWidth: number, measure: Measure): string[] {
+  if (lines.length < 2) return lines;
+  let lo = 0;
+  let hi = maxWidth;
+  let best = lines;
+  for (let i = 0; i < 12; i++) {
+    const mid = (lo + hi) / 2;
+    const attempt = wrapToWidth(text, mid, measure);
+    if (attempt && attempt.length <= lines.length) {
+      best = attempt;
+      hi = mid;
+    } else {
+      lo = mid;
+    }
+  }
+  return best;
+}
+
+/**
+ * Nothing fits at the minimum: return the minimum and let the platform's
+ * shrink-to-fit take the last step. Only a pathological card gets here.
+ */
+function smallest(text: string, width: number, o: typeof DEFAULTS): Fit {
   return {
     fontSize: o.minSize,
     lineHeight: Math.round(o.minSize * o.lineHeight),
-    lines: wrapToWidth(text, usable / o.minSize, o.measure) ?? [text],
+    lines: wrapToWidth(text, (width * o.safety) / o.minSize, o.measure) ?? [text],
   };
 }
