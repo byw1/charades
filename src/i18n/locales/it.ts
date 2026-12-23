@@ -242,6 +242,11 @@ export const it: Messages = {
       heading: 'Altro',
       howToPlay: 'Come si gioca',
       reset: 'Ripristina impostazioni',
+      errorLog: 'Condividi registro errori',
+    },
+    errorLog: {
+      emptyTitle: 'Nessun errore',
+      emptyMessage: 'Su questo telefono non è andato storto niente. Se succede, lo troverai qui da inviare.',
     },
 
     version: '{appName} {version}',

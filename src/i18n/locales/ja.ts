@@ -242,6 +242,11 @@ export const ja: Messages = {
       heading: 'その他',
       howToPlay: '遊び方',
       reset: '設定をリセット',
+      errorLog: 'エラーログを共有',
+    },
+    errorLog: {
+      emptyTitle: 'エラーはありません',
+      emptyMessage: 'この端末ではエラーは起きていません。起きた場合はここに記録され、送信できます。',
     },
 
     version: '{appName} {version}',

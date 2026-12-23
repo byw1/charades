@@ -242,6 +242,11 @@ export const ptBR: Messages = {
       heading: 'Mais',
       howToPlay: 'Como jogar',
       reset: 'Redefinir ajustes',
+      errorLog: 'Compartilhar registro de erros',
+    },
+    errorLog: {
+      emptyTitle: 'Nenhum erro',
+      emptyMessage: 'Nada deu errado neste celular. Se algo der, vai aparecer aqui para você enviar.',
     },
 
     version: '{appName} {version}',
