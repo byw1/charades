@@ -126,6 +126,10 @@ export function PlayPage({
   // The carousel's own width. Sideways it gets half the screen, and turning
   // the phone changes it, so it is measured rather than assumed.
   const [rail, setRail] = useState(width);
+  // The viewfinder's own height. A resume banner, a small phone or a sideways
+  // phone all take some away, so the title is fitted to what is really left
+  // rather than to a share of the screen, which overflowed onto the controls.
+  const [finder, setFinder] = useState(0);
 
   // Keep the carousel on the selected lens when the page first lays out,
   // when the rail changes size (turning the phone), and when the decks are
@@ -149,9 +153,16 @@ export function PlayPage({
   const playable = lens.cardCount >= MIN_PLAYABLE_CARDS;
   // Sideways, the deck takes the left half and the controls the right.
   const titleWidth = sideways ? (width - insets.left - insets.right) / 2 - gutter * 2 : width - gutter * 4;
-  const title = fitCardText(lens.name, titleWidth, height * (sideways ? 0.3 : 0.28), {
+  // Everything in the viewfinder that is not the title: sticker, meta line,
+  // action pills and the gaps between them.
+  const roomy = finder === 0 || finder > (sideways ? 220 : 300);
+  const badgeSize = sideways ? 60 : roomy ? 88 : 64;
+  const chrome = badgeSize + space.xs + 20 + 16 + 30 + space.sm * 4;
+  const titleRoom = finder > 0 ? Math.max(36, finder - chrome) : height * (sideways ? 0.3 : 0.28);
+  const title = fitCardText(lens.name, titleWidth, Math.min(titleRoom, height * (sideways ? 0.3 : 0.28)), {
     maxSize: sideways ? 60 : 84,
-    minSize: 24,
+    minSize: 22,
+    lineHeight: 1.08,
   });
 
   const pressLens = (index: number) => {
@@ -167,7 +178,11 @@ export function PlayPage({
   const mix = lens.key === 'mix';
 
   const viewfinder = (
-    <View style={[styles.viewfinder, sideways && styles.viewfinderSideways]} pointerEvents="box-none">
+    <View
+      style={[styles.viewfinder, sideways && styles.viewfinderSideways]}
+      pointerEvents="box-none"
+      onLayout={(event) => setFinder(Math.round(event.nativeEvent.layout.height))}
+    >
       <View style={StyleSheet.absoluteFill} pointerEvents="none">
         {STICKER_SPOTS.map((spot, i) => {
           const sticker = (lens.stickers ?? [])[i % Math.max(1, lens.stickers?.length ?? 0)] ?? lens.emoji;
@@ -198,7 +213,7 @@ export function PlayPage({
       </View>
       {/* Keyed by deck, so every swipe pops the new deck's sticker in. */}
       <PopIn key={lens.key} style={styles.badge}>
-        <EmojiSticker emoji={lens.emoji} size={sideways ? 60 : 88} tilt={-8} />
+        <EmojiSticker emoji={lens.emoji} size={badgeSize} tilt={-8} />
       </PopIn>
       <RNText
         style={[
