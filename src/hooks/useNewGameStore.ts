@@ -35,6 +35,7 @@ export type NewGameStore = {
   setGameMode(mode: GameMode): void;
   setChaos(on: boolean): void;
   setForfeits(on: boolean): void;
+  setStreakBonus(on: boolean): void;
   setHatSize(size: number): void;
 
   /** The teams a session would actually be created with. */
@@ -136,6 +137,10 @@ export const useNewGameStore = create<NewGameStore>((set, get) => ({
 
   setForfeits(forfeits) {
     set((s) => ({ settings: { ...s.settings, forfeits } }));
+  },
+
+  setStreakBonus(streakBonus) {
+    set((s) => ({ settings: { ...s.settings, streakBonus } }));
   },
 
   setHatSize(size) {

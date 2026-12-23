@@ -2,6 +2,7 @@ import { useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { FlatList, StyleSheet, View } from 'react-native';
 import { countOutcomes, roundScore } from '@/game/scoring';
+import { streakBonusPoints } from '@/game/streak';
 import { whoseTurn } from '@/game/session';
 import { twistById } from '@/game/twists';
 import type { Outcome } from '@/game/types';
@@ -55,7 +56,10 @@ export default function RoundRecapScreen() {
   const penalty = session?.settings.passPenalty ?? 0;
   const openRound = session?.rounds.find((round) => round.endedAt === null);
   const twist = twistById(openRound?.twist);
-  const score = useMemo(() => roundScore({ results, twist: twist?.id }, penalty), [results, twist, penalty]);
+  const streakRule = session?.settings.streakBonus ?? false;
+  const score = useMemo(() => roundScore({ results, twist: twist?.id }, penalty, streakRule), [results, twist, penalty, streakRule]);
+  const bonus = streakRule ? streakBonusPoints(results) : 0;
+  const buzzerBeater = results.some((result) => result.buzzerBeater && result.outcome === 'correct');
 
   // The round is still open, so whoseTurn names whoever just played it.
   const turn = session ? whoseTurn(session) : null;
@@ -110,6 +114,18 @@ export default function RoundRecapScreen() {
                 emoji: twist.emoji,
                 title: twistTitle(twist.id),
               })}
+            </Text>
+          ) : null}
+
+          {buzzerBeater ? (
+            <Text variant="caption" tone="muted">
+              {t('round.recap.buzzerBeater')}
+            </Text>
+          ) : null}
+
+          {bonus > 0 ? (
+            <Text variant="caption" tone="muted">
+              {t('round.recap.streakBonus', { count: bonus })}
             </Text>
           ) : null}
 

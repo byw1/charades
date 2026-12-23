@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react';
-import { Animated, Easing, type StyleProp, type ViewStyle } from 'react-native';
+import { Animated, Easing, StyleSheet, useWindowDimensions, type StyleProp, type ViewStyle } from 'react-native';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 
 export type PopInProps = {
@@ -179,6 +179,67 @@ export function CardEnter({ children, style }: { children: ReactNode; style?: St
           transform: [
             { translateY: value.interpolate({ inputRange: [0, 1], outputRange: [-36, 0] }) },
             { scale: value.interpolate({ inputRange: [0, 1], outputRange: [0.9, 1] }) },
+          ],
+        },
+      ]}
+    >
+      {children}
+    </Animated.View>
+  );
+}
+
+/**
+ * Throws an answered card off the screen, up or down, with a little spin, so
+ * every answer feels physical. Sits over the next card as it deals in, and
+ * tells the caller when it has gone so it can be unmounted.
+ *
+ * With reduced motion on, the card simply goes.
+ */
+export function CardExit({
+  children,
+  direction,
+  onDone,
+}: {
+  children: ReactNode;
+  direction: 'up' | 'down';
+  onDone: () => void;
+}) {
+  const reduced = useReducedMotion();
+  const { height } = useWindowDimensions();
+  const [value] = useState(() => new Animated.Value(0));
+
+  useEffect(() => {
+    if (reduced) {
+      onDone();
+      return;
+    }
+    const animation = Animated.timing(value, {
+      toValue: 1,
+      duration: 300,
+      easing: Easing.in(Easing.quad),
+      useNativeDriver: true,
+    });
+    animation.start(({ finished }) => {
+      if (finished) onDone();
+    });
+    return () => animation.stop();
+    // Runs once per card: a new onDone each render must not restart the throw.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [reduced, value]);
+
+  if (reduced) return null;
+  const sign = direction === 'up' ? -1 : 1;
+
+  return (
+    <Animated.View
+      pointerEvents="none"
+      style={[
+        StyleSheet.absoluteFill,
+        {
+          transform: [
+            { translateY: value.interpolate({ inputRange: [0, 1], outputRange: [0, sign * height * 1.2] }) },
+            { rotate: value.interpolate({ inputRange: [0, 1], outputRange: ['0deg', `${sign * 9}deg`] }) },
+            { scale: value.interpolate({ inputRange: [0, 1], outputRange: [1, 0.9] }) },
           ],
         },
       ]}

@@ -380,6 +380,12 @@ export const es: Messages = {
         a11yOn: 'Giros de caos, activados',
         a11yOff: 'Giros de caos, desactivados',
       },
+      streakBonus: {
+        label: 'Bonus de racha',
+        detail: '5 seguidas dan +1',
+        a11yOn: 'Bonus de racha, activado',
+        a11yOff: 'Bonus de racha, desactivado',
+      },
       forfeits: {
         label: 'Castigos',
         detail: 'Un reto para el último',
@@ -533,6 +539,7 @@ export const es: Messages = {
       phaseOverline: 'FASE {phase} DE 3',
       chaosOverline: '🌀 RONDA DE CAOS',
       bannedOverline: 'PALABRAS PROHIBIDAS',
+      warmUp: 'Ronda de calentamiento: {seconds} segundos',
       bannedTitle: 'No digas estas palabras',
       bannedRule:
         'Nadie puede decir lo que aparece bajo la carta. Si alguien lo dice, ¡pillado!: la carta se pierde y cuesta un punto.',
@@ -554,6 +561,9 @@ export const es: Messages = {
       pass: 'Paso',
       swipeA11y: 'Desliza arriba si aciertas, abajo para pasar',
       hatEmpty: '¡Sombrero vacío!',
+      buzzerBadge: '⏰ ¡Última oportunidad!',
+      buzzerBeater: '¡Sobre la bocina!',
+      streakBonusPill: '+1 extra',
       timesUp: '¡Tiempo!',
     },
 
@@ -563,6 +573,9 @@ export const es: Messages = {
       passesLabel_one: 'pase',
       passesLabel_other: 'pases',
       twistDouble: '{emoji} {title}: cada carta contó doble.',
+      streakBonus_one: '🔥 Bonus de racha: +{count} punto por cinco seguidas.',
+      streakBonus_other: '🔥 Bonus de racha: +{count} puntos por cinco seguidas.',
+      buzzerBeater: '⏰ ¡Sobre la bocina! La última carta contó.',
       twistPlain: '{emoji} {title}.',
       clearedGameOver: '🎩 Sombrero vacío. ¡Fin de la partida!',
       clearedPhase: '🎩 Sombrero vacío en esta fase.',

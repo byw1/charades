@@ -73,7 +73,7 @@ export function beginRound(
   session: Session,
   roundId: string,
   now: string,
-  extras: { twist?: string | null; phase?: Phase } = {},
+  extras: { twist?: string | null; phase?: Phase; warmUp?: boolean } = {},
 ): Session {
   // One round at a time: opening again would hand the turn to the next team.
   if (hasUnfinishedRound(session)) return session;
@@ -91,6 +91,7 @@ export function beginRound(
   };
   if (extras.twist) round.twist = extras.twist;
   if (extras.phase) round.phase = extras.phase;
+  if (extras.warmUp) round.warmUp = true;
 
   return { ...session, rounds: [...session.rounds, round] };
 }

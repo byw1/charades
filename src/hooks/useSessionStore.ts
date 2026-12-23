@@ -3,12 +3,12 @@ import { create } from 'zustand';
 import { createPool, poolCardKey, type PoolCard, type PoolSourceDeck } from '@/game/cardDrawer';
 import { seededRandom, shuffle } from '@/game/random';
 import * as round from '@/game/round';
-import type { RoundState } from '@/game/round';
+import { BUZZER_BEATER_MS, type RoundState } from '@/game/round';
 import { withOutcome } from '@/game/scoring';
 import * as session from '@/game/session';
 import { fillHat, hatProgress } from '@/game/threeRounds';
 import { pickTwist, roundSeconds } from '@/game/twists';
-import type { Outcome, Session, SessionSettings, Team } from '@/game/types';
+import { warmUpSeconds, type Outcome, type Session, type SessionSettings, type Team } from '@/game/types';
 import { saveSession } from '@/storage/sessionRepo';
 
 /**
@@ -51,7 +51,11 @@ export type SessionStore = {
   /** Rehydrates a stored session. Decks are reloaded and the pool rebuilt. */
   resumeSession(stored: Session, decks: readonly PlayableDeck[], seed: number): void;
 
-  beginRound(roundId: string, nowIso: string, seed?: number): void;
+  /**
+   * Opens the next round. `warmUp` asks for a new player's short first round;
+   * it only applies to the first round of a game.
+   */
+  beginRound(roundId: string, nowIso: string, seed?: number, options?: { warmUp?: boolean }): void;
   start(now: number): void;
   resolve(outcome: Outcome, now: number, extra?: { busted?: string }): void;
   pauseRound(now: number): void;
@@ -153,11 +157,13 @@ export const useSessionStore = create<SessionStore>((set, get) => ({
     });
   },
 
-  beginRound(roundId, nowIso, seed = Date.now() >>> 0) {
+  beginRound(roundId, nowIso, seed = Date.now() >>> 0, options = {}) {
     const current = get().session;
     // Already open (the intro screen mounting twice): keep the round going.
     if (!current || session.hasUnfinishedRound(current)) return;
     const random = seededRandom(seed);
+    const warmUp = options.warmUp === true && current.rounds.length === 0;
+    const lengthMs = (seconds: number) => (warmUp ? warmUpSeconds(seconds) : seconds) * 1_000;
 
     if (isThreeRounds(current)) {
       const progress = hatProgress(current);
@@ -172,12 +178,12 @@ export const useSessionStore = create<SessionStore>((set, get) => ({
       );
 
       set({
-        session: session.beginRound(current, roundId, nowIso, { phase: progress.phase }),
+        session: session.beginRound(current, roundId, nowIso, { phase: progress.phase, warmUp }),
         roundPool,
         roundState: round.createRound(
-          current.settings.roundSeconds * 1_000,
+          lengthMs(current.settings.roundSeconds),
           { seen: [], reshuffleCount: 0 },
-          { retireCorrect: true },
+          { retireCorrect: true, buzzerMs: BUZZER_BEATER_MS },
         ),
       });
       return;
@@ -186,12 +192,13 @@ export const useSessionStore = create<SessionStore>((set, get) => ({
     const twist = current.settings.chaos ? pickTwist(session.previousTwist(current), random) : null;
 
     set({
-      session: session.beginRound(current, roundId, nowIso, { twist }),
+      session: session.beginRound(current, roundId, nowIso, { twist, warmUp }),
       roundPool: get().pool,
-      roundState: round.createRound(roundSeconds(current.settings, twist) * 1_000, {
-        seen: current.seenCardIds,
-        reshuffleCount: 0,
-      }),
+      roundState: round.createRound(
+        lengthMs(roundSeconds(current.settings, twist)),
+        { seen: current.seenCardIds, reshuffleCount: 0 },
+        { buzzerMs: BUZZER_BEATER_MS },
+      ),
     });
   },
 

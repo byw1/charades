@@ -77,6 +77,7 @@ function parseSettings(value: unknown): SessionSettings | null {
     chaos: value.chaos === true,
     forfeits: value.forfeits === true,
     hatSize: isFiniteNumber(value.hatSize) ? clampHatSize(value.hatSize) : defaultSettings.hatSize,
+    streakBonus: value.streakBonus === true,
   };
 }
 
@@ -110,6 +111,7 @@ function parseResult(value: unknown): RoundResult | null {
     atMs: isFiniteNumber(value.atMs) ? Math.max(0, value.atMs) : 0,
   };
   if (outcome === 'pass' && isString(value.busted) && value.busted) result.busted = value.busted;
+  if (outcome === 'correct' && value.buzzerBeater === true) result.buzzerBeater = true;
   return result;
 }
 

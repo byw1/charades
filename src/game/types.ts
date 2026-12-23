@@ -51,6 +51,8 @@ export type RoundResult = {
    * pass; this is only here so the recap can say what gave it away.
    */
   busted?: string;
+  /** Got in the grace window after the buzzer: the room's loudest moment. */
+  buzzerBeater?: true;
 };
 
 export type Round = {
@@ -64,6 +66,8 @@ export type Round = {
   twist?: string;
   /** Three-round mode: which phase this round belonged to. */
   phase?: Phase;
+  /** A new player's short first round. See WARM_UP_SECONDS. */
+  warmUp?: true;
 };
 
 export type SessionSettings = {
@@ -81,6 +85,8 @@ export type SessionSettings = {
   forfeits: boolean;
   /** Three-round mode: how many cards go in the hat. */
   hatSize: number;
+  /** House rule: five in a row earns a bonus point. */
+  streakBonus: boolean;
 };
 
 export type Session = {
@@ -108,6 +114,17 @@ export function nextRoundSeconds(current: number): number {
   return next ?? ROUND_SECONDS_PRESETS[0];
 }
 export const MIN_ROUND_SECONDS = 15;
+
+/**
+ * A brand-new player's very first round is a short one: a quick win to learn
+ * the game on before a full minute.
+ */
+export const WARM_UP_SECONDS = 30;
+
+/** The warm-up round's length: thirty seconds, or less if the game is shorter. */
+export function warmUpSeconds(roundSeconds: number): number {
+  return Math.min(WARM_UP_SECONDS, roundSeconds);
+}
 export const MAX_ROUND_SECONDS = 180;
 
 /** When the "time is running out" haptic fires. */
@@ -123,6 +140,7 @@ export const defaultSettings: SessionSettings = {
   chaos: false,
   forfeits: false,
   hatSize: 30,
+  streakBonus: false,
 };
 
 export const HAT_SIZES = [20, 30, 40] as const;

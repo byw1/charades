@@ -56,6 +56,18 @@ export function createHaptics(settings: HapticsSettings) {
       });
     },
 
+    /**
+     * A heartbeat, lub-dub, once a second through the last five: the holder
+     * feels the clock running out against their forehead.
+     */
+    heartbeat(): void {
+      guard(async () => {
+        await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy);
+        await wait(130);
+        await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
+      });
+    },
+
     /** Sustained heavy pattern when time is up. */
     timeUp(): void {
       guard(async () => {

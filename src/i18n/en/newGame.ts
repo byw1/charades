@@ -109,6 +109,13 @@ export const newGame = {
       a11yOn: 'Chaos twists, on',
       a11yOff: 'Chaos twists, off',
     },
+    streakBonus: {
+      /** House rule: five correct in a row earns a bonus point. */
+      label: 'Streak bonus',
+      detail: '5 in a row earns +1',
+      a11yOn: 'Streak bonus, on',
+      a11yOff: 'Streak bonus, off',
+    },
     forfeits: {
       /** Option: whoever comes last does a light dare. */
       label: 'Forfeits',

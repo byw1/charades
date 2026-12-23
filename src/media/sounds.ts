@@ -3,7 +3,7 @@ import { createAudioPlayer, setAudioModeAsync, type AudioPlayer } from 'expo-aud
 /**
  * Sound effects.
  *
- * Seven short sounds, synthesised by spec/generate-sounds.js and bundled with
+ * Eight short sounds, synthesised by spec/generate-sounds.js and bundled with
  * the app, so they play offline and instantly. Each gets one player, loaded
  * once and rewound to replay. Sounds mix with whatever music is playing and
  * respect the phone's silent switch, so a muted phone stays muted.
@@ -12,7 +12,7 @@ import { createAudioPlayer, setAudioModeAsync, type AudioPlayer } from 'expo-aud
  * a round over.
  */
 
-export type SoundName = 'correct' | 'pass' | 'busted' | 'tick' | 'go' | 'timeup' | 'win';
+export type SoundName = 'correct' | 'pass' | 'busted' | 'tick' | 'go' | 'timeup' | 'win' | 'cheer';
 
 const SOURCES: Record<SoundName, number> = {
   correct: require('../../assets/sounds/correct.wav') as number,
@@ -22,6 +22,7 @@ const SOURCES: Record<SoundName, number> = {
   go: require('../../assets/sounds/go.wav') as number,
   timeup: require('../../assets/sounds/timeup.wav') as number,
   win: require('../../assets/sounds/win.wav') as number,
+  cheer: require('../../assets/sounds/cheer.wav') as number,
 };
 
 const players = new Map<SoundName, AudioPlayer>();

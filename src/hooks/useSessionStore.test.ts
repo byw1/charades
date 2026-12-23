@@ -369,3 +369,37 @@ describe('chaos through the store', () => {
     expect(store().session!.rounds[0]).not.toHaveProperty('twist');
   });
 });
+
+describe('round feel', () => {
+  it('gives a new player a thirty-second first round, and only the first', async () => {
+    start({ roundSeconds: 90 });
+    store().beginRound('rnd_1', '2026-07-26T18:00:00Z', 1, { warmUp: true });
+    expect(store().roundState.durationMs).toBe(30_000);
+    expect(store().session!.rounds[0]?.warmUp).toBe(true);
+
+    store().start(0);
+    store().endRound(1_000);
+    await store().commitRound(asDb(), '2026-07-26T18:01:00Z');
+
+    store().beginRound('rnd_2', '2026-07-26T18:02:00Z', 2, { warmUp: true });
+    expect(store().roundState.durationMs).toBe(90_000);
+    expect(store().session!.rounds[1]?.warmUp).toBeUndefined();
+  });
+
+  it('plays full length without the warm-up', () => {
+    start({ roundSeconds: 60 });
+    store().beginRound('rnd_1', '2026-07-26T18:00:00Z', 1);
+    expect(store().roundState.durationMs).toBe(60_000);
+  });
+
+  it('opens a buzzer-beater window on every round', () => {
+    start();
+    store().beginRound('rnd_1', '2026-07-26T18:00:00Z', 1);
+    store().start(0);
+    store().tick(60_000);
+    expect(store().roundState.phase).toBe('buzzer');
+    store().resolve('correct', 61_000);
+    expect(store().roundState.phase).toBe('ended');
+    expect(store().roundState.results.at(-1)?.buzzerBeater).toBe(true);
+  });
+});
