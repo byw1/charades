@@ -1,6 +1,7 @@
 import { Redirect, useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useMemo, useRef, useState } from 'react';
 import { Alert, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { featuredDeckIds, isKidsDeck, visibleDecks } from '@/decks/audience';
 import { DEFAULT_DECK_EMOJI, MIN_PLAYABLE_CARDS, type DeckSummary } from '@/decks/types';
 import { friendBoard, topRivalry, type Friend, type Rivalry } from '@/game/friends';
 import { playStats, type PlayStats } from '@/game/stats';
@@ -69,6 +70,7 @@ export default function HomeScreen() {
   const [peeking, setPeeking] = useState<Lens | null>(null);
   const deckSort = useSettingsStore((s) => s.deckSort);
   const quickSeconds = useSettingsStore((s) => s.quickSeconds);
+  const familyMode = useSettingsStore((s) => s.familyMode);
 
   // Everything is reloaded on focus, so coming back from a game, the editor or
   // an import shows what just changed.
@@ -117,9 +119,26 @@ export default function HomeScreen() {
     }, [database, query]),
   );
 
-  // Favourites first, then the chosen sort, on the carousel and in the grid.
-  const ordered = useMemo(() => (all ? orderDecks(all, deckSort, plays) : null), [all, deckSort, plays]);
-  const orderedFound = useMemo(() => (found ? orderDecks(found, deckSort, plays) : null), [found, deckSort, plays]);
+  // Seasonal decks are featured by today's date. Worked out once per visit to
+  // home, which is often enough for something that changes a few times a year.
+  const featured = useMemo(() => (all ? featuredDeckIds(new Date()) : new Set<string>()), [all]);
+
+  // Favourites first, then decks in season (and in family mode, the kids'
+  // decks), then the chosen sort, on the carousel and in the grid. Family
+  // mode leaves out the teen decks everywhere.
+  const boosted = useMemo(() => {
+    const ids = new Set(featured);
+    if (familyMode) for (const d of all ?? []) if (isKidsDeck(d)) ids.add(d.id);
+    return ids;
+  }, [featured, familyMode, all]);
+  const ordered = useMemo(
+    () => (all ? orderDecks(visibleDecks(all, familyMode), deckSort, plays, boosted) : null),
+    [all, familyMode, deckSort, plays, boosted],
+  );
+  const orderedFound = useMemo(
+    () => (found ? orderDecks(visibleDecks(found, familyMode), deckSort, plays, boosted) : null),
+    [found, familyMode, deckSort, plays, boosted],
+  );
 
   const lenses = useMemo<Lens[]>(() => {
     if (!ordered) return [];
@@ -131,9 +150,10 @@ export default function HomeScreen() {
       cardCount: d.cardCount,
       emoji: d.emoji ?? DEFAULT_DECK_EMOJI,
       favorite: d.favorite,
+      inSeason: featured.has(d.id),
     }));
     return [mixLens(ordered), ...decks];
-  }, [ordered]);
+  }, [ordered, featured]);
 
   if (!onboarded) return <Redirect href="/welcome" />;
 
@@ -170,7 +190,7 @@ export default function HomeScreen() {
     setAll(next);
     // The deck moves in the order; keep it under the shutter as it does.
     // Mix is lens 0, so a deck's lens is its place in the order plus one.
-    setLensIndex(orderDecks(next, deckSort, plays).findIndex((d) => d.id === id) + 1);
+    setLensIndex(orderDecks(visibleDecks(next, familyMode), deckSort, plays, boosted).findIndex((d) => d.id === id) + 1);
   };
 
   const chooseSort = () =>
@@ -230,6 +250,7 @@ export default function HomeScreen() {
           onImport={() => router.push('/decks/import')}
           onGroup={() => router.push('/decks/group')}
           bottomInset={bar}
+          featured={featured}
         />
         <PlayPage
           lenses={lenses}

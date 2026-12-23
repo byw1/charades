@@ -12,7 +12,7 @@
     "classics"
   ],
   "createdAt": "2026-07-26T18:00:00Z",
-  "updatedAt": "2026-10-07T22:00:00Z",
+  "updatedAt": "2026-12-23T00:00:00Z",
   "cards": [
     {
       "id": "crd_72ca1085",
@@ -23,7 +23,8 @@
         "Ken",
         "pink",
         "doll"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_a597f271",
@@ -34,7 +35,8 @@
         "island",
         "T. rex",
         "Spielberg"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_041f0910",
@@ -45,7 +47,8 @@
         "Disney",
         "Mufasa",
         "Africa"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_2bf03e26",
@@ -56,7 +59,8 @@
         "iceberg",
         "Jack",
         "Rose"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_3a3afc1c",
@@ -67,7 +71,8 @@
         "beach",
         "bigger boat",
         "ocean"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_3b7f1a56",
@@ -78,7 +83,8 @@
         "Darth Vader",
         "Force",
         "lightsaber"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_0aeef3da",
@@ -89,7 +95,8 @@
         "red pill",
         "Keanu",
         "simulation"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_365ab1f1",
@@ -100,7 +107,8 @@
         "run",
         "box of chocolates",
         "bench"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_70e03302",
@@ -111,7 +119,8 @@
         "burglars",
         "Christmas",
         "Macaulay"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_de7e8237",
@@ -122,7 +131,8 @@
         "Donkey",
         "swamp",
         "Fiona"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_5615e958",
@@ -133,7 +143,8 @@
         "Anna",
         "Let It Go",
         "Olaf"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_0ba5f851",
@@ -144,7 +155,8 @@
         "Stallone",
         "Philadelphia",
         "steps"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_907aa300",
@@ -155,7 +167,8 @@
         "who you gonna call",
         "proton pack",
         "slime"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_42598a7f",
@@ -166,7 +179,8 @@
         "Corleone",
         "offer",
         "Brando"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_bf6cef97",
@@ -177,7 +191,8 @@
         "Buzz",
         "Pixar",
         "Andy"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_2ea66084",
@@ -188,7 +203,8 @@
         "Sandy",
         "Travolta",
         "musical"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_a65c3bfe",
@@ -199,7 +215,8 @@
         "Marty",
         "Doc",
         "time travel"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_122532ef",
@@ -210,7 +227,8 @@
         "clownfish",
         "Pixar",
         "ocean"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_96e1c72f",
@@ -221,7 +239,8 @@
         "yellow brick road",
         "Toto",
         "witch"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_fe14f1f7",
@@ -232,7 +251,8 @@
         "Travolta",
         "dance",
         "briefcase"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_7891af7e",
@@ -243,7 +263,8 @@
         "pink",
         "Wednesdays",
         "Regina"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_b9983d9d",
@@ -254,7 +275,8 @@
         "Christmas",
         "tower",
         "McClane"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_c3ce2d19",
@@ -265,7 +287,8 @@
         "Tom Cruise",
         "jets",
         "pilot"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_a6c327fd",
@@ -276,7 +299,8 @@
         "jungle",
         "dice",
         "Robin Williams"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_5253f091",
@@ -287,7 +311,8 @@
         "hotel",
         "here's Johnny",
         "twins"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_6d75c742",
@@ -298,7 +323,8 @@
         "phone home",
         "bicycle",
         "Spielberg"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_72eea2cf",
@@ -309,7 +335,8 @@
         "Will Smith",
         "suits",
         "sunglasses"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_4d1186fc",
@@ -320,7 +347,8 @@
         "TV",
         "fake",
         "dome"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_cc9acfc0",
@@ -331,7 +359,8 @@
         "Rome",
         "arena",
         "Maximus"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_ed06153d",
@@ -342,7 +371,8 @@
         "Peter Parker",
         "Marvel",
         "superhero"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_a388af7b",
@@ -353,7 +383,8 @@
         "Kristen Wiig",
         "bride",
         "dress"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_5089d6d4",
@@ -364,7 +395,8 @@
         "Wilson",
         "island",
         "volleyball"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_6c35da90",
@@ -375,7 +407,8 @@
         "llama",
         "dance",
         "tater tots"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_9491bd3e",
@@ -386,7 +419,8 @@
         "wolfpack",
         "tiger",
         "Bradley Cooper"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_05ea9b0d",
@@ -397,7 +431,8 @@
         "Harvard",
         "pink",
         "lawyer"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_8a6f009d",
@@ -408,7 +443,8 @@
         "sword",
         "yellow",
         "Tarantino"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_4b9fc93a",
@@ -419,7 +455,8 @@
         "Blue Steel",
         "Ben Stiller",
         "Derek"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_0a0f1a75",
@@ -430,7 +467,8 @@
         "ghost",
         "Michael Keaton",
         "stripes"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_df706bd4",
@@ -441,7 +479,8 @@
         "Bruce Willis",
         "twist",
         "ghosts"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_ca3442c4",
@@ -452,7 +491,8 @@
         "Halloween",
         "Sanderson",
         "Bette Midler"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_909c8e89",
@@ -463,7 +503,8 @@
         "Cillian Murphy",
         "Nolan",
         "physicist"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_5e33eb68",
@@ -474,7 +515,8 @@
         "animated",
         "multiverse",
         "Gwen"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_251cd29b",
@@ -485,7 +527,8 @@
         "Joy",
         "Sadness",
         "Pixar"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_7a2f683e",
@@ -496,7 +539,8 @@
         "Madrigal",
         "magic house",
         "Colombia"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_d834ee19",
@@ -507,7 +551,8 @@
         "Maui",
         "demigod",
         "How Far I’ll Go"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_2b765c74",
@@ -518,7 +563,8 @@
         "guitar",
         "Miguel",
         "Remember Me"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_d6437ced",
@@ -529,7 +575,8 @@
         "house",
         "Carl",
         "Russell"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_a2034065",
@@ -540,7 +587,8 @@
         "Iron Man",
         "Hulk",
         "superheroes"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_d6090a8f",
@@ -551,7 +599,8 @@
         "Chadwick Boseman",
         "T’Challa",
         "Marvel"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_55e4ff3f",
@@ -562,7 +611,8 @@
         "suit",
         "Robert Downey Jr.",
         "Marvel"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_be51fea5",
@@ -573,7 +623,8 @@
         "Pandora",
         "Na’vi",
         "James Cameron"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_b5cfbac9",
@@ -584,7 +635,8 @@
         "sandworm",
         "Timothée Chalamet",
         "spice"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_203089a7",
@@ -595,7 +647,8 @@
         "black hole",
         "Matthew McConaughey",
         "Nolan"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_7d012263",
@@ -606,7 +659,8 @@
         "spinning top",
         "DiCaprio",
         "Nolan"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_d153ff50",
@@ -617,7 +671,8 @@
         "Joker",
         "Heath Ledger",
         "Gotham"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_591f430d",
@@ -628,7 +683,8 @@
         "sunken place",
         "horror",
         "teacup"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_51585dda",
@@ -639,7 +695,8 @@
         "Emma Stone",
         "jazz",
         "Los Angeles"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_e0504609",
@@ -650,7 +707,8 @@
         "Hogwarts",
         "scar",
         "Voldemort"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_4aed6e2e",
@@ -661,7 +719,8 @@
         "Frodo",
         "Gandalf",
         "precious"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_461dae77",
@@ -672,7 +731,8 @@
         "Johnny Depp",
         "Black Pearl",
         "ship"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_b759778b",
@@ -683,7 +743,8 @@
         "family",
         "Edna",
         "Pixar"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_f5606eac",
@@ -694,7 +755,8 @@
         "Mike",
         "scream",
         "Boo"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_b8d6ad25",
@@ -705,7 +767,8 @@
         "race",
         "Pixar",
         "Ka-chow"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_84cab6fe",
@@ -716,7 +779,8 @@
         "lion",
         "penguins",
         "I like to move it"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_01eac684",
@@ -727,7 +791,8 @@
         "love story",
         "rain",
         "Allie"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_bcf60488",
@@ -738,7 +803,8 @@
         "Beverly Hills",
         "as if",
         "plaid"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_edebfb69",
@@ -749,7 +815,8 @@
         "high school",
         "poem",
         "Kat"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_e28bba32",
@@ -760,7 +827,8 @@
         "soccer",
         "disguise",
         "Channing Tatum"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_2d134842",
@@ -771,7 +839,8 @@
         "Genovia",
         "royal",
         "Julie Andrews"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_00ce6973",
@@ -782,7 +851,8 @@
         "Gabriella",
         "Wildcats",
         "Disney"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_79e01d83",
@@ -793,7 +863,8 @@
         "Jonah Hill",
         "McLovin",
         "high school"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_db60de6c",
@@ -804,7 +875,8 @@
         "bunk beds",
         "John C. Reilly",
         "Catalina"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_17de98fd",
@@ -815,7 +887,8 @@
         "Christmas",
         "Buddy",
         "North Pole"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_c47f9fc1",
@@ -826,7 +899,8 @@
         "Whoville",
         "Christmas",
         "Max"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_ac66c607",
@@ -837,7 +911,8 @@
         "Greece",
         "Meryl Streep",
         "wedding"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_f5280bb7",
@@ -848,7 +923,8 @@
         "Barden Bellas",
         "Anna Kendrick",
         "Fat Amy"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_f7dd81f4",
@@ -859,7 +935,8 @@
         "bagel",
         "Michelle Yeoh",
         "hot dog fingers"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_9d9f30e1",
@@ -870,7 +947,8 @@
         "green",
         "Glinda",
         "Ariana Grande"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_5c5e55d3",
@@ -881,7 +959,8 @@
         "Benoit Blanc",
         "Daniel Craig",
         "sweater"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_47d0f1a1",
@@ -892,7 +971,8 @@
         "Mark Zuckerberg",
         "Harvard",
         "Jesse Eisenberg"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_95741a9b",
@@ -903,7 +983,8 @@
         "red suit",
         "Marvel",
         "chimichangas"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_cbd25685",
@@ -914,7 +995,8 @@
         "Star-Lord",
         "Rocket",
         "mixtape"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_37da0eca",
@@ -925,7 +1007,8 @@
         "lasso",
         "Amazon",
         "DC"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_a09f6374",
@@ -936,7 +1019,8 @@
         "Everything Is Awesome",
         "bricks",
         "Batman"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_9c3999a1",
@@ -947,7 +1031,8 @@
         "rabbit",
         "fox",
         "sloth"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_65d55479",
@@ -958,7 +1043,8 @@
         "hair",
         "tower",
         "frying pan"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_b7a2bac4",
@@ -969,7 +1055,8 @@
         "Minions",
         "villain",
         "moon"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_3b819793",
@@ -980,7 +1067,8 @@
         "Chicago",
         "parade",
         "Matthew Broderick"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_2be7cbd7",
@@ -991,7 +1079,8 @@
         "horror",
         "mask",
         "phone call"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_45a555a4",
@@ -1002,7 +1091,8 @@
         "clown",
         "balloon",
         "Stephen King"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_7ac0769f",
@@ -1013,7 +1103,8 @@
         "dog",
         "assassin",
         "pencil"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_5804c52a",
@@ -1024,7 +1115,8 @@
         "Hawaii",
         "ohana",
         "blue"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_626e53bc",
@@ -1035,7 +1127,8 @@
         "spy",
         "stunts",
         "self-destruct"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_4cc52f46",
@@ -1046,7 +1139,8 @@
         "spy",
         "tuxedo",
         "MI6"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_ea4c2438",
@@ -1057,7 +1151,8 @@
         "hat",
         "archaeologist",
         "Harrison Ford"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_291bae47",
@@ -1068,7 +1163,8 @@
         "Looney Tunes",
         "basketball",
         "Bugs Bunny"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "crd_739f607c",
@@ -1079,7 +1175,8 @@
         "Lindsay Lohan",
         "summer camp",
         "swap"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "crd_389685a7",
@@ -1090,7 +1187,8 @@
         "birthday wish",
         "Thriller",
         "magazine"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_5b4c377e",
@@ -1101,7 +1199,8 @@
         "Kirsten Dunst",
         "rivals",
         "routine"
-      ]
+      ],
+      "difficulty": "hard"
     },
     {
       "id": "crd_437ea23e",
@@ -1112,7 +1211,8 @@
         "wedding",
         "Constance Wu",
         "Henry Golding"
-      ]
+      ],
+      "difficulty": "hard"
     }
   ]
 }

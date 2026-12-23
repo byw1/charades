@@ -66,6 +66,13 @@ export type Round = {
   phase?: Phase;
 };
 
+/**
+ * Which cards a game draws, by how hard they are. Cards nobody rated, like
+ * the ones in your own decks, play at every level.
+ */
+export type DifficultyChoice = 'any' | 'easy' | 'medium' | 'hard';
+export const DIFFICULTY_CHOICES: readonly DifficultyChoice[] = ['any', 'easy', 'medium', 'hard'];
+
 export type SessionSettings = {
   /** 30 | 60 | 90, or custom 15-180. */
   roundSeconds: number;
@@ -81,6 +88,7 @@ export type SessionSettings = {
   forfeits: boolean;
   /** Three-round mode: how many cards go in the hat. */
   hatSize: number;
+  difficulty: DifficultyChoice;
 };
 
 export type Session = {
@@ -123,6 +131,7 @@ export const defaultSettings: SessionSettings = {
   chaos: false,
   forfeits: false,
   hatSize: 30,
+  difficulty: 'any',
 };
 
 export const HAT_SIZES = [20, 30, 40] as const;

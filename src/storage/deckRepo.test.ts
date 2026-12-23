@@ -64,6 +64,19 @@ describe('deck repository', () => {
       expect(await getDeck(db, deck.id)).not.toHaveProperty('emoji');
     });
 
+    it('keeps a card difficulty, and leaves it off cards without', async () => {
+      const deck = makeDeck({
+        cards: [
+          { id: makeCardId(), text: 'Cat', note: null, difficulty: 'easy' },
+          { id: makeCardId(), text: 'Plain', note: null },
+        ],
+      });
+      await save(deck);
+      const [rated, plain] = (await getDeck(db, deck.id))!.cards;
+      expect(rated!.difficulty).toBe('easy');
+      expect(plain).not.toHaveProperty('difficulty');
+    });
+
     it('keeps Taboo words and photos, and leaves them off cards without', async () => {
       const deck = makeDeck({
         cards: [

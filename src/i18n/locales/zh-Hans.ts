@@ -55,6 +55,7 @@ export const zhHans: Messages = {
       noMatchesBody: '没有卡组或卡片包含“{query}”。',
       yours: '我做的',
       free: '免费卡组',
+      inSeason: '应季卡组',
       makeDeck: '做一副卡组',
       makeDeckDetail: '手动输入、粘贴列表或添加照片',
       groupDeckLabel: '做一副关于你们这群人的卡组',
@@ -69,6 +70,7 @@ export const zhHans: Messages = {
       deckCount_one: '{count} 副卡组',
       deckCount_other: '{count} 副卡组',
       mixMeta: '{decks} · {cards}',
+      inSeasonMeta: '应季 · {cards}',
       peek: '偷看',
       pickDecks: '选卡组',
       fave: '收藏',
@@ -238,6 +240,12 @@ export const zhHans: Messages = {
       brightnessDetail: '暗的房间里也能看清卡片。',
     },
 
+    family: {
+      heading: '家庭',
+      mode: '家庭模式',
+      modeDetail: '隐藏面向青少年和成人的卡组，并把儿童卡组放在最前面。你自己的卡组始终显示。',
+    },
+
     more: {
       heading: '更多',
       howToPlay: '玩法说明',
@@ -352,6 +360,14 @@ export const zhHans: Messages = {
       hatSize_other: '{count} 张',
       hatSizeA11y_one: '帽子里 {count} 张卡',
       hatSizeA11y_other: '帽子里 {count} 张卡',
+      difficulty: {
+        heading: '难度',
+        any: '全部',
+        easy: '简单',
+        medium: '中等',
+        hard: '困难',
+        note: '从免费卡组中抽取此难度的卡片。你自己的卡片在任何难度下都会出现。',
+      },
       roundLength: '每轮时长',
       seconds_one: '{count}秒',
       seconds_other: '{count}秒',

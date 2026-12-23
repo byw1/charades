@@ -1,3 +1,4 @@
+import { SEASONAL_DECK_IDS } from '@/decks/audience';
 import { bundledDeckDocuments } from '@/decks/bundled';
 import { CARD_TEXT_SOFT_CAP, MIN_PLAYABLE_CARDS } from '@/decks/types';
 import { validateDeck } from '@/decks/validate';
@@ -11,16 +12,21 @@ import { createTestDriver, type TestDriver } from './testDriver';
  * is not trusted because it happens to live in the repo.
  */
 describe('bundled deck content', () => {
-  it('ships seventeen decks', () => {
-    expect(bundledDeckDocuments).toHaveLength(17);
+  it('ships twenty-two decks', () => {
+    expect(bundledDeckDocuments).toHaveLength(22);
   });
 
-  /** Enough that a long night doesn't run a deck dry and start repeating. */
-  it('gives every deck at least a hundred cards', () => {
+  /**
+   * Enough that a long night doesn't run a deck dry and start repeating. A
+   * seasonal deck is featured for a few weeks and usually played alongside
+   * others, so sixty is enough for it.
+   */
+  it('gives every deck at least a hundred cards, or sixty for a seasonal deck', () => {
     for (const document of bundledDeckDocuments) {
       const result = validateDeck(document);
       if (!result.ok) throw new Error('invalid deck');
-      expect(result.deck.cards.length).toBeGreaterThanOrEqual(100);
+      const minimum = SEASONAL_DECK_IDS.has(result.deck.id) ? 60 : 100;
+      expect(result.deck.cards.length).toBeGreaterThanOrEqual(minimum);
     }
   });
 

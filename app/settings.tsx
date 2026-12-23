@@ -137,6 +137,21 @@ export default function SettingsScreen() {
         </View>
 
         <View>
+          <SectionLabel>{t('settings.family.heading')}</SectionLabel>
+          <Group>
+            <SwitchRow
+              icon="heart"
+              tint={palette.green}
+              title={t('settings.family.mode')}
+              detail={t('settings.family.modeDetail')}
+              value={settings.familyMode}
+              onChange={(value) => set('familyMode', value)}
+              last
+            />
+          </Group>
+        </View>
+
+        <View>
           <SectionLabel>{t('settings.more.heading')}</SectionLabel>
           <Group>
             <NavRow icon="help" tint={palette.blue} title={t('settings.more.howToPlay')} onPress={() => router.push('/welcome?replay=1')} />

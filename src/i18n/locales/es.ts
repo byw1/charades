@@ -55,6 +55,7 @@ export const es: Messages = {
       noMatchesBody: 'Ningún mazo ni carta menciona “{query}”.',
       yours: 'Tuyos',
       free: 'Mazos gratis',
+      inSeason: 'De temporada',
       makeDeck: 'Crea un mazo',
       makeDeckDetail: 'Escribe cartas, pega una lista o añade fotos',
       groupDeckLabel: 'Crea un mazo sobre tu grupo',
@@ -69,6 +70,7 @@ export const es: Messages = {
       deckCount_one: '{count} mazo',
       deckCount_other: '{count} mazos',
       mixMeta: '{decks} · {cards}',
+      inSeasonMeta: 'De temporada · {cards}',
       peek: 'Ver',
       pickDecks: 'Elegir mazos',
       fave: 'Favorito',
@@ -238,6 +240,12 @@ export const es: Messages = {
       brightnessDetail: 'Para leer la carta en un cuarto oscuro.',
     },
 
+    family: {
+      heading: 'Familia',
+      mode: 'Modo familiar',
+      modeDetail: 'Oculta los mazos pensados para adolescentes y adultos, y pone primero el mazo Niños. Tus propios mazos siempre se muestran.',
+    },
+
     more: {
       heading: 'Más',
       howToPlay: 'Cómo se juega',
@@ -352,6 +360,14 @@ export const es: Messages = {
       hatSize_other: '{count} cartas',
       hatSizeA11y_one: '{count} carta en el sombrero',
       hatSizeA11y_other: '{count} cartas en el sombrero',
+      difficulty: {
+        heading: 'Dificultad',
+        any: 'Todas',
+        easy: 'Fácil',
+        medium: 'Media',
+        hard: 'Difícil',
+        note: 'Usa las cartas de este nivel de los mazos gratis. Tus propias cartas salen en todos los niveles.',
+      },
       roundLength: 'Duración de la ronda',
       seconds_one: '{count}s',
       seconds_other: '{count}s',

@@ -42,6 +42,11 @@ export type Settings = {
   quickMode: GameMode;
   /** Round length for one-tap play, in seconds. */
   quickSeconds: number;
+  /**
+   * Family mode: the teen decks are hidden and the kids' decks come first.
+   * Your own decks are always shown.
+   */
+  familyMode: boolean;
 };
 
 export type InputMode = 'tilt' | 'swipe' | 'tap';
@@ -58,6 +63,7 @@ export const defaultAppSettings: Settings = {
   onboarded: false,
   quickMode: 'classic',
   quickSeconds: 60,
+  familyMode: false,
 };
 
 const SETTING_KEYS = Object.keys(defaultAppSettings) as (keyof Settings)[];

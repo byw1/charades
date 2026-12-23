@@ -1,5 +1,5 @@
 import type { GameMode, Outcome, Phase, Round, RoundResult, Session, SessionSettings, Team, WinCondition } from '@/game/types';
-import { clampHatSize, clampRoundSeconds, defaultSettings } from '@/game/types';
+import { clampHatSize, clampRoundSeconds, defaultSettings, DIFFICULTY_CHOICES } from '@/game/types';
 
 /**
  * Session parsing.
@@ -77,6 +77,8 @@ function parseSettings(value: unknown): SessionSettings | null {
     chaos: value.chaos === true,
     forfeits: value.forfeits === true,
     hatSize: isFiniteNumber(value.hatSize) ? clampHatSize(value.hatSize) : defaultSettings.hatSize,
+    // Games saved before difficulty existed drew from every card.
+    difficulty: DIFFICULTY_CHOICES.find((choice) => choice === value.difficulty) ?? 'any',
   };
 }
 

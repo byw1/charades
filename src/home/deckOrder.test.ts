@@ -29,3 +29,14 @@ describe('playCounts', () => {
     expect(counts.get('b')).toBe(1);
   });
 });
+
+describe('featured decks', () => {
+  it('come after favourites and before the rest', () => {
+    const decks = [
+      { id: 'a', name: 'A', favorite: false, updatedAt: '2026-01-01' },
+      { id: 'b', name: 'B', favorite: false, updatedAt: '2026-01-01' },
+      { id: 'c', name: 'C', favorite: true, updatedAt: '2026-01-01' },
+    ];
+    expect(orderDecks(decks, 'az', new Map(), new Set(['b'])).map((d) => d.id)).toEqual(['c', 'b', 'a']);
+  });
+});

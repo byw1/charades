@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import { makeJustPlayTeam, makeTeams, normalisePlayerNames } from '@/game/teams';
 import { defaultTeamName } from '@/i18n/gameText';
-import { clampHatSize, defaultSettings, type GameMode, type SessionSettings, type Team, type WinCondition } from '@/game/types';
+import { clampHatSize, defaultSettings, type DifficultyChoice, type GameMode, type SessionSettings, type Team, type WinCondition } from '@/game/types';
 
 /**
  * Draft state for the three-step new game flow.
@@ -36,6 +36,7 @@ export type NewGameStore = {
   setChaos(on: boolean): void;
   setForfeits(on: boolean): void;
   setHatSize(size: number): void;
+  setDifficulty(difficulty: DifficultyChoice): void;
 
   /** The teams a session would actually be created with. */
   resolvedTeams(): Team[];
@@ -140,6 +141,10 @@ export const useNewGameStore = create<NewGameStore>((set, get) => ({
 
   setHatSize(size) {
     set((s) => ({ settings: { ...s.settings, hatSize: clampHatSize(size) } }));
+  },
+
+  setDifficulty(difficulty) {
+    set((s) => ({ settings: { ...s.settings, difficulty } }));
   },
 
   resolvedTeams() {
