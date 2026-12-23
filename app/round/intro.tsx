@@ -56,11 +56,17 @@ export default function RoundIntroScreen() {
 
   // Opens the round for whoever is up. Not persisted until the round
   // completes, so quitting here leaves the session where it was.
+  // A brand-new player's first round is a short warm-up. Read once, here: the
+  // round is opened once and its length fixed with it.
+  const [warmUp] = useState(() => !settings.warmedUp);
   useEffect(() => {
-    beginRound(makeRoundId(), new Date().toISOString());
-  }, [beginRound]);
+    beginRound(makeRoundId(), new Date().toISOString(), undefined, { warmUp });
+  }, [beginRound, warmUp]);
 
   const opened = session?.rounds.some((round) => round.endedAt === null) ?? false;
+  const warmUpSeconds = useSessionStore((s) =>
+    s.session?.rounds.some((round) => round.endedAt === null && round.warmUp) ? Math.round(s.roundState.durationMs / 1_000) : null,
+  );
   const notice = session ? announcement(session) : null;
   // A twist or a new phase is read out before the phone goes up, so the
   // countdown waits for a tap rather than racing the room through the rule.
@@ -155,6 +161,13 @@ export default function RoundIntroScreen() {
           <Headline fit={fitWho(who)} color={ink} upright={upright}>
             {who}
           </Headline>
+          {warmUpSeconds !== null ? (
+            <View style={[styles.teamPill, { backgroundColor: palette.yellow }]}>
+              <Text style={[styles.team, { color: color.ink }]} allowFontScaling={false}>
+                {t('round.intro.warmUp', { seconds: warmUpSeconds })}
+              </Text>
+            </View>
+          ) : null}
           <Text style={[styles.hint, { color: ink }, upright && styles.centred]}>
             {settings.inputMode === 'tilt'
               ? t('round.intro.hintTilt')

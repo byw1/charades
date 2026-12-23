@@ -31,6 +31,8 @@ export const round = {
     chaosOverline: "🌀 CHAOS ROUND",
     /** overline pill, all caps; taboo mode */
     bannedOverline: "BANNED WORDS",
+    /** pill on the countdown screen before a new player's short first round */
+    warmUp: 'Warm-up round: {seconds} seconds',
     bannedTitle: "Don’t say the words",
     bannedRule:
       "The room can’t say anything listed under the card. Slip up and it’s busted: the card’s gone and it costs a point.",
@@ -60,6 +62,12 @@ export const round = {
     swipeA11y: "Swipe up for got it, down to pass",
     /** huge text when every card in the hat has been guessed; keep very short */
     hatEmpty: "Hat’s empty!",
+    /** pill for the room in the moment after time runs out, while the card can still be got */
+    buzzerBadge: '⏰ Last chance!',
+    /** huge text when a card is got in the moment after time runs out; keep very short */
+    buzzerBeater: 'Buzzer beater!',
+    /** added to the fire streak pill on every fifth in a row, when the streak bonus rule is on */
+    streakBonusPill: '+1 bonus',
     /** huge text when the timer runs out; keep very short */
     timesUp: "Time’s up!",
   },
@@ -74,6 +82,10 @@ export const round = {
     passesLabel_other: "passes",
     /** {title} is the twist name */
     twistDouble: "{emoji} {title}: every card counted twice.",
+    /** the streak bonus house rule paid out; {count} bonus points */
+    streakBonus_one: '🔥 Streak bonus: +{count} point for five in a row.',
+    streakBonus_other: '🔥 Streak bonus: +{count} points for five in a row.',
+    buzzerBeater: '⏰ Buzzer beater! The last card counted.',
     twistPlain: "{emoji} {title}.",
     clearedGameOver: "🎩 That cleared the hat. Game over!",
     clearedPhase: "🎩 That cleared the hat for this phase.",

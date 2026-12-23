@@ -390,6 +390,12 @@ export const de: Messages = {
         a11yOn: 'Chaos-Regeln, an',
         a11yOff: 'Chaos-Regeln, aus',
       },
+      streakBonus: {
+        label: 'Serienbonus',
+        detail: '5 in Folge = +1',
+        a11yOn: 'Serienbonus, an',
+        a11yOff: 'Serienbonus, aus',
+      },
       forfeits: {
         label: 'Strafen',
         detail: 'Mutprobe für den letzten Platz',
@@ -543,6 +549,7 @@ export const de: Messages = {
       phaseOverline: 'PHASE {phase} VON 3',
       chaosOverline: '🌀 CHAOS-RUNDE',
       bannedOverline: 'TABUWÖRTER',
+      warmUp: 'Aufwärmrunde: {seconds} Sekunden',
       bannedTitle: 'Sag die Wörter nicht',
       bannedRule:
         'Niemand darf sagen, was unter der Karte steht. Wer sich verplappert, ist erwischt: Die Karte ist weg und es kostet einen Punkt.',
@@ -564,6 +571,9 @@ export const de: Messages = {
       pass: 'Passen',
       swipeA11y: 'Hoch wischen für „hab’s“, runter zum Passen',
       hatEmpty: 'Hut ist leer!',
+      buzzerBadge: '⏰ Letzte Chance!',
+      buzzerBeater: 'Mit dem Schlusspfiff!',
+      streakBonusPill: '+1 Bonus',
       timesUp: 'Zeit um!',
     },
 
@@ -573,6 +583,9 @@ export const de: Messages = {
       passesLabel_one: 'gepasst',
       passesLabel_other: 'gepasst',
       twistDouble: '{emoji} {title}: Jede Karte zählte doppelt.',
+      streakBonus_one: '🔥 Serienbonus: +{count} Punkt für fünf in Folge.',
+      streakBonus_other: '🔥 Serienbonus: +{count} Punkte für fünf in Folge.',
+      buzzerBeater: '⏰ Mit dem Schlusspfiff! Die letzte Karte zählt.',
       twistPlain: '{emoji} {title}.',
       clearedGameOver: '🎩 Der Hut ist leer. Spiel vorbei!',
       clearedPhase: '🎩 Der Hut ist leer für diese Phase.',

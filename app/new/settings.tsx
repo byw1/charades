@@ -44,6 +44,7 @@ export default function NewGameSettingsScreen() {
   const setGameMode = useNewGameStore((s) => s.setGameMode);
   const setChaos = useNewGameStore((s) => s.setChaos);
   const setForfeits = useNewGameStore((s) => s.setForfeits);
+  const setStreakBonus = useNewGameStore((s) => s.setStreakBonus);
   const setHatSize = useNewGameStore((s) => s.setHatSize);
   const threeRounds = settings.mode === 'threeRounds';
   const resolvedTeams = useNewGameStore((s) => s.resolvedTeams);
@@ -212,6 +213,15 @@ export default function NewGameSettingsScreen() {
               selected={settings.forfeits}
               onPress={() => setForfeits(!settings.forfeits)}
               accessibilityLabel={t(settings.forfeits ? 'newGame.settings.forfeits.a11yOn' : 'newGame.settings.forfeits.a11yOff')}
+            />
+            <Chip
+              grow
+              emoji="🔥"
+              label={t('newGame.settings.streakBonus.label')}
+              detail={t('newGame.settings.streakBonus.detail')}
+              selected={settings.streakBonus}
+              onPress={() => setStreakBonus(!settings.streakBonus)}
+              accessibilityLabel={t(settings.streakBonus ? 'newGame.settings.streakBonus.a11yOn' : 'newGame.settings.streakBonus.a11yOff')}
             />
           </View>
         </View>

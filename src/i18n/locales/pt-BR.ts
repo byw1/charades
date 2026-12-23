@@ -390,6 +390,12 @@ export const ptBR: Messages = {
         a11yOn: 'Reviravoltas do caos, ligado',
         a11yOff: 'Reviravoltas do caos, desligado',
       },
+      streakBonus: {
+        label: 'Bônus de sequência',
+        detail: '5 seguidas valem +1',
+        a11yOn: 'Bônus de sequência, ligado',
+        a11yOff: 'Bônus de sequência, desligado',
+      },
       forfeits: {
         label: 'Prendas',
         detail: 'Um desafio pro último lugar',
@@ -543,6 +549,7 @@ export const ptBR: Messages = {
       phaseOverline: 'FASE {phase} DE 3',
       chaosOverline: '🌀 RODADA DO CAOS',
       bannedOverline: 'PALAVRAS PROIBIDAS',
+      warmUp: 'Rodada de aquecimento: {seconds} segundos',
       bannedTitle: 'Não fale as palavras',
       bannedRule:
         'Ninguém pode falar o que está listado embaixo da carta. Escorregou, vacilou: a carta já era e custa um ponto.',
@@ -564,6 +571,9 @@ export const ptBR: Messages = {
       pass: 'Pular',
       swipeA11y: 'Deslize pra cima se acertou, pra baixo pra pular',
       hatEmpty: 'Chapéu vazio!',
+      buzzerBadge: '⏰ Última chance!',
+      buzzerBeater: 'No estouro do cronômetro!',
+      streakBonusPill: '+1 bônus',
       timesUp: 'Tempo!',
     },
 
@@ -573,6 +583,9 @@ export const ptBR: Messages = {
       passesLabel_one: 'pulo',
       passesLabel_other: 'pulos',
       twistDouble: '{emoji} {title}: cada carta valeu dobrado.',
+      streakBonus_one: '🔥 Bônus de sequência: +{count} ponto por cinco seguidas.',
+      streakBonus_other: '🔥 Bônus de sequência: +{count} pontos por cinco seguidas.',
+      buzzerBeater: '⏰ No estouro do cronômetro! A última carta valeu.',
       twistPlain: '{emoji} {title}.',
       clearedGameOver: '🎩 O chapéu esvaziou. Fim de jogo!',
       clearedPhase: '🎩 O chapéu esvaziou nesta fase.',

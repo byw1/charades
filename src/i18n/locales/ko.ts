@@ -390,6 +390,12 @@ export const ko: Messages = {
         a11yOn: '카오스 규칙, 켬',
         a11yOff: '카오스 규칙, 끔',
       },
+      streakBonus: {
+        label: '연속 보너스',
+        detail: '5연속이면 +1점',
+        a11yOn: '연속 보너스, 켜짐',
+        a11yOff: '연속 보너스, 꺼짐',
+      },
       forfeits: {
         label: '벌칙',
         detail: '꼴찌는 벌칙',
@@ -543,6 +549,7 @@ export const ko: Messages = {
       phaseOverline: '{phase}/3단계',
       chaosOverline: '🌀 카오스 라운드',
       bannedOverline: '금지어',
+      warmUp: '워밍업 라운드: {seconds}초',
       bannedTitle: '이 단어들은 말하지 마세요',
       bannedRule:
         '카드 아래 적힌 단어는 아무도 말하면 안 돼요. 말해 버리면 적발! 카드는 사라지고 1점 감점이에요.',
@@ -564,6 +571,9 @@ export const ko: Messages = {
       pass: '패스',
       swipeA11y: '위로 밀면 정답, 아래로 밀면 패스',
       hatEmpty: '모자가 비었어요!',
+      buzzerBadge: '⏰ 마지막 기회!',
+      buzzerBeater: '버저비터!',
+      streakBonusPill: '+1 보너스',
       timesUp: '시간 끝!',
     },
 
@@ -573,6 +583,9 @@ export const ko: Messages = {
       passesLabel_one: '패스',
       passesLabel_other: '패스',
       twistDouble: '{emoji} {title}: 모든 카드 2배.',
+      streakBonus_one: '🔥 연속 보너스: 5연속으로 +{count}점.',
+      streakBonus_other: '🔥 연속 보너스: 5연속으로 +{count}점.',
+      buzzerBeater: '⏰ 버저비터! 마지막 카드도 인정.',
       twistPlain: '{emoji} {title}.',
       clearedGameOver: '🎩 모자가 비었어요. 게임 끝!',
       clearedPhase: '🎩 이번 단계의 모자가 비었어요.',

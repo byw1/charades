@@ -2,9 +2,11 @@ import { useRouter } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AppState, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { cardExitDirection, type AnswerSource, type ExitDirection } from '@/game/cardExit';
+import type { PoolCard } from '@/game/cardDrawer';
 import { clockBeat, TICK_FROM_SECONDS } from '@/game/clock';
 import { remainingMs } from '@/game/round';
-import { currentStreak, STREAK_SHOWN_FROM } from '@/game/streak';
+import { currentStreak, justEarnedStreakBonus, STREAK_BONUS_EVERY, STREAK_SHOWN_FROM } from '@/game/streak';
 import { swipeOutcome, tapOutcome } from '@/game/swipe';
 import { phaseInfo } from '@/game/threeRounds';
 import { twistById } from '@/game/twists';
@@ -12,7 +14,7 @@ import type { Outcome } from '@/game/types';
 import { useHaptics } from '@/hooks/useHaptics';
 import { useRoundScreenMode } from '@/hooks/useRoundScreenMode';
 import { useSessionStore } from '@/hooks/useSessionStore';
-import { useSettings } from '@/hooks/useSettings';
+import { useSettings, useSettingsStore } from '@/hooks/useSettings';
 import { useSounds } from '@/hooks/useSounds';
 import { useTilt } from '@/hooks/useTilt';
 import { t } from '@/i18n';
@@ -26,7 +28,7 @@ import { FlashOverlay } from '@/ui/FlashOverlay';
 import { Icon } from '@/ui/Icon';
 import { useLayout } from '@/ui/layout';
 import { Mascot } from '@/ui/Mascot';
-import { CardEnter, PopIn } from '@/ui/motion';
+import { CardEnter, CardExit, PopIn, Pulse } from '@/ui/motion';
 import { TimerBar } from '@/ui/TimerBar';
 import { color, flashMs, font, radius, space } from '@/ui/tokens';
 
@@ -47,6 +49,8 @@ export default function RoundPlayScreen() {
 
   const state = useSessionStore((s) => s.roundState);
   const mode = useSessionStore((s) => s.session?.settings.mode ?? 'classic');
+  const streakRule = useSessionStore((s) => s.session?.settings.streakBonus ?? false);
+  const setSetting = useSettingsStore((s) => s.set);
   const openRound = useSessionStore((s) => s.session?.rounds.find((round) => round.endedAt === null));
   const hatLeft = useSessionStore((s) => s.roundPool.length);
   const begin = useSessionStore((s) => s.start);
@@ -79,6 +83,13 @@ export default function RoundPlayScreen() {
   const pausedByHand = useRef(false);
   /** Ended from the pause screen: straight to the recap, no buzzer. */
   const endedByHand = useRef(false);
+  /** The buzzer has already sounded, at the start of the buzzer-beater window. */
+  const buzzed = useRef(false);
+  /** The last card was got in the buzzer-beater window. */
+  const [beatTheBuzzer, setBeatTheBuzzer] = useState(false);
+  /** Answered cards on their way off the screen, newest last. */
+  const [leaving, setLeaving] = useState<{ id: number; card: PoolCard; direction: ExitDirection }[]>([]);
+  const leavingId = useRef(0);
 
   useRoundScreenMode({ boostBrightness: settings.boostBrightness });
 
@@ -94,6 +105,11 @@ export default function RoundPlayScreen() {
    * time up) and wakes only then. The timer bar animates on its own.
    */
   useEffect(() => {
+    // The buzzer-beater window only needs waking once, when it closes.
+    if (state.phase === 'buzzer') {
+      const id = setTimeout(() => tick(Date.now()), Math.max(0, (state.buzzerUntil ?? 0) - Date.now()) + 5);
+      return () => clearTimeout(id);
+    }
     if (state.phase !== 'running') return;
     let id: ReturnType<typeof setTimeout> | undefined;
     const step = () => {
@@ -109,7 +125,7 @@ export default function RoundPlayScreen() {
     };
     step();
     return () => clearTimeout(id);
-  }, [readRound, state.phase, state.runningSince, tick]);
+  }, [readRound, state.buzzerUntil, state.phase, state.runningSince, tick]);
 
   useEffect(() => () => flashTimers.current.forEach(clearTimeout), []);
 
@@ -131,43 +147,80 @@ export default function RoundPlayScreen() {
   // is not running, so no reading of the current time is needed.
   const left = remainingMs(state, state.runningSince ?? 0);
 
-  // Ten seconds out the phone buzzes; the last five tick out loud.
+  // Ten seconds out the phone buzzes; the last five tick out loud, and beat
+  // like a heart against the holder's forehead.
   useEffect(() => {
     if (closingSecond === null || closingSecond <= 0 || state.phase !== 'running') return;
     if (!warned.current) {
       warned.current = true;
       haptics.warning();
     }
-    if (closingSecond <= TICK_FROM_SECONDS) sound('tick');
+    if (closingSecond <= TICK_FROM_SECONDS) {
+      sound('tick');
+      haptics.heartbeat();
+    }
     // Only a new second should sound, not a pause and resume on the same one.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [closingSecond]);
 
+  // Time runs out with a card up: the buzzer goes now, and for a moment the
+  // card can still be got.
+  useEffect(() => {
+    if (state.phase !== 'buzzer' || buzzed.current) return;
+    buzzed.current = true;
+    haptics.timeUp();
+    sound('timeup');
+  }, [haptics, sound, state.phase]);
+
   useEffect(() => {
     if (state.phase !== 'ended' || endSignalled.current) return;
     endSignalled.current = true;
+    // A round played through: this phone is past its warm-up.
+    if (!settings.warmedUp) setSetting('warmedUp', true);
     if (endedByHand.current) {
       router.replace('/round/recap');
       return;
     }
-    haptics.timeUp();
-    sound('timeup');
+    if (!buzzed.current) {
+      haptics.timeUp();
+      sound('timeup');
+    }
 
     // Long enough to read "Time's up" before the recap replaces the screen.
     const id = setTimeout(() => router.replace('/round/recap'), 1_400);
     return () => clearTimeout(id);
+    // The setting is read once, at the end; it changing is not a new end.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [haptics, router, sound, state.phase]);
 
   const onResolve = useCallback(
-    (outcome: Outcome, busted?: string) => {
-      if (state.phase !== 'running') return;
+    (outcome: Outcome, busted?: string, by: AnswerSource = 'finger') => {
+      if (state.phase !== 'running' && state.phase !== 'buzzer') return;
+      const atTheBuzzer = state.phase === 'buzzer';
+      // A pass in the buzzer-beater window just lets the round end.
+      if (atTheBuzzer && outcome !== 'correct') {
+        resolve(outcome, Date.now());
+        return;
+      }
+
+      const card = state.card;
+      resolve(outcome, Date.now(), busted ? { busted } : undefined);
+      const results = readRound().roundState.results;
+      const bonus = streakRule && outcome === 'correct' && justEarnedStreakBonus(results);
 
       if (outcome === 'correct') haptics.correct();
       else if (busted) haptics.timeUp();
       else haptics.pass();
-      sound(outcome === 'correct' ? 'correct' : busted ? 'busted' : 'pass');
+      if (atTheBuzzer) setBeatTheBuzzer(true);
+      // The room goes wild for a buzzer beater or a five-in-a-row bonus.
+      sound(atTheBuzzer || bonus ? 'cheer' : outcome === 'correct' ? 'correct' : busted ? 'busted' : 'pass');
 
-      resolve(outcome, Date.now(), busted ? { busted } : undefined);
+      // The answered card flies off the way the holder moved.
+      if (card) {
+        leavingId.current += 1;
+        const direction = cardExitDirection(by, outcome);
+        setLeaving((current) => [...current.slice(-2), { id: leavingId.current, card, direction }]);
+      }
 
       flashId.current += 1;
       const id = flashId.current;
@@ -176,7 +229,7 @@ export default function RoundPlayScreen() {
       const timer = setTimeout(() => setFlash((current) => (current?.id === id ? null : current)), busted ? flashMs * 2 : flashMs);
       flashTimers.current = [...flashTimers.current.slice(-4), timer];
     },
-    [haptics, resolve, sound, state.phase],
+    [haptics, readRound, resolve, sound, state.card, state.phase, streakRule],
   );
 
   /**
@@ -188,10 +241,11 @@ export default function RoundPlayScreen() {
    * tap, so tilt being the default can never leave a round with no way to
    * answer.
    */
+  const onTilt = useCallback((outcome: Outcome) => onResolve(outcome, undefined, 'tilt'), [onResolve]);
   const tiltChosen = settings.inputMode === 'tilt';
   const { available: tiltAvailable } = useTilt({
-    enabled: tiltChosen && state.phase === 'running',
-    onGesture: onResolve,
+    enabled: tiltChosen && (state.phase === 'running' || state.phase === 'buzzer'),
+    onGesture: onTilt,
   });
   const tilting = tiltChosen && tiltAvailable;
   const swiping = settings.inputMode === 'swipe';
@@ -223,7 +277,11 @@ export default function RoundPlayScreen() {
   // The two full-screen shouts, fitted to the width they get so neither breaks
   // mid-word or runs off the edge. Upright they sit under the mascot and can
   // take two lines; sideways they share the row with it.
-  const timeUpLabel = state.cleared ? t('round.play.hatEmpty') : t('round.play.timesUp');
+  const timeUpLabel = beatTheBuzzer
+    ? t('round.play.buzzerBeater')
+    : state.cleared
+      ? t('round.play.hatEmpty')
+      : t('round.play.timesUp');
   const timeUpFit = upright
     ? fitCardText(timeUpLabel, width - space.xl * 2, 240, { maxSize: 96, minSize: 40, maxLines: 2 })
     : fitCardText(timeUpLabel, width - TIME_UP_MASCOT - space.lg - space.xl * 2, 200, { maxSize: 104, minSize: 40, maxLines: 1 });
@@ -264,9 +322,12 @@ export default function RoundPlayScreen() {
 
   const card = state.card;
   const accent = card?.accentColor ?? color.brand;
-  const warning = closingSecond !== null && state.phase === 'running';
+  const atTheBuzzer = state.phase === 'buzzer';
+  const warning = (closingSecond !== null && state.phase === 'running') || atTheBuzzer;
   const got = state.results.filter((result) => result.outcome === 'correct').length;
   const streak = currentStreak(state.results);
+  // Under the streak-bonus rule, every fifth in a row says what it earned.
+  const bonusNow = streakRule && streak >= STREAK_BONUS_EVERY && streak % STREAK_BONUS_EVERY === 0;
   const onAccent = cardTextOn(accent);
   const twist = twistById(openRound?.twist);
   const phase = openRound?.phase ? phaseInfo(openRound.phase) : null;
@@ -302,6 +363,21 @@ export default function RoundPlayScreen() {
         ) : (
           <View style={styles.blank} />
         )}
+        {leaving.map((gone) => (
+          <CardExit
+            key={gone.id}
+            direction={gone.direction}
+            onDone={() => setLeaving((current) => current.filter((item) => item.id !== gone.id))}
+          >
+            <CardFace
+              text={gone.card.text}
+              accentColor={gone.card.accentColor ?? color.brand}
+              note={gone.card.note}
+              image={gone.card.image}
+              taboo={mode === 'taboo' ? gone.card.taboo : undefined}
+            />
+          </CardExit>
+        ))}
       </View>
 
       {/* For the room: a way to stop the clock. Small and in the corner, so a
@@ -323,6 +399,7 @@ export default function RoundPlayScreen() {
           <PopIn key={streak} style={styles.streak}>
             <Text style={styles.streakText} allowFontScaling={false}>
               🔥{streak}
+              {bonusNow ? ` · ${t('round.play.streakBonusPill')}` : ''}
             </Text>
           </PopIn>
         ) : null}
@@ -337,11 +414,24 @@ export default function RoundPlayScreen() {
         </View>
       ) : null}
 
+      {/* Time's run out but the card is still up: for the room, a last chance. */}
+      {atTheBuzzer ? (
+        <View style={styles.buzzerSpot} pointerEvents="none" accessible={false}>
+          <Pulse>
+            <View style={styles.buzzerPill}>
+              <Text style={styles.buzzerText} allowFontScaling={false} numberOfLines={1}>
+                {t('round.play.buzzerBadge')}
+              </Text>
+            </View>
+          </Pulse>
+        </View>
+      ) : null}
+
       {/* A finger always works, in every mode and either way up: swipe up
           anywhere for got it, down to pass. In tap mode a tap on the top or
           bottom half answers too. Tilt games leave taps off, so a palm
           resting on the screen does nothing. */}
-      {state.phase === 'running' ? <TouchLayer onAnswer={onResolve} taps={!tilting && !swiping} /> : null}
+      {state.phase === 'running' ? <TouchLayer onAnswer={(outcome) => onResolve(outcome)} taps={!tilting && !swiping} /> : null}
 
       {flash ? <FlashOverlay key={flash.id} outcome={flash.outcome} busted={flash.busted} /> : null}
 
@@ -487,6 +577,26 @@ const styles = StyleSheet.create({
     fontFamily: font.display,
     fontSize: 16,
     lineHeight: 22,
+    color: color.bone,
+  },
+  buzzerSpot: {
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    bottom: 28,
+    alignItems: 'center',
+    zIndex: 5,
+  },
+  buzzerPill: {
+    paddingHorizontal: space.md,
+    paddingVertical: 6,
+    borderRadius: radius.pill,
+    backgroundColor: color.ink,
+  },
+  buzzerText: {
+    fontFamily: font.display,
+    fontSize: 22,
+    lineHeight: 28,
     color: color.bone,
   },
   tallyText: {
