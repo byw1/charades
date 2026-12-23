@@ -5,7 +5,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { clockBeat, TICK_FROM_SECONDS } from '@/game/clock';
 import { remainingMs } from '@/game/round';
 import { currentStreak, STREAK_SHOWN_FROM } from '@/game/streak';
-import { swipeOutcome } from '@/game/swipe';
+import { swipeOutcome, tapOutcome } from '@/game/swipe';
 import { phaseInfo } from '@/game/threeRounds';
 import { twistById } from '@/game/twists';
 import type { Outcome } from '@/game/types';
@@ -337,26 +337,11 @@ export default function RoundPlayScreen() {
         </View>
       ) : null}
 
-      {/* Swipe anywhere: up for got it, down to pass. */}
-      {swiping ? <SwipeLayer onSwipe={onResolve} /> : null}
-
-      {/* Half the screen each. The holder is aiming by position, not by sight. */}
-      {tilting || swiping ? null : (
-        <View style={styles.hitAreas} pointerEvents="box-none">
-          <Pressable
-            style={styles.hitArea}
-            onPress={() => onResolve('correct')}
-            accessibilityRole="button"
-            accessibilityLabel={t('round.play.gotIt')}
-          />
-          <Pressable
-            style={styles.hitArea}
-            onPress={() => onResolve('pass')}
-            accessibilityRole="button"
-            accessibilityLabel={t('round.play.pass')}
-          />
-        </View>
-      )}
+      {/* A finger always works, in every mode and either way up: swipe up
+          anywhere for got it, down to pass. In tap mode a tap on the top or
+          bottom half answers too. Tilt games leave taps off, so a palm
+          resting on the screen does nothing. */}
+      {state.phase === 'running' ? <TouchLayer onAnswer={onResolve} taps={!tilting && !swiping} /> : null}
 
       {flash ? <FlashOverlay key={flash.id} outcome={flash.outcome} busted={flash.busted} /> : null}
 
@@ -390,36 +375,66 @@ export default function RoundPlayScreen() {
 }
 
 /**
- * A full-screen layer that turns a vertical swipe into an answer. The rule for
- * what counts lives in /src/game/swipe, where it is tested.
+ * A full-screen layer that turns a finger into an answer. The rules for what
+ * counts live in /src/game/swipe, where they are tested.
+ *
+ * A swipe answers the moment it has gone far enough, while the finger is
+ * still moving, so it feels instant. One touch answers one card at most.
  */
-function SwipeLayer({ onSwipe }: { onSwipe: (outcome: Outcome) => void }) {
-  const start = useRef<{ x: number; y: number; t: number } | null>(null);
+function TouchLayer({ onAnswer, taps }: { onAnswer: (outcome: Outcome) => void; taps: boolean }) {
+  const start = useRef<{ x: number; y: number; t: number; done: boolean } | null>(null);
+  const height = useRef(0);
+
+  const swipeSoFar = (pageX: number, pageY: number, timestamp: number) => {
+    const from = start.current;
+    if (!from || from.done) return;
+    const dy = pageY - from.y;
+    const outcome = swipeOutcome(pageX - from.x, dy, dy / Math.max(1, timestamp - from.t));
+    if (!outcome) return;
+    from.done = true;
+    onAnswer(outcome);
+  };
 
   return (
     <View
       style={styles.hitAreas}
+      onLayout={(event) => {
+        height.current = event.nativeEvent.layout.height;
+      }}
       onStartShouldSetResponder={() => true}
+      onMoveShouldSetResponder={() => true}
+      // Nothing else on the round screen should take a swipe away mid-gesture.
+      onResponderTerminationRequest={() => false}
       onResponderGrant={(event) => {
         const { pageX, pageY, timestamp } = event.nativeEvent;
-        start.current = { x: pageX, y: pageY, t: timestamp };
+        start.current = { x: pageX, y: pageY, t: timestamp, done: false };
+      }}
+      onResponderMove={(event) => {
+        const { pageX, pageY, timestamp } = event.nativeEvent;
+        swipeSoFar(pageX, pageY, timestamp);
       }}
       onResponderRelease={(event) => {
+        const { pageX, pageY, locationY, timestamp } = event.nativeEvent;
+        // A quick flick can lift before a move event shows how far it went.
+        swipeSoFar(pageX, pageY, timestamp);
         const from = start.current;
         start.current = null;
-        if (!from) return;
-        const { pageX, pageY, timestamp } = event.nativeEvent;
-        const dy = pageY - from.y;
-        const outcome = swipeOutcome(pageX - from.x, dy, dy / Math.max(1, timestamp - from.t));
-        if (outcome) onSwipe(outcome);
+        if (!from || from.done || !taps) return;
+        const outcome = tapOutcome(pageX - from.x, pageY - from.y, timestamp - from.t, locationY, height.current);
+        if (outcome) onAnswer(outcome);
+      }}
+      onResponderTerminate={() => {
+        start.current = null;
       }}
       accessible
+      accessibilityRole="adjustable"
       accessibilityLabel={t('round.play.swipeA11y')}
       accessibilityActions={[
         { name: 'increment', label: t('round.play.gotIt') },
         { name: 'decrement', label: t('round.play.pass') },
+        ...(taps ? [{ name: 'activate', label: t('round.play.gotIt') }] : []),
       ]}
-      onAccessibilityAction={(event) => onSwipe(event.nativeEvent.actionName === 'increment' ? 'correct' : 'pass')}
+      onAccessibilityAction={(event) => onAnswer(event.nativeEvent.actionName === 'decrement' ? 'pass' : 'correct')}
     />
   );
 }
@@ -481,10 +496,6 @@ const styles = StyleSheet.create({
   },
   hitAreas: {
     ...StyleSheet.absoluteFill,
-    flexDirection: 'column',
-  },
-  hitArea: {
-    flex: 1,
   },
   paused: {
     flex: 1,
