@@ -2,7 +2,7 @@ import { useRouter } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AppState, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { cardExitDirection, type ExitDirection } from '@/game/cardExit';
+import { cardExitDirection, type AnswerSource, type ExitDirection } from '@/game/cardExit';
 import type { PoolCard } from '@/game/cardDrawer';
 import { clockBeat, TICK_FROM_SECONDS } from '@/game/clock';
 import { remainingMs } from '@/game/round';
@@ -194,7 +194,7 @@ export default function RoundPlayScreen() {
   }, [haptics, router, sound, state.phase]);
 
   const onResolve = useCallback(
-    (outcome: Outcome, busted?: string) => {
+    (outcome: Outcome, busted?: string, by: AnswerSource = 'finger') => {
       if (state.phase !== 'running' && state.phase !== 'buzzer') return;
       const atTheBuzzer = state.phase === 'buzzer';
       // A pass in the buzzer-beater window just lets the round end.
@@ -218,7 +218,7 @@ export default function RoundPlayScreen() {
       // The answered card flies off the way the holder moved.
       if (card) {
         leavingId.current += 1;
-        const direction = cardExitDirection(settings.inputMode, outcome);
+        const direction = cardExitDirection(by, outcome);
         setLeaving((current) => [...current.slice(-2), { id: leavingId.current, card, direction }]);
       }
 
@@ -229,7 +229,7 @@ export default function RoundPlayScreen() {
       const timer = setTimeout(() => setFlash((current) => (current?.id === id ? null : current)), busted ? flashMs * 2 : flashMs);
       flashTimers.current = [...flashTimers.current.slice(-4), timer];
     },
-    [haptics, readRound, resolve, settings.inputMode, sound, state.card, state.phase, streakRule],
+    [haptics, readRound, resolve, sound, state.card, state.phase, streakRule],
   );
 
   /**
@@ -241,10 +241,11 @@ export default function RoundPlayScreen() {
    * tap, so tilt being the default can never leave a round with no way to
    * answer.
    */
+  const onTilt = useCallback((outcome: Outcome) => onResolve(outcome, undefined, 'tilt'), [onResolve]);
   const tiltChosen = settings.inputMode === 'tilt';
   const { available: tiltAvailable } = useTilt({
     enabled: tiltChosen && (state.phase === 'running' || state.phase === 'buzzer'),
-    onGesture: onResolve,
+    onGesture: onTilt,
   });
   const tilting = tiltChosen && tiltAvailable;
   const swiping = settings.inputMode === 'swipe';
@@ -427,7 +428,7 @@ export default function RoundPlayScreen() {
       ) : null}
 
       {/* Swipe anywhere: up for got it, down to pass. */}
-      {swiping ? <SwipeLayer onSwipe={onResolve} /> : null}
+      {swiping ? <SwipeLayer onSwipe={(outcome) => onResolve(outcome)} /> : null}
 
       {/* Half the screen each. The holder is aiming by position, not by sight. */}
       {tilting || swiping ? null : (
