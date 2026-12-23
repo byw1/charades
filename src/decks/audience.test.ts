@@ -47,6 +47,14 @@ describe('family mode', () => {
     expect(kids[0]!.cards.every((c) => c.difficulty === 'easy')).toBe(true);
   });
 
+  it('gives every other deck enough cards at each level to play on its own', () => {
+    for (const deck of docs.filter((d) => !isKidsDeck(d))) {
+      for (const level of ['easy', 'medium', 'hard']) {
+        expect(deck.cards.filter((c) => c.difficulty === level).length).toBeGreaterThanOrEqual(10);
+      }
+    }
+  });
+
   it('rates every bundled card', () => {
     for (const deck of docs) for (const card of deck.cards) expect(['easy', 'medium', 'hard']).toContain(card.difficulty);
   });

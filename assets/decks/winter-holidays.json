@@ -98,7 +98,7 @@
         "build",
         "cookie"
       ],
-      "difficulty": "medium"
+      "difficulty": "easy"
     },
     {
       "id": "crd_72e43bd8",
@@ -134,7 +134,7 @@
         "doorway",
         "plant"
       ],
-      "difficulty": "easy"
+      "difficulty": "medium"
     },
     {
       "id": "crd_eacda236",
@@ -146,7 +146,7 @@
         "stuffed",
         "sock"
       ],
-      "difficulty": "easy"
+      "difficulty": "medium"
     },
     {
       "id": "crd_b47ae6d1",
@@ -158,7 +158,7 @@
         "gift",
         "bow"
       ],
-      "difficulty": "medium"
+      "difficulty": "easy"
     },
     {
       "id": "crd_c9884c0e",
@@ -170,7 +170,7 @@
         "twinkle",
         "decorate"
       ],
-      "difficulty": "medium"
+      "difficulty": "easy"
     },
     {
       "id": "crd_069562bf",
@@ -218,7 +218,7 @@
         "eight",
         "light"
       ],
-      "difficulty": "easy"
+      "difficulty": "hard"
     },
     {
       "id": "crd_8fe40441",
@@ -230,7 +230,7 @@
         "top",
         "gelt"
       ],
-      "difficulty": "easy"
+      "difficulty": "hard"
     },
     {
       "id": "crd_14a29b2e",
@@ -242,7 +242,7 @@
         "fried",
         "Hanukkah"
       ],
-      "difficulty": "easy"
+      "difficulty": "hard"
     },
     {
       "id": "crd_d097f9bd",
@@ -254,7 +254,7 @@
         "seven",
         "principles"
       ],
-      "difficulty": "easy"
+      "difficulty": "hard"
     },
     {
       "id": "crd_e31061af",
@@ -290,7 +290,7 @@
         "glass",
         "celebrate"
       ],
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "id": "crd_8303bfdf",
@@ -302,7 +302,7 @@
         "gym",
         "January"
       ],
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "id": "crd_6036c2c0",
@@ -314,7 +314,7 @@
         "bang",
         "colors"
       ],
-      "difficulty": "medium"
+      "difficulty": "easy"
     },
     {
       "id": "crd_5660f336",
@@ -326,7 +326,7 @@
         "songs",
         "group"
       ],
-      "difficulty": "easy"
+      "difficulty": "medium"
     },
     {
       "id": "crd_3dc678d6",
@@ -338,7 +338,7 @@
         "ring",
         "one horse"
       ],
-      "difficulty": "medium"
+      "difficulty": "easy"
     },
     {
       "id": "crd_46baa27d",
@@ -350,7 +350,7 @@
         "defrosting",
         "December"
       ],
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "id": "crd_b586bc72",
@@ -362,7 +362,7 @@
         "traps",
         "Macaulay Culkin"
       ],
-      "difficulty": "medium"
+      "difficulty": "easy"
     },
     {
       "id": "crd_65c9259e",
@@ -374,7 +374,7 @@
         "syrup",
         "North Pole"
       ],
-      "difficulty": "easy"
+      "difficulty": "medium"
     },
     {
       "id": "crd_8fd9ae55",
@@ -386,7 +386,7 @@
         "Whoville",
         "heart"
       ],
-      "difficulty": "medium"
+      "difficulty": "easy"
     },
     {
       "id": "crd_b0f0501f",
@@ -410,7 +410,7 @@
         "glowing",
         "lead"
       ],
-      "difficulty": "medium"
+      "difficulty": "easy"
     },
     {
       "id": "crd_d95f687e",
@@ -422,7 +422,7 @@
         "song",
         "melt"
       ],
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "id": "crd_d3d09a99",
@@ -434,7 +434,7 @@
         "Tchaikovsky",
         "sugar plum"
       ],
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "id": "crd_4d880f74",
@@ -458,7 +458,7 @@
         "party",
         "funny"
       ],
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "id": "crd_79afcd3f",
@@ -482,7 +482,7 @@
         "cutters",
         "frosting"
       ],
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "id": "crd_607a9ac1",
@@ -494,7 +494,7 @@
         "night",
         "fireplace"
       ],
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "id": "crd_d7a3b958",
@@ -542,7 +542,7 @@
         "legs",
         "flap"
       ],
-      "difficulty": "medium"
+      "difficulty": "easy"
     },
     {
       "id": "crd_522e47a1",
@@ -554,7 +554,7 @@
         "snow",
         "dome"
       ],
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "id": "crd_e0c05d78",
@@ -566,7 +566,7 @@
         "cold",
         "back"
       ],
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "id": "crd_953ab7d9",
@@ -578,7 +578,7 @@
         "drip",
         "sharp"
       ],
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "id": "crd_fa445f1b",
@@ -602,7 +602,7 @@
         "gifts",
         "tear"
       ],
-      "difficulty": "hard"
+      "difficulty": "easy"
     },
     {
       "id": "crd_e25992e4",
@@ -614,7 +614,7 @@
         "gifts",
         "lists"
       ],
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "id": "crd_48ae4973",
@@ -650,7 +650,7 @@
         "pine",
         "hang"
       ],
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "id": "crd_1c90d9a3",
@@ -662,7 +662,7 @@
         "holiday",
         "nutmeg"
       ],
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "id": "crd_48448b53",
@@ -686,7 +686,7 @@
         "sledding",
         "blizzard"
       ],
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "id": "crd_b640dd5f",
@@ -698,7 +698,7 @@
         "knit",
         "gloves"
       ],
-      "difficulty": "medium"
+      "difficulty": "easy"
     },
     {
       "id": "crd_da50988a",
@@ -722,7 +722,7 @@
         "mountain",
         "downhill"
       ],
-      "difficulty": "medium"
+      "difficulty": "easy"
     },
     {
       "id": "crd_47d82233",

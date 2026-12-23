@@ -25,7 +25,7 @@
         "knock",
         "costume"
       ],
-      "difficulty": "medium"
+      "difficulty": "easy"
     },
     {
       "id": "crd_5ae4c56f",
@@ -145,7 +145,7 @@
         "creaky",
         "mansion"
       ],
-      "difficulty": "medium"
+      "difficulty": "easy"
     },
     {
       "id": "crd_8c411b30",
@@ -169,7 +169,7 @@
         "mask",
         "fancy dress"
       ],
-      "difficulty": "medium"
+      "difficulty": "easy"
     },
     {
       "id": "crd_2db85d4b",
@@ -181,7 +181,7 @@
         "pick",
         "orange"
       ],
-      "difficulty": "medium"
+      "difficulty": "easy"
     },
     {
       "id": "crd_30ead206",
@@ -241,7 +241,7 @@
         "buried",
         "RIP"
       ],
-      "difficulty": "easy"
+      "difficulty": "medium"
     },
     {
       "id": "crd_5607b674",
@@ -253,7 +253,7 @@
         "brew",
         "witch"
       ],
-      "difficulty": "easy"
+      "difficulty": "medium"
     },
     {
       "id": "crd_b2bf1888",
@@ -277,7 +277,7 @@
         "round",
         "sky"
       ],
-      "difficulty": "medium"
+      "difficulty": "easy"
     },
     {
       "id": "crd_2073cc98",
@@ -325,7 +325,7 @@
         "paths",
         "autumn"
       ],
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "id": "crd_1e4780e1",
@@ -337,7 +337,7 @@
         "farm",
         "bumpy"
       ],
-      "difficulty": "easy"
+      "difficulty": "hard"
     },
     {
       "id": "crd_257c13ef",
@@ -349,7 +349,7 @@
         "talk",
         "seance"
       ],
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "id": "crd_19e6d9b8",
@@ -385,7 +385,7 @@
         "hooded",
         "cloak"
       ],
-      "difficulty": "medium"
+      "difficulty": "easy"
     },
     {
       "id": "crd_45151d03",
@@ -397,7 +397,7 @@
         "jump scare",
         "farm"
       ],
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "id": "crd_051a462e",
@@ -421,7 +421,7 @@
         "movie",
         "knife"
       ],
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "id": "crd_866030c7",
@@ -433,7 +433,7 @@
         "graveyard smash",
         "Halloween"
       ],
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "id": "crd_dbc14bd6",
@@ -457,7 +457,7 @@
         "Disney",
         "witches"
       ],
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "id": "crd_71a89601",
@@ -469,7 +469,7 @@
         "Halloween Town",
         "Sally"
       ],
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "id": "crd_d5c85e6f",
@@ -505,7 +505,7 @@
         "snap",
         "Morticia"
       ],
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "id": "crd_669b1b5a",
@@ -517,7 +517,7 @@
         "face",
         "jack-o’-lantern"
       ],
-      "difficulty": "hard"
+      "difficulty": "easy"
     },
     {
       "id": "crd_6b867241",
@@ -553,7 +553,7 @@
         "deal",
         "favorite"
       ],
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "id": "crd_ef963a52",
@@ -589,7 +589,7 @@
         "legend",
         "bathroom"
       ],
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "id": "crd_3ba0cbd3",
@@ -637,7 +637,7 @@
         "awoo",
         "night"
       ],
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "id": "crd_788e5d4d",
@@ -661,7 +661,7 @@
         "flashlight",
         "scary"
       ],
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "id": "crd_9acdeb33",
@@ -697,7 +697,7 @@
         "sweet",
         "fall"
       ],
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "id": "crd_f288177e",
@@ -709,7 +709,7 @@
         "Starbucks",
         "cinnamon"
       ],
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "id": "crd_12c2741c",
@@ -721,7 +721,7 @@
         "cobwebs",
         "inflatable"
       ],
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "id": "crd_c5fa56ff",
@@ -733,7 +733,7 @@
         "cute",
         "outfit"
       ],
-      "difficulty": "hard"
+      "difficulty": "medium"
     }
   ]
 }

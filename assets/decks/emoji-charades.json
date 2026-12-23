@@ -66,7 +66,7 @@
       "id": "crd_50d61a60",
       "text": "👻🚫",
       "note": "Ghostbusters",
-      "difficulty": "easy"
+      "difficulty": "medium"
     },
     {
       "id": "crd_613c4457",
@@ -78,13 +78,13 @@
       "id": "crd_3ad8adfe",
       "text": "🍫🏭",
       "note": "Charlie and the Chocolate Factory",
-      "difficulty": "easy"
+      "difficulty": "medium"
     },
     {
       "id": "crd_d0d5bc80",
       "text": "🐭👨‍🍳",
       "note": "Ratatouille",
-      "difficulty": "easy"
+      "difficulty": "medium"
     },
     {
       "id": "crd_d473f143",
@@ -96,7 +96,7 @@
       "id": "crd_b0e20416",
       "text": "🤖🌱",
       "note": "WALL-E",
-      "difficulty": "easy"
+      "difficulty": "medium"
     },
     {
       "id": "crd_44c28224",
@@ -108,13 +108,13 @@
       "id": "crd_9723924f",
       "text": "👽📞🏠",
       "note": "E.T.",
-      "difficulty": "easy"
+      "difficulty": "medium"
     },
     {
       "id": "crd_4cc0e22b",
       "text": "🍕🐢🥷",
       "note": "Teenage Mutant Ninja Turtles",
-      "difficulty": "easy"
+      "difficulty": "medium"
     },
     {
       "id": "crd_8553aec2",
@@ -126,7 +126,7 @@
       "id": "crd_4c9affe5",
       "text": "🐝🎬",
       "note": "Bee Movie",
-      "difficulty": "easy"
+      "difficulty": "hard"
     },
     {
       "id": "crd_cdcef637",
@@ -138,19 +138,19 @@
       "id": "crd_1e741b6c",
       "text": "⏰🚗⚡",
       "note": "Back to the Future",
-      "difficulty": "easy"
+      "difficulty": "hard"
     },
     {
       "id": "crd_8e23353e",
       "text": "🦍🏙️",
       "note": "King Kong",
-      "difficulty": "easy"
+      "difficulty": "medium"
     },
     {
       "id": "crd_89ef9faf",
       "text": "💍🌋",
       "note": "The Lord of the Rings",
-      "difficulty": "easy"
+      "difficulty": "hard"
     },
     {
       "id": "crd_33ed943b",
@@ -168,43 +168,43 @@
       "id": "crd_201e2525",
       "text": "👗😈",
       "note": "The Devil Wears Prada",
-      "difficulty": "easy"
+      "difficulty": "hard"
     },
     {
       "id": "crd_c3db70e0",
       "text": "🐍✈️",
       "note": "Snakes on a Plane",
-      "difficulty": "easy"
+      "difficulty": "hard"
     },
     {
       "id": "crd_9779e7be",
       "text": "🍎👸🪞",
       "note": "Snow White",
-      "difficulty": "easy"
+      "difficulty": "medium"
     },
     {
       "id": "crd_73f86d91",
       "text": "🐉🧒🔥",
       "note": "How to Train Your Dragon",
-      "difficulty": "easy"
+      "difficulty": "medium"
     },
     {
       "id": "crd_0f40e937",
       "text": "🏎️💨😡",
       "note": "Fast & Furious",
-      "difficulty": "easy"
+      "difficulty": "medium"
     },
     {
       "id": "crd_460bac68",
       "text": "🌪️🏠👠",
       "note": "The Wizard of Oz",
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "id": "crd_f3b731e8",
       "text": "🧞🪔",
       "note": "Aladdin",
-      "difficulty": "medium"
+      "difficulty": "easy"
     },
     {
       "id": "crd_9d8d5055",
@@ -222,49 +222,49 @@
       "id": "crd_b5647723",
       "text": "🍝🐶❤️",
       "note": "Lady and the Tramp",
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "id": "crd_eaa07e4e",
       "text": "🌧️🐱🐶",
       "note": "Raining cats and dogs",
-      "difficulty": "medium"
+      "difficulty": "easy"
     },
     {
       "id": "crd_e058e259",
       "text": "🐘🛋️",
       "note": "The elephant in the room",
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "id": "crd_01309b3e",
       "text": "🍰👌",
       "note": "Piece of cake",
-      "difficulty": "medium"
+      "difficulty": "easy"
     },
     {
       "id": "crd_58289c4c",
       "text": "🐱👜",
       "note": "Let the cat out of the bag",
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "id": "crd_ee7ba113",
       "text": "🧠🥶",
       "note": "Brain freeze",
-      "difficulty": "medium"
+      "difficulty": "easy"
     },
     {
       "id": "crd_996f1290",
       "text": "💸🌳🚫",
       "note": "Money doesn't grow on trees",
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "id": "crd_5b256f6a",
       "text": "🌙🚶",
       "note": "Moonwalk",
-      "difficulty": "medium"
+      "difficulty": "easy"
     },
     {
       "id": "crd_7f70fc73",
@@ -276,13 +276,13 @@
       "id": "crd_655b782c",
       "text": "🐔🥚❓",
       "note": "The chicken or the egg",
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "id": "crd_ec5a332c",
       "text": "🎶🧊👶",
       "note": "Ice Ice Baby",
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "id": "crd_5d4de85d",
@@ -294,19 +294,19 @@
       "id": "crd_02df023c",
       "text": "💃👑",
       "note": "Dancing Queen",
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "id": "crd_e08faec6",
       "text": "🌮🔔",
       "note": "Taco Bell",
-      "difficulty": "medium"
+      "difficulty": "easy"
     },
     {
       "id": "crd_b5dd8f4d",
       "text": "🍔👑",
       "note": "Burger King",
-      "difficulty": "medium"
+      "difficulty": "easy"
     },
     {
       "id": "crd_40776390",
@@ -318,19 +318,19 @@
       "id": "crd_b85d9b12",
       "text": "⚡🔨",
       "note": "Thor",
-      "difficulty": "medium"
+      "difficulty": "easy"
     },
     {
       "id": "crd_2e5636f6",
       "text": "🛡️⭐🇺🇸",
       "note": "Captain America",
-      "difficulty": "medium"
+      "difficulty": "easy"
     },
     {
       "id": "crd_c796e50a",
       "text": "💚💪😡",
       "note": "The Hulk",
-      "difficulty": "medium"
+      "difficulty": "easy"
     },
     {
       "id": "crd_fe47b5d8",
@@ -342,7 +342,7 @@
       "id": "crd_0501fd40",
       "text": "🦁🧙‍♀️🚪",
       "note": "The Lion, the Witch and the Wardrobe",
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "id": "crd_b9e716cd",
@@ -378,19 +378,19 @@
       "id": "crd_58657d6d",
       "text": "🦈🌪️",
       "note": "Sharknado",
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "id": "crd_482376df",
       "text": "🏰🐭",
       "note": "Disneyland",
-      "difficulty": "medium"
+      "difficulty": "easy"
     },
     {
       "id": "crd_93d45be5",
       "text": "🐒👒",
       "note": "Curious George",
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "id": "crd_143b89cc",
@@ -402,43 +402,43 @@
       "id": "crd_611acfa5",
       "text": "👽🛸",
       "note": "UFO",
-      "difficulty": "medium"
+      "difficulty": "easy"
     },
     {
       "id": "crd_d0b34827",
       "text": "🍕🍍",
       "note": "Pineapple pizza",
-      "difficulty": "medium"
+      "difficulty": "easy"
     },
     {
       "id": "crd_0e96ff96",
       "text": "🔥🚒",
       "note": "Firefighter",
-      "difficulty": "medium"
+      "difficulty": "easy"
     },
     {
       "id": "crd_a6c874a3",
       "text": "💍👰🤵",
       "note": "Wedding",
-      "difficulty": "medium"
+      "difficulty": "easy"
     },
     {
       "id": "crd_c1a02e94",
       "text": "🎂🕯️🎉",
       "note": "Birthday party",
-      "difficulty": "medium"
+      "difficulty": "easy"
     },
     {
       "id": "crd_7c5756fb",
       "text": "🎄🎅🦌",
       "note": "Christmas",
-      "difficulty": "medium"
+      "difficulty": "easy"
     },
     {
       "id": "crd_28821c29",
       "text": "🎃👻🍬",
       "note": "Halloween",
-      "difficulty": "medium"
+      "difficulty": "easy"
     },
     {
       "id": "crd_21e21420",
@@ -450,7 +450,7 @@
       "id": "crd_e547d65a",
       "text": "🐰🥚",
       "note": "Easter bunny",
-      "difficulty": "medium"
+      "difficulty": "easy"
     },
     {
       "id": "crd_e2fe9ee4",
@@ -474,37 +474,37 @@
       "id": "crd_7fc86f61",
       "text": "🏈🏆",
       "note": "Super Bowl",
-      "difficulty": "hard"
+      "difficulty": "easy"
     },
     {
       "id": "crd_c1a53efa",
       "text": "🏅🔥",
       "note": "Olympics",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "id": "crd_a0477edf",
       "text": "🎢🎡",
       "note": "Theme park",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "id": "crd_f69de122",
       "text": "🏕️🔥🌭",
       "note": "Camping trip",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "id": "crd_12255dff",
       "text": "🚗🛣️🎶",
       "note": "Road trip",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "id": "crd_b14c8fb0",
       "text": "📺🍿🛋️",
       "note": "Binge-watching",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "id": "crd_983813c2",
@@ -522,7 +522,7 @@
       "id": "crd_74a4108e",
       "text": "🥔🛋️",
       "note": "Couch potato",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "id": "crd_5ace28bf",
@@ -588,13 +588,13 @@
       "id": "crd_fa4c7735",
       "text": "🐻🐻🐻👧",
       "note": "Goldilocks and the Three Bears",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "id": "crd_a8ed839f",
       "text": "🐷🐷🐷🐺",
       "note": "The Three Little Pigs",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "id": "crd_f5295915",
@@ -606,7 +606,7 @@
       "id": "crd_99512f7a",
       "text": "🧽🍍",
       "note": "SpongeBob SquarePants",
-      "difficulty": "hard"
+      "difficulty": "easy"
     },
     {
       "id": "crd_691be32c",

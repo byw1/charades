@@ -19,7 +19,7 @@
       "id": "crd_ecc04845",
       "text": "May the Force be with you",
       "note": "Star Wars",
-      "difficulty": "medium"
+      "difficulty": "easy"
     },
     {
       "id": "crd_ae8cbde4",
@@ -31,31 +31,31 @@
       "id": "crd_b66dd463",
       "text": "You can't handle the truth!",
       "note": "A Few Good Men",
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "id": "crd_793c8fef",
       "text": "Here's Johnny!",
       "note": "The Shining",
-      "difficulty": "easy"
+      "difficulty": "hard"
     },
     {
       "id": "crd_6208709f",
       "text": "Houston, we have a problem",
       "note": "Apollo 13",
-      "difficulty": "medium"
+      "difficulty": "easy"
     },
     {
       "id": "crd_4a32fdbf",
       "text": "I'm the king of the world!",
       "note": "Titanic",
-      "difficulty": "medium"
+      "difficulty": "easy"
     },
     {
       "id": "crd_8d43369d",
       "text": "Life is like a box of chocolates",
       "note": "Forrest Gump",
-      "difficulty": "medium"
+      "difficulty": "easy"
     },
     {
       "id": "crd_d65312db",
@@ -67,7 +67,7 @@
       "id": "crd_43c27833",
       "text": "To infinity and beyond!",
       "note": "Toy Story",
-      "difficulty": "medium"
+      "difficulty": "easy"
     },
     {
       "id": "crd_f2da3b98",
@@ -85,13 +85,13 @@
       "id": "crd_a5409505",
       "text": "I see dead people",
       "note": "The Sixth Sense",
-      "difficulty": "easy"
+      "difficulty": "hard"
     },
     {
       "id": "crd_16b4e77f",
       "text": "There's no place like home",
       "note": "The Wizard of Oz",
-      "difficulty": "medium"
+      "difficulty": "easy"
     },
     {
       "id": "crd_b3489d70",
@@ -103,19 +103,19 @@
       "id": "crd_2da04163",
       "text": "No, I am your father",
       "note": "The Empire Strikes Back",
-      "difficulty": "medium"
+      "difficulty": "easy"
     },
     {
       "id": "crd_96efcf82",
       "text": "Show me the money!",
       "note": "Jerry Maguire",
-      "difficulty": "medium"
+      "difficulty": "easy"
     },
     {
       "id": "crd_13cc53ae",
       "text": "Why so serious?",
       "note": "The Dark Knight",
-      "difficulty": "easy"
+      "difficulty": "medium"
     },
     {
       "id": "crd_120a0870",
@@ -133,25 +133,25 @@
       "id": "crd_a8d03549",
       "text": "Stop trying to make fetch happen",
       "note": "Mean Girls",
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "id": "crd_2005fb10",
       "text": "As if!",
       "note": "Clueless",
-      "difficulty": "easy"
+      "difficulty": "hard"
     },
     {
       "id": "crd_8b172ba5",
       "text": "You had me at hello",
       "note": "Jerry Maguire",
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "id": "crd_8b69be75",
       "text": "Keep the change, ya filthy animal",
       "note": "Home Alone",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "id": "crd_66356a4f",
@@ -175,7 +175,7 @@
       "id": "crd_d1430bdf",
       "text": "I am Iron Man",
       "note": "Iron Man",
-      "difficulty": "medium"
+      "difficulty": "easy"
     },
     {
       "id": "crd_db333cc0",
@@ -187,7 +187,7 @@
       "id": "crd_9a5131cd",
       "text": "Do you wanna build a snowman?",
       "note": "Frozen",
-      "difficulty": "hard"
+      "difficulty": "easy"
     },
     {
       "id": "crd_06b0155e",
@@ -211,31 +211,31 @@
       "id": "crd_a3153f3a",
       "text": "Run, Forrest, run!",
       "note": "Forrest Gump",
-      "difficulty": "medium"
+      "difficulty": "easy"
     },
     {
       "id": "crd_b29efaa3",
       "text": "Wax on, wax off",
       "note": "The Karate Kid",
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "id": "crd_0b047948",
       "text": "You're gonna need a bigger boat",
       "note": "Jaws",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "id": "crd_d326ba3b",
       "text": "Life, uh, finds a way",
       "note": "Jurassic Park",
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "id": "crd_bc05f574",
       "text": "Freedom!",
       "note": "Braveheart",
-      "difficulty": "easy"
+      "difficulty": "hard"
     },
     {
       "id": "crd_bf628458",
@@ -253,31 +253,31 @@
       "id": "crd_c0b22af3",
       "text": "My precious",
       "note": "The Lord of the Rings",
-      "difficulty": "medium"
+      "difficulty": "easy"
     },
     {
       "id": "crd_a96339c1",
       "text": "You shall not pass!",
       "note": "The Lord of the Rings",
-      "difficulty": "medium"
+      "difficulty": "easy"
     },
     {
       "id": "crd_18a9e6bc",
       "text": "Inconceivable!",
       "note": "The Princess Bride",
-      "difficulty": "easy"
+      "difficulty": "hard"
     },
     {
       "id": "crd_130172ec",
       "text": "We're not in Kansas anymore",
       "note": "The Wizard of Oz",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "id": "crd_c021bf9e",
       "text": "Carpe diem",
       "note": "Dead Poets Society",
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "id": "crd_19edd3ac",
@@ -295,7 +295,7 @@
       "id": "crd_956e1618",
       "text": "Ogres are like onions",
       "note": "Shrek",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "id": "crd_5c634f5e",
@@ -313,7 +313,7 @@
       "id": "crd_fcbb4fc2",
       "text": "You talkin' to me?",
       "note": "Taxi Driver",
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "id": "crd_acd8929c",
@@ -325,31 +325,31 @@
       "id": "crd_b34b61d0",
       "text": "Bueller? Bueller?",
       "note": "Ferris Bueller's Day Off",
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "id": "crd_6e8e3224",
       "text": "They're here!",
       "note": "Poltergeist",
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "id": "crd_796c5f8d",
       "text": "Hey, you guys!",
       "note": "The Goonies",
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "id": "crd_22744ad8",
       "text": "Adventure is out there!",
       "note": "Up",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "id": "crd_0b647ab0",
       "text": "Squirrel!",
       "note": "Up",
-      "difficulty": "medium"
+      "difficulty": "easy"
     },
     {
       "id": "crd_328b1fb5",
@@ -367,7 +367,7 @@
       "id": "crd_8f3eb199",
       "text": "Ka-chow!",
       "note": "Cars",
-      "difficulty": "medium"
+      "difficulty": "easy"
     },
     {
       "id": "crd_32cc6885",
@@ -385,13 +385,13 @@
       "id": "crd_3949ac91",
       "text": "I volunteer as tribute!",
       "note": "The Hunger Games",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "id": "crd_497333c4",
       "text": "May the odds be ever in your favor",
       "note": "The Hunger Games",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "id": "crd_c6738c24",
@@ -415,25 +415,25 @@
       "id": "crd_36829f1d",
       "text": "Wilson!",
       "note": "Cast Away",
-      "difficulty": "medium"
+      "difficulty": "easy"
     },
     {
       "id": "crd_314dc1a5",
       "text": "I'll never let go, Jack",
       "note": "Titanic",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "id": "crd_9285b0cc",
       "text": "Mischief managed",
       "note": "Harry Potter",
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "id": "crd_466b63b6",
       "text": "Expecto Patronum!",
       "note": "Harry Potter",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "id": "crd_bf53729f",
@@ -457,13 +457,13 @@
       "id": "crd_0fbe4771",
       "text": "Do or do not, there is no try",
       "note": "The Empire Strikes Back",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "id": "crd_ec5ae56d",
       "text": "It's a trap!",
       "note": "Return of the Jedi",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "id": "crd_dbe0256f",
@@ -481,7 +481,7 @@
       "id": "crd_dff6b224",
       "text": "I am inevitable",
       "note": "Avengers: Endgame",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "id": "crd_0f13cff1",
@@ -493,37 +493,37 @@
       "id": "crd_1fd03cf0",
       "text": "We were on a break!",
       "note": "Friends",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "id": "crd_8852f6cf",
       "text": "How you doin'?",
       "note": "Friends",
-      "difficulty": "hard"
+      "difficulty": "easy"
     },
     {
       "id": "crd_ec21d274",
       "text": "Pivot!",
       "note": "Friends",
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "id": "crd_b05bcb76",
       "text": "Bazinga!",
       "note": "The Big Bang Theory",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "id": "crd_f58d54cc",
       "text": "D'oh!",
       "note": "The Simpsons",
-      "difficulty": "hard"
+      "difficulty": "easy"
     },
     {
       "id": "crd_e9705075",
       "text": "Winter is coming",
       "note": "Game of Thrones",
-      "difficulty": "hard"
+      "difficulty": "easy"
     },
     {
       "id": "crd_e25c31f1",
@@ -559,25 +559,25 @@
       "id": "crd_75b83df1",
       "text": "I'm ready!",
       "note": "SpongeBob SquarePants",
-      "difficulty": "hard"
+      "difficulty": "easy"
     },
     {
       "id": "crd_e0eea6a5",
       "text": "Cowabunga!",
       "note": "Teenage Mutant Ninja Turtles",
-      "difficulty": "hard"
+      "difficulty": "easy"
     },
     {
       "id": "crd_1e7c62ce",
       "text": "Yabba dabba doo!",
       "note": "The Flintstones",
-      "difficulty": "hard"
+      "difficulty": "easy"
     },
     {
       "id": "crd_71ee0fbd",
       "text": "What's up, Doc?",
       "note": "Looney Tunes",
-      "difficulty": "hard"
+      "difficulty": "easy"
     },
     {
       "id": "crd_40359a42",
@@ -601,7 +601,7 @@
       "id": "crd_c77ef388",
       "text": "You know nothing, Jon Snow",
       "note": "Game of Thrones",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "id": "crd_74059947",

@@ -25,7 +25,7 @@
         "game",
         "charisma"
       ],
-      "difficulty": "easy"
+      "difficulty": "medium"
     },
     {
       "id": "crd_0f61c1f2",
@@ -49,7 +49,7 @@
         "tasty",
         "good"
       ],
-      "difficulty": "easy"
+      "difficulty": "medium"
     },
     {
       "id": "crd_620da659",
@@ -73,7 +73,7 @@
         "looks like",
         "serving"
       ],
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "id": "crd_3cd3f225",
@@ -85,7 +85,7 @@
         "fantasy",
         "crazy"
       ],
-      "difficulty": "easy"
+      "difficulty": "medium"
     },
     {
       "id": "crd_56f3ab48",
@@ -97,7 +97,7 @@
         "movie",
         "energy"
       ],
-      "difficulty": "medium"
+      "difficulty": "easy"
     },
     {
       "id": "crd_09b14d93",
@@ -109,7 +109,7 @@
         "background",
         "character"
       ],
-      "difficulty": "easy"
+      "difficulty": "medium"
     },
     {
       "id": "crd_9e21e8ce",
@@ -133,7 +133,7 @@
         "before",
         "after"
       ],
-      "difficulty": "medium"
+      "difficulty": "easy"
     },
     {
       "id": "crd_f831f2f4",
@@ -145,7 +145,7 @@
         "offline",
         "nature"
       ],
-      "difficulty": "medium"
+      "difficulty": "easy"
     },
     {
       "id": "crd_d5d97226",
@@ -157,7 +157,7 @@
         "meh",
         "middle"
       ],
-      "difficulty": "easy"
+      "difficulty": "medium"
     },
     {
       "id": "crd_7dcb4bd0",
@@ -181,7 +181,7 @@
         "test",
         "feel"
       ],
-      "difficulty": "medium"
+      "difficulty": "easy"
     },
     {
       "id": "crd_ce9e7204",
@@ -205,7 +205,7 @@
         "tweet",
         "more"
       ],
-      "difficulty": "easy"
+      "difficulty": "hard"
     },
     {
       "id": "crd_97d7793d",
@@ -217,7 +217,7 @@
         "Eminem",
         "support"
       ],
-      "difficulty": "easy"
+      "difficulty": "medium"
     },
     {
       "id": "crd_cece38f4",
@@ -265,7 +265,7 @@
         "task",
         "perfect"
       ],
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "id": "crd_13e6f01e",
@@ -277,7 +277,7 @@
         "Taylor Swift",
         "current"
       ],
-      "difficulty": "easy"
+      "difficulty": "hard"
     },
     {
       "id": "crd_9514b848",
@@ -301,7 +301,7 @@
         "dating",
         "danger"
       ],
-      "difficulty": "medium"
+      "difficulty": "easy"
     },
     {
       "id": "crd_875a62b8",
@@ -313,7 +313,7 @@
         "keep",
         "hide"
       ],
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "id": "crd_bdfc428b",
@@ -349,7 +349,7 @@
         "drama",
         "news"
       ],
-      "difficulty": "hard"
+      "difficulty": "easy"
     },
     {
       "id": "crd_edeac9c9",
@@ -361,7 +361,7 @@
         "stunned",
         "scared"
       ],
-      "difficulty": "medium"
+      "difficulty": "easy"
     },
     {
       "id": "crd_52ecbd8d",
@@ -373,7 +373,7 @@
         "ew",
         "uncomfortable"
       ],
-      "difficulty": "medium"
+      "difficulty": "easy"
     },
     {
       "id": "crd_68c814fa",
@@ -385,7 +385,7 @@
         "vibe",
         "presence"
       ],
-      "difficulty": "easy"
+      "difficulty": "hard"
     },
     {
       "id": "crd_3abf2dfb",
@@ -397,7 +397,7 @@
         "brain",
         "memes"
       ],
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "id": "crd_e6993c03",
@@ -409,7 +409,7 @@
         "male",
         "grindset"
       ],
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "id": "crd_8a8f6c3b",
@@ -421,7 +421,7 @@
         "face",
         "quiet"
       ],
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "id": "crd_c44c8f61",
@@ -433,7 +433,7 @@
         "bite",
         "streamer"
       ],
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "id": "crd_de0a6c5f",
@@ -445,7 +445,7 @@
         "too much",
         "nice"
       ],
-      "difficulty": "medium"
+      "difficulty": "easy"
     },
     {
       "id": "crd_66c1b057",
@@ -457,7 +457,7 @@
         "texts",
         "vanish"
       ],
-      "difficulty": "medium"
+      "difficulty": "easy"
     },
     {
       "id": "crd_e5fde41e",
@@ -481,7 +481,7 @@
         "muscles",
         "money"
       ],
-      "difficulty": "medium"
+      "difficulty": "easy"
     },
     {
       "id": "crd_009d6aad",
@@ -493,7 +493,7 @@
         "sore loser",
         "annoyed"
       ],
-      "difficulty": "medium"
+      "difficulty": "easy"
     },
     {
       "id": "crd_3f389aae",
@@ -505,7 +505,7 @@
         "launch",
         "hard"
       ],
-      "difficulty": "medium"
+      "difficulty": "easy"
     },
     {
       "id": "crd_e2d6680d",
@@ -529,7 +529,7 @@
         "period",
         "that’s it"
       ],
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "id": "crd_2a2dbdb9",
@@ -541,7 +541,7 @@
         "secret",
         "letters"
       ],
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "id": "crd_6c609f1b",
@@ -553,7 +553,7 @@
         "oops",
         "cringe"
       ],
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "id": "crd_7d947ca7",
@@ -565,7 +565,7 @@
         "clothes",
         "fresh"
       ],
-      "difficulty": "medium"
+      "difficulty": "easy"
     },
     {
       "id": "crd_0144cb9e",
@@ -577,7 +577,7 @@
         "unique",
         "feel"
       ],
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "id": "crd_f97f6d72",
@@ -625,7 +625,7 @@
         "girl",
         "babe"
       ],
-      "difficulty": "medium"
+      "difficulty": "easy"
     },
     {
       "id": "crd_08f2e38e",
@@ -661,7 +661,7 @@
         "slay",
         "served"
       ],
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "id": "crd_76c6bec8",
@@ -673,7 +673,7 @@
         "killed it",
         "devoured"
       ],
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "id": "crd_b23bd12b",
@@ -685,7 +685,7 @@
         "fit",
         "outfit"
       ],
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "id": "crd_606dce17",
@@ -697,7 +697,7 @@
         "sketchy",
         "impostor"
       ],
-      "difficulty": "medium"
+      "difficulty": "easy"
     },
     {
       "id": "crd_f273b5af",
@@ -709,7 +709,7 @@
         "babe",
         "sweetie"
       ],
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "id": "crd_8122c3f4",
@@ -721,7 +721,7 @@
         "girl power",
         "gaslight"
       ],
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "id": "crd_5e640fc8",
@@ -733,7 +733,7 @@
         "crazy",
         "gatekeep"
       ],
-      "difficulty": "hard"
+      "difficulty": "easy"
     },
     {
       "id": "crd_59ba2c57",
@@ -793,7 +793,7 @@
         "chef",
         "process"
       ],
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "id": "crd_7fc6b8ac",
@@ -805,7 +805,7 @@
         "got it",
         "done"
       ],
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "id": "crd_882ef128",
@@ -829,7 +829,7 @@
         "evidence",
         "exposed"
       ],
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "id": "crd_07bbdda8",
@@ -853,7 +853,7 @@
         "chatter",
         "blah blah"
       ],
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "id": "crd_5c8e216a",
@@ -889,7 +889,7 @@
         "random food",
         "TikTok"
       ],
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "id": "crd_2d743dcb",
@@ -901,7 +901,7 @@
         "exercise",
         "TikTok"
       ],
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "id": "crd_62d9c91d",
@@ -925,7 +925,7 @@
         "finished",
         "doomed"
       ],
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "id": "crd_9390a226",
@@ -1021,7 +1021,7 @@
         "for real",
         "truth"
       ],
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "id": "crd_b55dbf39",
@@ -1045,7 +1045,7 @@
         "missed",
         "overlooked"
       ],
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "id": "crd_d318b33d",
@@ -1081,7 +1081,7 @@
         "animal",
         "chaotic"
       ],
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "id": "crd_0f1a529a",
@@ -1093,7 +1093,7 @@
         "clothes",
         "mirror"
       ],
-      "difficulty": "hard"
+      "difficulty": "easy"
     },
     {
       "id": "crd_35f6c19c",
@@ -1105,7 +1105,7 @@
         "agree",
         "slay"
       ],
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "id": "crd_6170ded4",
@@ -1129,7 +1129,7 @@
         "dying",
         "hilarious"
       ],
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "id": "crd_3fb0788f",
@@ -1141,7 +1141,7 @@
         "dying",
         "LOL"
       ],
-      "difficulty": "hard"
+      "difficulty": "easy"
     },
     {
       "id": "crd_526db74f",
@@ -1153,7 +1153,7 @@
         "sksksk",
         "save the turtles"
       ],
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "id": "crd_1d114b8e",
@@ -1165,7 +1165,7 @@
         "TikTok",
         "pigtails"
       ],
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "id": "crd_059d34f2",

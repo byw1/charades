@@ -60,7 +60,7 @@
         "Golden State",
         "night night"
       ],
-      "difficulty": "easy"
+      "difficulty": "medium"
     },
     {
       "id": "crd_29494ddc",
@@ -168,7 +168,7 @@
         "Taylor Swift",
         "podcast"
       ],
-      "difficulty": "easy"
+      "difficulty": "medium"
     },
     {
       "id": "crd_23a86235",
@@ -180,7 +180,7 @@
         "Portugal",
         "siuuu"
       ],
-      "difficulty": "medium"
+      "difficulty": "easy"
     },
     {
       "id": "crd_9bab261a",
@@ -204,7 +204,7 @@
         "Real Madrid",
         "fast"
       ],
-      "difficulty": "easy"
+      "difficulty": "hard"
     },
     {
       "id": "crd_3673b3ce",
@@ -252,7 +252,7 @@
         "99",
         "Canada"
       ],
-      "difficulty": "easy"
+      "difficulty": "hard"
     },
     {
       "id": "crd_f6b166e9",
@@ -264,7 +264,7 @@
         "logo threes",
         "Indiana Fever"
       ],
-      "difficulty": "easy"
+      "difficulty": "medium"
     },
     {
       "id": "crd_41b1cb4f",
@@ -300,7 +300,7 @@
         "captain",
         "2"
       ],
-      "difficulty": "easy"
+      "difficulty": "medium"
     },
     {
       "id": "crd_6a6c7662",
@@ -324,7 +324,7 @@
         "clay",
         "French Open"
       ],
-      "difficulty": "easy"
+      "difficulty": "medium"
     },
     {
       "id": "crd_180406af",
@@ -348,7 +348,7 @@
         "French Open",
         "Florida"
       ],
-      "difficulty": "easy"
+      "difficulty": "hard"
     },
     {
       "id": "crd_ee82a378",
@@ -360,7 +360,7 @@
         "video game",
         "Birdman"
       ],
-      "difficulty": "easy"
+      "difficulty": "medium"
     },
     {
       "id": "crd_1894aca8",
@@ -372,7 +372,7 @@
         "halfpipe",
         "red hair"
       ],
-      "difficulty": "easy"
+      "difficulty": "hard"
     },
     {
       "id": "crd_976ffb78",
@@ -384,7 +384,7 @@
         "tall",
         "French"
       ],
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "id": "crd_75ac51f6",
@@ -396,7 +396,7 @@
         "step-back",
         "basketball"
       ],
-      "difficulty": "easy"
+      "difficulty": "hard"
     },
     {
       "id": "crd_53b1706c",
@@ -408,7 +408,7 @@
         "Milwaukee",
         "basketball"
       ],
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "id": "crd_8704199e",
@@ -444,7 +444,7 @@
         "Bulls",
         "wild"
       ],
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "id": "crd_373e8920",
@@ -456,7 +456,7 @@
         "legend",
         "World Cups"
       ],
-      "difficulty": "easy"
+      "difficulty": "medium"
     },
     {
       "id": "crd_ef9279fc",
@@ -468,7 +468,7 @@
         "soccer",
         "10"
       ],
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "id": "crd_1b905e31",
@@ -492,7 +492,7 @@
         "sprinter",
         "Berlin"
       ],
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "id": "crd_c5dbfaf5",
@@ -516,7 +516,7 @@
         "Olympics",
         "gold"
       ],
-      "difficulty": "easy"
+      "difficulty": "hard"
     },
     {
       "id": "crd_c3491c35",
@@ -528,7 +528,7 @@
         "quarterback",
         "forehead"
       ],
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "id": "crd_30b93e44",
@@ -552,7 +552,7 @@
         "purple hair",
         "pose"
       ],
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "id": "crd_b448814b",
@@ -576,7 +576,7 @@
         "bases",
         "bat"
       ],
-      "difficulty": "medium"
+      "difficulty": "easy"
     },
     {
       "id": "crd_50a1f8ed",
@@ -588,7 +588,7 @@
         "soccer",
         "caps"
       ],
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "id": "crd_1eee3ccc",
@@ -600,7 +600,7 @@
         "ace",
         "tee"
       ],
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "id": "crd_b712ece4",
@@ -624,7 +624,7 @@
         "desperate",
         "prayer"
       ],
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "id": "crd_58417105",
@@ -636,7 +636,7 @@
         "spot",
         "PK"
       ],
-      "difficulty": "medium"
+      "difficulty": "easy"
     },
     {
       "id": "crd_c9f3d075",
@@ -648,7 +648,7 @@
         "referee",
         "foul"
       ],
-      "difficulty": "medium"
+      "difficulty": "easy"
     },
     {
       "id": "crd_113d17ad",
@@ -660,7 +660,7 @@
         "shot",
         "one point"
       ],
-      "difficulty": "medium"
+      "difficulty": "easy"
     },
     {
       "id": "crd_2248bb82",
@@ -684,7 +684,7 @@
         "pass",
         "basketball"
       ],
-      "difficulty": "easy"
+      "difficulty": "hard"
     },
     {
       "id": "crd_63fb9e71",
@@ -696,7 +696,7 @@
         "baseball",
         "tennis"
       ],
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "id": "crd_89ff720d",
@@ -732,7 +732,7 @@
         "team",
         "Sunday"
       ],
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "id": "crd_29f6515a",
@@ -744,7 +744,7 @@
         "tournament",
         "NCAA"
       ],
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "id": "crd_826e4d2d",
@@ -756,7 +756,7 @@
         "commercials",
         "February"
       ],
-      "difficulty": "medium"
+      "difficulty": "easy"
     },
     {
       "id": "crd_6b9da52b",
@@ -768,7 +768,7 @@
         "October",
         "MLB"
       ],
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "id": "crd_643cce9d",
@@ -792,7 +792,7 @@
         "every four years",
         "countries"
       ],
-      "difficulty": "medium"
+      "difficulty": "easy"
     },
     {
       "id": "crd_6f2169cd",
@@ -804,7 +804,7 @@
         "torch",
         "every four years"
       ],
-      "difficulty": "medium"
+      "difficulty": "easy"
     },
     {
       "id": "crd_d18fa2d3",
@@ -852,7 +852,7 @@
         "hats",
         "prospects"
       ],
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "id": "crd_265c123d",
@@ -876,7 +876,7 @@
         "cheer",
         "furry"
       ],
-      "difficulty": "medium"
+      "difficulty": "easy"
     },
     {
       "id": "crd_14bb7507",
@@ -888,7 +888,7 @@
         "arms",
         "ripple"
       ],
-      "difficulty": "hard"
+      "difficulty": "easy"
     },
     {
       "id": "crd_afac9de4",
@@ -912,7 +912,7 @@
         "singer",
         "break"
       ],
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "id": "crd_188d902d",
@@ -924,7 +924,7 @@
         "track",
         "win"
       ],
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "id": "crd_9aaea96f",
@@ -948,7 +948,7 @@
         "referee",
         "TV"
       ],
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "id": "crd_5f752096",
@@ -960,7 +960,7 @@
         "game",
         "OT"
       ],
-      "difficulty": "medium"
+      "difficulty": "easy"
     },
     {
       "id": "crd_c66d7998",
@@ -972,7 +972,7 @@
         "hockey",
         "smooth"
       ],
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "id": "crd_8dec87fd",
@@ -984,7 +984,7 @@
         "jumps",
         "Olympics"
       ],
-      "difficulty": "hard"
+      "difficulty": "easy"
     },
     {
       "id": "crd_622bc7be",
@@ -996,7 +996,7 @@
         "ocean",
         "hang ten"
       ],
-      "difficulty": "medium"
+      "difficulty": "easy"
     },
     {
       "id": "crd_720519e3",
@@ -1008,7 +1008,7 @@
         "flip",
         "ollie"
       ],
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "id": "crd_c4f6b405",
@@ -1020,7 +1020,7 @@
         "retirees",
         "kitchen"
       ],
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "id": "crd_f132545b",
@@ -1032,7 +1032,7 @@
         "beach",
         "roundnet"
       ],
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "id": "crd_5ae7962d",
@@ -1056,7 +1056,7 @@
         "duck",
         "Ben Stiller"
       ],
-      "difficulty": "hard"
+      "difficulty": "easy"
     },
     {
       "id": "crd_ba942475",
@@ -1068,7 +1068,7 @@
         "teams",
         "mud"
       ],
-      "difficulty": "hard"
+      "difficulty": "easy"
     },
     {
       "id": "crd_90f2342b",
@@ -1080,7 +1080,7 @@
         "long",
         "Boston"
       ],
-      "difficulty": "medium"
+      "difficulty": "easy"
     },
     {
       "id": "crd_05f339a5",
@@ -1092,7 +1092,7 @@
         "ring",
         "push"
       ],
-      "difficulty": "medium"
+      "difficulty": "easy"
     },
     {
       "id": "crd_9e12507f",
@@ -1104,7 +1104,7 @@
         "touché",
         "lunge"
       ],
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "id": "crd_12d32047",
@@ -1116,7 +1116,7 @@
         "target",
         "bullseye"
       ],
-      "difficulty": "medium"
+      "difficulty": "easy"
     },
     {
       "id": "crd_53f7b1c8",
@@ -1128,7 +1128,7 @@
         "brooms",
         "sweep"
       ],
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "id": "crd_43d3e132",
@@ -1152,7 +1152,7 @@
         "headspin",
         "Olympics"
       ],
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "id": "crd_90ab31ac",
@@ -1164,7 +1164,7 @@
         "cheer",
         "stunts"
       ],
-      "difficulty": "hard"
+      "difficulty": "easy"
     },
     {
       "id": "crd_99f03c13",
@@ -1188,7 +1188,7 @@
         "ref",
         "foul"
       ],
-      "difficulty": "hard"
+      "difficulty": "easy"
     },
     {
       "id": "crd_0d0f532d",
@@ -1200,7 +1200,7 @@
         "celebration",
         "win"
       ],
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "id": "crd_cce562af",
@@ -1212,7 +1212,7 @@
         "upset",
         "win"
       ],
-      "difficulty": "hard"
+      "difficulty": "medium"
     }
   ]
 }

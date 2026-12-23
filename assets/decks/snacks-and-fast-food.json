@@ -24,7 +24,7 @@
         "purple bag",
         "lime"
       ],
-      "difficulty": "easy"
+      "difficulty": "hard"
     },
     {
       "id": "crd_eb27dd65",
@@ -96,7 +96,7 @@
         "breakfast",
         "pastry"
       ],
-      "difficulty": "easy"
+      "difficulty": "medium"
     },
     {
       "id": "crd_b9841eec",
@@ -108,7 +108,7 @@
         "cheese",
         "kids"
       ],
-      "difficulty": "easy"
+      "difficulty": "medium"
     },
     {
       "id": "crd_74a4c39a",
@@ -156,7 +156,7 @@
         "teal",
         "soda"
       ],
-      "difficulty": "easy"
+      "difficulty": "hard"
     },
     {
       "id": "crd_7b721ff6",
@@ -168,7 +168,7 @@
         "tortilla",
         "folded"
       ],
-      "difficulty": "easy"
+      "difficulty": "hard"
     },
     {
       "id": "crd_d812565a",
@@ -180,7 +180,7 @@
         "chocolate",
         "cold"
       ],
-      "difficulty": "easy"
+      "difficulty": "hard"
     },
     {
       "id": "crd_8bb5efee",
@@ -192,7 +192,7 @@
         "big",
         "king"
       ],
-      "difficulty": "easy"
+      "difficulty": "medium"
     },
     {
       "id": "crd_cd95290d",
@@ -204,7 +204,7 @@
         "California",
         "palm trees"
       ],
-      "difficulty": "easy"
+      "difficulty": "hard"
     },
     {
       "id": "crd_5d9d355b",
@@ -216,7 +216,7 @@
         "my pleasure",
         "chicken"
       ],
-      "difficulty": "easy"
+      "difficulty": "medium"
     },
     {
       "id": "crd_e0b31d89",
@@ -228,7 +228,7 @@
         "iced coffee",
         "America runs"
       ],
-      "difficulty": "easy"
+      "difficulty": "medium"
     },
     {
       "id": "crd_1a4a911b",
@@ -240,7 +240,7 @@
         "Starbucks",
         "fall"
       ],
-      "difficulty": "easy"
+      "difficulty": "medium"
     },
     {
       "id": "crd_6c4353c4",
@@ -288,7 +288,7 @@
         "brain freeze",
         "slush"
       ],
-      "difficulty": "easy"
+      "difficulty": "medium"
     },
     {
       "id": "crd_0b850af4",
@@ -372,7 +372,7 @@
         "twist",
         "chewy"
       ],
-      "difficulty": "easy"
+      "difficulty": "medium"
     },
     {
       "id": "crd_d671325e",
@@ -396,7 +396,7 @@
         "oven",
         "molten"
       ],
-      "difficulty": "easy"
+      "difficulty": "medium"
     },
     {
       "id": "crd_197d070a",
@@ -408,7 +408,7 @@
         "sandwich",
         "frozen"
       ],
-      "difficulty": "easy"
+      "difficulty": "medium"
     },
     {
       "id": "crd_c1306717",
@@ -420,7 +420,7 @@
         "orange",
         "box"
       ],
-      "difficulty": "medium"
+      "difficulty": "easy"
     },
     {
       "id": "crd_28ae40c1",
@@ -432,7 +432,7 @@
         "marinara",
         "appetizer"
       ],
-      "difficulty": "medium"
+      "difficulty": "easy"
     },
     {
       "id": "crd_1d84a843",
@@ -492,7 +492,7 @@
         "mall",
         "Auntie Anne's"
       ],
-      "difficulty": "medium"
+      "difficulty": "easy"
     },
     {
       "id": "crd_16e06dd6",
@@ -528,7 +528,7 @@
         "Mexican",
         "line"
       ],
-      "difficulty": "easy"
+      "difficulty": "medium"
     },
     {
       "id": "crd_244d8c04",
@@ -540,7 +540,7 @@
         "flavours",
         "ranch"
       ],
-      "difficulty": "easy"
+      "difficulty": "hard"
     },
     {
       "id": "crd_f0f1b123",
@@ -588,7 +588,7 @@
         "frozen",
         "sealed"
       ],
-      "difficulty": "easy"
+      "difficulty": "hard"
     },
     {
       "id": "crd_51e0ba32",
@@ -600,7 +600,7 @@
         "cheddar",
         "Grooves"
       ],
-      "difficulty": "easy"
+      "difficulty": "medium"
     },
     {
       "id": "crd_82552f95",
@@ -624,7 +624,7 @@
         "classic",
         "betcha can’t eat one"
       ],
-      "difficulty": "easy"
+      "difficulty": "medium"
     },
     {
       "id": "crd_33cb65d8",
@@ -636,7 +636,7 @@
         "cheddar",
         "sour cream"
       ],
-      "difficulty": "easy"
+      "difficulty": "medium"
     },
     {
       "id": "crd_27543eb9",
@@ -648,7 +648,7 @@
         "bag",
         "salty"
       ],
-      "difficulty": "easy"
+      "difficulty": "medium"
     },
     {
       "id": "crd_6ae2ab5d",
@@ -660,7 +660,7 @@
         "crunchy",
         "bag"
       ],
-      "difficulty": "easy"
+      "difficulty": "hard"
     },
     {
       "id": "crd_f6265a74",
@@ -672,7 +672,7 @@
         "rye chips",
         "bag"
       ],
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "id": "crd_d436137d",
@@ -684,7 +684,7 @@
         "ice cream machine",
         "spoon"
       ],
-      "difficulty": "easy"
+      "difficulty": "medium"
     },
     {
       "id": "crd_d8e1ba98",
@@ -696,7 +696,7 @@
         "mint",
         "St. Patrick’s Day"
       ],
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "id": "crd_90829b36",
@@ -708,7 +708,7 @@
         "kids menu",
         "fried"
       ],
-      "difficulty": "medium"
+      "difficulty": "easy"
     },
     {
       "id": "crd_6a14e128",
@@ -732,7 +732,7 @@
         "crunchy",
         "orange"
       ],
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "id": "crd_fa7bd79f",
@@ -744,7 +744,7 @@
         "airport",
         "icing"
       ],
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "id": "crd_5dc48dd0",
@@ -756,7 +756,7 @@
         "square burgers",
         "Twitter roasts"
       ],
-      "difficulty": "easy"
+      "difficulty": "medium"
     },
     {
       "id": "crd_4fea02f0",
@@ -768,7 +768,7 @@
         "Texas toast",
         "dog"
       ],
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "id": "crd_f63a7c7d",
@@ -780,7 +780,7 @@
         "crinkle fries",
         "milkshake"
       ],
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "id": "crd_f795d96d",
@@ -804,7 +804,7 @@
         "burgers",
         "spicy ketchup"
       ],
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "id": "crd_c04e14f4",
@@ -816,7 +816,7 @@
         "sandwich",
         "sliced"
       ],
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "id": "crd_e14dd084",
@@ -840,7 +840,7 @@
         "Book It",
         "pan"
       ],
-      "difficulty": "medium"
+      "difficulty": "easy"
     },
     {
       "id": "crd_e48611dd",
@@ -864,7 +864,7 @@
         "breakfast",
         "blue roof"
       ],
-      "difficulty": "easy"
+      "difficulty": "medium"
     },
     {
       "id": "crd_045d8f2a",
@@ -876,7 +876,7 @@
         "South",
         "yellow sign"
       ],
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "id": "crd_2496cf14",
@@ -888,7 +888,7 @@
         "DQ",
         "mix-ins"
       ],
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "id": "crd_cf5e2894",
@@ -912,7 +912,7 @@
         "nuggets",
         "crispy"
       ],
-      "difficulty": "hard"
+      "difficulty": "easy"
     },
     {
       "id": "crd_c3e6039c",
@@ -924,7 +924,7 @@
         "Oregon",
         "energy drinks"
       ],
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "id": "crd_02f67908",
@@ -960,7 +960,7 @@
         "rainbow",
         "gummy clusters"
       ],
-      "difficulty": "easy"
+      "difficulty": "medium"
     },
     {
       "id": "crd_b963d21d",
@@ -972,7 +972,7 @@
         "face",
         "challenge"
       ],
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "id": "crd_1270a2d8",
@@ -984,7 +984,7 @@
         "chewy",
         "colours"
       ],
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "id": "crd_d8152f81",
@@ -996,7 +996,7 @@
         "fruity",
         "sticks"
       ],
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "id": "crd_145f8ee8",
@@ -1020,7 +1020,7 @@
         "juicy",
         "center"
       ],
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "id": "crd_291f28f1",
@@ -1056,7 +1056,7 @@
         "honey",
         "cheap"
       ],
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "id": "crd_210ebbb5",
@@ -1068,7 +1068,7 @@
         "sports drink",
         "hype"
       ],
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "id": "crd_15a09849",
@@ -1080,7 +1080,7 @@
         "can",
         "caffeine"
       ],
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "id": "crd_835edee3",
@@ -1092,7 +1092,7 @@
         "soda",
         "Baja Blast"
       ],
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "id": "crd_83bdc0a1",
@@ -1104,7 +1104,7 @@
         "maroon can",
         "Texas"
       ],
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "id": "crd_ec1002aa",
@@ -1116,7 +1116,7 @@
         "red can",
         "polar bears"
       ],
-      "difficulty": "medium"
+      "difficulty": "easy"
     },
     {
       "id": "crd_11e4b904",
@@ -1128,7 +1128,7 @@
         "A&W",
         "foam"
       ],
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "id": "crd_0c87c71e",
@@ -1140,7 +1140,7 @@
         "jar",
         "toast"
       ],
-      "difficulty": "medium"
+      "difficulty": "easy"
     },
     {
       "id": "crd_1f8fb4ef",
@@ -1152,7 +1152,7 @@
         "chocolate",
         "biscuit"
       ],
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "id": "crd_fc8c8c9d",
@@ -1164,7 +1164,7 @@
         "blue bag",
         "crunchy"
       ],
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "id": "crd_d88665bd",
@@ -1176,7 +1176,7 @@
         "Slim Jim",
         "gas station"
       ],
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "id": "crd_b2cf3305",
@@ -1188,7 +1188,7 @@
         "snack",
         "kids"
       ],
-      "difficulty": "hard"
+      "difficulty": "easy"
     },
     {
       "id": "crd_609df1c7",
@@ -1212,7 +1212,7 @@
         "sponge cake",
         "yellow"
       ],
-      "difficulty": "hard"
+      "difficulty": "medium"
     }
   ]
 }

@@ -61,7 +61,7 @@
         "popsicles",
         "van"
       ],
-      "difficulty": "medium"
+      "difficulty": "easy"
     },
     {
       "id": "crd_8fdeeaa1",
@@ -85,7 +85,7 @@
         "soak",
         "burst"
       ],
-      "difficulty": "medium"
+      "difficulty": "easy"
     },
     {
       "id": "crd_a1213a3d",
@@ -145,7 +145,7 @@
         "snacks",
         "are we there yet"
       ],
-      "difficulty": "easy"
+      "difficulty": "medium"
     },
     {
       "id": "crd_225a1d16",
@@ -169,7 +169,7 @@
         "graham cracker",
         "campfire"
       ],
-      "difficulty": "easy"
+      "difficulty": "medium"
     },
     {
       "id": "crd_6a6cbb5b",
@@ -205,7 +205,7 @@
         "sparkle",
         "celebrate"
       ],
-      "difficulty": "medium"
+      "difficulty": "easy"
     },
     {
       "id": "crd_918a7104",
@@ -217,7 +217,7 @@
         "write",
         "night"
       ],
-      "difficulty": "easy"
+      "difficulty": "medium"
     },
     {
       "id": "crd_3ff1ae59",
@@ -229,7 +229,7 @@
         "cups",
         "sign"
       ],
-      "difficulty": "medium"
+      "difficulty": "easy"
     },
     {
       "id": "crd_06e76763",
@@ -301,7 +301,7 @@
         "catch",
         "park"
       ],
-      "difficulty": "easy"
+      "difficulty": "medium"
     },
     {
       "id": "crd_474e9d30",
@@ -313,7 +313,7 @@
         "tarp",
         "belly"
       ],
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "id": "crd_83650fdf",
@@ -373,7 +373,7 @@
         "ocean",
         "swell"
       ],
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "id": "crd_851b67d5",
@@ -385,7 +385,7 @@
         "pink",
         "ride"
       ],
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "id": "crd_20408493",
@@ -397,7 +397,7 @@
         "boat",
         "row"
       ],
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "id": "crd_ff229bcd",
@@ -409,7 +409,7 @@
         "fish",
         "reef"
       ],
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "id": "crd_06b2c923",
@@ -421,7 +421,7 @@
         "catch",
         "boat"
       ],
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "id": "crd_316c16e7",
@@ -433,7 +433,7 @@
         "bug",
         "bump"
       ],
-      "difficulty": "medium"
+      "difficulty": "easy"
     },
     {
       "id": "crd_c67af6d8",
@@ -445,7 +445,7 @@
         "temperature",
         "fan"
       ],
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "id": "crd_846050df",
@@ -457,7 +457,7 @@
         "vent",
         "blast"
       ],
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "id": "crd_fbd0c5a7",
@@ -469,7 +469,7 @@
         "catch",
         "night"
       ],
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "id": "crd_f8a06f56",
@@ -541,7 +541,7 @@
         "blanket",
         "night"
       ],
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "id": "crd_4070a05e",
@@ -565,7 +565,7 @@
         "tickets",
         "cotton candy"
       ],
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "id": "crd_fba3cbf7",
@@ -577,7 +577,7 @@
         "drop",
         "ride"
       ],
-      "difficulty": "hard"
+      "difficulty": "easy"
     },
     {
       "id": "crd_f1248f0d",
@@ -613,7 +613,7 @@
         "swimsuit",
         "marks"
       ],
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "id": "crd_052dd1f3",
@@ -625,7 +625,7 @@
         "stick",
         "wind"
       ],
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "id": "crd_091d197d",
@@ -661,7 +661,7 @@
         "helmet",
         "cycle"
       ],
-      "difficulty": "hard"
+      "difficulty": "easy"
     },
     {
       "id": "crd_349bfbb0",
@@ -673,7 +673,7 @@
         "ramp",
         "tricks"
       ],
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "id": "crd_d44d929b",
@@ -685,7 +685,7 @@
         "travel",
         "break"
       ],
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "id": "crd_545eab89",
@@ -709,7 +709,7 @@
         "deck",
         "waves"
       ],
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "id": "crd_e30f809c",
@@ -721,7 +721,7 @@
         "hot",
         "lick"
       ],
-      "difficulty": "hard"
+      "difficulty": "easy"
     },
     {
       "id": "crd_f5204603",

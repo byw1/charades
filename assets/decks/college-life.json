@@ -85,7 +85,7 @@
         "meal plan",
         "trays"
       ],
-      "difficulty": "easy"
+      "difficulty": "medium"
     },
     {
       "id": "crd_fae7e0b3",
@@ -97,7 +97,7 @@
         "questions",
         "time"
       ],
-      "difficulty": "easy"
+      "difficulty": "medium"
     },
     {
       "id": "crd_43596d6d",
@@ -109,7 +109,7 @@
         "first day",
         "schedule"
       ],
-      "difficulty": "easy"
+      "difficulty": "hard"
     },
     {
       "id": "crd_1685d74e",
@@ -145,7 +145,7 @@
         "seats",
         "professor"
       ],
-      "difficulty": "easy"
+      "difficulty": "medium"
     },
     {
       "id": "crd_4da69b5d",
@@ -157,7 +157,7 @@
         "borrow",
         "pay back"
       ],
-      "difficulty": "medium"
+      "difficulty": "easy"
     },
     {
       "id": "crd_473973ec",
@@ -181,7 +181,7 @@
         "alumni",
         "king"
       ],
-      "difficulty": "easy"
+      "difficulty": "medium"
     },
     {
       "id": "crd_86656735",
@@ -205,7 +205,7 @@
         "backwards",
         "visit"
       ],
-      "difficulty": "easy"
+      "difficulty": "medium"
     },
     {
       "id": "crd_16002fed",
@@ -265,7 +265,7 @@
         "food",
         "card"
       ],
-      "difficulty": "easy"
+      "difficulty": "medium"
     },
     {
       "id": "crd_92efffb7",
@@ -289,7 +289,7 @@
         "tables",
         "join"
       ],
-      "difficulty": "easy"
+      "difficulty": "hard"
     },
     {
       "id": "crd_4fc65a9f",
@@ -301,7 +301,7 @@
         "dorm",
         "rules"
       ],
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "id": "crd_90c60b9e",
@@ -337,7 +337,7 @@
         "4.0",
         "transcript"
       ],
-      "difficulty": "easy"
+      "difficulty": "medium"
     },
     {
       "id": "crd_bc60975a",
@@ -349,7 +349,7 @@
         "study",
         "choose"
       ],
-      "difficulty": "easy"
+      "difficulty": "medium"
     },
     {
       "id": "crd_33f6d573",
@@ -373,7 +373,7 @@
         "experience",
         "unpaid"
       ],
-      "difficulty": "easy"
+      "difficulty": "medium"
     },
     {
       "id": "crd_da69e2f3",
@@ -397,7 +397,7 @@
         "expensive",
         "college"
       ],
-      "difficulty": "easy"
+      "difficulty": "medium"
     },
     {
       "id": "crd_f4a4f446",
@@ -421,7 +421,7 @@
         "research",
         "final"
       ],
-      "difficulty": "easy"
+      "difficulty": "hard"
     },
     {
       "id": "crd_3156f1b7",
@@ -433,7 +433,7 @@
         "ladder",
         "sleep"
       ],
-      "difficulty": "medium"
+      "difficulty": "easy"
     },
     {
       "id": "crd_9c20aa72",
@@ -445,7 +445,7 @@
         "dorm",
         "drinks"
       ],
-      "difficulty": "medium"
+      "difficulty": "easy"
     },
     {
       "id": "crd_6303a037",
@@ -469,7 +469,7 @@
         "evacuate",
         "practice"
       ],
-      "difficulty": "medium"
+      "difficulty": "easy"
     },
     {
       "id": "crd_91d7c474",
@@ -493,7 +493,7 @@
         "sleep in",
         "attendance"
       ],
-      "difficulty": "medium"
+      "difficulty": "easy"
     },
     {
       "id": "crd_6ae79164",
@@ -517,7 +517,7 @@
         "essay",
         "sources"
       ],
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "id": "crd_3e9be5b2",
@@ -529,7 +529,7 @@
         "essay",
         "ask"
       ],
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "id": "crd_39f99b1f",
@@ -541,7 +541,7 @@
         "chili pepper",
         "grades"
       ],
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "id": "crd_f8cd46d1",
@@ -601,7 +601,7 @@
         "test",
         "scan"
       ],
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "id": "crd_7d70a64a",
@@ -613,7 +613,7 @@
         "team",
         "build"
       ],
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "id": "crd_3509edc8",
@@ -649,7 +649,7 @@
         "mute",
         "remote"
       ],
-      "difficulty": "medium"
+      "difficulty": "easy"
     },
     {
       "id": "crd_c5c0d4fd",
@@ -661,7 +661,7 @@
         "course",
         "quit"
       ],
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "id": "crd_65a33bd8",
@@ -673,7 +673,7 @@
         "grants",
         "tuition"
       ],
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "id": "crd_cf31fef4",
@@ -733,7 +733,7 @@
         "bid",
         "pledge"
       ],
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "id": "crd_22cd5eb8",
@@ -745,7 +745,7 @@
         "dodgeball",
         "league"
       ],
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "id": "crd_97ea6df5",
@@ -757,7 +757,7 @@
         "frisbee",
         "grass"
       ],
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "id": "crd_51c9385d",
@@ -781,7 +781,7 @@
         "merch",
         "overpriced"
       ],
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "id": "crd_f7791434",
@@ -793,7 +793,7 @@
         "meter",
         "campus police"
       ],
-      "difficulty": "hard"
+      "difficulty": "easy"
     },
     {
       "id": "crd_f13d9edf",
@@ -805,7 +805,7 @@
         "feet",
         "gross"
       ],
-      "difficulty": "medium"
+      "difficulty": "easy"
     },
     {
       "id": "crd_bf82d450",
@@ -817,7 +817,7 @@
         "showers",
         "floor"
       ],
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "id": "crd_7292b1f6",
@@ -829,7 +829,7 @@
         "RA",
         "silence"
       ],
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "id": "crd_a15f81fb",
@@ -853,7 +853,7 @@
         "cards",
         "Quizlet"
       ],
-      "difficulty": "medium"
+      "difficulty": "easy"
     },
     {
       "id": "crd_7f668834",
@@ -865,7 +865,7 @@
         "textbook",
         "notes"
       ],
-      "difficulty": "medium"
+      "difficulty": "easy"
     },
     {
       "id": "crd_253cf8ef",
@@ -877,7 +877,7 @@
         "grades",
         "online"
       ],
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "id": "crd_0179ca4e",
@@ -889,7 +889,7 @@
         "upload",
         "checker"
       ],
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "id": "crd_9f4304e9",
@@ -913,7 +913,7 @@
         "submit",
         "last minute"
       ],
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "id": "crd_a6ef68ba",
@@ -937,7 +937,7 @@
         "goggles",
         "team"
       ],
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "id": "crd_1793ef78",
@@ -961,7 +961,7 @@
         "biology",
         "hospital"
       ],
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "id": "crd_9c4ae1b0",
@@ -1009,7 +1009,7 @@
         "tassel",
         "toss"
       ],
-      "difficulty": "hard"
+      "difficulty": "easy"
     },
     {
       "id": "crd_b9c0f0ba",
@@ -1045,7 +1045,7 @@
         "reunion",
         "old students"
       ],
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "id": "crd_02698a01",
@@ -1069,7 +1069,7 @@
         "cheer",
         "game"
       ],
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "id": "crd_64c61e83",
@@ -1081,7 +1081,7 @@
         "congrats",
         "dream school"
       ],
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "id": "crd_210b119c",
@@ -1093,7 +1093,7 @@
         "wait",
         "pending"
       ],
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "id": "crd_f4bccf91",
@@ -1105,7 +1105,7 @@
         "parents",
         "admissions"
       ],
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "id": "crd_885a96fa",
@@ -1117,7 +1117,7 @@
         "study fuel",
         "dorm"
       ],
-      "difficulty": "hard"
+      "difficulty": "easy"
     },
     {
       "id": "crd_e21b81d5",
@@ -1129,7 +1129,7 @@
         "November",
         "family"
       ],
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "id": "crd_39647ebc",
@@ -1141,7 +1141,7 @@
         "December",
         "no classes"
       ],
-      "difficulty": "hard"
+      "difficulty": "easy"
     },
     {
       "id": "crd_056cab80",
@@ -1153,7 +1153,7 @@
         "end of year",
         "parents"
       ],
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "id": "crd_1b5d4682",
@@ -1165,7 +1165,7 @@
         "landlord",
         "lease"
       ],
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "id": "crd_6a7c773f",
@@ -1177,7 +1177,7 @@
         "apartment",
         "lease"
       ],
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "id": "crd_00b276f9",
@@ -1189,7 +1189,7 @@
         "suck-up",
         "front row"
       ],
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "id": "crd_312ce537",
@@ -1201,7 +1201,7 @@
         "lecture",
         "close"
       ],
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "id": "crd_9bcb0a1d",
