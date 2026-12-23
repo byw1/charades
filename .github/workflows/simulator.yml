@@ -78,6 +78,10 @@ jobs:
           echo "$HOME/.maestro/bin" >> "$GITHUB_PATH"
 
       - name: Run the smoke test
+        env:
+          # Maestro's iOS driver can take minutes to start on a busy CI Mac;
+          # the default (about two minutes) timed out once.
+          MAESTRO_DRIVER_STARTUP_TIMEOUT: '300000'
         run: maestro test .maestro/ --format junit --output maestro-report.xml --test-output-dir maestro-output
 
       - name: Keep screenshots of a failure
