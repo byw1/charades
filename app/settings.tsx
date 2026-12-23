@@ -1,10 +1,11 @@
 import Constants from 'expo-constants';
 import { useRouter } from 'expo-router';
-import { Alert, ScrollView, StyleSheet, View } from 'react-native';
+import { Alert, Linking, ScrollView, StyleSheet, View } from 'react-native';
 import { errorLogEntries, shareErrorLog } from '@/diagnostics/install';
 import { useHaptics } from '@/hooks/useHaptics';
 import { type InputMode, useSettings, useSettingsStore } from '@/hooks/useSettings';
 import { t, type MessageKey } from '@/i18n';
+import { PRIVACY_POLICY_URL, SUPPORT_URL } from '@/links';
 import { Chip } from '@/ui/Chip';
 import { Icon, type IconName } from '@/ui/Icon';
 import { Screen } from '@/ui/Screen';
@@ -146,9 +147,26 @@ export default function SettingsScreen() {
         </View>
 
         <View>
+          <SectionLabel>{t('settings.family.heading')}</SectionLabel>
+          <Group>
+            <SwitchRow
+              icon="heart"
+              tint={palette.green}
+              title={t('settings.family.mode')}
+              detail={t('settings.family.modeDetail')}
+              value={settings.familyMode}
+              onChange={(value) => set('familyMode', value)}
+              last
+            />
+          </Group>
+        </View>
+
+        <View>
           <SectionLabel>{t('settings.more.heading')}</SectionLabel>
           <Group>
             <NavRow icon="help" tint={palette.blue} title={t('settings.more.howToPlay')} onPress={() => router.push('/welcome?replay=1')} />
+            <NavRow icon="link" tint={palette.green} title={t('settings.more.contact')} onPress={() => openLink(SUPPORT_URL)} />
+            <NavRow icon="eye" tint={palette.blue} title={t('settings.more.privacyPolicy')} onPress={() => openLink(PRIVACY_POLICY_URL)} />
             <NavRow icon="share" tint={palette.pink} title={t('settings.more.errorLog')} onPress={shareLog} />
             <NavRow icon="reset" tint={palette.red} title={t('settings.more.reset')} onPress={confirmReset} last />
           </Group>
@@ -197,6 +215,11 @@ const THEME_CHOICES: readonly { key: ThemeChoice; emoji: string; label: MessageK
   { key: 'light', emoji: '☀️', label: 'settings.look.light' },
   { key: 'system', emoji: '📱', label: 'settings.look.system' },
 ];
+
+/** Opens a page in Safari. A phone with no signal just shows Safari's own offline page. */
+function openLink(url: string) {
+  void Linking.openURL(url).catch(() => undefined);
+}
 
 function NavRow({
   icon,

@@ -25,7 +25,7 @@ export const settings = {
     tilt: {
       label: 'Tilt',
       detail: 'Tip down got it, up pass',
-      note: 'Tilt replaces tap for the whole round, so a hand resting on the screen can’t answer for you. If the motion sensor doesn’t respond, tap takes over by itself.',
+      note: 'Tilt replaces tap for the whole round, so a hand resting on the screen can’t answer for you. A swipe up or down with a finger still works. If the motion sensor doesn’t respond, tap takes over by itself.',
     },
     swipe: {
       label: 'Swipe',
@@ -60,10 +60,18 @@ export const settings = {
     brightnessDetail: 'So the card reads in a dark room.',
   },
 
+  family: {
+    heading: 'Family',
+    mode: 'Family mode',
+    modeDetail: 'Hides the decks meant for teens and adults, and puts the Kids deck first. Your own decks always show.',
+  },
+
   more: {
     heading: 'More',
     howToPlay: 'How to play',
     reset: 'Reset settings',
+    contact: 'Contact and support',
+    privacyPolicy: 'Privacy policy',
     errorLog: 'Share error log',
   },
 

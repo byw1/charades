@@ -129,6 +129,17 @@ export const migrations: readonly Migration[] = [
       ALTER TABLE decks ADD COLUMN favorite INTEGER NOT NULL DEFAULT 0;
     `,
   },
+  {
+    version: 6,
+    name: 'card difficulty',
+    /**
+     * Nullable: a card with none plays at every difficulty. Bundled decks fill
+     * it in when they are re-seeded; your own cards stay unrated.
+     */
+    up: `
+      ALTER TABLE cards ADD COLUMN difficulty TEXT;
+    `,
+  },
 ];
 
 /**

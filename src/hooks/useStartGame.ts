@@ -12,6 +12,8 @@ export type StartGameInput = {
   deckIds: string[];
   teams: Team[];
   settings: SessionSettings;
+  /** A tournament names the game before it starts, to link it to the match. */
+  id?: string;
 };
 
 /**
@@ -29,7 +31,7 @@ export function useStartGame(): { start: (input: StartGameInput) => Promise<bool
   const [starting, setStarting] = useState(false);
 
   const start = useCallback(
-    async ({ deckIds, teams, settings }: StartGameInput): Promise<boolean> => {
+    async ({ deckIds, teams, settings, id }: StartGameInput): Promise<boolean> => {
       if (database.status !== 'ready' || starting) return false;
       setStarting(true);
 
@@ -41,7 +43,7 @@ export function useStartGame(): { start: (input: StartGameInput) => Promise<bool
         if (decks.length === 0) return false;
 
         const session = startSession({
-          id: makeSessionId(),
+          id: id ?? makeSessionId(),
           decks,
           teams,
           // Input mode is a preference about the person holding the phone, not

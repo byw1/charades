@@ -1,4 +1,5 @@
 import type { Messages } from '../en';
+import { tournamentDe } from './tournament';
 
 export const de: Messages = {
   common: {
@@ -55,6 +56,7 @@ export const de: Messages = {
       noMatchesBody: 'Kein Deck und keine Karte enthält „{query}“.',
       yours: 'Deine',
       free: 'Gratis-Decks',
+      inSeason: 'Saisonal',
       makeDeck: 'Deck erstellen',
       makeDeckDetail: 'Karten tippen, Liste einfügen oder Fotos nehmen',
       groupDeckLabel: 'Erstelle ein Deck über eure Gruppe',
@@ -69,6 +71,7 @@ export const de: Messages = {
       deckCount_one: '{count} Deck',
       deckCount_other: '{count} Decks',
       mixMeta: '{decks} · {cards}',
+      inSeasonMeta: 'Saisonal · {cards}',
       peek: 'Spicken',
       pickDecks: 'Decks wählen',
       fave: 'Merken',
@@ -163,6 +166,9 @@ export const de: Messages = {
       tilt: {
         caption: 'Nach unten kippen, wenn du’s hast',
         detail: 'Nach oben kippen zum Passen. Wer die meisten Karten schafft, gewinnt.',
+        tryIt: 'Probier’s: Handy hochhalten, dann nach unten kippen',
+        triedGot: '✅ Erraten! So gibt’s Punkte',
+        triedPass: 'Das war Passen. Nach unten kippen gibt Punkte',
       },
       swipe: {
         caption: 'Nach oben wischen, wenn du’s hast',
@@ -238,10 +244,18 @@ export const de: Messages = {
       brightnessDetail: 'Damit man die Karte auch im Dunkeln liest.',
     },
 
+    family: {
+      heading: 'Familie',
+      mode: 'Familienmodus',
+      modeDetail: 'Blendet Decks für Teenager und Erwachsene aus und zeigt das Kinder-Deck zuerst. Deine eigenen Decks bleiben immer sichtbar.',
+    },
+
     more: {
       heading: 'Mehr',
       howToPlay: 'So geht’s',
       reset: 'Einstellungen zurücksetzen',
+      contact: 'Kontakt und Hilfe',
+      privacyPolicy: 'Datenschutzerklärung',
       errorLog: 'Fehlerprotokoll teilen',
     },
     errorLog: {
@@ -258,11 +272,24 @@ export const de: Messages = {
     emptyTitle: 'Noch nichts für den Rückblick',
     emptyBody: 'Spiel eine Runde, dann taucht dein Abend hier auf.',
     making: 'Wird erstellt…',
+    shareVideo: 'Video teilen',
+    shareImage: 'Bild teilen',
+    makingVideo: 'Video wird erstellt…',
+    videoFailedTitle: 'Video konnte nicht erstellt werden',
+    videoFailedBody: 'Versuch es noch mal oder teile stattdessen das Bild.',
     shareDialogTitle: 'Teil deinen Abend',
     unavailableTitle: 'Teilen ist nicht verfügbar',
     failedTitle: 'Bild konnte nicht erstellt werden',
     screenshotHint: 'Mach stattdessen einen Screenshot: Seitentaste + Lauter.',
 
+    misses: {
+      button_one: 'Die 1 verpasste Karte als Deck',
+      button_other: 'Die {count} verpassten Karten als Deck',
+      deckName: 'Die Verpassten von heute',
+      deckNameOn: 'Verpasst am {when}',
+      deckDescription: 'Jede Karte, die keiner erraten hat. Zeit für eine Revanche.',
+      failedTitle: 'Deck konnte nicht erstellt werden',
+    },
     story: {
       tonight: 'HEUTE ABEND',
       overline: '{when} IM RÜCKBLICK',
@@ -357,6 +384,14 @@ export const de: Messages = {
       hatSize_other: '{count} Karten',
       hatSizeA11y_one: '{count} Karte im Hut',
       hatSizeA11y_other: '{count} Karten im Hut',
+      difficulty: {
+        heading: 'Schwierigkeit',
+        any: 'Alle',
+        easy: 'Leicht',
+        medium: 'Mittel',
+        hard: 'Schwer',
+        note: 'Spielt die Karten dieser Stufe aus den Gratis-Decks. Deine eigenen Karten kommen auf jeder Stufe vor.',
+      },
       roundLength: 'Rundenlänge',
       seconds_one: '{count} s',
       seconds_other: '{count} s',
@@ -384,6 +419,12 @@ export const de: Messages = {
         detail: 'Manchmal eine wilde Regel',
         a11yOn: 'Chaos-Regeln, an',
         a11yOff: 'Chaos-Regeln, aus',
+      },
+      streakBonus: {
+        label: 'Serienbonus',
+        detail: '5 in Folge = +1',
+        a11yOn: 'Serienbonus, an',
+        a11yOff: 'Serienbonus, aus',
       },
       forfeits: {
         label: 'Strafen',
@@ -538,6 +579,7 @@ export const de: Messages = {
       phaseOverline: 'PHASE {phase} VON 3',
       chaosOverline: '🌀 CHAOS-RUNDE',
       bannedOverline: 'TABUWÖRTER',
+      warmUp: 'Aufwärmrunde: {seconds} Sekunden',
       bannedTitle: 'Sag die Wörter nicht',
       bannedRule:
         'Niemand darf sagen, was unter der Karte steht. Wer sich verplappert, ist erwischt: Die Karte ist weg und es kostet einen Punkt.',
@@ -559,6 +601,9 @@ export const de: Messages = {
       pass: 'Passen',
       swipeA11y: 'Hoch wischen für „hab’s“, runter zum Passen',
       hatEmpty: 'Hut ist leer!',
+      buzzerBadge: '⏰ Letzte Chance!',
+      buzzerBeater: 'Mit dem Schlusspfiff!',
+      streakBonusPill: '+1 Bonus',
       timesUp: 'Zeit um!',
     },
 
@@ -568,11 +613,16 @@ export const de: Messages = {
       passesLabel_one: 'gepasst',
       passesLabel_other: 'gepasst',
       twistDouble: '{emoji} {title}: Jede Karte zählte doppelt.',
+      streakBonus_one: '🔥 Serienbonus: +{count} Punkt für fünf in Folge.',
+      streakBonus_other: '🔥 Serienbonus: +{count} Punkte für fünf in Folge.',
+      buzzerBeater: '⏰ Mit dem Schlusspfiff! Die letzte Karte zählt.',
       twistPlain: '{emoji} {title}.',
       clearedGameOver: '🎩 Der Hut ist leer. Spiel vorbei!',
       clearedPhase: '🎩 Der Hut ist leer für diese Phase.',
       listLabelFix: 'FEHLTIPP? ZUM KORRIGIEREN ANTIPPEN',
       listLabelEmpty: 'DIESE RUNDE',
+      pileGot: 'ERRATEN',
+      pilePassed: 'GEPASST',
       emptyTitle: 'Nichts diese Runde',
       emptyBody: 'Der Timer war schneller als alle. Nächstes Mal.',
       cardFallback: 'Karte',
@@ -1035,4 +1085,5 @@ export const de: Messages = {
       migrationFailed: 'Die Deck-Datenbank konnte nicht aktualisiert werden (Schritt {step}, {name}).',
     },
   },
+  tournament: tournamentDe,
 };

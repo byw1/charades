@@ -1,4 +1,5 @@
 import type { Messages } from '../en';
+import { tournamentJa } from './tournament';
 
 export const ja: Messages = {
   common: {
@@ -55,6 +56,7 @@ export const ja: Messages = {
       noMatchesBody: '「{query}」を含むデッキやカードはありません。',
       yours: 'マイデッキ',
       free: '無料デッキ',
+      inSeason: '季節のデッキ',
       makeDeck: 'デッキを作る',
       makeDeckDetail: 'カードを入力、リストを貼り付け、写真を追加',
       groupDeckLabel: '仲間のデッキを作る',
@@ -69,6 +71,7 @@ export const ja: Messages = {
       deckCount_one: '{count}デッキ',
       deckCount_other: '{count}デッキ',
       mixMeta: '{decks} · {cards}',
+      inSeasonMeta: '季節限定 · {cards}',
       peek: 'のぞく',
       pickDecks: 'デッキ選択',
       fave: 'お気に入り',
@@ -163,6 +166,9 @@ export const ja: Messages = {
       tilt: {
         caption: 'わかったら下に傾ける',
         detail: '上に傾けるとパス。時間内に一番多く当てた人の勝ち。',
+        tryIt: '試してみよう：スマホを立てて、下に傾けて',
+        triedGot: '✅ 正解！これで得点',
+        triedPass: 'それはパス。下に傾けると得点',
       },
       swipe: {
         caption: 'わかったら上にスワイプ',
@@ -238,10 +244,18 @@ export const ja: Messages = {
       brightnessDetail: '暗い部屋でもカードが読めるように。',
     },
 
+    family: {
+      heading: 'ファミリー',
+      mode: 'ファミリーモード',
+      modeDetail: '10代・大人向けのデッキを隠して、キッズデッキを先頭に表示します。自分のデッキは常に表示されます。',
+    },
+
     more: {
       heading: 'その他',
       howToPlay: '遊び方',
       reset: '設定をリセット',
+      contact: 'お問い合わせとサポート',
+      privacyPolicy: 'プライバシーポリシー',
       errorLog: 'エラーログを共有',
     },
     errorLog: {
@@ -258,11 +272,24 @@ export const ja: Messages = {
     emptyTitle: 'まだまとめるものがありません',
     emptyBody: '1ラウンド遊ぶと、ここに今夜のまとめが出ます。',
     making: '作成中…',
+    shareVideo: '動画をシェア',
+    shareImage: '画像をシェア',
+    makingVideo: '動画を作成中…',
+    videoFailedTitle: '動画を作成できませんでした',
+    videoFailedBody: 'もう一度試すか、画像をシェアしてください。',
     shareDialogTitle: '今夜をシェア',
     unavailableTitle: '共有できません',
     failedTitle: '画像を作れませんでした',
     screenshotHint: '代わりにスクリーンショットを：サイドボタン＋音量を上げるボタン。',
 
+    misses: {
+      button_one: '当てられなかった1枚でデッキを作る',
+      button_other: '当てられなかった{count}枚でデッキを作る',
+      deckName: '今夜の当てられなかったカード',
+      deckNameOn: '{when}の当てられなかったカード',
+      deckDescription: '誰も当てられなかったカードを集めました。リベンジの時間です。',
+      failedTitle: 'デッキを作成できませんでした',
+    },
     story: {
       tonight: '今夜',
       overline: '{when}のまとめ',
@@ -357,6 +384,14 @@ export const ja: Messages = {
       hatSize_other: '{count}枚',
       hatSizeA11y_one: '帽子に{count}枚',
       hatSizeA11y_other: '帽子に{count}枚',
+      difficulty: {
+        heading: '難易度',
+        any: 'すべて',
+        easy: 'やさしい',
+        medium: 'ふつう',
+        hard: 'むずかしい',
+        note: '無料デッキからこの難易度のカードを出します。自分のカードはどの難易度でも出ます。',
+      },
       roundLength: 'ラウンドの長さ',
       seconds_one: '{count}秒',
       seconds_other: '{count}秒',
@@ -384,6 +419,12 @@ export const ja: Messages = {
         detail: 'ときどきムチャなルール',
         a11yOn: 'カオスルール、オン',
         a11yOff: 'カオスルール、オフ',
+      },
+      streakBonus: {
+        label: '連続ボーナス',
+        detail: '5連続で+1点',
+        a11yOn: '連続ボーナス、オン',
+        a11yOff: '連続ボーナス、オフ',
       },
       forfeits: {
         label: '罰ゲーム',
@@ -538,6 +579,7 @@ export const ja: Messages = {
       phaseOverline: 'フェーズ {phase}/3',
       chaosOverline: '🌀 カオスラウンド',
       bannedOverline: 'NGワード',
+      warmUp: 'ウォームアップ：{seconds}秒',
       bannedTitle: 'この言葉は言っちゃダメ',
       bannedRule: 'カードの下にある言葉は、誰も言ってはいけません。言ったらアウト：そのカードは消えて1点減点。',
     },
@@ -558,6 +600,9 @@ export const ja: Messages = {
       pass: 'パス',
       swipeA11y: '上にスワイプで正解、下でパス',
       hatEmpty: '帽子が空っぽ！',
+      buzzerBadge: '⏰ ラストチャンス！',
+      buzzerBeater: 'ブザービーター！',
+      streakBonusPill: '+1 ボーナス',
       timesUp: 'タイムアップ！',
     },
 
@@ -567,11 +612,16 @@ export const ja: Messages = {
       passesLabel_one: 'パス',
       passesLabel_other: 'パス',
       twistDouble: '{emoji} {title}：全カード2倍でカウント。',
+      streakBonus_one: '🔥 連続ボーナス：5連続で+{count}点。',
+      streakBonus_other: '🔥 連続ボーナス：5連続で+{count}点。',
+      buzzerBeater: '⏰ ブザービーター！最後のカードもカウント。',
       twistPlain: '{emoji} {title}。',
       clearedGameOver: '🎩 帽子が空になりました。ゲーム終了！',
       clearedPhase: '🎩 このフェーズの帽子が空になりました。',
       listLabelFix: '押し間違いはタップで修正',
       listLabelEmpty: 'このラウンド',
+      pileGot: '正解',
+      pilePassed: 'パス',
       emptyTitle: 'このラウンドは0枚',
       emptyBody: 'タイマーの勝ち。次こそ！',
       cardFallback: 'カード',
@@ -1030,4 +1080,5 @@ export const ja: Messages = {
       migrationFailed: 'デッキのデータベースを更新できませんでした（ステップ{step}、{name}）。',
     },
   },
+  tournament: tournamentJa,
 };

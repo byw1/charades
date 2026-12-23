@@ -42,6 +42,16 @@ export type Settings = {
   quickMode: GameMode;
   /** Round length for one-tap play, in seconds. */
   quickSeconds: number;
+  /**
+   * Whether this phone has finished a round. Until it has, the first round of
+   * a game is a short warm-up (see WARM_UP_SECONDS).
+   */
+  warmedUp: boolean;
+  /**
+   * Family mode: the teen decks are hidden and the kids' decks come first.
+   * Your own decks are always shown.
+   */
+  familyMode: boolean;
 };
 
 export type InputMode = 'tilt' | 'swipe' | 'tap';
@@ -58,6 +68,8 @@ export const defaultAppSettings: Settings = {
   onboarded: false,
   quickMode: 'classic',
   quickSeconds: 60,
+  warmedUp: false,
+  familyMode: false,
 };
 
 const SETTING_KEYS = Object.keys(defaultAppSettings) as (keyof Settings)[];
@@ -70,6 +82,9 @@ function sanitise(stored: Partial<Record<keyof Settings, unknown>>): Settings {
     if (value !== undefined && typeof value === typeof defaultAppSettings[key]) out[key] = value;
   }
   const settings = out as Settings;
+  // Settings saved before the warm-up round existed belong to someone who has
+  // been through the intro, and most likely played: no warm-up for them.
+  if (stored.warmedUp === undefined && stored.onboarded === true) settings.warmedUp = true;
   if (!['classic', 'taboo', 'threeRounds'].includes(settings.quickMode)) settings.quickMode = 'classic';
   settings.quickSeconds = clampRoundSeconds(settings.quickSeconds);
   if (!INPUT_MODES.includes(settings.inputMode)) settings.inputMode = defaultAppSettings.inputMode;
@@ -149,7 +164,7 @@ export const useSettingsStore = create<SettingsStore>((set, get) => ({
 
   resetAll() {
     // Resetting preferences is not a reason to sit through the intro again.
-    const next = { ...defaultAppSettings, onboarded: get().onboarded };
+    const next = { ...defaultAppSettings, onboarded: get().onboarded, warmedUp: get().warmedUp };
     set(next);
     persist(next);
   },
