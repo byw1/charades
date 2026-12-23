@@ -3,7 +3,7 @@ import * as DocumentPicker from 'expo-document-picker';
 import { File } from 'expo-file-system';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Linking, ScrollView, StyleSheet, View } from 'react-native';
+import { Linking, Platform, ScrollView, StyleSheet, View } from 'react-native';
 import { collectQrPart, extractPayload, isQrPart, type QrCollection } from '@/decks/share';
 import { DEFAULT_DECK_EMOJI } from '@/decks/types';
 import { useDatabase } from '@/hooks/useDatabase';
@@ -26,8 +26,9 @@ import { color, gutter, palette, radius, space } from '@/ui/tokens';
 type Method = 'scan' | 'paste' | 'file';
 
 /**
- * Reads a file handed over by iOS. AirDropped and mailed files are copied
- * into the app's Inbox folder first; the copy is removed once read, since the
+ * Reads a file handed over from outside: a file:// path on iOS, a content://
+ * one on Android. iOS copies AirDropped and mailed files into the app's Inbox
+ * folder first; the copy is removed once read, since the
  * deck is about to be imported properly or declined.
  */
 function readIncomingFile(uri: string): string {
@@ -365,7 +366,7 @@ export default function ImportDeckScreen() {
         <View style={[styles.area, styles.fileArea]}>
           <Mascot size={110} mood="happy" glyph="📁" />
           <Text variant="body" tone="muted" align="center">
-            {t('decks.import.fileExplainer')}
+            {t(Platform.OS === 'android' ? 'decks.import.fileExplainerAndroid' : 'decks.import.fileExplainer')}
           </Text>
           <Button label={t('decks.import.chooseFile')} variant="primary" icon="file" onPress={() => void pickFile()} style={styles.stretch} />
         </View>

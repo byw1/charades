@@ -761,6 +761,7 @@ export const it: Messages = {
       pasteLabel: 'Link o codice del mazzo',
       importButton: 'Importa',
       fileExplainer: 'Apri un file .charades che ti hanno inviato, da Messaggi, Mail, File o AirDrop.',
+      fileExplainerAndroid: 'Apri un file .charades che ti hanno inviato, da una chat, un’email o dai tuoi File.',
       chooseFile: 'Scegli un file',
     },
 

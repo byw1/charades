@@ -1,0 +1,29 @@
+# Builds Charades for Android in the cloud and sends it to Google Play's
+# internal testing track as a draft. Manual only: it never runs on a merge, so
+# it doesn't spend the monthly build allowance the iPhone builds need.
+#
+# Run it from the project's Workflows page on expo.dev. It needs, once:
+#   - the app created in Play Console (package com.bywilliaml.charades),
+#   - the first build uploaded to Play Console by hand (Google requires that),
+#   - a Google service account key added on expo.dev under Credentials.
+# See docs/google-play/README.md.
+name: Ship to Google Play
+
+on:
+  workflow_dispatch: {}
+
+jobs:
+  build_android:
+    name: Build Android
+    type: build
+    params:
+      platform: android
+      profile: production
+
+  submit_android:
+    name: Send to Google Play (internal testing)
+    type: submit
+    needs: [build_android]
+    params:
+      build_id: ${{ needs.build_android.outputs.build_id }}
+      profile: production

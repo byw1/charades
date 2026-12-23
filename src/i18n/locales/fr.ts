@@ -731,6 +731,7 @@ export const fr: Messages = {
       pasteLabel: 'Lien ou code du paquet',
       importButton: 'Importer',
       fileExplainer: 'Ouvre un fichier .charades qu’on t’a envoyé — depuis Messages, Mail, Fichiers ou AirDrop.',
+      fileExplainerAndroid: 'Ouvre un fichier .charades qu’on t’a envoyé — depuis une discussion, un e-mail ou tes Fichiers.',
       chooseFile: 'Choisir un fichier',
     },
     share: {

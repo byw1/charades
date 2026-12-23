@@ -425,6 +425,11 @@ describe('routeForIncoming', () => {
     expect(routeForIncoming(url)).toBe(`/decks/import?file=${encodeURIComponent(url)}`);
   });
 
+  it('sends a file Android hands over as a content URI to the import preview', () => {
+    const url = 'content://com.google.android.gm.sapi/0/message_attachment_external/abc/0';
+    expect(routeForIncoming(url)).toBe(`/decks/import?file=${encodeURIComponent(url)}`);
+  });
+
   it('recognises a .charades path even without a file scheme', () => {
     expect(routeForIncoming('/var/mobile/Inbox/Deck.charades')).toMatch(/^\/decks\/import\?file=/);
   });

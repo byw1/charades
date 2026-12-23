@@ -763,6 +763,7 @@ export const ptBR: Messages = {
       pasteLabel: 'Link ou código do baralho',
       importButton: 'Importar',
       fileExplainer: 'Abra um arquivo .charades que te mandaram — pelo Mensagens, Mail, Arquivos ou AirDrop.',
+      fileExplainerAndroid: 'Abra um arquivo .charades que te mandaram — de uma conversa, um e-mail ou dos seus Arquivos.',
       chooseFile: 'Escolher arquivo',
     },
 
