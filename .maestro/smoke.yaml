@@ -20,7 +20,11 @@ appId: com.bywilliaml.charades
 - tapOn:
     text: 'Settings'
     index: 0
-- assertVisible: 'Share error log'
+# Settings is longer than one screen, so scroll down to the row.
+- scrollUntilVisible:
+    element:
+      text: 'Share error log'
+    direction: DOWN
 # A fresh install has no errors, so this explains that instead of sharing.
 - tapOn: 'Share error log'
 - assertVisible: 'No errors'
