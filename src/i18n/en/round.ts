@@ -81,6 +81,9 @@ export const round = {
     listLabelFix: "TAP ONE TO FIX A MIS-TAP",
     /** section overline above an empty list, all caps */
     listLabelEmpty: "THIS ROUND",
+    /** headings over the two piles the cards drop into, all caps */
+    pileGot: "GOT IT",
+    pilePassed: "PASSED",
     emptyTitle: "Nothing this round",
     emptyBody: "The timer beat everyone to it. Next time.",
     /** stand-in when a card's text can't be found */

@@ -55,6 +55,18 @@ describe('wrapNight', () => {
     expect(wrapped.deckIds.sort()).toEqual(['dck_a', 'dck_b']);
   });
 
+  it('lists the night’s misses, most-passed first, leaving out cards guessed later', () => {
+    const sessions = [
+      game('s1', [
+        round('Sam', tonight(20), [r('d/jaws', 'pass', 1_000), r('d/shrek', 'pass', 2_000), r('d/platypus', 'pass', 3_000)]),
+        round('Kai', tonight(20, 5), [r('d/platypus', 'pass', 1_000), r('d/jaws', 'correct', 2_000)], 't2'),
+      ]),
+      game('s0', [round('Sam', lastWeek, [r('d/old', 'pass', 500)])]),
+    ];
+
+    expect(wrapNight(sessions, now)!.missedCardIds).toEqual(['d/platypus', 'd/shrek']);
+  });
+
   it('falls back to the last night played when nothing has happened today', () => {
     const wrapped = wrapNight([game('s0', [round('Sam', lastWeek, [r('d/old', 'correct', 500)])])], now)!;
     expect(wrapped.isToday).toBe(false);
