@@ -24,16 +24,18 @@ concurrency:
 
 jobs:
   ios:
-    # Expo SDK 57 packages need Swift 6.2, which ships with Xcode 26.
-    runs-on: macos-26
+    # macos-15 machines are easier to get than macos-26 ones (runs on
+    # macos-26 sat in GitHub's queue until cancelled). Its image also has
+    # Xcode 26, which Expo SDK 57 needs for Swift 6.2; the step below picks it.
+    runs-on: macos-15
     timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
 
-      - name: Use the newest stable Xcode
+      - name: Use Xcode 26
         uses: maxim-lobanov/setup-xcode@v1
         with:
-          xcode-version: latest-stable
+          xcode-version: '26'
 
       - uses: actions/setup-node@v4
         with:
