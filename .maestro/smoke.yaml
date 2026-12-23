@@ -27,7 +27,11 @@ appId: com.bywilliaml.charades
 - tapOn:
     text: 'Settings'
     index: 0
-- assertVisible: 'Share error log'
+# The row is below the fold on Settings.
+- scrollUntilVisible:
+    element: 'Share error log'
+    direction: DOWN
+    timeout: 20000
 # A fresh install has no errors, so this explains that instead of sharing.
 - tapOn: 'Share error log'
 - assertVisible: 'No errors'
