@@ -60,6 +60,12 @@ export const settings = {
     brightnessDetail: 'So the card reads in a dark room.',
   },
 
+  family: {
+    heading: 'Family',
+    mode: 'Family mode',
+    modeDetail: 'Hides the decks meant for teens and adults, and puts the Kids deck first. Your own decks always show.',
+  },
+
   more: {
     heading: 'More',
     howToPlay: 'How to play',

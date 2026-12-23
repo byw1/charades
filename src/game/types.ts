@@ -70,6 +70,13 @@ export type Round = {
   warmUp?: true;
 };
 
+/**
+ * Which cards a game draws, by how hard they are. Cards nobody rated, like
+ * the ones in your own decks, play at every level.
+ */
+export type DifficultyChoice = 'any' | 'easy' | 'medium' | 'hard';
+export const DIFFICULTY_CHOICES: readonly DifficultyChoice[] = ['any', 'easy', 'medium', 'hard'];
+
 export type SessionSettings = {
   /** 30 | 60 | 90, or custom 15-180. */
   roundSeconds: number;
@@ -87,6 +94,7 @@ export type SessionSettings = {
   hatSize: number;
   /** House rule: five in a row earns a bonus point. */
   streakBonus: boolean;
+  difficulty: DifficultyChoice;
 };
 
 export type Session = {
@@ -141,6 +149,7 @@ export const defaultSettings: SessionSettings = {
   forfeits: false,
   hatSize: 30,
   streakBonus: false,
+  difficulty: 'any',
 };
 
 export const HAT_SIZES = [20, 30, 40] as const;

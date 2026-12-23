@@ -47,6 +47,11 @@ export type Settings = {
    * a game is a short warm-up (see WARM_UP_SECONDS).
    */
   warmedUp: boolean;
+  /**
+   * Family mode: the teen decks are hidden and the kids' decks come first.
+   * Your own decks are always shown.
+   */
+  familyMode: boolean;
 };
 
 export type InputMode = 'tilt' | 'swipe' | 'tap';
@@ -64,6 +69,7 @@ export const defaultAppSettings: Settings = {
   quickMode: 'classic',
   quickSeconds: 60,
   warmedUp: false,
+  familyMode: false,
 };
 
 const SETTING_KEYS = Object.keys(defaultAppSettings) as (keyof Settings)[];

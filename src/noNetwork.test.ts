@@ -24,6 +24,15 @@ const BANNED: { pattern: RegExp; why: string }[] = [
   { pattern: /https?:\/\/(?!localhost)[^\s'"`)]+/, why: 'hard-coded web address' },
 ];
 
+/**
+ * Asset reads that look like downloads but are not. expo-asset's
+ * downloadAsync on a file embedded in the app (assetBundlePatterns below)
+ * reads the copy inside the app package: on iOS it returns at once, on
+ * Android it copies it out of the APK. Only these files may call it; see the
+ * embedding check in "how the app is built".
+ */
+const LOCAL_ASSET_READERS = ['src/decks/translationAssets.ts'];
+
 /** Web addresses that may appear in source because they are never requested. */
 /** Links in src/links.ts open in Safari on a tap; the app never requests them. */
 const ALLOWED_URLS = [/github\.com\/byw1\/(Deckhead|charades)/, /bywilliaml\.com\/charades/, /developer\.apple\.com/, /react\.dev/, /docs\.expo\.dev/];
@@ -53,6 +62,7 @@ describe('offline guarantee', () => {
           const match = pattern.exec(line);
           if (!match) continue;
           if (why === 'hard-coded web address' && ALLOWED_URLS.some((ok) => ok.test(match[0]))) continue;
+          if (why === 'file download/upload' && LOCAL_ASSET_READERS.includes(relative(ROOT, file)) && /Asset\.fromModule\(/.test(line)) continue;
           offences.push(`${relative(ROOT, file)}:${index + 1} — ${why}: ${line.trim()}`);
         }
       });
@@ -103,6 +113,17 @@ describe('offline guarantee: how the app is built', () => {
     expect(config).not.toMatch(/speech|NSMicrophoneUsageDescription/i);
     for (const plugin of expo.plugins as unknown[]) {
       if (Array.isArray(plugin)) expect([plugin[0], (plugin[1] as { microphonePermission?: unknown }).microphonePermission ?? false]).toEqual([plugin[0], false]);
+    }
+  });
+
+  /** What lets src/decks/translationAssets.ts read its files with no network. */
+  it('embeds every asset in the app, the translated decks included', () => {
+    expect(expo.assetBundlePatterns).toEqual(['**/*']);
+    const files = readdirSync(join(ROOT, 'assets/decks/i18n'));
+    expect(files.filter((f) => f.endsWith('.txt')).length).toBeGreaterThan(0);
+    for (const file of files) {
+      const text = readFileSync(join(ROOT, 'assets/decks/i18n', file), 'utf8');
+      expect([file, /https?:\/\//.test(text)]).toEqual([file, false]);
     }
   });
 

@@ -1,0 +1,740 @@
+{
+  "schemaVersion": 1,
+  "id": "dck_a1f9ed16",
+  "name": "Valentine’s Day",
+  "description": "Cupid, heart candy, chocolate boxes and love songs. Featured in early February.",
+  "author": "Deckhead",
+  "language": "en",
+  "accentColor": "#EC407A",
+  "emoji": "💘",
+  "tags": [
+    "seasonal",
+    "valentines",
+    "holidays",
+    "love"
+  ],
+  "createdAt": "2026-12-23T00:00:00Z",
+  "updatedAt": "2026-12-23T00:00:00Z",
+  "cards": [
+    {
+      "id": "crd_166268e6",
+      "text": "Cupid",
+      "note": null,
+      "taboo": [
+        "arrow",
+        "bow",
+        "angel",
+        "love"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_b580e760",
+      "text": "Box of chocolates",
+      "note": null,
+      "taboo": [
+        "heart",
+        "candy",
+        "gift",
+        "sweet"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_230cd93b",
+      "text": "Red roses",
+      "note": null,
+      "taboo": [
+        "flowers",
+        "dozen",
+        "bouquet",
+        "thorns"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_7f7b6f09",
+      "text": "Love letter",
+      "note": null,
+      "taboo": [
+        "write",
+        "romantic",
+        "envelope",
+        "crush"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_7b1e3ce0",
+      "text": "Conversation hearts",
+      "note": null,
+      "taboo": [
+        "candy",
+        "messages",
+        "chalky",
+        "Be Mine"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_a328d2c4",
+      "text": "Candlelit dinner",
+      "note": null,
+      "taboo": [
+        "romantic",
+        "restaurant",
+        "date",
+        "flames"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_c87316d9",
+      "text": "Teddy bear",
+      "note": null,
+      "taboo": [
+        "stuffed",
+        "cuddly",
+        "gift",
+        "plush"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_2560603e",
+      "text": "First date",
+      "note": null,
+      "taboo": [
+        "nervous",
+        "meet",
+        "dinner",
+        "crush"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_16f25698",
+      "text": "Blind date",
+      "note": null,
+      "taboo": [
+        "strangers",
+        "set up",
+        "meet",
+        "unknown"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_3b3e8885",
+      "text": "Proposal",
+      "note": null,
+      "taboo": [
+        "ring",
+        "knee",
+        "marry",
+        "ask"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_240d29ae",
+      "text": "Slow dance",
+      "note": null,
+      "taboo": [
+        "prom",
+        "sway",
+        "hug",
+        "music"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_f820cce7",
+      "text": "Secret admirer",
+      "note": null,
+      "taboo": [
+        "anonymous",
+        "crush",
+        "note",
+        "mystery"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_c58a1e3e",
+      "text": "Valentine’s card",
+      "note": null,
+      "taboo": [
+        "heart",
+        "write",
+        "sign",
+        "school"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_b483447d",
+      "text": "Galentine’s Day",
+      "note": null,
+      "taboo": [
+        "friends",
+        "brunch",
+        "Leslie Knope",
+        "February 13"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_7bdca8eb",
+      "text": "Love song",
+      "note": null,
+      "taboo": [
+        "ballad",
+        "romantic",
+        "sing",
+        "lyrics"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_ab61d1ca",
+      "text": "Holding hands",
+      "note": null,
+      "taboo": [
+        "couple",
+        "fingers",
+        "walk",
+        "together"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_cccdb316",
+      "text": "Kiss",
+      "note": null,
+      "taboo": [
+        "lips",
+        "smooch",
+        "couple",
+        "mwah"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_c2370801",
+      "text": "Heart-shaped pizza",
+      "note": null,
+      "taboo": [
+        "slice",
+        "Valentine’s",
+        "romantic",
+        "cheese"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_781ea9bd",
+      "text": "Chocolate-covered strawberries",
+      "note": null,
+      "taboo": [
+        "dip",
+        "fruit",
+        "romantic",
+        "dessert"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_e6fd7fc9",
+      "text": "Picnic",
+      "note": null,
+      "taboo": [
+        "blanket",
+        "basket",
+        "park",
+        "lunch"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_d01589fa",
+      "text": "Serenade",
+      "note": null,
+      "taboo": [
+        "sing",
+        "window",
+        "guitar",
+        "romantic"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_89935a61",
+      "text": "Butterflies in your stomach",
+      "note": null,
+      "taboo": [
+        "nervous",
+        "crush",
+        "feeling",
+        "flutter"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_72fe2c05",
+      "text": "Love at first sight",
+      "note": null,
+      "taboo": [
+        "instantly",
+        "eyes meet",
+        "romance",
+        "smitten"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_5b298611",
+      "text": "Heartbreak",
+      "note": null,
+      "taboo": [
+        "sad",
+        "breakup",
+        "crying",
+        "broken"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_8185b177",
+      "text": "Wedding",
+      "note": null,
+      "taboo": [
+        "bride",
+        "groom",
+        "vows",
+        "ceremony"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_0549a77c",
+      "text": "Engagement ring",
+      "note": null,
+      "taboo": [
+        "diamond",
+        "propose",
+        "finger",
+        "sparkle"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_6e1dc014",
+      "text": "Couples costume",
+      "note": null,
+      "taboo": [
+        "matching",
+        "pair",
+        "dress up",
+        "outfit"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_c833632c",
+      "text": "Matching outfits",
+      "note": null,
+      "taboo": [
+        "twins",
+        "couple",
+        "same",
+        "coordinate"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_aa93f94f",
+      "text": "Romantic comedy",
+      "note": null,
+      "taboo": [
+        "movie",
+        "rom-com",
+        "meet-cute",
+        "love story"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_8905bd1c",
+      "text": "The Notebook",
+      "note": null,
+      "taboo": [
+        "Ryan Gosling",
+        "rain",
+        "kiss",
+        "Allie"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_360002d0",
+      "text": "Romeo and Juliet",
+      "note": null,
+      "taboo": [
+        "Shakespeare",
+        "balcony",
+        "star-crossed",
+        "tragedy"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_8dd09614",
+      "text": "Titanic",
+      "note": null,
+      "taboo": [
+        "Jack",
+        "Rose",
+        "ship",
+        "door"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_8a1d79f3",
+      "text": "Love Actually",
+      "note": null,
+      "taboo": [
+        "cue cards",
+        "Christmas",
+        "British",
+        "movie"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_dba4bfee",
+      "text": "Lady and the Tramp",
+      "note": null,
+      "taboo": [
+        "spaghetti",
+        "dogs",
+        "Disney",
+        "kiss"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_52d3150c",
+      "text": "Lovebirds",
+      "note": null,
+      "taboo": [
+        "parrots",
+        "pair",
+        "cute",
+        "couple"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_46851dbe",
+      "text": "Valentine’s Day box",
+      "note": null,
+      "taboo": [
+        "school",
+        "shoebox",
+        "decorate",
+        "cards"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_14d5d0c8",
+      "text": "Singles Awareness Day",
+      "note": null,
+      "taboo": [
+        "alone",
+        "February 14",
+        "no date",
+        "ice cream"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_fac0c8fd",
+      "text": "Breakup text",
+      "note": null,
+      "taboo": [
+        "dumped",
+        "phone",
+        "message",
+        "it’s over"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_550b1654",
+      "text": "Dating app",
+      "note": null,
+      "taboo": [
+        "swipe",
+        "match",
+        "profile",
+        "Tinder"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_b89a6813",
+      "text": "Swipe right",
+      "note": null,
+      "taboo": [
+        "match",
+        "like",
+        "dating app",
+        "yes"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_4a02bf30",
+      "text": "Love triangle",
+      "note": null,
+      "taboo": [
+        "three",
+        "jealous",
+        "choose",
+        "drama"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_8dac97be",
+      "text": "Wink",
+      "note": null,
+      "taboo": [
+        "eye",
+        "flirt",
+        "blink",
+        "one"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_366a61ff",
+      "text": "Flirting",
+      "note": null,
+      "taboo": [
+        "charm",
+        "crush",
+        "smile",
+        "compliment"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_abb02bbc",
+      "text": "Pickup line",
+      "note": null,
+      "taboo": [
+        "cheesy",
+        "flirt",
+        "opener",
+        "smooth"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_af356ca0",
+      "text": "Bouquet",
+      "note": null,
+      "taboo": [
+        "flowers",
+        "bunch",
+        "hand",
+        "gift"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_6984e9d7",
+      "text": "Love potion",
+      "note": null,
+      "taboo": [
+        "magic",
+        "drink",
+        "spell",
+        "crush"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_9fd4aafe",
+      "text": "Heart with an arrow",
+      "note": null,
+      "taboo": [
+        "Cupid",
+        "pierced",
+        "symbol",
+        "love"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_e963bc72",
+      "text": "Couple’s selfie",
+      "note": null,
+      "taboo": [
+        "photo",
+        "together",
+        "phone",
+        "smile"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_9ba0d03a",
+      "text": "Long-distance relationship",
+      "note": null,
+      "taboo": [
+        "apart",
+        "video calls",
+        "miles",
+        "visit"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_94a92bbe",
+      "text": "Puppy love",
+      "note": null,
+      "taboo": [
+        "young",
+        "crush",
+        "cute",
+        "first"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_94c33073",
+      "text": "Third wheel",
+      "note": null,
+      "taboo": [
+        "awkward",
+        "couple",
+        "extra",
+        "alone"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_224ad7b4",
+      "text": "Hopeless romantic",
+      "note": null,
+      "taboo": [
+        "dreamer",
+        "love",
+        "movies",
+        "sappy"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_6dc93f71",
+      "text": "Breakfast in bed",
+      "note": null,
+      "taboo": [
+        "tray",
+        "surprise",
+        "morning",
+        "pancakes"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_f9ba5941",
+      "text": "Rose petals",
+      "note": null,
+      "taboo": [
+        "bed",
+        "scatter",
+        "romantic",
+        "red"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_fa3cf117",
+      "text": "Mixtape",
+      "note": null,
+      "taboo": [
+        "playlist",
+        "songs",
+        "cassette",
+        "gift"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_383454ab",
+      "text": "Pet names",
+      "note": null,
+      "taboo": [
+        "honey",
+        "babe",
+        "sweetie",
+        "nickname"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_b8f957d3",
+      "text": "Friend zone",
+      "note": null,
+      "taboo": [
+        "platonic",
+        "rejected",
+        "crush",
+        "stuck"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_4577a159",
+      "text": "Kiss cam",
+      "note": null,
+      "taboo": [
+        "stadium",
+        "screen",
+        "couple",
+        "game"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_d70d2e4b",
+      "text": "Heart hands",
+      "note": null,
+      "taboo": [
+        "fingers",
+        "shape",
+        "love",
+        "gesture"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_f62b01b8",
+      "text": "Chocolate fondue",
+      "note": null,
+      "taboo": [
+        "dip",
+        "melted",
+        "pot",
+        "strawberries"
+      ],
+      "difficulty": "hard"
+    }
+  ]
+}

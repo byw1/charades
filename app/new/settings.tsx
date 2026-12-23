@@ -1,6 +1,6 @@
 import { useRouter } from 'expo-router';
 import { ScrollView, StyleSheet, View } from 'react-native';
-import { HAT_SIZES, ROUND_SECONDS_PRESETS, type GameMode, type WinCondition } from '@/game/types';
+import { DIFFICULTY_CHOICES, HAT_SIZES, ROUND_SECONDS_PRESETS, type DifficultyChoice, type GameMode, type WinCondition } from '@/game/types';
 import { useDatabase } from '@/hooks/useDatabase';
 import { useNewGameStore } from '@/hooks/useNewGameStore';
 import { useStartGame } from '@/hooks/useStartGame';
@@ -11,6 +11,7 @@ import { useLayout } from '@/ui/layout';
 import { Footer, Screen } from '@/ui/Screen';
 import { SectionLabel } from '@/ui/Section';
 import { StepHeader } from '@/ui/StepHeader';
+import { Text } from '@/ui/Text';
 import { gutter, space } from '@/ui/tokens';
 
 // Labels are catalog keys, translated while rendering.
@@ -26,6 +27,13 @@ const MODES: { mode: GameMode; label: MessageKey; emoji: string; help: MessageKe
   { mode: 'taboo', label: 'newGame.settings.modes.taboo.label', emoji: '🚫', help: 'newGame.settings.modes.taboo.help' },
   { mode: 'threeRounds', label: 'newGame.settings.modes.threeRounds.label', emoji: '🎩', help: 'newGame.settings.modes.threeRounds.help' },
 ];
+
+const DIFFICULTY: Record<DifficultyChoice, { label: MessageKey; emoji: string }> = {
+  any: { label: 'newGame.settings.difficulty.any', emoji: '🎲' },
+  easy: { label: 'newGame.settings.difficulty.easy', emoji: '🙂' },
+  medium: { label: 'newGame.settings.difficulty.medium', emoji: '😅' },
+  hard: { label: 'newGame.settings.difficulty.hard', emoji: '🔥' },
+};
 
 const ROUND_COUNTS = [2, 3, 4, 6, 8];
 const SCORE_TARGETS = [10, 15, 20, 30];
@@ -46,6 +54,7 @@ export default function NewGameSettingsScreen() {
   const setForfeits = useNewGameStore((s) => s.setForfeits);
   const setStreakBonus = useNewGameStore((s) => s.setStreakBonus);
   const setHatSize = useNewGameStore((s) => s.setHatSize);
+  const setDifficulty = useNewGameStore((s) => s.setDifficulty);
   const threeRounds = settings.mode === 'threeRounds';
   const resolvedTeams = useNewGameStore((s) => s.resolvedTeams);
   const resetDraft = useNewGameStore((s) => s.reset);
@@ -99,6 +108,25 @@ export default function NewGameSettingsScreen() {
               ))}
             </View>
           ) : null}
+        </View>
+
+        <View>
+          <SectionLabel>{t('newGame.settings.difficulty.heading')}</SectionLabel>
+          <View style={styles.row}>
+            {DIFFICULTY_CHOICES.map((choice) => (
+              <Chip
+                key={choice}
+                grow
+                emoji={DIFFICULTY[choice].emoji}
+                label={t(DIFFICULTY[choice].label)}
+                selected={settings.difficulty === choice}
+                onPress={() => setDifficulty(choice)}
+              />
+            ))}
+          </View>
+          <Text variant="caption" tone="muted" style={styles.note}>
+            {t('newGame.settings.difficulty.note')}
+          </Text>
         </View>
 
         <View>
@@ -246,4 +274,5 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', gap: space.sm + 2, paddingHorizontal: gutter, flexWrap: 'wrap' },
   half: { minWidth: '45%' },
   sub: { paddingTop: space.sm + 4 },
+  note: { paddingHorizontal: gutter, paddingTop: space.sm },
 });

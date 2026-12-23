@@ -55,6 +55,7 @@ export const ko: Messages = {
       noMatchesBody: '“{query}” 관련 덱이나 카드가 없어요.',
       yours: '내 덱',
       free: '무료 덱',
+      inSeason: '시즌 덱',
       makeDeck: '덱 만들기',
       makeDeckDetail: '카드를 입력하거나, 목록을 붙여넣거나, 사진을 추가해요',
       groupDeckLabel: '우리 모임 덱 만들기',
@@ -69,6 +70,7 @@ export const ko: Messages = {
       deckCount_one: '덱 {count}개',
       deckCount_other: '덱 {count}개',
       mixMeta: '{decks} · {cards}',
+      inSeasonMeta: '시즌 한정 · {cards}',
       peek: '미리보기',
       pickDecks: '덱 선택',
       fave: '찜',
@@ -241,6 +243,12 @@ export const ko: Messages = {
       brightnessDetail: '어두운 방에서도 카드가 잘 보이게.',
     },
 
+    family: {
+      heading: '가족',
+      mode: '가족 모드',
+      modeDetail: '10대와 성인용 덱을 숨기고 어린이 덱을 맨 앞에 보여 줍니다. 내 덱은 항상 보입니다.',
+    },
+
     more: {
       heading: '더 보기',
       howToPlay: '게임 방법',
@@ -362,6 +370,14 @@ export const ko: Messages = {
       hatSize_other: '카드 {count}장',
       hatSizeA11y_one: '모자 속 카드 {count}장',
       hatSizeA11y_other: '모자 속 카드 {count}장',
+      difficulty: {
+        heading: '난이도',
+        any: '전체',
+        easy: '쉬움',
+        medium: '보통',
+        hard: '어려움',
+        note: '무료 덱에서 이 난이도의 카드를 냅니다. 내 카드는 모든 난이도에서 나옵니다.',
+      },
       roundLength: '라운드 시간',
       seconds_one: '{count}초',
       seconds_other: '{count}초',

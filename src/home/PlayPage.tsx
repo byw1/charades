@@ -30,6 +30,8 @@ export type Lens = {
   stickers?: string[];
   /** Starred decks come first. Mix is never starred. */
   favorite?: boolean;
+  /** A seasonal deck that is in season today. */
+  inSeason?: boolean;
 };
 
 /**
@@ -232,7 +234,9 @@ export function PlayPage({
               decks: t('home.play.deckCount', { count: lens.deckIds.length }),
               cards: t('home.play.cardCount', { count: lens.cardCount }),
             })
-          : t('home.play.cardCount', { count: lens.cardCount })}
+          : lens.inSeason
+            ? t('home.play.inSeasonMeta', { cards: t('home.play.cardCount', { count: lens.cardCount }) })
+            : t('home.play.cardCount', { count: lens.cardCount })}
       </Text>
 
       {/* Things to do with this deck, without leaving Play. */}

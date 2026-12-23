@@ -9,6 +9,13 @@
 /** Bumped only for a breaking change to the deck shape. */
 export const CURRENT_DECK_SCHEMA_VERSION = 1;
 
+export type Difficulty = 'easy' | 'medium' | 'hard';
+export const DIFFICULTIES: readonly Difficulty[] = ['easy', 'medium', 'hard'];
+
+export function isDifficulty(value: unknown): value is Difficulty {
+  return typeof value === 'string' && (DIFFICULTIES as readonly string[]).includes(value);
+}
+
 export type Card = {
   id: string;
   text: string;
@@ -29,6 +36,12 @@ export type Card = {
    * photo is far bigger than a code can hold.
    */
   image?: string;
+  /**
+   * How hard the card is to get across. Bundled cards carry one; a card
+   * without one plays at every difficulty, so your own decks never drop out
+   * of a game because nobody rated them.
+   */
+  difficulty?: Difficulty;
   /**
    * Storage-only marks for a free deck you have changed: a card you added
    * (`mine`), or one of its cards you hid (`hidden`). Never part of a deck

@@ -8,13 +8,18 @@ import collegeLife from '../../assets/decks/college-life.json';
 import emojiCharades from '../../assets/decks/emoji-charades.json';
 import films from '../../assets/decks/films.json';
 import foodAndDrink from '../../assets/decks/food-and-drink.json';
+import halloween from '../../assets/decks/halloween.json';
 import genZSlang from '../../assets/decks/gen-z-slang.json';
+import kids from '../../assets/decks/kids.json';
 import musicIcons from '../../assets/decks/music-icons.json';
 import quotes from '../../assets/decks/quotes.json';
 import realityTv from '../../assets/decks/reality-tv.json';
 import snacksAndFastFood from '../../assets/decks/snacks-and-fast-food.json';
 import sports from '../../assets/decks/sports.json';
+import summer from '../../assets/decks/summer.json';
+import valentinesDay from '../../assets/decks/valentines-day.json';
 import viralInternet from '../../assets/decks/viral-internet.json';
+import winterHolidays from '../../assets/decks/winter-holidays.json';
 
 /**
  * The decks that ship with the app.
@@ -50,4 +55,9 @@ export const bundledDeckDocuments: readonly unknown[] = [
   celebrities,
   sports,
   quotes,
+  kids,
+  halloween,
+  winterHolidays,
+  valentinesDay,
+  summer,
 ];

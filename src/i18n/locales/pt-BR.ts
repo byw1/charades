@@ -55,6 +55,7 @@ export const ptBR: Messages = {
       noMatchesBody: 'Nenhum baralho ou carta menciona “{query}”.',
       yours: 'Seus',
       free: 'Baralhos grátis',
+      inSeason: 'Da estação',
       makeDeck: 'Criar um baralho',
       makeDeckDetail: 'Digite cartas, cole uma lista ou adicione fotos',
       groupDeckLabel: 'Crie um baralho sobre a sua turma',
@@ -69,6 +70,7 @@ export const ptBR: Messages = {
       deckCount_one: '{count} baralho',
       deckCount_other: '{count} baralhos',
       mixMeta: '{decks} · {cards}',
+      inSeasonMeta: 'Da estação · {cards}',
       peek: 'Espiar',
       pickDecks: 'Escolher',
       fave: 'Favoritar',
@@ -241,6 +243,12 @@ export const ptBR: Messages = {
       brightnessDetail: 'Pra dar pra ler a carta no escuro.',
     },
 
+    family: {
+      heading: 'Família',
+      mode: 'Modo família',
+      modeDetail: 'Esconde os baralhos feitos para adolescentes e adultos e mostra o baralho Crianças primeiro. Seus baralhos sempre aparecem.',
+    },
+
     more: {
       heading: 'Mais',
       howToPlay: 'Como jogar',
@@ -362,6 +370,14 @@ export const ptBR: Messages = {
       hatSize_other: '{count} cartas',
       hatSizeA11y_one: '{count} carta no chapéu',
       hatSizeA11y_other: '{count} cartas no chapéu',
+      difficulty: {
+        heading: 'Dificuldade',
+        any: 'Todas',
+        easy: 'Fácil',
+        medium: 'Média',
+        hard: 'Difícil',
+        note: 'Usa as cartas deste nível dos baralhos grátis. Suas cartas aparecem em todos os níveis.',
+      },
       roundLength: 'Duração da rodada',
       seconds_one: '{count}s',
       seconds_other: '{count}s',

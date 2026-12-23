@@ -55,6 +55,7 @@ export const de: Messages = {
       noMatchesBody: 'Kein Deck und keine Karte enthält „{query}“.',
       yours: 'Deine',
       free: 'Gratis-Decks',
+      inSeason: 'Saisonal',
       makeDeck: 'Deck erstellen',
       makeDeckDetail: 'Karten tippen, Liste einfügen oder Fotos nehmen',
       groupDeckLabel: 'Erstelle ein Deck über eure Gruppe',
@@ -69,6 +70,7 @@ export const de: Messages = {
       deckCount_one: '{count} Deck',
       deckCount_other: '{count} Decks',
       mixMeta: '{decks} · {cards}',
+      inSeasonMeta: 'Saisonal · {cards}',
       peek: 'Spicken',
       pickDecks: 'Decks wählen',
       fave: 'Merken',
@@ -241,6 +243,12 @@ export const de: Messages = {
       brightnessDetail: 'Damit man die Karte auch im Dunkeln liest.',
     },
 
+    family: {
+      heading: 'Familie',
+      mode: 'Familienmodus',
+      modeDetail: 'Blendet Decks für Teenager und Erwachsene aus und zeigt das Kinder-Deck zuerst. Deine eigenen Decks bleiben immer sichtbar.',
+    },
+
     more: {
       heading: 'Mehr',
       howToPlay: 'So geht’s',
@@ -362,6 +370,14 @@ export const de: Messages = {
       hatSize_other: '{count} Karten',
       hatSizeA11y_one: '{count} Karte im Hut',
       hatSizeA11y_other: '{count} Karten im Hut',
+      difficulty: {
+        heading: 'Schwierigkeit',
+        any: 'Alle',
+        easy: 'Leicht',
+        medium: 'Mittel',
+        hard: 'Schwer',
+        note: 'Spielt die Karten dieser Stufe aus den Gratis-Decks. Deine eigenen Karten kommen auf jeder Stufe vor.',
+      },
       roundLength: 'Rundenlänge',
       seconds_one: '{count} s',
       seconds_other: '{count} s',

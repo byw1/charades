@@ -55,6 +55,7 @@ export const ja: Messages = {
       noMatchesBody: '「{query}」を含むデッキやカードはありません。',
       yours: 'マイデッキ',
       free: '無料デッキ',
+      inSeason: '季節のデッキ',
       makeDeck: 'デッキを作る',
       makeDeckDetail: 'カードを入力、リストを貼り付け、写真を追加',
       groupDeckLabel: '仲間のデッキを作る',
@@ -69,6 +70,7 @@ export const ja: Messages = {
       deckCount_one: '{count}デッキ',
       deckCount_other: '{count}デッキ',
       mixMeta: '{decks} · {cards}',
+      inSeasonMeta: '季節限定 · {cards}',
       peek: 'のぞく',
       pickDecks: 'デッキ選択',
       fave: 'お気に入り',
@@ -241,6 +243,12 @@ export const ja: Messages = {
       brightnessDetail: '暗い部屋でもカードが読めるように。',
     },
 
+    family: {
+      heading: 'ファミリー',
+      mode: 'ファミリーモード',
+      modeDetail: '10代・大人向けのデッキを隠して、キッズデッキを先頭に表示します。自分のデッキは常に表示されます。',
+    },
+
     more: {
       heading: 'その他',
       howToPlay: '遊び方',
@@ -362,6 +370,14 @@ export const ja: Messages = {
       hatSize_other: '{count}枚',
       hatSizeA11y_one: '帽子に{count}枚',
       hatSizeA11y_other: '帽子に{count}枚',
+      difficulty: {
+        heading: '難易度',
+        any: 'すべて',
+        easy: 'やさしい',
+        medium: 'ふつう',
+        hard: 'むずかしい',
+        note: '無料デッキからこの難易度のカードを出します。自分のカードはどの難易度でも出ます。',
+      },
       roundLength: 'ラウンドの長さ',
       seconds_one: '{count}秒',
       seconds_other: '{count}秒',

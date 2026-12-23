@@ -55,6 +55,7 @@ export const it: Messages = {
       noMatchesBody: 'Nessun mazzo o carta contiene “{query}”.',
       yours: 'I tuoi',
       free: 'Mazzi gratis',
+      inSeason: 'Di stagione',
       makeDeck: 'Crea un mazzo',
       makeDeckDetail: 'Scrivi le carte, incolla una lista o aggiungi foto',
       groupDeckLabel: 'Crea un mazzo sul tuo gruppo',
@@ -69,6 +70,7 @@ export const it: Messages = {
       deckCount_one: '{count} mazzo',
       deckCount_other: '{count} mazzi',
       mixMeta: '{decks} · {cards}',
+      inSeasonMeta: 'Di stagione · {cards}',
       peek: 'Sbircia',
       pickDecks: 'Scegli mazzi',
       fave: 'Salva',
@@ -241,6 +243,12 @@ export const it: Messages = {
       brightnessDetail: 'Così la carta si legge anche al buio.',
     },
 
+    family: {
+      heading: 'Famiglia',
+      mode: 'Modalità famiglia',
+      modeDetail: 'Nasconde i mazzi pensati per ragazzi e adulti e mette per primo il mazzo Bambini. I tuoi mazzi si vedono sempre.',
+    },
+
     more: {
       heading: 'Altro',
       howToPlay: 'Come si gioca',
@@ -362,6 +370,14 @@ export const it: Messages = {
       hatSize_other: '{count} carte',
       hatSizeA11y_one: '{count} carta nel cappello',
       hatSizeA11y_other: '{count} carte nel cappello',
+      difficulty: {
+        heading: 'Difficoltà',
+        any: 'Tutte',
+        easy: 'Facile',
+        medium: 'Media',
+        hard: 'Difficile',
+        note: 'Usa le carte di questo livello dei mazzi gratis. Le tue carte escono a ogni livello.',
+      },
       roundLength: 'Durata del round',
       seconds_one: '{count}s',
       seconds_other: '{count}s',
