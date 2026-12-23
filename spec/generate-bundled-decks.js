@@ -16,6 +16,13 @@
  *   'Text | taboo, words, here'   a card with Taboo words
  *   ['🦁👑', 'The Lion King']     a card with a note (for emoji: the answer)
  *
+ * Every card gets a difficulty, rated by hand: a deck lists its easy cards
+ * in `easy: [...]` and its hard ones in `hard: [...]`, by card text, and
+ * everything else is medium. Easy means nearly anyone in the room knows it
+ * and can act it out; hard means niche, recent, or awkward to get across.
+ * A new card is medium until someone rates it. A deck marked
+ * `audience: 'kids'` is easy throughout.
+ *
  * Run: node spec/generate-bundled-decks.js
  */
 const fs = require('node:fs');
@@ -63,6 +70,8 @@ function parseCard(entry, slug) {
   return { text: text.trim(), note: null, taboo };
 }
 
+const LEVELS = ['easy', 'medium', 'hard'];
+
 function checkTaboo(card, slug) {
   if (card.taboo.length === 0) return;
   if (card.taboo.length > MAX_TABOO) throw new Error(`${slug}: too many taboo words on "${card.text}"`);
@@ -85,8 +94,16 @@ function deck(source) {
   const { slug, name, description, accentColor, emoji, tags, createdAt, updatedAt, cards } = source;
   const seen = new Set();
   if (!emoji) throw new Error(`${slug}: every bundled deck needs a cover emoji`);
+  const kids = source.audience === 'kids';
+  const rated = new Map();
+  for (const level of ['easy', 'hard']) {
+    for (const text of source[level] ?? []) {
+      if (rated.has(text)) throw new Error(`${slug}: "${text}" is rated twice`);
+      rated.set(text, level);
+    }
+  }
 
-  return {
+  const result = {
     schemaVersion: 1,
     id: id('dck_', slug),
     name,
@@ -109,9 +126,13 @@ function deck(source) {
 
       const out = { id: cardId, text: card.text, note: card.note };
       if (card.taboo.length > 0) out.taboo = card.taboo;
+      out.difficulty = kids ? 'easy' : rated.get(card.text) ?? 'medium';
       return out;
     }),
   };
+  const unused = [...rated.keys()].filter((text) => !result.cards.some((c) => c.text === text));
+  if (unused.length > 0) problems.push(`${slug}: rated cards it doesn't have: ${unused.join(', ')}`);
+  return result;
 }
 
 /** Collected rather than thrown, so one run lists every clash to fix. */
@@ -135,7 +156,8 @@ decks.forEach((d, i) => {
   written.add(file);
   fs.writeFileSync(path.join(OUT, file), JSON.stringify(d, null, 2) + '\n');
   const taboo = d.cards.filter((c) => c.taboo).length;
-  console.log(`${file.padEnd(28)} ${String(d.cards.length).padStart(3)} cards  ${String(taboo).padStart(3)} with banned words  ${d.emoji}  ${d.name}`);
+  const levels = LEVELS.map((l) => d.cards.filter((c) => c.difficulty === l).length).join('/');
+  console.log(`${file.padEnd(28)} ${String(d.cards.length).padStart(3)} cards  ${String(taboo).padStart(3)} with banned words  ${levels.padStart(8)} e/m/h  ${d.emoji}  ${d.name}  ${d.id}`);
 });
 for (const file of fs.readdirSync(OUT)) {
   if (file.endsWith('.json') && !written.has(file)) {

@@ -1,4 +1,4 @@
-import { clampRoundSeconds, nextRoundSeconds } from './types';
+import { clampRoundSeconds, nextRoundSeconds, warmUpSeconds } from './types';
 
 describe('round length', () => {
   it('cycles 30, 60, 90 and back to 30', () => {
@@ -16,5 +16,11 @@ describe('round length', () => {
     expect(clampRoundSeconds(3)).toBe(15);
     expect(clampRoundSeconds(500)).toBe(180);
     expect(clampRoundSeconds(Number.NaN)).toBe(60);
+  });
+
+  it('keeps the warm-up round to thirty seconds at most', () => {
+    expect(warmUpSeconds(60)).toBe(30);
+    expect(warmUpSeconds(90)).toBe(30);
+    expect(warmUpSeconds(15)).toBe(15);
   });
 });

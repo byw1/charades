@@ -21,6 +21,12 @@ The decks you make (including any photos you add to cards), your games, your
 scores and streak, and your settings are stored on your device only. Nobody
 else, including us, can see them. Deleting the app deletes them.
 
+If the app hits an error, a short technical note about it (what failed, the
+app version, your phone's system version and the app's language) is kept on
+your phone. It is never sent automatically. You can send it yourself from
+**Settings → Share error log**, which opens your phone's share sheet so you
+choose where it goes.
+
 ## Sharing a deck
 
 When you share a deck, the whole deck is packed into the QR code, link or file

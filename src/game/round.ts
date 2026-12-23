@@ -10,7 +10,15 @@ import type { Outcome, RoundResult } from './types';
  * time rather than pretending the clock did not move.
  */
 
-export type RoundPhase = 'intro' | 'running' | 'paused' | 'ended';
+/**
+ * `buzzer` is the buzzer-beater window: the clock has run out but the card on
+ * screen can still be got for a moment, the way a shot in the air at the
+ * buzzer still counts.
+ */
+export type RoundPhase = 'intro' | 'running' | 'paused' | 'buzzer' | 'ended';
+
+/** How long the buzzer-beater window stays open after time runs out. */
+export const BUZZER_BEATER_MS = 2_000;
 
 export type RoundState = {
   phase: RoundPhase;
@@ -36,12 +44,16 @@ export type RoundState = {
   retireCorrect: boolean;
   /** Set when retiring emptied the hat, which ends the round early. */
   cleared: boolean;
+  /** Length of the buzzer-beater window; zero for none. */
+  buzzerMs: number;
+  /** In the buzzer-beater window: when it closes. Null otherwise. */
+  buzzerUntil: number | null;
 };
 
 export function createRound(
   durationMs: number,
   drawer: DrawerState,
-  options: { retireCorrect?: boolean } = {},
+  options: { retireCorrect?: boolean; buzzerMs?: number } = {},
 ): RoundState {
   return {
     phase: 'intro',
@@ -54,6 +66,8 @@ export function createRound(
     reshuffled: false,
     retireCorrect: options.retireCorrect ?? false,
     cleared: false,
+    buzzerMs: Math.max(0, options.buzzerMs ?? 0),
+    buzzerUntil: null,
   };
 }
 
@@ -106,6 +120,7 @@ export function resolveCard(
   now: number,
   extra: { busted?: string } = {},
 ): RoundState {
+  if (state.phase === 'buzzer') return beatTheBuzzer(state, outcome);
   if (state.phase !== 'running' || !state.card) return state;
 
   const at = elapsedMs(state, now);
@@ -142,8 +157,21 @@ export function resolveCard(
   };
 }
 
+/**
+ * An answer in the buzzer-beater window. Got it counts, at the buzzer; a pass
+ * just lets the round end, scoring nothing, as time running out always has.
+ */
+function beatTheBuzzer(state: RoundState, outcome: Outcome): RoundState {
+  const ended = end(state);
+  if (outcome !== 'correct' || !state.card) return ended;
+  const result: RoundResult = { cardId: poolCardKey(state.card), outcome, atMs: state.durationMs, buzzerBeater: true };
+  return { ...ended, results: [...state.results, result] };
+}
+
 /** Banks elapsed time and stops the clock. Used when the app backgrounds. */
 export function pause(state: RoundState, now: number): RoundState {
+  // Nobody can see the card from the lock screen, so the window just closes.
+  if (state.phase === 'buzzer') return end(state);
   if (state.phase !== 'running') return state;
   return { ...state, phase: 'paused', bankedMs: elapsedMs(state, now), runningSince: null };
 }
@@ -158,11 +186,19 @@ export function resume(state: RoundState, now: number): RoundState {
 export function end(state: RoundState, now?: number): RoundState {
   if (state.phase === 'ended') return state;
   const banked = now === undefined ? state.bankedMs : elapsedMs(state, now);
-  return { ...state, phase: 'ended', card: null, bankedMs: banked, runningSince: null };
+  return { ...state, phase: 'ended', card: null, bankedMs: banked, runningSince: null, buzzerUntil: null };
 }
 
-/** Advances the round to ended if the clock has run out. */
+/**
+ * Moves the clock on. When time runs out with a card on screen and a
+ * buzzer-beater window set, the round goes to the window first; the window
+ * closing, or no window, ends it.
+ */
 export function tick(state: RoundState, now: number): RoundState {
-  if (state.phase !== 'running') return state;
-  return isTimeUp(state, now) ? end(state, now) : state;
+  if (state.phase === 'buzzer') return state.buzzerUntil !== null && now >= state.buzzerUntil ? end(state) : state;
+  if (state.phase !== 'running' || !isTimeUp(state, now)) return state;
+  if (state.buzzerMs > 0 && state.card) {
+    return { ...state, phase: 'buzzer', bankedMs: state.durationMs, runningSince: null, buzzerUntil: now + state.buzzerMs };
+  }
+  return end(state, now);
 }

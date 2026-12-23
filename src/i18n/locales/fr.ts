@@ -1,4 +1,5 @@
 import type { Messages } from '../en';
+import { tournamentFr } from './tournament';
 
 export const fr: Messages = {
   common: {
@@ -51,6 +52,7 @@ export const fr: Messages = {
       noMatchesBody: 'Aucun paquet ni aucune carte ne contient « {query} ».',
       yours: 'Les tiens',
       free: 'Paquets gratuits',
+      inSeason: 'De saison',
       makeDeck: 'Crée un paquet',
       makeDeckDetail: 'Écris des cartes, colle une liste ou ajoute des photos',
       groupDeckLabel: 'Crée un paquet sur ta bande',
@@ -64,6 +66,7 @@ export const fr: Messages = {
       deckCount_one: '{count} paquet',
       deckCount_other: '{count} paquets',
       mixMeta: '{decks} · {cards}',
+      inSeasonMeta: 'De saison · {cards}',
       peek: 'Aperçu',
       pickDecks: 'Choisir',
       fave: 'Favori',
@@ -155,6 +158,9 @@ export const fr: Messages = {
       tilt: {
         caption: 'Penche vers le bas si tu as trouvé',
         detail: 'Vers le haut pour passer. Le plus de cartes avant la fin gagne.',
+        tryIt: 'Essaie : tiens le téléphone droit, puis penche-le vers le bas',
+        triedGot: '✅ Trouvé ! C’est comme ça qu’on marque',
+        triedPass: 'Ça, c’est passer. Penche-le vers le bas pour marquer',
       },
       swipe: {
         caption: 'Glisse vers le haut si tu as trouvé',
@@ -223,10 +229,23 @@ export const fr: Messages = {
       brightness: 'Luminosité max',
       brightnessDetail: 'Pour lire la carte dans une pièce sombre.',
     },
+    family: {
+      heading: 'Famille',
+      mode: 'Mode famille',
+      modeDetail: 'Masque les paquets destinés aux ados et aux adultes, et met le paquet Enfants en premier. Tes propres paquets restent visibles.',
+    },
+
     more: {
       heading: 'Plus',
       howToPlay: 'Comment jouer',
       reset: 'Réinitialiser les réglages',
+      contact: 'Contact et aide',
+      privacyPolicy: 'Politique de confidentialité',
+      errorLog: 'Partager le journal d’erreurs',
+    },
+    errorLog: {
+      emptyTitle: 'Aucune erreur',
+      emptyMessage: 'Rien n’a planté sur ce téléphone. Si un problème survient, il sera listé ici pour que vous puissiez l’envoyer.',
     },
     version: '{appName} {version}',
     privacy: 'Fonctionne hors ligne. Pas de compte, pas de pub, pas de pistage.\nRien de ce que tu crées ne quitte ton téléphone, sauf si tu le partages.',
@@ -236,10 +255,23 @@ export const fr: Messages = {
     emptyTitle: 'Rien à résumer pour l’instant',
     emptyBody: 'Joue une manche et ta soirée apparaîtra ici.',
     making: 'Création…',
+    shareVideo: 'Partager la vidéo',
+    shareImage: 'Partager l’image',
+    makingVideo: 'Création de la vidéo…',
+    videoFailedTitle: 'Impossible de créer la vidéo',
+    videoFailedBody: 'Réessaie, ou partage plutôt l’image.',
     shareDialogTitle: 'Partage ta soirée',
     unavailableTitle: 'Partage indisponible',
     failedTitle: 'Impossible de créer l’image',
     screenshotHint: 'Fais plutôt une capture : bouton latéral + volume haut.',
+    misses: {
+      button_one: 'Faire un deck de la carte ratée',
+      button_other: 'Faire un deck des {count} cartes ratées',
+      deckName: 'Les ratées de ce soir',
+      deckNameOn: 'Les ratées du {when}',
+      deckDescription: 'Toutes les cartes que personne n’a trouvées. C’est l’heure de la revanche.',
+      failedTitle: 'Impossible de créer le deck',
+    },
     story: {
       tonight: 'CE SOIR',
       overline: '{when}, EN RÉSUMÉ',
@@ -333,6 +365,14 @@ export const fr: Messages = {
       hatSize_other: '{count} cartes',
       hatSizeA11y_one: '{count} carte dans le chapeau',
       hatSizeA11y_other: '{count} cartes dans le chapeau',
+      difficulty: {
+        heading: 'Difficulté',
+        any: 'Toutes',
+        easy: 'Facile',
+        medium: 'Moyen',
+        hard: 'Difficile',
+        note: 'Joue les cartes de ce niveau des paquets gratuits. Tes propres cartes sortent à tous les niveaux.',
+      },
       roundLength: 'Durée de manche',
       seconds_one: '{count} s',
       seconds_other: '{count} s',
@@ -360,6 +400,12 @@ export const fr: Messages = {
         detail: 'Une règle folle par moments',
         a11yOn: 'Rebondissements chaos, activés',
         a11yOff: 'Rebondissements chaos, désactivés',
+      },
+      streakBonus: {
+        label: 'Bonus de série',
+        detail: '5 d’affilée = +1',
+        a11yOn: 'Bonus de série, activé',
+        a11yOff: 'Bonus de série, désactivé',
       },
       forfeits: {
         label: 'Gages',
@@ -511,6 +557,7 @@ export const fr: Messages = {
       phaseOverline: 'PHASE {phase} SUR 3',
       chaosOverline: '🌀 MANCHE CHAOS',
       bannedOverline: 'MOTS INTERDITS',
+      warmUp: 'Manche d’échauffement : {seconds} secondes',
       bannedTitle: 'Ne dis pas ces mots',
       bannedRule: 'Personne ne doit dire les mots listés sous la carte. Un faux pas et c’est grillé : la carte part et ça coûte un point.',
     },
@@ -530,6 +577,9 @@ export const fr: Messages = {
       pass: 'Passer',
       swipeA11y: 'Glisse vers le haut pour trouvé, vers le bas pour passer',
       hatEmpty: 'Chapeau vide !',
+      buzzerBadge: '⏰ Dernière chance !',
+      buzzerBeater: 'Au buzzer !',
+      streakBonusPill: '+1 bonus',
       timesUp: 'Temps écoulé !',
     },
     recap: {
@@ -538,11 +588,16 @@ export const fr: Messages = {
       passesLabel_one: 'passe',
       passesLabel_other: 'passes',
       twistDouble: '{emoji} {title} : chaque carte compte double.',
+      streakBonus_one: '🔥 Bonus de série : +{count} point pour cinq d’affilée.',
+      streakBonus_other: '🔥 Bonus de série : +{count} points pour cinq d’affilée.',
+      buzzerBeater: '⏰ Au buzzer ! La dernière carte a compté.',
       twistPlain: '{emoji} {title}.',
       clearedGameOver: '🎩 Le chapeau est vide. Partie terminée !',
       clearedPhase: '🎩 Le chapeau est vide pour cette phase.',
       listLabelFix: 'TOUCHE UNE CARTE POUR CORRIGER',
       listLabelEmpty: 'CETTE MANCHE',
+      pileGot: 'TROUVÉES',
+      pilePassed: 'PASSÉES',
       emptyTitle: 'Rien cette manche',
       emptyBody: 'Le chrono a été plus rapide. La prochaine fois !',
       cardFallback: 'Carte',
@@ -985,4 +1040,5 @@ export const fr: Messages = {
       migrationFailed: 'Impossible de mettre à jour la base de paquets (étape {step}, {name}).',
     },
   },
+  tournament: tournamentFr,
 };

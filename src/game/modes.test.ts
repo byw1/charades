@@ -261,3 +261,18 @@ describe('three-round mode', () => {
     expect(rematch(s, 'ses_3', 'y')).not.toHaveProperty('hat');
   });
 });
+
+describe('streak bonus house rule', () => {
+  const run = (pattern: string) =>
+    [...pattern].map((c, i) => ({ cardId: `d/c${i}`, outcome: c === 'c' ? ('correct' as const) : ('pass' as const), atMs: i }));
+
+  it('adds a point per five in a row only when on', () => {
+    const results = run('cccccpcc');
+    expect(roundScore({ results }, 0)).toBe(7);
+    expect(roundScore({ results }, 0, true)).toBe(8);
+  });
+
+  it('is a flat point, not doubled by double points', () => {
+    expect(roundScore({ results: run('ccccc'), twist: 'double' }, 0, true)).toBe(11);
+  });
+});

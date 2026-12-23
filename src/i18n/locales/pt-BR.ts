@@ -1,4 +1,5 @@
 import type { Messages } from '../en';
+import { tournamentPtBR } from './tournament';
 
 export const ptBR: Messages = {
   common: {
@@ -55,6 +56,7 @@ export const ptBR: Messages = {
       noMatchesBody: 'Nenhum baralho ou carta menciona “{query}”.',
       yours: 'Seus',
       free: 'Baralhos grátis',
+      inSeason: 'Da estação',
       makeDeck: 'Criar um baralho',
       makeDeckDetail: 'Digite cartas, cole uma lista ou adicione fotos',
       groupDeckLabel: 'Crie um baralho sobre a sua turma',
@@ -69,6 +71,7 @@ export const ptBR: Messages = {
       deckCount_one: '{count} baralho',
       deckCount_other: '{count} baralhos',
       mixMeta: '{decks} · {cards}',
+      inSeasonMeta: 'Da estação · {cards}',
       peek: 'Espiar',
       pickDecks: 'Escolher',
       fave: 'Favoritar',
@@ -163,6 +166,9 @@ export const ptBR: Messages = {
       tilt: {
         caption: 'Incline pra baixo se acertou',
         detail: 'Incline pra cima pra pular. Quem acertar mais cartas antes do tempo acabar vence.',
+        tryIt: 'Teste: segure o celular em pé e incline para baixo',
+        triedGot: '✅ Acertou! É assim que pontua',
+        triedPass: 'Isso é passar. Incline para baixo para pontuar',
       },
       swipe: {
         caption: 'Deslize pra cima se acertou',
@@ -238,10 +244,23 @@ export const ptBR: Messages = {
       brightnessDetail: 'Pra dar pra ler a carta no escuro.',
     },
 
+    family: {
+      heading: 'Família',
+      mode: 'Modo família',
+      modeDetail: 'Esconde os baralhos feitos para adolescentes e adultos e mostra o baralho Crianças primeiro. Seus baralhos sempre aparecem.',
+    },
+
     more: {
       heading: 'Mais',
       howToPlay: 'Como jogar',
       reset: 'Redefinir ajustes',
+      contact: 'Contato e suporte',
+      privacyPolicy: 'Política de privacidade',
+      errorLog: 'Compartilhar registro de erros',
+    },
+    errorLog: {
+      emptyTitle: 'Nenhum erro',
+      emptyMessage: 'Nada deu errado neste celular. Se algo der, vai aparecer aqui para você enviar.',
     },
 
     version: '{appName} {version}',
@@ -253,11 +272,24 @@ export const ptBR: Messages = {
     emptyTitle: 'Nada pra resumir ainda',
     emptyBody: 'Jogue uma rodada e sua noite aparece aqui.',
     making: 'Criando…',
+    shareVideo: 'Compartilhar vídeo',
+    shareImage: 'Compartilhar imagem',
+    makingVideo: 'Criando vídeo…',
+    videoFailedTitle: 'Não deu para criar o vídeo',
+    videoFailedBody: 'Tente de novo ou compartilhe a imagem.',
     shareDialogTitle: 'Compartilhe sua noite',
     unavailableTitle: 'Compartilhamento indisponível',
     failedTitle: 'Não deu pra criar a imagem',
     screenshotHint: 'Tire um print: botão lateral + aumentar volume.',
 
+    misses: {
+      button_one: 'Transformar a carta perdida em um baralho',
+      button_other: 'Transformar as {count} cartas perdidas em um baralho',
+      deckName: 'As perdidas de hoje',
+      deckNameOn: 'Perdidas de {when}',
+      deckDescription: 'Todas as cartas que ninguém acertou. Hora da revanche.',
+      failedTitle: 'Não deu para criar o baralho',
+    },
     story: {
       tonight: 'HOJE',
       overline: 'RESUMO DE {when}',
@@ -352,6 +384,14 @@ export const ptBR: Messages = {
       hatSize_other: '{count} cartas',
       hatSizeA11y_one: '{count} carta no chapéu',
       hatSizeA11y_other: '{count} cartas no chapéu',
+      difficulty: {
+        heading: 'Dificuldade',
+        any: 'Todas',
+        easy: 'Fácil',
+        medium: 'Média',
+        hard: 'Difícil',
+        note: 'Usa as cartas deste nível dos baralhos grátis. Suas cartas aparecem em todos os níveis.',
+      },
       roundLength: 'Duração da rodada',
       seconds_one: '{count}s',
       seconds_other: '{count}s',
@@ -379,6 +419,12 @@ export const ptBR: Messages = {
         detail: 'Uma regra maluca às vezes',
         a11yOn: 'Reviravoltas do caos, ligado',
         a11yOff: 'Reviravoltas do caos, desligado',
+      },
+      streakBonus: {
+        label: 'Bônus de sequência',
+        detail: '5 seguidas valem +1',
+        a11yOn: 'Bônus de sequência, ligado',
+        a11yOff: 'Bônus de sequência, desligado',
       },
       forfeits: {
         label: 'Prendas',
@@ -533,6 +579,7 @@ export const ptBR: Messages = {
       phaseOverline: 'FASE {phase} DE 3',
       chaosOverline: '🌀 RODADA DO CAOS',
       bannedOverline: 'PALAVRAS PROIBIDAS',
+      warmUp: 'Rodada de aquecimento: {seconds} segundos',
       bannedTitle: 'Não fale as palavras',
       bannedRule:
         'Ninguém pode falar o que está listado embaixo da carta. Escorregou, vacilou: a carta já era e custa um ponto.',
@@ -554,6 +601,9 @@ export const ptBR: Messages = {
       pass: 'Pular',
       swipeA11y: 'Deslize pra cima se acertou, pra baixo pra pular',
       hatEmpty: 'Chapéu vazio!',
+      buzzerBadge: '⏰ Última chance!',
+      buzzerBeater: 'No estouro do cronômetro!',
+      streakBonusPill: '+1 bônus',
       timesUp: 'Tempo!',
     },
 
@@ -563,11 +613,16 @@ export const ptBR: Messages = {
       passesLabel_one: 'pulo',
       passesLabel_other: 'pulos',
       twistDouble: '{emoji} {title}: cada carta valeu dobrado.',
+      streakBonus_one: '🔥 Bônus de sequência: +{count} ponto por cinco seguidas.',
+      streakBonus_other: '🔥 Bônus de sequência: +{count} pontos por cinco seguidas.',
+      buzzerBeater: '⏰ No estouro do cronômetro! A última carta valeu.',
       twistPlain: '{emoji} {title}.',
       clearedGameOver: '🎩 O chapéu esvaziou. Fim de jogo!',
       clearedPhase: '🎩 O chapéu esvaziou nesta fase.',
       listLabelFix: 'TOQUE EM UMA PARA CORRIGIR',
       listLabelEmpty: 'ESTA RODADA',
+      pileGot: 'ACERTOU',
+      pilePassed: 'PASSOU',
       emptyTitle: 'Nada nesta rodada',
       emptyBody: 'O cronômetro foi mais rápido que todo mundo. Fica pra próxima.',
       cardFallback: 'Carta',
@@ -1030,4 +1085,5 @@ export const ptBR: Messages = {
       migrationFailed: 'Não foi possível atualizar o banco de baralhos (etapa {step}, {name}).',
     },
   },
+  tournament: tournamentPtBR,
 };

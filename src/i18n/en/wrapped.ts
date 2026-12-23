@@ -5,11 +5,31 @@ export const wrapped = {
   emptyBody: 'Play a round and your night shows up here.',
   // Button while the image is being made.
   making: 'Making it…',
+  // Buttons on iPhone, where the story can be a video or a still image.
+  shareVideo: 'Share video',
+  shareImage: 'Share image',
+  // Button while the video is being made. Takes a few seconds.
+  makingVideo: 'Making video…',
+  videoFailedTitle: 'Couldn’t make the video',
+  videoFailedBody: 'Try again, or share the image instead.',
   // Title of the system share sheet.
   shareDialogTitle: 'Share your night',
   unavailableTitle: 'Sharing isn’t available',
   failedTitle: 'Couldn’t make the image',
   screenshotHint: 'Take a screenshot instead: Side button + Volume Up.',
+
+  // A deck made from the cards nobody could get tonight.
+  misses: {
+    // Button. {count} is how many cards nobody got.
+    button_one: 'Turn the 1 miss into a deck',
+    button_other: 'Turn the {count} misses into a deck',
+    // Name of the new deck, made tonight.
+    deckName: 'Tonight’s misses',
+    // Name of the new deck, made later. {when} is a date, like "Friday, 19 Dec".
+    deckNameOn: 'Misses from {when}',
+    deckDescription: 'Every card the room couldn’t get. Time for a rematch.',
+    failedTitle: 'Couldn’t make the deck',
+  },
 
   // Everything below is drawn on the story image.
   story: {

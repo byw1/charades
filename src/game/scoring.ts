@@ -1,3 +1,4 @@
+import { streakBonusPoints } from './streak';
 import { hatProgress } from './threeRounds';
 import { correctValue } from './twists';
 import type { Round, RoundResult, Session, Team, WinCondition } from './types';
@@ -40,9 +41,13 @@ export function scoreRound(results: readonly RoundResult[], passPenalty: number,
   );
 }
 
-/** Score for a round, with its twist applied. */
-export function roundScore(round: Pick<Round, 'results' | 'twist'>, passPenalty: number): number {
-  return scoreRound(round.results, passPenalty, correctValue(round.twist));
+/**
+ * Score for a round, with its twist applied, plus a point for every five in a
+ * row when the streak-bonus house rule is on.
+ */
+export function roundScore(round: Pick<Round, 'results' | 'twist'>, passPenalty: number, streakBonus = false): number {
+  const bonus = streakBonus ? streakBonusPoints(round.results) : 0;
+  return scoreRound(round.results, passPenalty, correctValue(round.twist)) + bonus;
 }
 
 export function countOutcomes(results: readonly RoundResult[]): { correct: number; passed: number } {
@@ -83,7 +88,7 @@ export function standings(session: Session): Standing[] {
     const { correct, passed } = countOutcomes(round.results);
     standing.correct += correct;
     standing.passed += passed;
-    standing.score += roundScore(round, session.settings.passPenalty);
+    standing.score += roundScore(round, session.settings.passPenalty, session.settings.streakBonus);
     standing.roundsPlayed += 1;
   }
 
@@ -122,7 +127,7 @@ export function playerStandings(session: Session): PlayerStanding[] {
     const { correct, passed } = countOutcomes(round.results);
     existing.correct += correct;
     existing.passed += passed;
-    existing.score += roundScore(round, session.settings.passPenalty);
+    existing.score += roundScore(round, session.settings.passPenalty, session.settings.streakBonus);
     existing.roundsPlayed += 1;
 
     byPlayer.set(key, existing);
@@ -191,6 +196,11 @@ export function evaluateWinCondition(session: Session, poolExhausted = false): W
 export function withOutcome(result: RoundResult, outcome: RoundResult['outcome']): RoundResult {
   if (outcome === 'correct' && result.busted !== undefined) {
     const { busted: _dropped, ...rest } = result;
+    return { ...rest, outcome };
+  }
+  // Nor is a card the room took back a buzzer beater.
+  if (outcome === 'pass' && result.buzzerBeater) {
+    const { buzzerBeater: _dropped, ...rest } = result;
     return { ...rest, outcome };
   }
   return { ...result, outcome };
