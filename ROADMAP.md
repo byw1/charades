@@ -64,9 +64,8 @@ them arrives.
   iOS, so tipping the screen to the floor scores. It still deserves one real
   round on a device before release; if it ever answers backwards, the whole fix
   is `TILT_DOWN_SIGN` in `src/game/tilt.ts`.
-- **Sound has a setting but no sound.** `Settings.sound` persists and the
-  settings screen deliberately does not show it, because nothing plays audio
-  yet. The toggle ships with the audio it governs, not before.
+- **Sound ships.** Seven bundled effects play through `src/media/sounds.ts`,
+  gated by `Settings.sound`. The last five seconds of a round tick out loud.
 - **What is left for M7.** Config, icons, splash, privacy manifest and policy,
   and the App Store listing are in the repo. What remains needs a person and an
   Apple account: screenshots from a real phone, a TestFlight pass, and the
