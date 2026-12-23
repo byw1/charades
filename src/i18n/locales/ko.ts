@@ -242,6 +242,11 @@ export const ko: Messages = {
       heading: '더 보기',
       howToPlay: '게임 방법',
       reset: '설정 초기화',
+      errorLog: '오류 기록 공유',
+    },
+    errorLog: {
+      emptyTitle: '오류 없음',
+      emptyMessage: '이 기기에서 문제가 발생하지 않았어요. 문제가 생기면 여기에 기록되어 보낼 수 있어요.',
     },
 
     version: '{appName} {version}',

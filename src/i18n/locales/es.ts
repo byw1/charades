@@ -242,6 +242,11 @@ export const es: Messages = {
       heading: 'Más',
       howToPlay: 'Cómo se juega',
       reset: 'Restablecer ajustes',
+      errorLog: 'Compartir registro de errores',
+    },
+    errorLog: {
+      emptyTitle: 'Sin errores',
+      emptyMessage: 'No ha fallado nada en este teléfono. Si algo falla, aparecerá aquí para que lo envíes.',
     },
 
     version: '{appName} {version}',

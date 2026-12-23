@@ -220,6 +220,12 @@ Building only on releases keeps you inside Expo's free plan, which allows 60
 build minutes a month. Each build takes about 7, so that is roughly eight
 releases a month.
 
+Before you release, check that the **Simulator test** is green on the latest
+commit to `main` (the green tick next to it on GitHub). It builds the real app
+for the iPhone Simulator on GitHub's machines and taps through the first
+screens, so a build that would not open never reaches TestFlight. It runs on
+every pull request too, and costs none of Expo's minutes.
+
 This needs the repository linked to the Expo project once: on expo.dev open the
 **charades** project → **Project settings** → **GitHub**, install the Expo
 GitHub app, and connect `byw1/charades`.

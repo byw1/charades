@@ -227,6 +227,11 @@ export const fr: Messages = {
       heading: 'Plus',
       howToPlay: 'Comment jouer',
       reset: 'Réinitialiser les réglages',
+      errorLog: 'Partager le journal d’erreurs',
+    },
+    errorLog: {
+      emptyTitle: 'Aucune erreur',
+      emptyMessage: 'Rien n’a planté sur ce téléphone. Si un problème survient, il sera listé ici pour que vous puissiez l’envoyer.',
     },
     version: '{appName} {version}',
     privacy: 'Fonctionne hors ligne. Pas de compte, pas de pub, pas de pistage.\nRien de ce que tu crées ne quitte ton téléphone, sauf si tu le partages.',
