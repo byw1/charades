@@ -163,6 +163,9 @@ export const de: Messages = {
       tilt: {
         caption: 'Nach unten kippen, wenn du’s hast',
         detail: 'Nach oben kippen zum Passen. Wer die meisten Karten schafft, gewinnt.',
+        tryIt: 'Probier’s: Handy hochhalten, dann nach unten kippen',
+        triedGot: '✅ Erraten! So gibt’s Punkte',
+        triedPass: 'Das war Passen. Nach unten kippen gibt Punkte',
       },
       swipe: {
         caption: 'Nach oben wischen, wenn du’s hast',
@@ -242,6 +245,8 @@ export const de: Messages = {
       heading: 'Mehr',
       howToPlay: 'So geht’s',
       reset: 'Einstellungen zurücksetzen',
+      contact: 'Kontakt und Hilfe',
+      privacyPolicy: 'Datenschutzerklärung',
       errorLog: 'Fehlerprotokoll teilen',
     },
     errorLog: {

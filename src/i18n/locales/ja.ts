@@ -163,6 +163,9 @@ export const ja: Messages = {
       tilt: {
         caption: 'わかったら下に傾ける',
         detail: '上に傾けるとパス。時間内に一番多く当てた人の勝ち。',
+        tryIt: '試してみよう：スマホを立てて、下に傾けて',
+        triedGot: '✅ 正解！これで得点',
+        triedPass: 'それはパス。下に傾けると得点',
       },
       swipe: {
         caption: 'わかったら上にスワイプ',
@@ -242,6 +245,8 @@ export const ja: Messages = {
       heading: 'その他',
       howToPlay: '遊び方',
       reset: '設定をリセット',
+      contact: 'お問い合わせとサポート',
+      privacyPolicy: 'プライバシーポリシー',
       errorLog: 'エラーログを共有',
     },
     errorLog: {

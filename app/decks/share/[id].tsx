@@ -4,7 +4,6 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import * as Sharing from 'expo-sharing';
 import { useEffect, useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
-import QRCode from 'react-native-qrcode-svg';
 import { deckFileName, deckLink, measure, QR_ERROR_CORRECTION, type ShareSize } from '@/decks/share';
 import type { StoredDeck } from '@/decks/types';
 import { useDatabase } from '@/hooks/useDatabase';
@@ -16,6 +15,7 @@ import { Button } from '@/ui/Button';
 import { EmptyState } from '@/ui/EmptyState';
 import { Mascot } from '@/ui/Mascot';
 import { PopIn } from '@/ui/motion';
+import { QrCode } from '@/ui/QrCode';
 import { Screen } from '@/ui/Screen';
 import { ChatLine } from '@/ui/Social';
 import { Text } from '@/ui/Text';
@@ -140,7 +140,7 @@ export default function ShareDeckScreen() {
             {/* Always dark modules on white, whatever the app's theme: a code
                 that is not dark-on-light scans badly or not at all. */}
             <View style={styles.qrFrame}>
-              <QRCode
+              <QrCode
                 value={size.payload}
                 size={qrSize}
                 ecl={QR_ERROR_CORRECTION}
@@ -219,7 +219,7 @@ function QrFlipbook({ parts, size }: { parts: string[]; size: number }) {
         })}
         style={styles.qrFrame}
       >
-        <QRCode value={parts[index]!} size={size} ecl={QR_ERROR_CORRECTION} backgroundColor={color.bone} color={color.ink} />
+        <QrCode value={parts[index]!} size={size} ecl={QR_ERROR_CORRECTION} backgroundColor={color.bone} color={color.ink} />
       </Pressable>
       <View style={styles.dots}>
         {parts.map((part, i) => (

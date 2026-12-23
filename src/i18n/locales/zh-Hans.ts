@@ -163,6 +163,9 @@ export const zhHans: Messages = {
       tilt: {
         caption: '猜中了就往下翻',
         detail: '往上翻就跳过。时间到之前猜中最多的人赢。',
+        tryIt: '试试看：竖起手机，然后向下倾斜',
+        triedGot: '✅ 猜对了！这样就能得分',
+        triedPass: '这是跳过。向下倾斜才能得分',
       },
       swipe: {
         caption: '猜中了就往上滑',
@@ -242,6 +245,8 @@ export const zhHans: Messages = {
       heading: '更多',
       howToPlay: '玩法说明',
       reset: '重置设置',
+      contact: '联系与支持',
+      privacyPolicy: '隐私政策',
       errorLog: '分享错误日志',
     },
     errorLog: {

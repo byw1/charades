@@ -155,6 +155,9 @@ export const fr: Messages = {
       tilt: {
         caption: 'Penche vers le bas si tu as trouvé',
         detail: 'Vers le haut pour passer. Le plus de cartes avant la fin gagne.',
+        tryIt: 'Essaie : tiens le téléphone droit, puis penche-le vers le bas',
+        triedGot: '✅ Trouvé ! C’est comme ça qu’on marque',
+        triedPass: 'Ça, c’est passer. Penche-le vers le bas pour marquer',
       },
       swipe: {
         caption: 'Glisse vers le haut si tu as trouvé',
@@ -227,6 +230,8 @@ export const fr: Messages = {
       heading: 'Plus',
       howToPlay: 'Comment jouer',
       reset: 'Réinitialiser les réglages',
+      contact: 'Contact et aide',
+      privacyPolicy: 'Politique de confidentialité',
       errorLog: 'Partager le journal d’erreurs',
     },
     errorLog: {

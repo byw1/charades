@@ -5,10 +5,14 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { t, type MessageKey } from '@/i18n';
 import { useLayout } from '@/ui/layout';
+import type { TiltGesture } from '@/game/tilt';
+import { useHaptics } from '@/hooks/useHaptics';
 import { type InputMode, useSettingsStore } from '@/hooks/useSettings';
+import { useTilt } from '@/hooks/useTilt';
 import { Button } from '@/ui/Button';
 import { CircleButton } from '@/ui/CircleButton';
 import { Mascot, type MascotMood } from '@/ui/Mascot';
+import { PopIn } from '@/ui/motion';
 import { StoryBar } from '@/ui/ProgressBar';
 import { Caption, Sticker } from '@/ui/Social';
 import { Text } from '@/ui/Text';
@@ -97,6 +101,25 @@ export default function WelcomeScreen() {
   const story = stories[index] ?? stories[0]!;
   const last = index === stories.length - 1;
 
+  /**
+   * Tilt practice. On the controls story the sensor is live, so the first
+   * tip someone ever makes is a safe one: they see which way scores before a
+   * real round, and a phone that reads it the wrong way shows up here, not in
+   * front of the room.
+   */
+  const haptics = useHaptics();
+  const practising = last && inputMode === 'tilt';
+  const [tried, setTried] = useState<{ gesture: TiltGesture; id: number } | null>(null);
+  useTilt({
+    enabled: practising,
+    onGesture: (gesture) => {
+      if (gesture === 'correct') haptics.correct();
+      else haptics.pass();
+      setTried((current) => ({ gesture, id: (current?.id ?? 0) + 1 }));
+    },
+  });
+  const glyph = practising && tried ? (tried.gesture === 'correct' ? '✅' : '💨') : story.glyph;
+
   const finish = () => {
     setSetting('onboarded', true);
     if (replay) router.back();
@@ -171,12 +194,23 @@ export default function WelcomeScreen() {
                 {t(sticker.text)}
               </Sticker>
             ))}
-            <Mascot size={short ? 170 : 230} mood={story.mood} glyph={story.glyph} />
+            <Mascot size={short ? 170 : 230} mood={story.mood} glyph={glyph} />
           </View>
 
           <View style={[styles.bottom, short && styles.bottomSideways]} pointerEvents="box-none">
             <Caption size="lg">{t(story.caption)}</Caption>
             <RNText style={styles.detail}>{t(story.detail)}</RNText>
+            {practising ? (
+              <PopIn key={tried?.id ?? 0} style={[styles.practice, tried?.gesture === 'correct' && styles.practiceGot]}>
+                <RNText style={[styles.practiceText, tried?.gesture === 'correct' && styles.practiceGotText]} allowFontScaling={false}>
+                  {tried
+                    ? tried.gesture === 'correct'
+                      ? t('welcome.controls.tilt.triedGot')
+                      : t('welcome.controls.tilt.triedPass')
+                    : t('welcome.controls.tilt.tryIt')}
+                </RNText>
+              </PopIn>
+            ) : null}
             {last ? (
               <View style={styles.cta}>
                 <Button label={t('welcome.letsPlay')} variant="white" size="lg" onPress={finish} />
@@ -215,6 +249,15 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     paddingHorizontal: gutter * 2,
   },
+  practice: {
+    paddingHorizontal: space.md,
+    paddingVertical: space.sm,
+    borderRadius: 999,
+    backgroundColor: 'rgba(0,0,0,0.28)',
+  },
+  practiceGot: { backgroundColor: color.correct },
+  practiceText: { fontFamily: font.heavy, fontSize: 16, lineHeight: 21, color: color.bone, textAlign: 'center' },
+  practiceGotText: { color: color.ink },
   cta: { alignSelf: 'stretch', paddingHorizontal: gutter },
   tapHint: { fontFamily: font.bold, fontSize: 13, lineHeight: 18, color: 'rgba(255,255,255,0.7)', paddingBottom: space.sm },
 });

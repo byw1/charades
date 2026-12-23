@@ -163,6 +163,9 @@ export const ptBR: Messages = {
       tilt: {
         caption: 'Incline pra baixo se acertou',
         detail: 'Incline pra cima pra pular. Quem acertar mais cartas antes do tempo acabar vence.',
+        tryIt: 'Teste: segure o celular em pé e incline para baixo',
+        triedGot: '✅ Acertou! É assim que pontua',
+        triedPass: 'Isso é passar. Incline para baixo para pontuar',
       },
       swipe: {
         caption: 'Deslize pra cima se acertou',
@@ -242,6 +245,8 @@ export const ptBR: Messages = {
       heading: 'Mais',
       howToPlay: 'Como jogar',
       reset: 'Redefinir ajustes',
+      contact: 'Contato e suporte',
+      privacyPolicy: 'Política de privacidade',
       errorLog: 'Compartilhar registro de erros',
     },
     errorLog: {

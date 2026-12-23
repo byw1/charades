@@ -163,6 +163,9 @@ export const ko: Messages = {
       tilt: {
         caption: '맞혔으면 아래로 숙여요',
         detail: '패스는 위로 젖혀요. 시간 안에 가장 많이 맞히면 승리!',
+        tryIt: '해 보세요: 폰을 세워 든 뒤 아래로 기울이세요',
+        triedGot: '✅ 정답! 이렇게 점수를 얻어요',
+        triedPass: '그건 패스예요. 아래로 기울여야 점수예요',
       },
       swipe: {
         caption: '맞혔으면 위로 밀어요',
@@ -242,6 +245,8 @@ export const ko: Messages = {
       heading: '더 보기',
       howToPlay: '게임 방법',
       reset: '설정 초기화',
+      contact: '문의 및 지원',
+      privacyPolicy: '개인정보 처리방침',
       errorLog: '오류 기록 공유',
     },
     errorLog: {

@@ -163,6 +163,9 @@ export const it: Messages = {
       tilt: {
         caption: 'Abbassalo se hai indovinato',
         detail: 'Alzalo per passare. Vince chi indovina più carte prima del tempo.',
+        tryIt: 'Prova: tieni il telefono dritto, poi inclinalo in giù',
+        triedGot: '✅ Indovinata! Così si fa punto',
+        triedPass: 'Quello è passare. Inclina in giù per fare punto',
       },
       swipe: {
         caption: 'Scorri su se hai indovinato',
@@ -242,6 +245,8 @@ export const it: Messages = {
       heading: 'Altro',
       howToPlay: 'Come si gioca',
       reset: 'Ripristina impostazioni',
+      contact: 'Contatti e assistenza',
+      privacyPolicy: 'Informativa sulla privacy',
       errorLog: 'Condividi registro errori',
     },
     errorLog: {
