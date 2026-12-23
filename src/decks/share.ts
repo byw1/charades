@@ -189,7 +189,7 @@ export function payloadFromLink(url: string): string | null {
  *
  * Two things open the app from outside: a charades:// link (or an older
  * deckhead:// one), which carries a deck, and a .charades or .deckhead file from AirDrop, Files, Mail or Messages, which iOS
- * hands over as a file:// URL. Both go to the import preview — never a silent
+ * hands over as a file:// URL and Android as a content:// one. Both go to the import preview — never a silent
  * install. Anything else is left to the router.
  */
 export function routeForIncoming(url: string): string | null {
@@ -197,7 +197,7 @@ export function routeForIncoming(url: string): string | null {
   if (!trimmed) return null;
 
   const isFile =
-    /^file:/i.test(trimmed) ||
+    /^(file|content):/i.test(trimmed) ||
     new RegExp(`\\.(${DECK_FILE_EXTENSION}|${LEGACY_DECK_FILE_EXTENSION})$`, 'i').test(trimmed.split('?')[0] ?? '');
   if (isFile) return `/decks/import?file=${encodeURIComponent(trimmed)}`;
 

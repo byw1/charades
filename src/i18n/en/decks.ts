@@ -85,6 +85,8 @@ export const decks = {
     pasteLabel: 'Deck link or code',
     importButton: 'Import',
     fileExplainer: 'Open a .charades file someone sent you — from Messages, Mail, Files or AirDrop.',
+    /** Android has no AirDrop or Messages app, so it names the places files come from there. */
+    fileExplainerAndroid: 'Open a .charades file someone sent you — from a chat, an email or your Files.',
     chooseFile: 'Choose a file',
   },
 

@@ -708,6 +708,7 @@ export const ko: Messages = {
       pasteLabel: '덱 링크 또는 코드',
       importButton: '가져오기',
       fileExplainer: '받은 .charades 파일을 열어 보세요. 메시지, 메일, 파일, AirDrop 어디서든 돼요.',
+      fileExplainerAndroid: '받은 .charades 파일을 열어 보세요. 채팅, 메일, 파일 어디서든 돼요.',
       chooseFile: '파일 선택',
     },
 

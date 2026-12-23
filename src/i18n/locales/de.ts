@@ -708,6 +708,7 @@ export const de: Messages = {
       pasteLabel: 'Deck-Link oder Code',
       importButton: 'Importieren',
       fileExplainer: 'Öffne eine .charades-Datei, die dir jemand geschickt hat – aus Nachrichten, Mail, Dateien oder AirDrop.',
+      fileExplainerAndroid: 'Öffne eine .charades-Datei, die dir jemand geschickt hat – aus einem Chat, einer E-Mail oder deinen Dateien.',
       chooseFile: 'Datei wählen',
     },
 

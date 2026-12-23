@@ -11,6 +11,8 @@
     "phone": "npx eas-cli@latest build --profile preview --platform ios",
     "store": "npx eas-cli@latest build --profile production --platform ios --auto-submit",
     "store:listing": "npx eas-cli@latest metadata:push",
+    "play": "npx eas-cli@latest build --profile production --platform android",
+    "play:submit": "npx eas-cli@latest submit --profile production --platform android --latest",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "test": "jest"

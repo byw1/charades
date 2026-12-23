@@ -18,6 +18,10 @@
         "appleTeamId": "6XG4M99PT2",
         "appName": "Charades: Make Your Own Decks",
         "language": "en-US"
+      },
+      "android": {
+        "track": "internal",
+        "releaseStatus": "draft"
       }
     }
   }

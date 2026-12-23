@@ -706,6 +706,7 @@ export const ja: Messages = {
       pasteLabel: 'デッキのリンクまたはコード',
       importButton: '読み込む',
       fileExplainer: '送られてきた.charadesファイルを開こう。メッセージ、メール、ファイル、AirDropからどうぞ。',
+      fileExplainerAndroid: '送られてきた.charadesファイルを開こう。チャット、メール、ファイルからどうぞ。',
       chooseFile: 'ファイルを選ぶ',
     },
 

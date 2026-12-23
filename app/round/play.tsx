@@ -1,6 +1,6 @@
 import { useRouter } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { AppState, Pressable, StyleSheet, Text, View } from 'react-native';
+import { AppState, BackHandler, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { clockBeat, TICK_FROM_SECONDS } from '@/game/clock';
 import { remainingMs } from '@/game/round';
@@ -126,6 +126,22 @@ export default function RoundPlayScreen() {
     });
     return () => subscription.remove();
   }, [pauseRound, resumeRound]);
+
+  /**
+   * Android's back button or back swipe. A phone on a forehead gets bumped, and
+   * leaving the round by accident would drop it, so back pauses a running round
+   * and is otherwise ignored here: the paused screen has its own buttons.
+   */
+  useEffect(() => {
+    const subscription = BackHandler.addEventListener('hardwareBackPress', () => {
+      if (state.phase === 'running') {
+        pausedByHand.current = true;
+        pauseRound(Date.now());
+      }
+      return true;
+    });
+    return () => subscription.remove();
+  }, [pauseRound, state.phase]);
 
   // Time banked so far. Only the paused screen shows it, and paused the clock
   // is not running, so no reading of the current time is needed.

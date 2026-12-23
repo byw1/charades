@@ -1,6 +1,6 @@
 import { useRouter } from 'expo-router';
-import { useMemo, useState } from 'react';
-import { FlatList, StyleSheet, View } from 'react-native';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { BackHandler, FlatList, StyleSheet, View } from 'react-native';
 import { countOutcomes, roundScore } from '@/game/scoring';
 import { whoseTurn } from '@/game/session';
 import { twistById } from '@/game/twists';
@@ -75,6 +75,22 @@ export default function RoundRecapScreen() {
       setSaving(false);
     }
   };
+
+  /**
+   * Android's back button or back swipe counts as Continue. Going back would
+   * leave the round group without saving, and lose the round just played.
+   */
+  const doneRef = useRef(done);
+  useEffect(() => {
+    doneRef.current = done;
+  });
+  useEffect(() => {
+    const subscription = BackHandler.addEventListener('hardwareBackPress', () => {
+      void doneRef.current();
+      return true;
+    });
+    return () => subscription.remove();
+  }, []);
 
   const continueButton = (
     <Button label={saving ? t('round.recap.saving') : t('round.recap.continue')} variant="primary" size="lg" disabled={saving} onPress={() => void done()} />

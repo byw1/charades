@@ -706,6 +706,7 @@ export const zhHans: Messages = {
       pasteLabel: '卡组链接或代码',
       importButton: '导入',
       fileExplainer: '打开别人发给你的 .charades 文件——来自信息、邮件、文件或隔空投送。',
+      fileExplainerAndroid: '打开别人发给你的 .charades 文件——来自聊天、邮件或文件。',
       chooseFile: '选择文件',
     },
 
