@@ -5,7 +5,7 @@ import * as Sharing from 'expo-sharing';
 import { useEffect, useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import QRCode from 'react-native-qrcode-svg';
-import { deckFileName, deckLink, measure, QR_ERROR_CORRECTION, type ShareSize } from '@/decks/share';
+import { deckFileName, deckLink, measure, QR_ERROR_CORRECTION, type ShareSize, webLinkFor } from '@/decks/share';
 import type { StoredDeck } from '@/decks/types';
 import { useDatabase } from '@/hooks/useDatabase';
 import { useHaptics } from '@/hooks/useHaptics';
@@ -140,8 +140,10 @@ export default function ShareDeckScreen() {
             {/* Always dark modules on white, whatever the app's theme: a code
                 that is not dark-on-light scans badly or not at all. */}
             <View style={styles.qrFrame}>
+              {/* The web link rather than the bare code: the Camera app opens
+                  it too, and a friend without Charades lands on the download. */}
               <QRCode
-                value={size.payload}
+                value={webLinkFor(size.payload)}
                 size={qrSize}
                 ecl={QR_ERROR_CORRECTION}
                 backgroundColor={color.bone}

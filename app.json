@@ -17,6 +17,9 @@
     "ios": {
       "bundleIdentifier": "com.bywilliaml.charades",
       "supportsTablet": false,
+      "associatedDomains": [
+        "applinks:bywilliaml.com"
+      ],
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false,
         "CFBundleDocumentTypes": [
