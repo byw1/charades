@@ -18,14 +18,14 @@ export const welcome = {
   controls: {
     tilt: {
       caption: 'Tip it down if you got it',
-      detail: 'Tip it up to pass. Most cards before time’s up wins.',
+      detail: 'Tip it up to pass, or throw the card: right for got it, left to pass. Most cards before time’s up wins.',
       tryIt: 'Try it: hold the phone up, then tip it down',
       triedGot: '✅ Got it! That’s how you score',
       triedPass: 'That’s a pass. Tip it down to score',
     },
     swipe: {
-      caption: 'Swipe up if you got it',
-      detail: 'Swipe down to pass, anywhere on the screen. Most cards before time’s up wins.',
+      caption: 'Throw the card right if you got it',
+      detail: 'Throw it left to pass, anywhere on the screen. Most cards before time’s up wins.',
     },
     tap: {
       caption: 'Tap top if you got it',
