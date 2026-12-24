@@ -11,6 +11,13 @@ appId: com.bywilliaml.charades
     visible: 'Skip'
     timeout: 60000
 - tapOn: 'Skip'
+# If the tap landed on the story instead, it moved to the last story; its
+# button finishes the intro the same way.
+- runFlow:
+    when:
+      visible: 'Let.s play'
+    commands:
+      - tapOn: 'Let.s play'
 # Home, with its three tabs.
 - extendedWaitUntil:
     visible: 'Play'
@@ -20,11 +27,11 @@ appId: com.bywilliaml.charades
 - tapOn:
     text: 'Settings'
     index: 0
-# Settings is longer than one screen, so scroll down to the row.
+# The row is below the fold on Settings.
 - scrollUntilVisible:
-    element:
-      text: 'Share error log'
+    element: 'Share error log'
     direction: DOWN
+    timeout: 20000
 # A fresh install has no errors, so this explains that instead of sharing.
 - tapOn: 'Share error log'
 - assertVisible: 'No errors'
