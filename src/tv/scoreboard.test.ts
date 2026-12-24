@@ -98,6 +98,24 @@ describe('buildTvPayload', () => {
     expect(payload.headline).toBe('Alex has the phone');
   });
 
+  it('counts the streak bonus live, so the score does not jump when the round is saved', () => {
+    let session = game([], { ...defaultSettings, streakBonus: true });
+    session = beginRound(session, 'rnd_live', NOW);
+    let state = start(idleRound, pool, 1_000);
+    for (let i = 0; i < 5; i += 1) state = resolveCard(state, pool, 'correct', 2_000 + i * 1_000);
+    const payload = buildTvPayload(input({ session, roundState: state, now: 8_000 }));
+    // Five in a row, plus a bonus point.
+    expect(payload.rows.find((r) => r.name === 'Reds')).toMatchObject({ score: 6 });
+  });
+
+  it('shows the total when everyone plays as one team with no names', () => {
+    let session = createSession({ id: 'ses_solo', deckIds: ['dk_a'], teams: [makeJustPlayTeam()], settings: defaultSettings, now: NOW });
+    session = beginRound(session, 'rnd_1', NOW);
+    session = completeRound(session, { results: got(4), seenCardIds: [], now: NOW });
+    const payload = buildTvPayload(input({ session }));
+    expect(payload.rows.map((r) => r.score)).toEqual([4]);
+  });
+
   describe('in a tournament', () => {
     const tournament = createTournament({
       id: 'trn_1',

@@ -63,7 +63,13 @@ export type SessionStore = {
   resumeRound(now: number): void;
   endRound(now: number): void;
   tick(now: number): void;
-  overrideResult(cardId: string, outcome: Outcome): void;
+  /**
+   * Flips one answer from the round just played, by its place in the results.
+   * Not by card: a passed card can come round again in the same round (the
+   * hat in three-round mode, or a small deck recycling), and fixing one of
+   * those answers must not flip the other.
+   */
+  overrideResult(index: number, outcome: Outcome): void;
   /** A new round length from the next round on, saved with the game. */
   setRoundSeconds(db: SQLiteDatabase, seconds: number): Promise<void>;
 
@@ -205,7 +211,12 @@ export const useSessionStore = create<SessionStore>((set, get) => ({
   },
 
   start(now) {
-    set({ roundState: round.start(get().roundState, get().roundPool, now) });
+    const next = round.start(get().roundState, get().roundPool, now);
+    // The last round can end with the last unseen card on screen, so the
+    // first card of this one is where the decks run out. That has to count
+    // too, or a play-every-card game goes round the decks again.
+    const exhausted = next.reshuffled && !next.retireCorrect;
+    set({ roundState: next, poolExhausted: get().poolExhausted || exhausted });
   },
 
   resolve(outcome, now, extra) {
@@ -240,13 +251,11 @@ export const useSessionStore = create<SessionStore>((set, get) => ({
     await saveSession(db, next);
   },
 
-  overrideResult(cardId, outcome) {
+  overrideResult(index, outcome) {
     set((current) => ({
       roundState: {
         ...current.roundState,
-        results: current.roundState.results.map((result) =>
-          result.cardId === cardId ? withOutcome(result, outcome) : result,
-        ),
+        results: current.roundState.results.map((result, i) => (i === index ? withOutcome(result, outcome) : result)),
       },
     }));
   },
