@@ -2,7 +2,8 @@ import type { Outcome } from './types';
 
 /** How the holder answered: by tipping the phone, or with a finger. */
 export type AnswerSource = 'tilt' | 'finger';
-export type ExitDirection = 'up' | 'down';
+/** Up and down for a tilt or a tap; left and right too for a thrown card. */
+export type ExitDirection = 'up' | 'down' | 'left' | 'right';
 
 /**
  * Which way an answered card flies off the screen: the way the holder moved.

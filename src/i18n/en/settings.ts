@@ -30,7 +30,7 @@ export const settings = {
     swipe: {
       label: 'Swipe',
       detail: 'Up got it, down pass',
-      note: 'Swipe anywhere on the screen: up for got it, down to pass. No aiming, and a resting hand won’t count.',
+      note: 'Drag the card and throw it: up or right for got it, down or left to pass. No aiming, and a resting hand won’t count.',
     },
     tap: {
       label: 'Tap',
