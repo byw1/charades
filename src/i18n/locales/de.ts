@@ -165,14 +165,14 @@ export const de: Messages = {
     controls: {
       tilt: {
         caption: 'Nach unten kippen, wenn du’s hast',
-        detail: 'Nach oben kippen zum Passen. Wer die meisten Karten schafft, gewinnt.',
+        detail: 'Nach oben kippen zum Passen, oder Karte werfen: rechts hab’s, links passen. Wer die meisten Karten schafft, gewinnt.',
         tryIt: 'Probier’s: Handy hochhalten, dann nach unten kippen',
         triedGot: '✅ Erraten! So gibt’s Punkte',
         triedPass: 'Das war Passen. Nach unten kippen gibt Punkte',
       },
       swipe: {
-        caption: 'Nach oben wischen, wenn du’s hast',
-        detail: 'Nach unten wischen zum Passen, überall auf dem Bildschirm. Wer die meisten Karten schafft, gewinnt.',
+        caption: 'Karte nach rechts werfen, wenn du’s hast',
+        detail: 'Nach links werfen zum Passen, überall auf dem Bildschirm. Wer die meisten Karten schafft, gewinnt.',
       },
       tap: {
         caption: 'Oben tippen, wenn du’s hast',
@@ -211,12 +211,12 @@ export const de: Messages = {
       tilt: {
         label: 'Kippen',
         detail: 'Runter: hab’s, hoch: passen',
-        note: 'Kippen ersetzt Tippen für die ganze Runde, damit eine Hand auf dem Bildschirm nicht aus Versehen antwortet. Reagiert der Bewegungssensor nicht, übernimmt automatisch Tippen.',
+        note: 'Kippen ersetzt Tippen für die ganze Runde, damit eine Hand auf dem Bildschirm nicht aus Versehen antwortet. Reagiert der Bewegungssensor nicht, übernimmt automatisch Tippen. Die Karte mit dem Finger werfen geht trotzdem.',
       },
       swipe: {
         label: 'Wischen',
-        detail: 'Hoch: hab’s, runter: passen',
-        note: 'Wisch irgendwo auf dem Bildschirm: hoch für „hab’s“, runter zum Passen. Kein Zielen nötig, und eine ruhende Hand zählt nicht.',
+        detail: 'Rechts/hoch: hab’s, links/runter: passen',
+        note: 'Zieh die Karte und wirf sie: hoch oder rechts für „hab’s“, runter oder links zum Passen. Kein Zielen nötig, und eine ruhende Hand zählt nicht.',
       },
       tap: {
         label: 'Tippen',
@@ -570,8 +570,8 @@ export const de: Messages = {
     intro: {
       youreUp: '{name}, du bist dran',
       phoneOnForehead: 'Handy an die Stirn',
-      hintTilt: 'Runter kippen, wenn du’s hast, hoch zum Passen',
-      hintSwipe: 'Hoch wischen, wenn du’s hast, runter zum Passen',
+      hintTilt: 'Runter kippen, wenn du’s hast, hoch zum Passen. Oder Karte werfen: rechts hab’s, links passen',
+      hintSwipe: 'Karte nach rechts werfen, wenn du’s hast, nach links zum Passen',
       hintTap: 'Oben tippen, wenn du’s hast, unten zum Passen',
       countdownA11y: '{who}. Start in {count}. Tippen, um jetzt zu starten.',
       tapWhenReady: 'Tippen, wenn du bereit bist',
@@ -599,7 +599,7 @@ export const de: Messages = {
       pause: 'Pause',
       gotIt: 'Hab’s',
       pass: 'Passen',
-      swipeA11y: 'Hoch wischen für „hab’s“, runter zum Passen',
+      swipeA11y: 'Karte nach oben oder rechts werfen für „hab’s“, nach unten oder links zum Passen',
       hatEmpty: 'Hut ist leer!',
       buzzerBadge: '⏰ Letzte Chance!',
       buzzerBeater: 'Mit dem Schlusspfiff!',

@@ -25,11 +25,11 @@ export const settings = {
     tilt: {
       label: 'Tilt',
       detail: 'Tip down got it, up pass',
-      note: 'Tilt replaces tap for the whole round, so a hand resting on the screen can’t answer for you. A swipe up or down with a finger still works. If the motion sensor doesn’t respond, tap takes over by itself.',
+      note: 'Tilt replaces tap for the whole round, so a hand resting on the screen can’t answer for you. Throwing the card with a finger still works. If the motion sensor doesn’t respond, tap takes over by itself.',
     },
     swipe: {
       label: 'Swipe',
-      detail: 'Up got it, down pass',
+      detail: 'Right/up got it, left/down pass',
       note: 'Drag the card and throw it: up or right for got it, down or left to pass. No aiming, and a resting hand won’t count.',
     },
     tap: {

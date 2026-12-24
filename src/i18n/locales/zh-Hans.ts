@@ -165,14 +165,14 @@ export const zhHans: Messages = {
     controls: {
       tilt: {
         caption: '猜中了就往下翻',
-        detail: '往上翻就跳过。时间到之前猜中最多的人赢。',
+        detail: '向上倾斜就是跳过，也可以甩卡：向右猜中，向左跳过。时间结束前猜中最多的人获胜。',
         tryIt: '试试看：竖起手机，然后向下倾斜',
         triedGot: '✅ 猜对了！这样就能得分',
         triedPass: '这是跳过。向下倾斜才能得分',
       },
       swipe: {
-        caption: '猜中了就往上滑',
-        detail: '往下滑就跳过，屏幕哪里都行。时间到之前猜中最多的人赢。',
+        caption: '猜中就把卡片甩向右边',
+        detail: '甩向左边就是跳过，屏幕任意位置都行。时间结束前猜中最多的人获胜。',
       },
       tap: {
         caption: '猜中了就点上半屏',
@@ -211,12 +211,12 @@ export const zhHans: Messages = {
       tilt: {
         label: '倾斜',
         detail: '往下猜中，往上跳过',
-        note: '倾斜模式下整轮都不能点屏幕，这样手搭在屏幕上也不会误答。如果感应器没反应，会自动切换成点按。',
+        note: '倾斜模式下整轮都不能点屏幕，这样手搭在屏幕上也不会误答。如果感应器没反应，会自动切换成点按。用手指甩卡也可以。',
       },
       swipe: {
         label: '滑动',
-        detail: '上滑猜中，下滑跳过',
-        note: '在屏幕任意位置滑动：上滑算猜中，下滑算跳过。不用瞄准，手搭在上面也不会误触。',
+        detail: '右/上猜中，左/下跳过',
+        note: '拖动卡片再甩出去：向上或向右是猜中，向下或向左是跳过。不用瞄准，手放在屏幕上也不会误触。',
       },
       tap: {
         label: '点按',
@@ -570,8 +570,8 @@ export const zhHans: Messages = {
     intro: {
       youreUp: '{name}，轮到你了',
       phoneOnForehead: '手机贴额头',
-      hintTilt: '猜中往下翻，跳过往上翻',
-      hintSwipe: '猜中往上滑，跳过往下滑',
+      hintTilt: '猜中就向下倾斜，跳过就向上。也可以甩卡：向右猜中，向左跳过',
+      hintSwipe: '猜中就把卡片甩向右边，跳过就甩向左边',
       hintTap: '猜中点上面，跳过点下面',
       countdownA11y: '{who}。{count} 秒后开始。点一下立即开始。',
       tapWhenReady: '准备好就点一下',
@@ -598,7 +598,7 @@ export const zhHans: Messages = {
       pause: '暂停',
       gotIt: '猜中',
       pass: '跳过',
-      swipeA11y: '上滑猜中，下滑跳过',
+      swipeA11y: '猜中就把卡片甩向上方或右边，跳过就甩向下方或左边',
       hatEmpty: '帽子空啦！',
       buzzerBadge: '⏰ 最后机会！',
       buzzerBeater: '压哨绝杀！',

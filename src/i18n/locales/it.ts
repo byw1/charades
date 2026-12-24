@@ -165,14 +165,14 @@ export const it: Messages = {
     controls: {
       tilt: {
         caption: 'Abbassalo se hai indovinato',
-        detail: 'Alzalo per passare. Vince chi indovina più carte prima del tempo.',
+        detail: 'Inclinalo su per passare, oppure lancia la carta: a destra se l’hai indovinata, a sinistra per passare. Vince chi indovina più carte prima della fine del tempo.',
         tryIt: 'Prova: tieni il telefono dritto, poi inclinalo in giù',
         triedGot: '✅ Indovinata! Così si fa punto',
         triedPass: 'Quello è passare. Inclina in giù per fare punto',
       },
       swipe: {
-        caption: 'Scorri su se hai indovinato',
-        detail: 'Scorri giù per passare, ovunque sullo schermo. Vince chi indovina più carte prima del tempo.',
+        caption: 'Lancia la carta a destra se l’hai indovinata',
+        detail: 'Lanciala a sinistra per passare, in qualsiasi punto dello schermo. Vince chi indovina più carte prima della fine del tempo.',
       },
       tap: {
         caption: 'Tocca in alto se hai indovinato',
@@ -211,12 +211,12 @@ export const it: Messages = {
       tilt: {
         label: 'Inclina',
         detail: 'Giù indovinata, su passo',
-        note: 'L’inclinazione sostituisce il tocco per tutto il round, così una mano appoggiata sullo schermo non risponde al posto tuo. Se il sensore di movimento non risponde, il tocco subentra da solo.',
+        note: 'L’inclinazione sostituisce il tocco per tutto il round, così una mano appoggiata sullo schermo non risponde al posto tuo. Se il sensore di movimento non risponde, il tocco subentra da solo. Puoi comunque lanciare la carta con il dito.',
       },
       swipe: {
         label: 'Scorri',
-        detail: 'Su indovinata, giù passo',
-        note: 'Scorri ovunque sullo schermo: su per indovinata, giù per passare. Niente mira, e una mano appoggiata non conta.',
+        detail: 'Destra/su: indovinata, sinistra/giù: passo',
+        note: 'Trascina la carta e lanciala: in alto o a destra se l’hai indovinata, in basso o a sinistra per passare. Niente mira, e una mano appoggiata non conta.',
       },
       tap: {
         label: 'Tocca',
@@ -570,8 +570,8 @@ export const it: Messages = {
     intro: {
       youreUp: '{name}, tocca a te',
       phoneOnForehead: 'Telefono sulla fronte',
-      hintTilt: 'Giù se hai indovinato, su per passare',
-      hintSwipe: 'Scorri su se hai indovinato, giù per passare',
+      hintTilt: 'Inclina giù se l’hai indovinata, su per passare. Oppure lancia la carta: destra indovinata, sinistra passo',
+      hintSwipe: 'Lancia la carta a destra se l’hai indovinata, a sinistra per passare',
       hintTap: 'Tocca in alto se hai indovinato, in basso per passare',
       countdownA11y: '{who}. Si parte tra {count}. Tocca per iniziare subito.',
       tapWhenReady: 'Tocca quando sei pronto',
@@ -598,7 +598,7 @@ export const it: Messages = {
       pause: 'Pausa',
       gotIt: 'Indovinata',
       pass: 'Passo',
-      swipeA11y: 'Scorri su per indovinata, giù per passare',
+      swipeA11y: 'Lancia la carta in alto o a destra se l’hai indovinata, in basso o a sinistra per passare',
       hatEmpty: 'Cappello vuoto!',
       buzzerBadge: '⏰ Ultima occasione!',
       buzzerBeater: 'Sulla sirena!',
