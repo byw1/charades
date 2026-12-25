@@ -23,6 +23,13 @@ export const PAYLOAD_PREFIX = `D${PAYLOAD_VERSION}.`;
 export const DECK_FILE_EXTENSION = 'charades';
 export const DECK_LINK_SCHEME = 'charades';
 /**
+ * Where shared deck links point. A web address rather than charades://, so a
+ * link opens the app when it is installed (an iOS universal link, see
+ * associatedDomains in app.json) and a page with the deck and a download
+ * button when it is not. Every shared deck is a way in for a new player.
+ */
+export const DECK_WEB_LINK = 'https://bywilliaml.com/charades/add';
+/**
  * The app was called Deckhead before it was Charades. Files and links shared
  * under the old name still open; only new ones use the new name.
  */
@@ -164,9 +171,23 @@ export function photoCount(deck: Deck): number {
   return deck.cards.filter((card) => card.image).length;
 }
 
-/** `charades://deck?d=<payload>`, without photos. */
+/** `https://bywilliaml.com/charades/add?d=<payload>`, without photos. */
 export function deckLink(deck: Deck): string {
-  return `${DECK_LINK_SCHEME}://deck?d=${encodeDeck(withoutPhotos(deck))}`;
+  return webLinkFor(encodeDeck(withoutPhotos(deck)));
+}
+
+/**
+ * The web link for a payload. Also what a single share code carries, so the
+ * iPhone Camera app opens the deck too, or the download page without the app.
+ * The in-app scanner reads links and bare payloads alike.
+ */
+export function webLinkFor(payload: string): string {
+  return `${DECK_WEB_LINK}?d=${payload}`;
+}
+
+/** True for any address on the deck page, with or without a deck in it. */
+export function isDeckWebLink(url: string): boolean {
+  return /^https?:\/\/(?:www\.)?bywilliaml\.com\/charades\/add(?:[/?#]|$)/i.test(url.trim());
 }
 
 /** Pulls a payload out of a deep link, or returns null. */
@@ -174,7 +195,9 @@ export function payloadFromLink(url: string): string | null {
   // Restricted to the payload alphabet rather than "anything but & and #".
   // The looser form also matched whitespace, so a link pasted inside a message
   // swallowed the words after it and decoded as damaged.
-  const match = /[?&]d=([A-Za-z0-9\-_+/=%.]+)/.exec(url);
+  // `#d=` too: the deck page also accepts the deck after a #, the way the web
+  // deck maker writes it, which keeps it out of server logs.
+  const match = /[?&#]d=([A-Za-z0-9\-_+/=%.]+)/.exec(url);
   if (!match) return null;
 
   try {
@@ -187,8 +210,8 @@ export function payloadFromLink(url: string): string | null {
 /**
  * Where an incoming URL should land.
  *
- * Two things open the app from outside: a charades:// link (or an older
- * deckhead:// one), which carries a deck, and a .charades or .deckhead file from AirDrop, Files, Mail or Messages, which iOS
+ * Two things open the app from outside: a deck link (a bywilliaml.com web
+ * link, a charades:// link or an older deckhead:// one), which carries a deck, and a .charades or .deckhead file from AirDrop, Files, Mail or Messages, which iOS
  * hands over as a file:// URL. Both go to the import preview — never a silent
  * install. Anything else is left to the router.
  */
@@ -203,6 +226,9 @@ export function routeForIncoming(url: string): string | null {
 
   const payload = payloadFromLink(trimmed);
   if (payload) return `/decks/import?payload=${encodeURIComponent(payload)}`;
+
+  // A web link with its deck cut off, say by a chat app: home, not a dead end.
+  if (isDeckWebLink(trimmed)) return '/';
 
   return null;
 }
