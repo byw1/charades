@@ -37,7 +37,7 @@ module.exports = defineConfig([
   },
   {
     // Build-time scripts run under Node, not in the app bundle.
-    files: ['spec/**/*.js', '*.config.js'],
+    files: ['spec/**/*.js', '*.config.js', 'plugins/**/*.js'],
     languageOptions: {
       globals: { __dirname: 'readonly', require: 'readonly', module: 'writable' },
     },
