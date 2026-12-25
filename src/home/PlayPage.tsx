@@ -461,7 +461,16 @@ const styles = StyleSheet.create({
   meta: { fontFamily: font.bold, fontSize: 15, lineHeight: 20, opacity: 0.85 },
   bottom: { alignItems: 'center', gap: space.md, paddingBottom: space.md },
   hint: { fontFamily: font.heavy, fontSize: 15, lineHeight: 20, paddingHorizontal: gutter },
-  modeRow: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
+  // Sideways on a small phone the modes and the timer don't fit on one line:
+  // the timer goes under them rather than off the edge of the screen.
+  modeRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'center',
+    alignItems: 'center',
+    gap: space.sm,
+    paddingHorizontal: gutter,
+  },
   timer: {
     flexDirection: 'row',
     alignItems: 'center',

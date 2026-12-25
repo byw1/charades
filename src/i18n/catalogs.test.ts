@@ -33,6 +33,13 @@ describe('translation catalogs', () => {
   describe.each(Object.entries(translations))('%s', (_locale, catalog) => {
     const messages = leaves(catalog as Tree);
 
+    it('never names the board game the Banned mode is like', () => {
+      // Taboo is Hasbro's trademark, and so are its local names (Tabu in
+      // German, Tabou in French, Tabú in Spanish).
+      const named = [...messages].filter(([, message]) => /\btab(oo|u|ou|ú)/i.test(message));
+      expect(named).toEqual([]);
+    });
+
     it('has exactly the English keys', () => {
       expect([...messages.keys()].sort()).toEqual([...english.keys()].sort());
     });

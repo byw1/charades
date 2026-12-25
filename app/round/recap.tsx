@@ -226,8 +226,10 @@ export default function RoundRecapScreen() {
                       {pile === 'correct' ? t('round.recap.pileGot') : t('round.recap.pilePassed')} · {cards.length}
                     </Text>
                     {cards.map(({ result, index }) => (
-                      <DropIn key={result.cardId} delay={dropDelay(index)} tilt={TILTS[index % TILTS.length]!} still={reduced}>
-                        <RecapCard result={result} onFlip={(next) => overrideResult(result.cardId, next)} />
+                      // Keyed by place, not card: a card passed and then got in the same
+                      // round is two answers, and both need their own spot.
+                      <DropIn key={`${index}/${result.cardId}`} delay={dropDelay(index)} tilt={TILTS[index % TILTS.length]!} still={reduced}>
+                        <RecapCard result={result} onFlip={(next) => overrideResult(index, next)} />
                       </DropIn>
                     ))}
                   </View>
