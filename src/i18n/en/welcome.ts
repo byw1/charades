@@ -26,6 +26,11 @@ export const welcome = {
     swipe: {
       caption: 'Throw the card right if you got it',
       detail: 'Throw it left to pass, anywhere on the screen. Most cards before time’s up wins.',
+      tryIt: 'Try it: throw the card right',
+      triedGot: '✅ Got it! That’s how you score',
+      triedPass: 'That’s a pass. Throw it right to score',
+      card: 'Throw me',
+      cardA11y: 'Practice card. Throw it right for got it, left to pass',
     },
     tap: {
       caption: 'Tap top if you got it',

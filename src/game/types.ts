@@ -141,7 +141,7 @@ export const WARNING_SECONDS = 10;
 export const defaultSettings: SessionSettings = {
   roundSeconds: 60,
   passPenalty: 0,
-  inputMode: 'tilt',
+  inputMode: 'swipe',
   winCondition: { kind: 'rounds', count: 4 },
   shuffleAcrossDecks: true,
   mode: 'classic',

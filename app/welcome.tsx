@@ -6,6 +6,7 @@ import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { t, type MessageKey } from '@/i18n';
 import { useLayout } from '@/ui/layout';
 import type { TiltGesture } from '@/game/tilt';
+import type { Outcome } from '@/game/types';
 import { useHaptics } from '@/hooks/useHaptics';
 import { type InputMode, useSettingsStore } from '@/hooks/useSettings';
 import { useTilt } from '@/hooks/useTilt';
@@ -13,6 +14,7 @@ import { Button } from '@/ui/Button';
 import { CircleButton } from '@/ui/CircleButton';
 import { Mascot, type MascotMood } from '@/ui/Mascot';
 import { PopIn } from '@/ui/motion';
+import { PracticeCard } from '@/ui/PracticeCard';
 import { StoryBar } from '@/ui/ProgressBar';
 import { Caption, Sticker } from '@/ui/Social';
 import { Text } from '@/ui/Text';
@@ -102,23 +104,23 @@ export default function WelcomeScreen() {
   const last = index === stories.length - 1;
 
   /**
-   * Tilt practice. On the controls story the sensor is live, so the first
-   * tip someone ever makes is a safe one: they see which way scores before a
-   * real round, and a phone that reads it the wrong way shows up here, not in
-   * front of the room.
+   * Practice. On the controls story the first answer someone ever makes is a
+   * safe one: they see which way scores before a real round. With swipe (the
+   * default) there is a card to throw; with tilt the sensor is live, so a
+   * phone that reads it the wrong way shows up here, not in front of the room.
    */
   const haptics = useHaptics();
-  const practising = last && inputMode === 'tilt';
-  const [tried, setTried] = useState<{ gesture: TiltGesture; id: number } | null>(null);
-  useTilt({
-    enabled: practising,
-    onGesture: (gesture) => {
-      if (gesture === 'correct') haptics.correct();
-      else haptics.pass();
-      setTried((current) => ({ gesture, id: (current?.id ?? 0) + 1 }));
-    },
-  });
+  const practiceMode = last && (inputMode === 'tilt' || inputMode === 'swipe') ? inputMode : null;
+  const practising = practiceMode !== null;
+  const [tried, setTried] = useState<{ gesture: TiltGesture | Outcome; id: number } | null>(null);
+  const answer = (gesture: TiltGesture | Outcome) => {
+    if (gesture === 'correct') haptics.correct();
+    else haptics.pass();
+    setTried((current) => ({ gesture, id: (current?.id ?? 0) + 1 }));
+  };
+  useTilt({ enabled: practiceMode === 'tilt', onGesture: answer });
   const glyph = practising && tried ? (tried.gesture === 'correct' ? '✅' : '💨') : story.glyph;
+  const practiceCopy = practiceMode === 'swipe' ? 'welcome.controls.swipe' : 'welcome.controls.tilt';
 
   const finish = () => {
     setSetting('onboarded', true);
@@ -178,7 +180,8 @@ export default function WelcomeScreen() {
         </View>
 
         <View style={[styles.body, short && styles.bodySideways]} pointerEvents="box-none">
-          <View style={styles.middle} pointerEvents="none" key={index}>
+          {/* Only the practice card takes touches here; the rest lets taps reach the story zones. */}
+          <View style={styles.middle} pointerEvents={practiceMode === 'swipe' ? 'box-none' : 'none'} key={index}>
             {story.stickers?.map((sticker) => (
               <Sticker
                 key={sticker.text}
@@ -194,7 +197,11 @@ export default function WelcomeScreen() {
                 {t(sticker.text)}
               </Sticker>
             ))}
-            <Mascot size={short ? 170 : 230} mood={story.mood} glyph={glyph} />
+            {practiceMode === 'swipe' ? (
+              <PracticeCard onThrow={answer} />
+            ) : (
+              <Mascot size={short ? 170 : 230} mood={story.mood} glyph={glyph} />
+            )}
           </View>
 
           <View style={[styles.bottom, short && styles.bottomSideways]} pointerEvents="box-none">
@@ -205,9 +212,9 @@ export default function WelcomeScreen() {
                 <RNText style={[styles.practiceText, tried?.gesture === 'correct' && styles.practiceGotText]} allowFontScaling={false}>
                   {tried
                     ? tried.gesture === 'correct'
-                      ? t('welcome.controls.tilt.triedGot')
-                      : t('welcome.controls.tilt.triedPass')
-                    : t('welcome.controls.tilt.tryIt')}
+                      ? t(`${practiceCopy}.triedGot`)
+                      : t(`${practiceCopy}.triedPass`)
+                    : t(`${practiceCopy}.tryIt`)}
                 </RNText>
               </PopIn>
             ) : null}
