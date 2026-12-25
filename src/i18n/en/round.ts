@@ -91,6 +91,8 @@ export const round = {
     clearedPhase: "🎩 That cleared the hat for this phase.",
     /** section overline above the list of cards, all caps */
     listLabelFix: "TAP ONE TO FIX A MIS-TAP",
+    /** the same, when some cards come from free decks and can be hidden by holding them */
+    listLabelFixHide: "TAP TO FIX A MIS-TAP · HOLD TO HIDE FOR GOOD",
     /** section overline above an empty list, all caps */
     listLabelEmpty: "THIS ROUND",
     /** headings over the two piles the cards drop into, all caps */
@@ -108,6 +110,11 @@ export const round = {
     /** {word} is the banned word someone said */
     statusBusted: "Busted: “{word}”",
     statusPassed: "Passed",
+    /** screen reader actions on a card from a free deck */
+    hideAction: "Hide this card for good",
+    unhideAction: "Bring this card back",
+    /** under a card marked to hide; it still plays out this game */
+    hiddenStatus: "🙈 Hidden from your next game",
     /** big headline after the round, by how many cards were guessed */
     verdict: {
       unreal: "Unreal 🔥",

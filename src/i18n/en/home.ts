@@ -47,6 +47,8 @@ export const home = {
     free: 'Free decks',
     // Section heading: seasonal decks featured today.
     inSeason: 'In season',
+    // Section heading: decks the user starred.
+    favourites: 'Favourites',
     makeDeck: 'Make a deck',
     makeDeckDetail: 'Type cards, paste a list or add photos',
     groupDeckLabel: 'Make a deck about your group',

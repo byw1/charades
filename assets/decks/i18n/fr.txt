@@ -503,6 +503,189 @@ Tirelire	pièces	économies	cochon	argent
 Post-it	pense-bête	jaune	rappel	papier
 Extincteur	spray	rouge	urgence	mousse
 Box internet	Livebox	mot de passe	voyants	Wi-Fi
+@dck_3c3e15f6	ac8c0da2	Baby shower	Poussettes, emmaillotage, biberons de nuit et la date du terme à deviner. Pour accueillir un tout-petit.
+Changer une couche	lingettes	bébé	odeur	change
+Biberon	lait	nourrir	tétine	tiède
+Tétine	sucette	téter	bouche	bébé
+Poussette	pousser	roues	balade	landau
+Fauteuil à bascule	avant	arrière	chambre de bébé	bercer
+Révélation du sexe	rose	bleu	garçon	fille
+Ventre rond	enceinte	grossesse	bidon	gros
+Gâteau de couches	tour	cadeau	roulées	ruban
+Faire faire son rot	tapoter	dos	épaule	air
+Emmailloter	envelopper	couverture	serré	burrito
+Siège auto	attacher	conduire	sécurité	sangles
+Échographie	image	cœur	médecin	écran
+Envies de femme enceinte	cornichons	glace	bizarre	manger
+Babyphone	écouter	caméra	nuit	chambre
+Berceuse	chanter	dormir	bercer	doux
+Cigogne	oiseau	livrer	paquet	bec
+Body
+Hochet
+Bavoir
+Lit de bébé
+L’heure du bain
+Premiers pas
+Premier mot
+Coucou, caché !
+Poussée dentaire
+Moment sur le ventre
+Marcher à quatre pattes
+Chaussons de bébé
+Choisir le prénom
+Deviner la date du terme
+Deviner le petit pot
+Sac à langer
+Nuits blanches
+Marcher comme un canard
+Nausées matinales
+Mobile au-dessus du lit
+Talc pour bébé
+Préparer la valise de maternité
+Contractions
+Jumeaux
+Le bébé donne des coups
+Bercer le bébé pour l’endormir
+Livre de prénoms
+Course au biberon
+Mesurer le ventre avec une ficelle
+Bracelet de la maternité
+Peindre la chambre de bébé
+Monter le lit de bébé
+Régurgitation
+Couche qui déborde
+Biberon de minuit
+Apprendre à faire ses nuits
+Futur papa stressé
+Mamie qui tricote
+Vêtements hérités
+Ours en peluche
+Cubes de construction
+Bain moussant
+Gazouillis de bébé
+L’heure de la sieste
+@dck_28b9ca18	72be4965	Enterrement de vie de jeune fille	Voiles, écharpes, karaoké et le discours du témoin. Une grande soirée, qui reste sage.
+Écharpe de future mariée	ruban	épaule	mariage	porter
+Voile	mariage	tête	dentelle	mariée
+Témoin de la mariée	meilleure amie	discours	mariage	honneur
+Demoiselles d’honneur	robes	assorties	cortège	copines
+Karaoké	chanter	micro	chanson	scène
+Balade en limousine	longue voiture	chauffeur	chic	luxe
+Diadème	couronne	princesse	briller	tête
+Lancer du bouquet	fleurs	attraper	jeter	célibataire
+Essayer la robe de mariée	boutique	miroir	blanche	essayage
+Journée spa	massage	détente	masque	peignoir
+Photomaton	accessoires	photos	bande	pose
+Bague de fiançailles	diamant	doigt	demande	briller
+Avoir peur de dire oui	stress	fuir	doutes	autel
+Première danse	mariage	couple	slow	chanson
+Faire-part « Save the date »	carte	mariage	invitation	calendrier
+Dégustation de gâteaux	saveurs	pâtissier	mariage	goûter
+T-shirts assortis
+Piste de danse
+Selfie de groupe
+Selfie avec la bague
+Soirée pyjama
+Bataille d’oreillers
+Week-end à la plage
+Road trip
+Brunch
+Boule à facettes
+Danse en ligne
+Chapeau de cowboy
+Battle de playback
+Chasse au trésor
+Jeu des jeunes mariés
+Raconter leur histoire d’amour
+Mariée hystérique
+Organisatrice de mariage
+Quelque chose d’ancien, quelque chose de neuf
+Se préparer ensemble
+Coiffure et maquillage
+Canon à confettis
+Appareil photo instantané
+Pleurer pendant le discours
+Pièce montée
+Remonter l’allée
+Échanger les vœux
+Répétition du mariage
+Ouvrir les cadeaux
+Lancer des pétales de rose
+Bracelets lumineux
+Danser en talons
+Mal aux pieds à force de danser
+Soirée sur un rooftop
+Shooting photo au coucher du soleil
+Couronne de fleurs
+Bracelets d’amitié
+Blagues entre nous
+Action ou vérité
+Deux vérités et un mensonge
+Marcher au ralenti
+Faire la grasse matinée
+Soirée piscine à l’hôtel
+Commander en room service
+@dck_0422d42c	60ebe6e6	Fête d’anniversaire	Bougies, gâteau, piñatas et le cadeau qu’on fait semblant d’adorer. Pour tous les âges, de 1 à 40 ans.
+Souffler les bougies	gâteau	vœu	flamme	souffle
+Faire un vœu	yeux fermés	bougies	secret	espoir
+Piñata	bâton	bonbons	bandeau	taper
+Fête surprise	cacher	lumières	crier	secret
+Ouvrir les cadeaux	présents	déballer	papier	nœud
+Chapeau pointu	cône	élastique	tête	fête
+Chanter « Joyeux anniversaire »	tout le monde	table	applaudir	gâteau
+Château gonflable	sauter	enfants	chaussures	air
+Chaises musicales	musique	s’asseoir	jeu	cercle
+Épingler la queue de l’âne	bandeau	affiche	tourner	jeu
+Ballon sculpté	tordre	clown	chien	couiner
+Sachet de bonbons	emporter	friandises	invités	souvenir
+Langue de belle-mère	souffler	enrouler	bruit	bouche
+Gâteau glacé	congelé	part	dessert	froid
+Maquillage pour enfants	joues	papillon	tigre	pinceau
+Bougies magiques	rallumer	encore	souffler	blague
+Cupcakes
+Serpentins
+Confettis
+Papier cadeau
+Carte avec des billets dedans
+Petit-déjeuner au lit
+Soirée pyjama
+Anniversaire au bowling
+Laser game
+Chasse au trésor
+Danse figée
+Magicien
+Clown
+Un cadeau dont on ne voulait pas
+Mot de remerciement
+Les 18 ans
+Passer le cap des 40 ans
+Serveurs qui chantent au restaurant
+Avoir un an et écraser le gâteau
+Compter les bougies
+Prendre la plus grosse part
+Secouer un cadeau pour deviner
+Couronne d’anniversaire
+Organiser la fête
+Bougies chiffres
+Arche de ballons
+Éclater un ballon
+Voix à l’hélium
+Soirée pizza
+Fontaine de chocolat
+Piscine à balles
+Course en sac
+Course à la cuillère
+Patate chaude
+Spectacle de marionnettes
+Machine à bulles
+Gâteau qui s’est effondré
+Écrire le prénom sur le gâteau
+Chanter faux
+Cadeau plus grand que l’enfant
+Invité qui arrive en retard
+Ranger après la fête
+Fêter ses 100 ans
+Jeux de fête
 @dck_703a8f29	0d6ff4db	Célébrités	Stars de cinéma, humoristes, créateurs et icônes. Fais l'imitation, tout le monde trouvera.
 Zendaya	Euphoria	Spider-Man	Dune	Disney
 Timothée Chalamet	Dune	Wonka	Call Me by Your Name	franco-américain
@@ -604,6 +787,107 @@ Prince Harry	Meghan	Le Suppléant	roux	royal
 Albert Einstein	E=mc²	génie	cheveux en pétard	relativité
 Marilyn Monroe	robe blanche	blonde	Happy Birthday Mr. President	icône
 Léonard de Vinci	Joconde	peintre	inventeur	Renaissance
+@dck_83d82a74	d2e33fe3	En classe	Interros surprises, récré, sorties scolaires et le remplaçant. Fait pour jouer à l’école.
+Lever la main	question	bras	réponse	maîtresse
+Interro surprise	contrôle	questions	râler	imprévu
+Devoirs	exercices	soir	cahier	rendre
+Récré	cour	pause	dehors	jouer
+Car scolaire	jaune	trajet	chauffeur	arrêt
+Sortie scolaire	musée	autorisation	car	visite
+Exposé avec un objet	apporter	montrer	classe	présenter
+Concours d’orthographe	lettres	mot	compétition	dictée
+Fête de la science	projet	affiche	expérience	jury
+Exercice d’évacuation	alarme	rang	dehors	incendie
+Taille-crayon	pointe	tourner	copeaux	crayon
+Prof remplaçant	nouveau	absent	appel	remplacer
+Boîte à goûter	sandwich	cantine	collation	sac
+Bulletin scolaire	notes	parents	trimestre	signer
+Jour de neige	annulé	luge	maison	hiver
+Expérience du volcan	bicarbonate	vinaigre	lave	éruption
+Cartable
+Livre de bibliothèque
+Tableau noir
+Bâton de colle
+Ciseaux
+Règle
+Gomme
+Calculatrice
+Microscope
+Globe terrestre
+Photo de classe
+Cours de sport
+Balle aux prisonniers
+Cours d’arts plastiques
+Jouer de la flûte à bec
+Tables de multiplication
+Se mettre en rang
+Autorisation de sortie
+Fiche de lecture
+Le chouchou de la maîtresse
+Salle informatique
+Dernier jour d’école
+Se passer des petits mots
+S’endormir en classe
+Agrafeuse
+Surligneur
+Crayons de couleur
+Pinceau
+Rapporteur
+Manuel scolaire
+Trousse
+Post-it
+Perforatrice
+Casier
+Fontaine à eau
+Infirmerie
+Bureau du directeur
+Agent de sécurité devant l’école
+Sonnerie
+Faire l’appel
+Travail de groupe
+Lire à voix haute
+Dictée
+Copier les devoirs
+Le chien a mangé mes devoirs
+Hamster de la classe
+Journée sportive
+Tir à la corde
+Corde à sauter
+Marelle
+Barres de singe
+Jouer à chat
+Cours de musique
+Cours d’histoire
+Contrôle de géographie
+Maquette du système solaire
+Planter des graines
+Cycle de vie du papillon
+Fractions
+Division posée
+Exercice d’écriture
+Écrire un poème
+Spectacle de fin d’année
+Concours de talents
+Bal de l’école
+Album de l’année
+Jour de la rentrée
+Acheter les fournitures
+Rassemblement dans la cour
+Journée pyjama
+Journée coiffure folle
+Jour de la photo
+Réunion parents-profs
+Écrire au tableau blanc
+Bon point
+S’asseoir au premier rang
+Chuchoter à un copain
+La bibliothécaire qui fait chut
+Objets trouvés
+Bataille de nourriture à la cantine
+Loupe
+Faire un avion en papier
+Gribouiller dans son cahier
+Attendre la sonnerie
 @dck_7f210d51	1b5e4ca2	Vie étudiante	Résidence U, partiels et resto U. Tout le monde a une anecdote pour au moins la moitié de ces cartes.
 Chambre en résidence U	lit	coloc	Crous	petite
 Colocataire	partager	chambre	vivre avec	appart

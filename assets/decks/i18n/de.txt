@@ -503,6 +503,189 @@ Sparschwein	Münzen	sparen	Schlitz	Geld
 Haftnotizen	Post-it	gelb	Erinnerung	Zettel
 Feuerlöscher	sprühen	rot	Notfall	Schaum
 WLAN-Router	Internet	Passwort	blinkende Lämpchen	Signal
+@dck_3c3e15f6	ac8c0da2	Babyparty	Kinderwagen, Pucken, Nachtfläschchen und den Geburtstermin raten. Für die Ankunft von jemand ganz Kleinem.
+Windeln wechseln	Feuchttücher	Baby	Geruch	Wickeltisch
+Fläschchen	Milch	füttern	Sauger	warm
+Schnuller	nuckeln	Mund	Baby	beruhigen
+Kinderwagen	schieben	Räder	Spaziergang	Baby
+Schaukelstuhl	vor	zurück	Kinderzimmer	wippen
+Gender Reveal	rosa	blau	Junge	Mädchen
+Babybauch	schwanger	rund	Kugel	wachsen
+Windeltorte	Turm	Geschenk	gerollt	Schleife
+Bäuerchen machen	klopfen	Rücken	Schulter	Luft
+Pucken	einwickeln	Decke	fest	Burrito
+Babyschale im Auto	anschnallen	fahren	Sicherheit	Gurte
+Ultraschall	Bild	Herzschlag	Ärztin	Bildschirm
+Gurken mit Eis	Heißhunger	schwanger	komisch	Snack
+Babyfon	hören	Kamera	Nacht	Kinderzimmer
+Schlaflied	singen	schlafen	wiegen	sanft
+Klapperstorch	Vogel	bringt	Bündel	Schnabel
+Strampler
+Rassel
+Lätzchen
+Babybett
+Badezeit
+Erste Schritte
+Das erste Wort
+Kuckuck-Spiel
+Zahnen
+Bauchlage üben
+Krabbeln
+Babyschuhe
+Einen Namen aussuchen
+Den Geburtstermin raten
+Babybrei raten
+Wickeltasche
+Schlaflose Nächte
+Watscheln
+Morgenübelkeit
+Mobile über dem Bett
+Babypuder
+Die Kliniktasche packen
+Wehen
+Zwillinge
+Das Baby tritt
+Das Baby in den Schlaf wiegen
+Buch mit Babynamen
+Fläschchen-Wetttrinken
+Den Bauch mit einer Schnur messen
+Krankenhaus-Armband
+Das Kinderzimmer streichen
+Das Babybett aufbauen
+Spucken
+Windel läuft aus
+Nachtfütterung
+Schlaftraining
+Nervöser werdender Papa
+Oma strickt
+Geerbte Kleidung
+Teddybär
+Bauklötze
+Schaumbad
+Babykichern
+Mittagsschlaf
+@dck_28b9ca18	72be4965	Junggesellinnenabschied	Schleier, Schärpen, Karaoke und die Rede der Trauzeugin. Große-Nacht-Stimmung, aber jugendfrei.
+Braut-Schärpe	Band	Schulter	Hochzeit	tragen
+Schleier	Hochzeit	Kopf	Spitze	Braut
+Trauzeugin	beste Freundin	Rede	Braut	Hochzeit
+Brautjungfern	Kleider	gleich	Hochzeit	Freundinnen
+Karaoke	singen	Mikrofon	Lied	Bühne
+Fahrt in der Stretchlimo	langes Auto	Fahrer	schick	Luxus
+Diadem	Krone	Prinzessin	glitzern	Kopf
+Brautstrauß werfen	Blumen	fangen	Single	Hochzeit
+Das Brautkleid aussuchen	Laden	Spiegel	anprobieren	weiß
+Wellnesstag	Massage	entspannen	Gesichtsmaske	Bademantel
+Fotobox	Requisiten	Bilder	Streifen	posieren
+Verlobungsring	Diamant	Finger	Antrag	funkeln
+Kalte Füße	nervös	Hochzeit	weglaufen	Zweifel
+Hochzeitstanz	Brautpaar	langsam	Lied	Walzer
+Save-the-Date-Karte	Hochzeit	Einladung	Kalender	Termin
+Tortenprobe	Geschmack	Konditorei	Hochzeit	probieren
+Gleiche T-Shirts
+Tanzfläche
+Gruppenselfie
+Selfie mit dem Ring
+Pyjamaparty
+Kissenschlacht
+Strandwochenende
+Roadtrip
+Brunch
+Discokugel
+Line Dance
+Cowgirl-Hut
+Lip-Sync-Battle
+Schnitzeljagd
+Das Brautpaar-Quiz
+Die Liebesgeschichte erzählen
+Bridezilla
+Hochzeitsplanerin
+Etwas Altes, etwas Neues
+Sich gemeinsam fertig machen
+Haare und Make-up
+Konfettikanone
+Sofortbildkamera
+Bei der Rede weinen
+Hochzeitstorte
+Zum Altar schreiten
+Das Jawort geben
+Hochzeitsprobe
+Geschenke auspacken
+Rosenblätter streuen
+Knicklichter
+In High Heels tanzen
+Wunde Füße vom Tanzen
+Party auf der Dachterrasse
+Fotoshooting bei Sonnenuntergang
+Blumenkranz
+Freundschaftsbänder
+Insider-Witze
+Wahrheit oder Pflicht
+Zwei Wahrheiten, eine Lüge
+In Zeitlupe laufen
+Ausschlafen
+Poolparty im Hotel
+Zimmerservice bestellen
+@dck_0422d42c	60ebe6e6	Geburtstagsparty	Kerzen, Torte, Piñatas und das Geschenk, über das man sich freuen muss. Für jedes Alter, vom ersten bis zum vierzigsten.
+Kerzen auspusten	Kuchen	Wunsch	Flamme	pusten
+Sich etwas wünschen	Augen zu	Kerzen	geheim	hoffen
+Piñata	Stock	Süßigkeiten	Augenbinde	schlagen
+Überraschungsparty	verstecken	Licht	rufen	geheim
+Geschenke auspacken	Päckchen	Papier	Schleife	aufreißen
+Partyhut	Kegel	Gummiband	Kopf	spitz
+Geburtstagsständchen	singen	alle	Tisch	klatschen
+Hüpfburg	aufblasbar	springen	Kinder	Schuhe aus
+Reise nach Jerusalem	Musik	Stühle	hinsetzen	Spiel
+Dem Esel den Schwanz anstecken	Augenbinde	Poster	drehen	Spiel
+Ballontier	drehen	Clown	Hund	quietschen
+Mitgebsel-Tüte	mitnehmen	Süßes	Gäste	Abschied
+Luftrüssel	tröten	rollen	Krach	Mund
+Eistorte	gefroren	Stück	Nachtisch	kalt
+Kinderschminken	Wangen	Schmetterling	Tiger	Pinsel
+Scherzkerzen	wieder an	nochmal	pusten	Streich
+Cupcakes
+Luftschlangen
+Konfetti
+Geschenkpapier
+Karte mit Geld drin
+Frühstück im Bett
+Übernachtungsparty
+Bowlingparty
+Lasertag
+Schatzsuche
+Stopptanz
+Zauberer
+Clown
+Ein Geschenk, das man nicht wollte
+Dankeskarte
+Sweet Sixteen
+Der Vierzigste
+Kellner singen im Restaurant
+Erster Geburtstag mit Tortenschlacht
+Die Kerzen zählen
+Das größte Stück abbekommen
+Ein Geschenk schütteln und raten
+Geburtstagskrone
+Die Party planen
+Zahlenkerzen
+Ballonbogen
+Einen Ballon platzen lassen
+Heliumstimme
+Pizzaparty
+Schokobrunnen
+Bällebad
+Sackhüpfen
+Eierlaufen
+Heiße Kartoffel
+Kasperletheater
+Seifenblasenmaschine
+Umgekippte Torte
+Den Namen auf die Torte schreiben
+Schief singen
+Geschenk, das größer ist als das Kind
+Gast, der zu spät kommt
+Nach der Party aufräumen
+Hundert werden
+Partyspiele
 @dck_703a8f29	0d6ff4db	Promis	Filmstars, Comedians, Creator und Ikonen. Mach die Imitation, alle werden es erraten.
 Zendaya	Euphoria	Spider-Man	Dune	Disney
 Timothée Chalamet	Dune	Wonka	Call Me by Your Name	Franzose
@@ -604,6 +787,107 @@ Prinz Harry	Meghan	Spare	rothaarig	Royal
 Albert Einstein	E=mc²	Genie	wirre Haare	Relativität
 Marilyn Monroe	weißes Kleid	blond	Happy Birthday Mr. President	Ikone
 Leonardo da Vinci	Mona Lisa	Maler	Erfinder	Renaissance
+@dck_83d82a74	d2e33fe3	Im Klassenzimmer	Überraschungstests, Pause, Klassenfahrt und die Vertretungslehrerin. Gemacht zum Spielen in der Schule.
+Sich melden	Frage	Arm	Antwort	Lehrerin
+Überraschungstest	Prüfung	Fragen	stöhnen	unangekündigt
+Hausaufgaben	Aufgabe	abends	Arbeitsblatt	abgeben
+Große Pause	Schulhof	draußen	spielen	Klingel
+Schulbus	gelb	fahren	Fahrer	Haltestelle
+Wandertag	Museum	Einverständnis	Bus	Ausflug
+Etwas Mitgebrachtes vorstellen	mitbringen	zeigen	Klasse	Gegenstand
+Buchstabierwettbewerb	Buchstaben	Wort	Wettkampf	Bühne
+Wissenschaftsmesse	Projekt	Plakat	Experiment	Jury
+Feueralarm-Übung	Sirene	aufstellen	draußen	Probe
+Anspitzer	Spitze	drehen	Späne	Bleistift
+Vertretungslehrer	neu	krank	Namensliste	Vertretung
+Brotdose	Pausenbrot	Snack	Schulranzen	Apfel
+Zeugnis	Noten	Eltern	Halbjahr	unterschreiben
+Schneefrei	ausgefallen	Schlitten	zu Hause	Winter
+Vulkan-Experiment	Natron	Essig	Lava	Ausbruch
+Schulranzen
+Buch aus der Bücherei
+Tafel
+Klebestift
+Schere
+Lineal
+Radiergummi
+Taschenrechner
+Mikroskop
+Globus
+Klassenfoto
+Sportunterricht
+Völkerball
+Kunstunterricht
+Blockflöte spielen
+Einmaleins
+In einer Reihe aufstellen
+Toilettenpass
+Buchvorstellung
+Liebling der Lehrerin
+Computerraum
+Letzter Schultag
+Zettelchen schreiben
+Im Unterricht einschlafen
+Tacker
+Textmarker
+Wachsmalstifte
+Pinsel
+Geodreieck
+Schulbuch
+Federmäppchen
+Haftnotizen
+Locher
+Spind
+Trinkbrunnen
+Schulkrankenzimmer
+Büro der Rektorin
+Schülerlotse
+Schulklingel
+Anwesenheit prüfen
+Gruppenarbeit
+Laut vorlesen
+Diktat
+Hausaufgaben abschreiben
+Der Hund hat meine Hausaufgaben gefressen
+Klassenhamster
+Sportfest
+Tauziehen
+Seilspringen
+Himmel und Hölle
+Klettergerüst
+Fangen spielen
+Musikunterricht
+Geschichtsunterricht
+Erdkundetest
+Modell des Sonnensystems
+Samen pflanzen
+Lebenszyklus des Schmetterlings
+Brüche
+Schriftliches Dividieren
+Schönschrift üben
+Ein Gedicht schreiben
+Schultheater
+Talentshow
+Schulball
+Jahrbuch
+Erster Schultag
+Schulsachen kaufen
+Schulversammlung
+Schlafanzugtag
+Verrückte-Frisuren-Tag
+Fototag
+Elternsprechtag
+An das Whiteboard schreiben
+Goldener Stern
+In der ersten Reihe sitzen
+Der Freundin etwas zuflüstern
+Die Bibliothekarin sagt „Pssst!“
+Fundkiste
+Essensschlacht in der Mensa
+Lupe
+Einen Papierflieger falten
+Ins Heft kritzeln
+Auf die Klingel warten
 @dck_7f210d51	1b5e4ca2	Unileben	Wohnheim, Abgabefristen und die Mensa. Zu mindestens der Hälfte davon hat jeder eine Geschichte.
 Wohnheimzimmer	Bett	Mitbewohner	Studentenwohnheim	klein
 Mitbewohner	teilen	Zimmer	zusammenwohnen	WG

@@ -2,8 +2,12 @@ import throwback from '../../assets/decks/2010s-throwback.json';
 import actItOut from '../../assets/decks/act-it-out.json';
 import animals from '../../assets/decks/animals.json';
 import animeAndGaming from '../../assets/decks/anime-and-gaming.json';
+import babyShower from '../../assets/decks/baby-shower.json';
+import bachelorette from '../../assets/decks/bachelorette.json';
+import birthday from '../../assets/decks/birthday.json';
 import aroundTheHouse from '../../assets/decks/around-the-house.json';
 import celebrities from '../../assets/decks/celebrities.json';
+import classroom from '../../assets/decks/classroom.json';
 import collegeLife from '../../assets/decks/college-life.json';
 import emojiCharades from '../../assets/decks/emoji-charades.json';
 import films from '../../assets/decks/films.json';
@@ -60,4 +64,8 @@ export const bundledDeckDocuments: readonly unknown[] = [
   winterHolidays,
   valentinesDay,
   summer,
+  birthday,
+  bachelorette,
+  babyShower,
+  classroom,
 ];
