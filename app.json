@@ -145,7 +145,8 @@
           }
         }
       ],
-      "./plugins/withAppShortcuts"
+      "./plugins/withAppShortcuts",
+      "@bacons/apple-targets"
     ],
     "experiments": {
       "typedRoutes": true
