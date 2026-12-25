@@ -148,8 +148,10 @@ minute.
 ## 3. Put it on the App Store
 
 Everything above, plus a listing. Most of the listing is already written —
-`store.config.json` has the description, keywords, category and age rating,
-and it uploads with one command.
+`store.config.json` has the description, keywords and category in all nine
+languages, and it uploads with one command. The age rating is not in it: it
+was answered in App Store Connect with Apple's newer questionnaire, which the
+file's old format would overwrite.
 
 ### Before you start
 
@@ -183,16 +185,15 @@ and it uploads with one command.
    ```sh
    npm run store:listing
    ```
-   This fills in the description, keywords, categories and age rating from
-   `store.config.json`. Edit that file and run it again any time.
+   This fills in the description, keywords, promo text and categories, in all
+   nine languages, from `store.config.json`. Edit that file and run it again any time.
 
 4. **Finish in App Store Connect** (the parts that can't be automated):
-   - **Screenshots.** Play a game on your phone and press Side + Volume Up on
-     the screens you're proudest of — the Play screen, a card mid-round, a
-     "Big brain" flash, the recap, and the You page with a streak going are a
-     good set. Apple needs at least one
-     set for the 6.9" or 6.5" iPhone size; screenshots from a recent Pro Max
-     fit directly.
+   - **Screenshots and preview.** Make them with
+     [`scripts/store-art`](./scripts/store-art) (seven 6.9" screenshots and a
+     29-second preview, from the real app) and drag them into the 6.9" iPhone
+     slot. App Store Connect scales them for smaller iPhones, and the other
+     languages use the English set unless you add their own.
    - **App Privacy** → Get Started → "No, we do not collect data from this
      app". That's true: Charades has no servers and no analytics.
    - **Pricing** → Free.
@@ -248,7 +249,7 @@ in App Store Connect and submit it for review.
 | `npm run phone:add` | Register an iPhone for direct installs |
 | `npm run phone` | Build an installable copy for your registered phones |
 | `npm run store` | Build and upload from your computer (publishing a GitHub release does this for you) |
-| `npm run store:listing` | Upload the description, keywords and age rating |
+| `npm run store:listing` | Upload the description, keywords and promo text (9 languages) |
 | `npm test` | Run the tests |
 
 ## Licensing note

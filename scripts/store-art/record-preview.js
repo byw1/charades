@@ -11,7 +11,7 @@ const fs = require('fs');
 const path = require('path');
 const { chromium } = require('playwright-core');
 
-const CHROME = process.env.CHROME || '/opt/pw-browsers/chromium-1194/chrome-linux/chrome';
+const CHROME = process.env.CHROME || undefined;
 const URL = process.env.APP_URL || 'http://localhost:8089/';
 const FPS = 30;
 const out = process.argv[2];
@@ -56,9 +56,9 @@ const out = process.argv[2];
   const btn = (name) => page.getByRole('button', { name }).first();
 
   // 1. Pick a deck.
-  await caption('Pick a deck. Any deck.', 'top');
+  await caption('Pick from 22 decks', 'top');
   await rec(2.2);
-  await btn('Play Mix it up').click();
+  await btn('Play Mix it up').click({ force: true });
   cue('go');
   await caption('');
   await rec(0.6);
@@ -73,7 +73,7 @@ const out = process.argv[2];
   const plays = ['got', 'got', 'pass', 'got', 'got', 'pass', 'got'];
   for (const [i, kind] of plays.entries()) {
     const first = i === 0 || (kind === 'pass' && i === 2);
-    await caption(kind === 'got' ? (i === 0 ? 'Tip down: got it!' : '') : i === 2 ? 'Tip up: pass' : '', 'bottom');
+    await caption(kind === 'got' ? (i === 0 ? 'Tip down: got it!' : i === 3 ? 'Or just swipe' : '') : i === 2 ? 'Tip up: pass' : '', 'bottom');
     await rec(first ? 1.1 : 0.75);
     await page.mouse.click(220, kind === 'got' ? 300 : 800);
     cue(kind === 'got' ? 'correct' : 'pass');

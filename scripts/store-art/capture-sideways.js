@@ -4,7 +4,7 @@
 // Usage: node scripts/store-art/capture-sideways.js store/screens
 const { chromium } = require('playwright-core');
 
-const CHROME = process.env.CHROME || '/opt/pw-browsers/chromium-1194/chrome-linux/chrome';
+const CHROME = process.env.CHROME || undefined;
 const URL = process.env.APP_URL || 'http://localhost:8089/';
 const out = process.argv[2];
 
@@ -22,7 +22,8 @@ const out = process.argv[2];
   await wait(1500);
   await page.getByRole('button', { name: 'Skip' }).first().click();
   await wait(1500);
-  await page.getByRole('button', { name: 'Play Mix it up' }).first().click();
+  // Forced: the ring around the button pulses, so it never reads as stable.
+  await page.getByRole('button', { name: 'Play Mix it up' }).first().click({ force: true });
   await wait(1200);
   await page.mouse.click(478, 220);
   await wait(3600);

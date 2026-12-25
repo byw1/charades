@@ -69,4 +69,4 @@ If this ever changes, this page will say so before the app does.
 
 ## Contact
 
-Questions: open an issue at <https://github.com/byw1/Charades/issues>.
+Questions: email <support@shifulab.com>, or see <https://bywilliaml.com/charades/support>.

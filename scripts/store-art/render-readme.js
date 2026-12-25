@@ -8,7 +8,7 @@ const path = require('path');
 const { execFileSync } = require('child_process');
 const { chromium } = require('playwright-core');
 
-const CHROME = process.env.CHROME || '/opt/pw-browsers/chromium-1194/chrome-linux/chrome';
+const CHROME = process.env.CHROME || undefined;
 const FFMPEG = process.env.FFMPEG || 'ffmpeg';
 const ROOT = path.join(__dirname, '..', '..');
 const out = path.join(ROOT, 'docs', 'images');
