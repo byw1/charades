@@ -20,8 +20,8 @@ function arc({ x, y, w, h, colour, flip = false, rot = 0, stroke = 22 }, parent)
 }
 
 const panels = {
-  // 1. What it is.
-  async 1() {
+  // 2. What it is.
+  async 2() {
     const { root, world } = stage({ w: W, h: H, bg: C.yellow });
     backdrop(world, { base: `linear-gradient(180deg, ${C.yellow} 0%, #FFD400 100%)`, blobs: [{ x: -260, y: 1900, r: 520, c: '#fff', o: 0.22 }, { x: 900, y: 700, r: 420, c: '#fff', o: 0.18 }] });
     headline(world, { kicker: 'The forehead party game', title: 'Guess the word<br>on your head.', top: 170, size: 156 });
@@ -34,12 +34,12 @@ const panels = {
     sticker({ emoji: '🎉', size: 150, x: 90, y: 1560, rot: -14, z: 420 }, world);
   },
 
-  // 2. How you answer: held sideways, the way most people play.
-  async 2() {
+  // 3. How you answer: held sideways, the way most people play.
+  async 3() {
     const { root, world, front } = stage({ w: W, h: H, bg: C.ink });
     root.style.perspective = '2600px'; // closer camera, so the tips read as tips
     backdrop(world, { base: C.ink, glow: 'rgba(255,255,255,.10)', blobs: [{ x: -380, y: 560, r: 560, c: C.orange, o: 0.16 }, { x: 760, y: 2060, r: 640, c: C.green, o: 0.16 }] });
-    headline(world, { kicker: 'No buttons. Just tilt.', kickerColour: C.yellow, title: 'Tip down to score.<br>Tip up to skip.', colour: '#fff', top: 170, size: 128 });
+    headline(world, { kicker: 'Tilt it or swipe it', kickerColour: C.yellow, title: 'Tip down to score.<br>Tip up to skip.', colour: '#fff', top: 170, size: 128 });
     // Tip up (pass) above, the card in the middle, tip down (got it) below.
     await phone({ src: S('side-flash-1-pass'), w: 1000, x: 160, y: 760, rx: -40, ry: 8, rz: 2, landscape: true }, world);
     await phone({ src: S('side-card-0'), w: 1060, x: 130, y: 1350, rx: 4, ry: -6, rz: -2, landscape: true }, world);
@@ -48,10 +48,11 @@ const panels = {
     pill({ text: '⬆ Tip up: pass', bg: C.orange, fg: C.ink, size: 58, x: 70, y: 690, rot: -5 }, front);
     pill({ text: '⬇ Tip down: got it', bg: C.green, fg: C.ink, size: 58, x: 610, y: 2620, rot: 4 }, front);
     pill({ text: '+1', bg: C.yellow, fg: C.ink, size: 72, x: 1060, y: 1950, rot: 10 }, front);
+    pill({ text: '👆 Or just swipe', bg: '#fff', fg: C.ink, size: 54, x: 700, y: 560, rot: 4 }, front);
   },
 
-  // 3. Make your own decks.
-  async 3() {
+  // 1. Make your own decks: the app's name and its difference, so it leads.
+  async 1() {
     const { root, world } = stage({ w: W, h: H, bg: C.purple });
     backdrop(world, { base: `linear-gradient(180deg, ${C.purple} 0%, ${C.purpleDeep} 100%)`, glow: 'rgba(255,255,255,.25)', blobs: [{ x: 820, y: 1900, r: 560, c: C.pink, o: 0.28 }] });
     headline(world, { kicker: 'Make your own decks', kickerColour: C.yellow, title: 'Cards about<br>your friends.', sub: 'Inside jokes, roommates, the group chat.<br>Type them in, play in seconds.', colour: '#fff', top: 170, size: 156 });
@@ -66,7 +67,7 @@ const panels = {
   async 4() {
     const { root, world } = stage({ w: W, h: H, bg: C.pink });
     backdrop(world, { base: `linear-gradient(180deg, ${C.pink} 0%, ${C.pinkDeep} 100%)`, blobs: [{ x: -300, y: 1500, r: 600, c: C.yellow, o: 0.2 }] });
-    headline(world, { kicker: '17 decks built in', kickerColour: C.yellow, title: '1,700 cards,<br>ready to go.', sub: 'From 2010s Throwback to Gen Z Slang.', colour: '#fff', top: 170, size: 156 });
+    headline(world, { kicker: '22 decks built in', kickerColour: C.yellow, title: '2,000 cards,<br>ready to go.', sub: 'Gen Z Slang to Kids, plus decks for the holidays.', colour: '#fff', top: 170, size: 156 });
     await phone({ src: S('03-decks'), w: 780, x: 270, y: 1130, rx: 6, ry: -18, rz: -4 }, world);
     card3d({ text: 'Rizz', bg: '#fff', w: 360, x: 20, y: 1560, rx: 10, ry: 30, rz: -10, z: 560 }, world);
     card3d({ text: 'Capybara', bg: C.green, w: 380, x: 850, y: 1500, rx: -10, ry: -28, rz: 9, z: 600 }, world);
@@ -84,6 +85,7 @@ const panels = {
     pill({ text: '🚫 Banned words', bg: '#fff', fg: C.ink, size: 60, x: 600, y: 1560, rot: 5, z: 540 }, world);
     pill({ text: '♾ Endless mode', bg: C.pink, fg: '#fff', size: 60, x: 100, y: 2050, rot: 4, z: 560 }, world);
     pill({ text: '🌀 Chaos twists', bg: C.green, fg: C.ink, size: 60, x: 620, y: 2380, rot: -5, z: 540 }, world);
+    pill({ text: '🏆 Tournaments', bg: C.purple, fg: '#fff', size: 60, x: 560, y: 1820, rot: -3, z: 530 }, world);
     dex({ mood: 'wink', size: 330, x: 960, y: 820, rot: 12, z: 500 }, world);
   },
 
@@ -103,7 +105,7 @@ const panels = {
   async 7() {
     const { root, world } = stage({ w: W, h: H, bg: C.orange });
     backdrop(world, { base: `linear-gradient(180deg, ${C.orange} 0%, ${C.orangeDeep} 100%)`, blobs: [{ x: -260, y: 1800, r: 600, c: C.yellow, o: 0.24 }] });
-    headline(world, { kicker: 'Road trips, dorms, dead zones', title: 'No Wi-Fi?<br>No problem.', sub: 'Plays fully offline. No accounts, no ads.', colour: C.ink, top: 170, size: 156 });
+    headline(world, { kicker: 'Road trips, dorms, dead zones', title: 'No Wi-Fi?<br>No problem.', sub: 'Plays fully offline, in 9 languages.<br>No accounts, no ads.', colour: C.ink, top: 170, size: 156 });
     await phone({ src: S('01-play'), w: 780, x: 270, y: 1130, rx: 6, ry: -16, rz: -4 }, world);
     sticker({ emoji: '✈️', size: 210, x: 960, y: 1180, rot: 14, z: 540 }, world);
     sticker({ emoji: '🏕️', size: 180, x: 70, y: 1600, rot: -12, z: 520 }, world);

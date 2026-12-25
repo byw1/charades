@@ -22,6 +22,11 @@ None of them are app dependencies; install them somewhere outside the app.
 1. Build the web version and serve it on port 8089 (any static server; the app
    uses SQLite in a worker, so it needs the `Cross-Origin-Opener-Policy:
    same-origin` and `Cross-Origin-Embedder-Policy: require-corp` headers).
+   The app doesn't ship for web, so for this build only (don't commit it):
+   `npx expo install react-native-web react-dom`, add `'wasm'` to
+   `config.resolver.assetExts` in `metro.config.js`, then
+   `npx expo export --platform web --output-dir /tmp/web`. Web SQLite
+   sometimes fails at launch; if a capture times out, run it again.
 2. `VH=860 node scripts/store-art/capture.js store/screens` and
    `node scripts/store-art/capture-sideways.js store/screens`: real screens,
    upright and sideways.
