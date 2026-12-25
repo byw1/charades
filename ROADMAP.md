@@ -59,10 +59,10 @@ them arrives.
   icon keep it readable. See the Redesign section of `spec/decisions.md`.
 - **Reduced motion — done.** Every decorative animation checks
   `useReducedMotion` and stands still when the phone asks it to.
-- **Tilt is now the default; confirm it on a phone.** The direction follows
-  Apple's CoreMotion convention, which expo-sensors passes through unchanged on
-  iOS, so tipping the screen to the floor scores. It still deserves one real
-  round on a device before release; if it ever answers backwards, the whole fix
+- **Swipe is the default now (December 2026); tilt is a setting.** Tilt's
+  direction follows Apple's CoreMotion convention, which expo-sensors passes
+  through unchanged on iOS, so tipping the screen to the floor scores. It still
+  deserves one real round on a device before release; if it ever answers backwards, the whole fix
   is `TILT_DOWN_SIGN` in `src/game/tilt.ts`.
 - **Sound ships.** Eight bundled effects play through `src/media/sounds.ts`,
   gated by `Settings.sound`. The last five seconds of a round tick out loud.

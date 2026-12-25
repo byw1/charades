@@ -9,6 +9,7 @@ import { isJustPlay } from '@/game/teams';
 import { nextRoundSeconds } from '@/game/types';
 import { hatProgress, phaseInfo } from '@/game/threeRounds';
 import { matchForSession, roundCount, withTiebreak } from '@/game/tournament';
+import { winnerCard } from '@/game/winner';
 import { useDatabase } from '@/hooks/useDatabase';
 import { useRoundScreenMode } from '@/hooks/useRoundScreenMode';
 import { useSessionStore } from '@/hooks/useSessionStore';
@@ -31,6 +32,7 @@ import { SectionLabel } from '@/ui/Section';
 import { Avatar, ChatLine } from '@/ui/Social';
 import { StatTile } from '@/ui/StatTile';
 import { Text } from '@/ui/Text';
+import { WinnerScreen } from '@/ui/WinnerScreen';
 import { color, font, gutter, palette, radius, space } from '@/ui/tokens';
 
 /**
@@ -70,6 +72,8 @@ export default function StandingsScreen() {
 
   const table = useMemo(() => (session ? standings(session) : []), [session]);
   const players = useMemo(() => (session ? playerStandings(session) : []), [session]);
+  // The winner screen covers the table once, the moment the game ends.
+  const [winnerSeen, setWinnerSeen] = useState(false);
   const solo = session ? isJustPlay(session.teams) : false;
   const hat = useMemo(() => (session?.hat ? hatProgress(session) : null), [session]);
 
@@ -114,6 +118,7 @@ export default function StandingsScreen() {
   const played = session.rounds.filter((r) => r.endedAt !== null).length;
   const loser = winState.over && session.settings.forfeits ? lastPlace(table, players, solo) : null;
   const nameOf = (name: string) => teamName({ name }, session.teams);
+  const trophyCard = winState.over ? winnerCard(table, winState.winners, players, solo) : null;
 
   const playAgain = async () => {
     if (database.status !== 'ready' || busy) return;
@@ -430,6 +435,11 @@ export default function StandingsScreen() {
       </Footer>
 
       {winState.over && !tiedMatch ? <Confetti /> : null}
+
+      {/* Tournament matches go back to the bracket, which has its own champion screen. */}
+      {winState.over && !match && !winnerSeen && trophyCard ? (
+        <WinnerScreen card={trophyCard} nameOf={nameOf} onClose={() => setWinnerSeen(true)} />
+      ) : null}
     </Screen>
   );
 }

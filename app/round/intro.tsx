@@ -23,14 +23,18 @@ import { color, font, palette, space } from '@/ui/tokens';
 
 const COUNT_FROM = 3;
 const TICK_MS = 800;
+/** How long GO! stays up after the one, before the first card. */
+const GO_MS = 450;
 
 /**
- * Who is up, then 3-2-1.
+ * Who is up, then 3-2-1, GO!
  *
- * The countdown is the moment the phone goes to the forehead, so it is large
- * enough to read while it is moving and each beat is a haptic — the holder will
- * not be looking at the screen by the time it hits one. The screen takes the
- * team's colour so the room knows whose turn it is at a glance.
+ * The countdown is the moment the phone goes to the forehead, so it is as big
+ * as the screen allows, readable from across the room while it is moving, and
+ * each beat is a tick and a haptic — the holder will not be looking at the
+ * screen by the time it hits one. GO! lands with its own sound and a filled
+ * ring. The screen takes the team's colour so the room knows whose turn it is
+ * at a glance.
  */
 export default function RoundIntroScreen() {
   const router = useRouter();
@@ -43,7 +47,7 @@ export default function RoundIntroScreen() {
 
   const [count, setCount] = useState(COUNT_FROM);
   // Upright, everything stacks; sideways it reads left to right.
-  const { landscape, width } = useLayout();
+  const { landscape, width, height } = useLayout();
   const upright = !landscape;
   // Upright the headline gets the full width under the mascot, which is
   // narrower than its fixed size assumed: a long name broke mid-word. It is
@@ -51,6 +55,9 @@ export default function RoundIntroScreen() {
   const fitWho = (text: string) =>
     upright ? fitCardText(text, width - space.xl * 2, 120, { maxSize: 46, minSize: 26, maxLines: 2, lineHeight: 1.04 }) : null;
   const [ready, setReady] = useState(false);
+  // The number is the biggest thing on the screen: as wide as the room under
+  // the headline allows upright, as tall as the row allows sideways.
+  const ring = Math.round(upright ? Math.min(width * 0.62, height * 0.32, 260) : Math.min(height * 0.5, 220));
 
   useRoundScreenMode();
 
@@ -77,21 +84,26 @@ export default function RoundIntroScreen() {
     haptics.countdownTick();
     sound('tick');
 
+    let go: ReturnType<typeof setTimeout> | undefined;
+    let left = COUNT_FROM;
     const id = setInterval(() => {
-      setCount((current) => {
-        if (current <= 1) {
-          clearInterval(id);
-          sound('go');
-          router.replace('/round/play');
-          return 0;
-        }
+      left -= 1;
+      setCount(left);
+      if (left > 0) {
         haptics.countdownTick();
         sound('tick');
-        return current - 1;
-      });
+        return;
+      }
+      clearInterval(id);
+      haptics.correct();
+      sound('go');
+      go = setTimeout(() => router.replace('/round/play'), GO_MS);
     }, TICK_MS);
 
-    return () => clearInterval(id);
+    return () => {
+      clearInterval(id);
+      if (go) clearTimeout(go);
+    };
   }, [counting, haptics, router, sound]);
 
   const turn = session ? whoseTurn(session) : null;
@@ -147,7 +159,7 @@ export default function RoundIntroScreen() {
       <View style={[styles.blob, { backgroundColor: ink === color.bone ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.06)' }]} />
       <SafeAreaView style={[styles.safe, upright && styles.safeUpright]}>
         <PopIn style={styles.sticker}>
-          <Mascot size={150} mood="excited" />
+          <Mascot size={upright ? (height < 760 ? 96 : 130) : 150} mood="excited" />
         </PopIn>
 
         <View style={[styles.copy, upright && styles.copyUpright]}>
@@ -177,14 +189,28 @@ export default function RoundIntroScreen() {
           </Text>
         </View>
 
-        <View style={[styles.ring, { borderColor: ink }]}>
-          {count > 0 ? (
-            <PopIn key={count}>
-              <Text style={[styles.count, { color: ink }]} allowFontScaling={false}>
-                {count}
-              </Text>
-            </PopIn>
-          ) : null}
+        <View
+          style={[
+            styles.ring,
+            { width: ring, height: ring, borderRadius: ring / 2, borderWidth: Math.max(8, ring / 18), borderColor: ink },
+            count === 0 && { backgroundColor: ink },
+          ]}
+        >
+          <PopIn key={count}>
+            <Text
+              style={[
+                styles.count,
+                count > 0
+                  ? { color: ink, fontSize: ring * 0.6, lineHeight: ring * 0.7 }
+                  : { color: background, fontSize: ring * 0.3, lineHeight: ring * 0.36 },
+              ]}
+              allowFontScaling={false}
+              numberOfLines={1}
+              adjustsFontSizeToFit
+            >
+              {count > 0 ? count : t('round.intro.go')}
+            </Text>
+          </PopIn>
         </View>
       </SafeAreaView>
     </Pressable>
@@ -268,15 +294,8 @@ const styles = StyleSheet.create({
   team: { fontFamily: font.heavy, fontSize: 15, lineHeight: 20 },
   who: { fontFamily: font.display, fontSize: 46, lineHeight: 48, letterSpacing: -1.5 },
   hint: { fontFamily: font.bold, fontSize: 16, lineHeight: 22, opacity: 0.85 },
-  ring: {
-    width: 140,
-    height: 140,
-    borderRadius: 70,
-    borderWidth: 8,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  count: { fontFamily: font.display, fontSize: 84, lineHeight: 96 },
+  ring: { alignItems: 'center', justifyContent: 'center', paddingHorizontal: 8 },
+  count: { fontFamily: font.display, textAlign: 'center' },
   noticeSticker: { transform: [{ rotate: '-8deg' }], width: 150, alignItems: 'center' },
   noticeEmoji: { fontSize: 110, lineHeight: 130 },
   rule: { fontFamily: font.bold, fontSize: 19, lineHeight: 26, opacity: 0.92 },
