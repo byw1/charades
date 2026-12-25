@@ -1,6 +1,6 @@
 import { cardKey } from './cardDrawer';
 import { evaluateWinCondition, type WinState } from './scoring';
-import { clampRoundSeconds, type Phase, type Round, type RoundResult, type Session, type SessionSettings, type Team } from './types';
+import { clampRoundSeconds, type DailyTag, type Phase, type Round, type RoundResult, type Session, type SessionSettings, type Team } from './types';
 
 /**
  * Session lifecycle.
@@ -18,6 +18,8 @@ export type NewSessionInput = {
   now: string;
   /** Three-round mode: the cards in the hat. */
   hat?: string[];
+  /** The daily challenge this game is. */
+  daily?: DailyTag;
 };
 
 export function createSession(input: NewSessionInput): Session {
@@ -32,6 +34,7 @@ export function createSession(input: NewSessionInput): Session {
     completedAt: null,
   };
   if (input.hat) session.hat = input.hat;
+  if (input.daily) session.daily = input.daily;
   return session;
 }
 

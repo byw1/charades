@@ -1,5 +1,5 @@
-import { Redirect, useFocusEffect, useRouter } from 'expo-router';
-import { useCallback, useMemo, useRef, useState } from 'react';
+import { Redirect, useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Alert, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { featuredDeckIds, isKidsDeck, visibleDecks } from '@/decks/audience';
 import { DEFAULT_DECK_EMOJI, MIN_PLAYABLE_CARDS, type DeckSummary } from '@/decks/types';
@@ -14,7 +14,11 @@ import { DECK_SORTS, orderDecks, playCounts } from '@/home/deckOrder';
 import { DecksPage } from '@/home/DecksPage';
 import { MePage } from '@/home/MePage';
 import { mixLens, PlayPage, type Lens } from '@/home/PlayPage';
+import { DailyBanner } from '@/home/DailyBanner';
+import { todaysBundledDeck, useStartDaily, useTodaysDaily } from '@/hooks/useDaily';
 import { useDatabase } from '@/hooks/useDatabase';
+import type { StartRequest } from '@/game/startRequest';
+import { useShortcutRequests } from '@/native/shortcuts';
 import { useNewGameStore } from '@/hooks/useNewGameStore';
 import { useSessionStore } from '@/hooks/useSessionStore';
 import { useTournamentStore } from '@/hooks/useTournamentStore';
@@ -60,6 +64,9 @@ export default function HomeScreen() {
   const resetDraft = useNewGameStore((s) => s.reset);
   const toggleDeck = useNewGameStore((s) => s.toggleDeck);
   const { start, starting } = useStartGame();
+  const { start: startDaily } = useStartDaily();
+  const playedDailyToday = useTodaysDaily() !== null;
+  const { start: startParam } = useLocalSearchParams<{ start?: string }>();
 
   const [page, setPage] = useState(PLAY);
   const [all, setAll] = useState<DeckSummary[] | null>(null);
@@ -157,6 +164,42 @@ export default function HomeScreen() {
     }));
     return [mixLens(ordered), ...decks];
   }, [ordered, featured]);
+
+  // Today's deck in the phone's language, for the daily challenge pill.
+  const dailyId = todaysBundledDeck(new Date())?.id;
+  const dailyDeckName = all?.find((d) => d.id === dailyId)?.name;
+
+  // Opened by Siri or the widget, asking to start something: charades:///?start=play
+  // plays today's deck at once; start=daily opens the daily challenge (or
+  // today's score, if it has been played). Each request is acted on once.
+  // Siri's "Start Charades" arrives the same way, from modules/charades-shortcuts.
+  const [shortcutRequest, setShortcutRequest] = useState<StartRequest | null>(null);
+  useShortcutRequests(setShortcutRequest);
+  const handledStart = useRef<string | null>(null);
+  useEffect(() => {
+    const request = (typeof startParam === 'string' ? startParam : null) ?? shortcutRequest;
+    if (!request) {
+      handledStart.current = null;
+      return;
+    }
+    if (!onboarded || database.status !== 'ready' || lenses.length === 0) return;
+    if (handledStart.current === request) return;
+    handledStart.current = request;
+    if (startParam) router.setParams({ start: undefined });
+    setShortcutRequest(null);
+    if (request === 'daily') {
+      if (playedDailyToday) router.push('/daily');
+      else void startDaily();
+    } else if (request === 'play') {
+      const lens = lenses.find((l) => l.key === dailyId) ?? lenses[0]!;
+      const settings = { ...settingsForMode(quickMode), roundSeconds: quickSeconds };
+      void start({
+        deckIds: lens.deckIds,
+        teams: [makeJustPlayTeam()],
+        settings: quickMode === 'threeRounds' ? settings : { ...settings, winCondition: { kind: 'endless' } },
+      });
+    }
+  }, [startParam, shortcutRequest, onboarded, database.status, lenses, playedDailyToday, dailyId, quickMode, quickSeconds, router, start, startDaily]);
 
   if (!onboarded) return <Redirect href="/welcome" />;
 
@@ -273,7 +316,13 @@ export default function HomeScreen() {
               <ResumeBanner session={saved} onPress={() => void resume()} />
             ) : tournament && !tournament.completedAt ? (
               <TournamentBanner tournament={tournament} onPress={() => router.push('/tournament')} />
-            ) : null
+            ) : (
+              <DailyBanner
+                deckName={dailyDeckName}
+                onPlay={() => void startDaily()}
+                onResult={() => router.push('/daily')}
+              />
+            )
           }
           starting={starting}
           bottomInset={bar}

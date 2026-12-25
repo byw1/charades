@@ -97,6 +97,8 @@ export type SessionSettings = {
   difficulty: DifficultyChoice;
 };
 
+export type DailyTag = { day: string; deckId: string };
+
 export type Session = {
   id: string;
   deckIds: string[];
@@ -110,6 +112,11 @@ export type Session = {
    * game starts so all three phases replay the same cards.
    */
   hat?: string[];
+  /**
+   * The daily challenge: which day it was for and the deck of that day. A
+   * daily game is one round of the day's ten cards; see daily.ts.
+   */
+  daily?: DailyTag;
   createdAt: string;
   completedAt: string | null;
 };

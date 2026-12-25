@@ -1,5 +1,6 @@
 import type { Messages } from '../en';
 import { tournamentPtBR } from './tournament';
+import { dailyPtBR } from './daily';
 
 export const ptBR: Messages = {
   common: {
@@ -1086,4 +1087,5 @@ export const ptBR: Messages = {
     },
   },
   tournament: tournamentPtBR,
+  daily: dailyPtBR,
 };
