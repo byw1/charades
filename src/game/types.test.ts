@@ -1,4 +1,4 @@
-import { clampRoundSeconds, nextRoundSeconds, warmUpSeconds } from './types';
+import { clampRoundSeconds, defaultSettings, GAME_MODES, inputModeFor, isGameMode, nextRoundSeconds, settingsForMode, warmUpSeconds } from './types';
 
 describe('round length', () => {
   it('cycles 30, 60, 90 and back to 30', () => {
@@ -22,5 +22,28 @@ describe('round length', () => {
     expect(warmUpSeconds(60)).toBe(30);
     expect(warmUpSeconds(90)).toBe(30);
     expect(warmUpSeconds(15)).toBe(15);
+  });
+});
+
+describe('sound-effects and draw modes', () => {
+  it('knows every mode, and nothing else', () => {
+    for (const mode of GAME_MODES) expect(isGameMode(mode)).toBe(true);
+    expect(isGameMode('charades')).toBe(false);
+    expect(isGameMode(undefined)).toBe(false);
+  });
+
+  it('starts both from the defaults', () => {
+    expect(settingsForMode('sounds')).toEqual({ ...defaultSettings, mode: 'sounds' });
+    expect(settingsForMode('draw')).toEqual({ ...defaultSettings, mode: 'draw' });
+  });
+
+  it('answers with buttons in draw mode, whatever input was chosen', () => {
+    expect(inputModeFor('draw', 'tilt')).toBe('buttons');
+    expect(inputModeFor('draw', 'swipe')).toBe('buttons');
+  });
+
+  it('keeps the chosen input in every other mode', () => {
+    expect(inputModeFor('sounds', 'tilt')).toBe('tilt');
+    expect(inputModeFor('classic', 'swipe')).toBe('swipe');
   });
 });

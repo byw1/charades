@@ -10,7 +10,7 @@ import { currentStreak, justEarnedStreakBonus, STREAK_BONUS_EVERY, STREAK_SHOWN_
 import { tapOutcome, THROW_DISTANCE, throwOutcome, type ThrowDirection } from '@/game/swipe';
 import { phaseInfo } from '@/game/threeRounds';
 import { twistById } from '@/game/twists';
-import type { Outcome } from '@/game/types';
+import { inputModeFor, type Outcome } from '@/game/types';
 import { useHaptics } from '@/hooks/useHaptics';
 import { useRoundScreenMode } from '@/hooks/useRoundScreenMode';
 import { useSessionStore } from '@/hooks/useSessionStore';
@@ -22,6 +22,7 @@ import { phaseTitle, twistTitle } from '@/i18n/gameText';
 import { Button } from '@/ui/Button';
 import { CardFace } from '@/ui/CardFace';
 import { CircleButton } from '@/ui/CircleButton';
+import { DrawBoard } from '@/ui/DrawBoard';
 import { cardTextOn } from '@/ui/contrast';
 import { fitCardText } from '@/ui/fitText';
 import { FlashOverlay } from '@/ui/FlashOverlay';
@@ -202,6 +203,11 @@ export default function RoundPlayScreen() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [haptics, router, sound, state.phase]);
 
+  // Some modes answer another way: draw mode's finger is busy drawing, so it
+  // gets buttons instead.
+  const input = inputModeFor(mode, settings.inputMode);
+  const drawMode = input === 'buttons';
+
   const onResolve = useCallback(
     (outcome: Outcome, busted?: string, by: AnswerSource = 'finger', thrown?: { direction: ThrowDirection; x: number; y: number }) => {
       if (state.phase !== 'running' && state.phase !== 'buzzer') return;
@@ -224,8 +230,9 @@ export default function RoundPlayScreen() {
       // The room goes wild for a buzzer beater or a five-in-a-row bonus.
       sound(atTheBuzzer || bonus ? 'cheer' : outcome === 'correct' ? 'correct' : busted ? 'busted' : 'pass');
 
-      // The answered card flies off the way the holder moved.
-      if (card) {
+      // The answered card flies off the way the holder moved. A drawing just
+      // makes way for a clean sheet.
+      if (card && !drawMode) {
         leavingId.current += 1;
         // A thrown card carries on from where the finger let go of it.
         const direction = thrown?.direction ?? cardExitDirection(by, outcome);
@@ -240,7 +247,7 @@ export default function RoundPlayScreen() {
       const timer = setTimeout(() => setFlash((current) => (current?.id === id ? null : current)), busted ? flashMs * 2 : flashMs);
       flashTimers.current = [...flashTimers.current.slice(-4), timer];
     },
-    [haptics, readRound, resolve, sound, state.card, state.phase, streakRule],
+    [drawMode, haptics, readRound, resolve, sound, state.card, state.phase, streakRule],
   );
 
   /**
@@ -253,13 +260,13 @@ export default function RoundPlayScreen() {
    * answer.
    */
   const onTilt = useCallback((outcome: Outcome) => onResolve(outcome, undefined, 'tilt'), [onResolve]);
-  const tiltChosen = settings.inputMode === 'tilt';
+  const tiltChosen = input === 'tilt';
   const { available: tiltAvailable } = useTilt({
     enabled: tiltChosen && (state.phase === 'running' || state.phase === 'buzzer'),
     onGesture: onTilt,
   });
   const tilting = tiltChosen && tiltAvailable;
-  const swiping = settings.inputMode === 'swipe';
+  const swiping = input === 'swipe';
 
   const pause = () => {
     pausedByHand.current = true;
@@ -339,20 +346,36 @@ export default function RoundPlayScreen() {
   const streak = currentStreak(state.results);
   // Under the streak-bonus rule, every fifth in a row says what it earned.
   const bonusNow = streakRule && streak >= STREAK_BONUS_EVERY && streak % STREAK_BONUS_EVERY === 0;
-  const onAccent = cardTextOn(accent);
+  // Draw mode's pills sit on the dark frame around the paper, not the card.
+  const onAccent = cardTextOn(drawMode ? color.ink : accent);
   const twist = twistById(openRound?.twist);
   const phase = openRound?.phase ? phaseInfo(openRound.phase) : null;
   const rule = phase
     ? t('round.play.phaseBadge', { emoji: phase.emoji, title: phaseTitle(phase.phase), count: Math.max(0, hatLeft - got) })
     : twist
       ? `${twist.emoji} ${twistTitle(twist.id)}`
-      : null;
+      : mode === 'sounds'
+        ? t('round.play.soundsBadge')
+        : drawMode
+          ? t('round.play.drawBadge')
+          : null;
   // A microphone in use should never be a secret.
   const badge = rule;
 
   return (
     <View style={styles.screen}>
-      <View style={[styles.card, { backgroundColor: accent }]}>
+      <View style={[styles.card, { backgroundColor: drawMode ? color.ink : accent }]}>
+        {/* Draw mode: a clean sheet per card, under the timer and the pills. */}
+        {drawMode && card ? (
+          <DrawBoard
+            key={state.results.length}
+            card={card}
+            accentColor={accent}
+            enabled={state.phase === 'running' || atTheBuzzer}
+            onAnswer={(outcome) => onResolve(outcome)}
+            topInset={(upright ? insets.top + 16 : 30) + 34}
+          />
+        ) : null}
         <TimerBar
           durationMs={state.durationMs}
           bankedMs={state.bankedMs}
@@ -360,7 +383,7 @@ export default function RoundPlayScreen() {
           warning={warning}
           top={upright ? insets.top + 2 : undefined}
         />
-        {card ? (
+        {drawMode ? null : card ? (
           // Follows the holder's finger, leaning as it goes, like a card on a
           // dating app. Keyed per deal inside, so each new card drops in.
           <Animated.View
@@ -465,7 +488,7 @@ export default function RoundPlayScreen() {
           bottom half answers too. Tilt games leave taps off, so a palm
           resting on the screen does nothing. It stays up through the
           buzzer-beater window, so a last-second swipe or tap still counts. */}
-      {state.phase === 'running' || atTheBuzzer ? <TouchLayer drag={drag} onAnswer={(outcome, thrown) => onResolve(outcome, undefined, 'finger', thrown)} taps={!tilting && !swiping} /> : null}
+      {!drawMode && (state.phase === 'running' || atTheBuzzer) ? <TouchLayer drag={drag} onAnswer={(outcome, thrown) => onResolve(outcome, undefined, 'finger', thrown)} taps={!tilting && !swiping} /> : null}
 
       {flash ? <FlashOverlay key={flash.id} outcome={flash.outcome} busted={flash.busted} /> : null}
 

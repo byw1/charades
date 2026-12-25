@@ -1170,6 +1170,115 @@ Mela caramellata	appiccicosa	stecco	dolce	autunno
 Caldarroste	castagne	autunno	fuoco	padella
 Decorazioni di Halloween	ragnatele	giardino	zucche	gonfiabili
 Travestire il cane	animale	costume	tenero	vestitino
+@dck_7fa54091	b1c07fb0	Canticchialo	Niente parole, niente testo. Canticchia, fischia, fai beatbox finché la tua squadra non indovina la canzone.
+Tanti auguri a te
+Brilla brilla la stellina
+Jingle Bells
+Nella vecchia fattoria
+Le ruote del bus
+Fra Martino
+Testa, spalle, ginocchia e piedi
+Baby Shark	Pinkfong
+All’alba sorgerò	Frozen
+Hakuna Matata	Il re leone
+In fondo al mar	La sirenetta
+Tema di Star Wars	John Williams
+Tema dello Squalo	Ta-dan. Ta-dan.
+Tema di Mission: Impossible	I film di Tom Cruise
+Tema della Pantera Rosa	Henry Mancini
+Tema di James Bond	007
+Tema di Harry Potter	Hedwig’s Theme
+Tema dei Pirati dei Caraibi	He’s a Pirate
+Tema di Jurassic Park	John Williams
+Sigla del Trono di Spade	Ramin Djawadi
+Sigla dei Simpson	Danny Elfman
+Musica di Super Mario	Nintendo
+Musica di Tetris	Korobeiniki
+Inno alla gioia	Beethoven
+Per Elisa	Beethoven
+La Quinta di Beethoven	Ta-ta-ta-taaa
+Marcia nuziale	Arriva la sposa
+Can-can	Offenbach
+Ouverture del Guglielmo Tell	Rossini
+Nell’antro del re della montagna	Grieg
+Il volo del calabrone	Rimskij-Korsakov
+Canone in re	Pachelbel
+La Cucaracha	Canzone popolare messicana
+Bella ciao	Canto popolare italiano
+Bohemian Rhapsody	Queen
+We Will Rock You	Queen
+Billie Jean	Michael Jackson
+Thriller	Michael Jackson
+Dancing Queen	ABBA
+Y.M.C.A.	Village People
+Macarena	Los del Río
+Gangnam Style	PSY
+Despacito	Luis Fonsi
+Shape of You	Ed Sheeran
+Uptown Funk	Bruno Mars
+Happy	Pharrell Williams
+Shake It Off	Taylor Swift
+Blinding Lights	The Weeknd
+Bad Guy	Billie Eilish
+Rolling in the Deep	Adele
+Seven Nation Army	The White Stripes
+Eye of the Tiger	Survivor
+Sweet Caroline	Neil Diamond
+Don’t Stop Believin’	Journey
+Livin’ on a Prayer	Bon Jovi
+Take On Me	a-ha
+The Final Countdown	Europe
+Never Gonna Give You Up	Rick Astley
+Hey Jude	The Beatles
+Yellow Submarine	The Beatles
+Smells Like Teen Spirit	Nirvana
+I Will Always Love You	Whitney Houston
+My Heart Will Go On	Celine Dion, Titanic
+All I Want for Christmas Is You	Mariah Carey
+Barbie Girl	Aqua
+Who Let the Dogs Out	Baha Men
+Africa	Toto
+Careless Whisper	George Michael
+Mr. Brightside	The Killers
+Toxic	Britney Spears
+Mary Had a Little Lamb
+Se sei felice tu lo sai
+London Bridge Is Falling Down
+Il ragnetto Itsy Bitsy
+Ninna nanna di Brahms	Brahms
+Il valzer delle candele
+Astro del ciel
+We Wish You a Merry Christmas
+Rudolph, la renna dal naso rosso
+Ghostbusters	Ray Parker Jr.
+Sigla della Famiglia Addams	Vic Mizzy
+Tema di Indiana Jones	John Williams
+Tema di Rocky	Bill Conti
+La marcia imperiale	Star Wars
+Sigla di Batman (1966)	Neal Hefti
+Sigla dei Pokémon	Pokémon
+Sigla di SpongeBob	Nickelodeon
+Tema del Padrino	Nino Rota
+Sigla di Friends	The Rembrandts
+The Lion Sleeps Tonight	The Tokens
+The Entertainer	Scott Joplin
+Il lago dei cigni	Čajkovskij
+Danza della fata confetto	Čajkovskij
+Piccola serenata notturna	Mozart
+La cavalcata delle valchirie	Wagner
+Aria del toreador	Bizet, Carmen
+Sul bel Danubio blu	Johann Strauss
+Mamma Mia	ABBA
+Waka Waka	Shakira
+Dynamite	BTS
+Bad Romance	Lady Gaga
+Single Ladies	Beyoncé
+Ice Ice Baby	Vanilla Ice
+Wonderwall	Oasis
+Smoke on the Water	Deep Purple
+Another One Bites the Dust	Queen
+Sweet Child O’ Mine	Guns N’ Roses
+La Bamba	Ritchie Valens
 @dck_2ec716e4	a8c63e8a	Bambini	Dinosauri, bolle di sapone, lavarsi i denti e fare finta di essere un robot. Facile da mimare, pensato per i più piccoli.
 Cane
 Gatto

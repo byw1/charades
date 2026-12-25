@@ -1,0 +1,393 @@
+{
+  "name": "Cantarola",
+  "description": "Sem palavras, sem letra. Cantarole, assobie, faça beatbox até o seu time acertar a música.",
+  "cards": {
+    "Happy Birthday": "Parabéns pra você",
+    "Twinkle, Twinkle, Little Star": "Brilha, brilha, estrelinha",
+    "Jingle Bells": "Bate o sino",
+    "Old MacDonald Had a Farm": "Seu Lobato tinha um sítio",
+    "The Wheels on the Bus": "As rodas do ônibus",
+    "Row, Row, Row Your Boat": "Rema, rema, rema o barquinho",
+    "Head, Shoulders, Knees and Toes": "Cabeça, ombro, joelho e pé",
+    "Baby Shark": [
+      "Baby Shark",
+      "Pinkfong"
+    ],
+    "Let It Go": [
+      "Livre estou",
+      "Frozen"
+    ],
+    "Hakuna Matata": [
+      "Hakuna Matata",
+      "O Rei Leão"
+    ],
+    "Under the Sea": [
+      "Aqui no mar",
+      "A Pequena Sereia"
+    ],
+    "Star Wars theme": [
+      "Tema de Star Wars",
+      "John Williams"
+    ],
+    "Jaws theme": [
+      "Tema de Tubarão",
+      "Tã-dã. Tã-dã."
+    ],
+    "Mission: Impossible theme": [
+      "Tema de Missão: Impossível",
+      "Filmes do Tom Cruise"
+    ],
+    "The Pink Panther theme": [
+      "Tema da Pantera Cor-de-Rosa",
+      "Henry Mancini"
+    ],
+    "James Bond theme": [
+      "Tema de James Bond",
+      "007"
+    ],
+    "Harry Potter theme": [
+      "Tema de Harry Potter",
+      "Hedwig’s Theme"
+    ],
+    "Pirates of the Caribbean theme": [
+      "Tema de Piratas do Caribe",
+      "He’s a Pirate"
+    ],
+    "Jurassic Park theme": [
+      "Tema de Jurassic Park",
+      "John Williams"
+    ],
+    "Game of Thrones theme": [
+      "Tema de Game of Thrones",
+      "Ramin Djawadi"
+    ],
+    "The Simpsons theme": [
+      "Abertura de Os Simpsons",
+      "Danny Elfman"
+    ],
+    "Super Mario theme": [
+      "Música do Super Mario",
+      "Nintendo"
+    ],
+    "Tetris theme": [
+      "Música do Tetris",
+      "Korobeiniki"
+    ],
+    "Ode to Joy": [
+      "Hino à Alegria",
+      "Beethoven"
+    ],
+    "Für Elise": [
+      "Pour Elise",
+      "Beethoven"
+    ],
+    "Beethoven’s Fifth": [
+      "A Quinta de Beethoven",
+      "Tã-tã-tã-tããã"
+    ],
+    "Wedding March": [
+      "Marcha nupcial",
+      "Lá vem a noiva"
+    ],
+    "Can-can": [
+      "Can-can",
+      "Offenbach"
+    ],
+    "William Tell Overture": [
+      "Abertura de Guilherme Tell",
+      "Rossini"
+    ],
+    "In the Hall of the Mountain King": [
+      "Na gruta do rei da montanha",
+      "Grieg"
+    ],
+    "Flight of the Bumblebee": [
+      "O voo do besouro",
+      "Rimsky-Korsakov"
+    ],
+    "Canon in D": [
+      "Cânone em ré",
+      "Pachelbel"
+    ],
+    "La Cucaracha": [
+      "La Cucaracha",
+      "Canção popular mexicana"
+    ],
+    "Bella Ciao": [
+      "Bella Ciao",
+      "Canção popular italiana"
+    ],
+    "Bohemian Rhapsody": [
+      "Bohemian Rhapsody",
+      "Queen"
+    ],
+    "We Will Rock You": [
+      "We Will Rock You",
+      "Queen"
+    ],
+    "Billie Jean": [
+      "Billie Jean",
+      "Michael Jackson"
+    ],
+    "Thriller": [
+      "Thriller",
+      "Michael Jackson"
+    ],
+    "Dancing Queen": [
+      "Dancing Queen",
+      "ABBA"
+    ],
+    "Y.M.C.A.": [
+      "Y.M.C.A.",
+      "Village People"
+    ],
+    "Macarena": [
+      "Macarena",
+      "Los del Río"
+    ],
+    "Gangnam Style": [
+      "Gangnam Style",
+      "PSY"
+    ],
+    "Despacito": [
+      "Despacito",
+      "Luis Fonsi"
+    ],
+    "Shape of You": [
+      "Shape of You",
+      "Ed Sheeran"
+    ],
+    "Uptown Funk": [
+      "Uptown Funk",
+      "Bruno Mars"
+    ],
+    "Happy": [
+      "Happy",
+      "Pharrell Williams"
+    ],
+    "Shake It Off": [
+      "Shake It Off",
+      "Taylor Swift"
+    ],
+    "Blinding Lights": [
+      "Blinding Lights",
+      "The Weeknd"
+    ],
+    "Bad Guy": [
+      "Bad Guy",
+      "Billie Eilish"
+    ],
+    "Rolling in the Deep": [
+      "Rolling in the Deep",
+      "Adele"
+    ],
+    "Seven Nation Army": [
+      "Seven Nation Army",
+      "The White Stripes"
+    ],
+    "Eye of the Tiger": [
+      "Eye of the Tiger",
+      "Survivor"
+    ],
+    "Sweet Caroline": [
+      "Sweet Caroline",
+      "Neil Diamond"
+    ],
+    "Don’t Stop Believin’": [
+      "Don’t Stop Believin’",
+      "Journey"
+    ],
+    "Livin’ on a Prayer": [
+      "Livin’ on a Prayer",
+      "Bon Jovi"
+    ],
+    "Take On Me": [
+      "Take On Me",
+      "a-ha"
+    ],
+    "The Final Countdown": [
+      "The Final Countdown",
+      "Europe"
+    ],
+    "Never Gonna Give You Up": [
+      "Never Gonna Give You Up",
+      "Rick Astley"
+    ],
+    "Hey Jude": [
+      "Hey Jude",
+      "The Beatles"
+    ],
+    "Yellow Submarine": [
+      "Yellow Submarine",
+      "The Beatles"
+    ],
+    "Smells Like Teen Spirit": [
+      "Smells Like Teen Spirit",
+      "Nirvana"
+    ],
+    "I Will Always Love You": [
+      "I Will Always Love You",
+      "Whitney Houston"
+    ],
+    "My Heart Will Go On": [
+      "My Heart Will Go On",
+      "Celine Dion, Titanic"
+    ],
+    "All I Want for Christmas Is You": [
+      "All I Want for Christmas Is You",
+      "Mariah Carey"
+    ],
+    "Barbie Girl": [
+      "Barbie Girl",
+      "Aqua"
+    ],
+    "Who Let the Dogs Out": [
+      "Who Let the Dogs Out",
+      "Baha Men"
+    ],
+    "Africa": [
+      "Africa",
+      "Toto"
+    ],
+    "Careless Whisper": [
+      "Careless Whisper",
+      "George Michael"
+    ],
+    "Mr. Brightside": [
+      "Mr. Brightside",
+      "The Killers"
+    ],
+    "Toxic": [
+      "Toxic",
+      "Britney Spears"
+    ],
+    "Mary Had a Little Lamb": "Maria tinha um carneirinho",
+    "If You’re Happy and You Know It": "Se você está contente, bata palmas",
+    "London Bridge Is Falling Down": "A ponte de Londres",
+    "Itsy Bitsy Spider": "A dona aranha",
+    "Brahms’ Lullaby": [
+      "Canção de ninar de Brahms",
+      "Brahms"
+    ],
+    "Auld Lang Syne": "Valsa da despedida",
+    "Silent Night": "Noite feliz",
+    "We Wish You a Merry Christmas": "We Wish You a Merry Christmas",
+    "Rudolph the Red-Nosed Reindeer": "Rudolph, a rena do nariz vermelho",
+    "Ghostbusters": [
+      "Os Caça-Fantasmas",
+      "Ray Parker Jr."
+    ],
+    "The Addams Family theme": [
+      "Tema da Família Addams",
+      "Vic Mizzy"
+    ],
+    "Indiana Jones theme": [
+      "Tema de Indiana Jones",
+      "John Williams"
+    ],
+    "Rocky theme": [
+      "Tema de Rocky",
+      "Bill Conti"
+    ],
+    "The Imperial March": [
+      "A Marcha Imperial",
+      "Star Wars"
+    ],
+    "Batman theme (1966)": [
+      "Tema do Batman (1966)",
+      "Neal Hefti"
+    ],
+    "Pokémon theme": [
+      "Abertura de Pokémon",
+      "Pokémon"
+    ],
+    "SpongeBob SquarePants theme": [
+      "Abertura do Bob Esponja",
+      "Nickelodeon"
+    ],
+    "The Godfather theme": [
+      "Tema de O Poderoso Chefão",
+      "Nino Rota"
+    ],
+    "Friends theme": [
+      "Abertura de Friends",
+      "The Rembrandts"
+    ],
+    "The Lion Sleeps Tonight": [
+      "The Lion Sleeps Tonight",
+      "The Tokens"
+    ],
+    "The Entertainer": [
+      "The Entertainer",
+      "Scott Joplin"
+    ],
+    "Swan Lake": [
+      "O Lago dos Cisnes",
+      "Tchaikovsky"
+    ],
+    "Dance of the Sugar Plum Fairy": [
+      "Dança da Fada Açucarada",
+      "Tchaikovsky"
+    ],
+    "Eine kleine Nachtmusik": [
+      "Pequena Serenata Noturna",
+      "Mozart"
+    ],
+    "Ride of the Valkyries": [
+      "A Cavalgada das Valquírias",
+      "Wagner"
+    ],
+    "Toreador Song": [
+      "Canção do Toureiro",
+      "Bizet, Carmen"
+    ],
+    "The Blue Danube": [
+      "Danúbio Azul",
+      "Johann Strauss"
+    ],
+    "Mamma Mia": [
+      "Mamma Mia",
+      "ABBA"
+    ],
+    "Waka Waka": [
+      "Waka Waka",
+      "Shakira"
+    ],
+    "Dynamite": [
+      "Dynamite",
+      "BTS"
+    ],
+    "Bad Romance": [
+      "Bad Romance",
+      "Lady Gaga"
+    ],
+    "Single Ladies": [
+      "Single Ladies",
+      "Beyoncé"
+    ],
+    "Ice Ice Baby": [
+      "Ice Ice Baby",
+      "Vanilla Ice"
+    ],
+    "Wonderwall": [
+      "Wonderwall",
+      "Oasis"
+    ],
+    "Smoke on the Water": [
+      "Smoke on the Water",
+      "Deep Purple"
+    ],
+    "Another One Bites the Dust": [
+      "Another One Bites the Dust",
+      "Queen"
+    ],
+    "Sweet Child O’ Mine": [
+      "Sweet Child O’ Mine",
+      "Guns N’ Roses"
+    ],
+    "La Bamba": [
+      "La Bamba",
+      "Ritchie Valens"
+    ]
+  }
+}

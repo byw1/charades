@@ -2,7 +2,7 @@ import { reloadAppAsync } from 'expo';
 import Storage from 'expo-sqlite/kv-store';
 import { create } from 'zustand';
 import { useShallow } from 'zustand/react/shallow';
-import { clampRoundSeconds, type GameMode } from '@/game/types';
+import { clampRoundSeconds, isGameMode, type GameMode } from '@/game/types';
 import { DECK_SORTS, type DeckSort } from '@/home/deckOrder';
 import type { ThemeChoice } from '@/ui/tokens';
 import { DEFAULTS_VERSION, parseDefaultsVersion, upgradeSettings } from './settingsUpgrade';
@@ -85,7 +85,7 @@ function sanitise(stored: Partial<Record<keyof Settings, unknown>>): Settings {
   // Settings saved before the warm-up round existed belong to someone who has
   // been through the intro, and most likely played: no warm-up for them.
   if (stored.warmedUp === undefined && stored.onboarded === true) settings.warmedUp = true;
-  if (!['classic', 'taboo', 'threeRounds'].includes(settings.quickMode)) settings.quickMode = 'classic';
+  if (!isGameMode(settings.quickMode)) settings.quickMode = 'classic';
   settings.quickSeconds = clampRoundSeconds(settings.quickSeconds);
   if (!INPUT_MODES.includes(settings.inputMode)) settings.inputMode = defaultAppSettings.inputMode;
   if (!THEMES.includes(settings.theme)) settings.theme = defaultAppSettings.theme;

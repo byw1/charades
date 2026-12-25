@@ -28,6 +28,8 @@ const MODES: { mode: GameMode; label: MessageKey; emoji: string; help: MessageKe
   { mode: 'classic', label: 'newGame.settings.modes.classic.label', emoji: '🗣️', help: 'newGame.settings.modes.classic.help' },
   { mode: 'taboo', label: 'newGame.settings.modes.taboo.label', emoji: '🚫', help: 'newGame.settings.modes.taboo.help' },
   { mode: 'threeRounds', label: 'newGame.settings.modes.threeRounds.label', emoji: '🎩', help: 'newGame.settings.modes.threeRounds.help' },
+  { mode: 'sounds', label: 'newGame.settings.modes.sounds.label', emoji: '🔊', help: 'newGame.settings.modes.sounds.help' },
+  { mode: 'draw', label: 'newGame.settings.modes.draw.label', emoji: '✏️', help: 'newGame.settings.modes.draw.help' },
 ];
 
 const DIFFICULTY: Record<DifficultyChoice, { label: MessageKey; emoji: string }> = {

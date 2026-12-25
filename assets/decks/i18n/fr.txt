@@ -1170,6 +1170,115 @@ Pomme d'amour	collante	bâton	sucre rouge	fête foraine
 Soupe de potiron	velouté	automne	orange	bol
 Décorations d'Halloween	effrayant	jardin	toiles	gonflable
 Déguiser son animal	chien	costume	mignon	tenue
+@dck_7fa54091	b1c07fb0	Fredonne-le	Pas de mots, pas de paroles. Fredonne, siffle, fais du beatbox jusqu’à ce que ton équipe trouve l’air.
+Joyeux anniversaire
+Ah ! vous dirai-je, maman
+Vive le vent
+Dans la ferme de Mathurin
+Les roues de l’autobus
+Frère Jacques
+Tête, épaules, genoux et pieds
+Baby Shark	Pinkfong
+Libérée, délivrée	La Reine des neiges
+Hakuna Matata	Le Roi lion
+Sous l’océan	La Petite Sirène
+Thème de Star Wars	John Williams
+Thème des Dents de la mer	Ta-dam. Ta-dam.
+Thème de Mission impossible	Les films de Tom Cruise
+Thème de La Panthère rose	Henry Mancini
+Thème de James Bond	007
+Thème de Harry Potter	Hedwig’s Theme
+Thème de Pirates des Caraïbes	He’s a Pirate
+Thème de Jurassic Park	John Williams
+Thème de Game of Thrones	Ramin Djawadi
+Générique des Simpson	Danny Elfman
+Musique de Super Mario	Nintendo
+Musique de Tetris	Korobeiniki
+L’Hymne à la joie	Beethoven
+La Lettre à Élise	Beethoven
+La Cinquième de Beethoven	Pa-pa-pa-paam
+La Marche nuptiale	Voici la mariée
+French cancan	Offenbach
+Ouverture de Guillaume Tell	Rossini
+Dans l’antre du roi de la montagne	Grieg
+Le Vol du bourdon	Rimski-Korsakov
+Canon en ré	Pachelbel
+La Cucaracha	Chanson populaire mexicaine
+Bella Ciao	Chanson populaire italienne
+Bohemian Rhapsody	Queen
+We Will Rock You	Queen
+Billie Jean	Michael Jackson
+Thriller	Michael Jackson
+Dancing Queen	ABBA
+Y.M.C.A.	Village People
+Macarena	Los del Río
+Gangnam Style	PSY
+Despacito	Luis Fonsi
+Shape of You	Ed Sheeran
+Uptown Funk	Bruno Mars
+Happy	Pharrell Williams
+Shake It Off	Taylor Swift
+Blinding Lights	The Weeknd
+Bad Guy	Billie Eilish
+Rolling in the Deep	Adele
+Seven Nation Army	The White Stripes
+Eye of the Tiger	Survivor
+Sweet Caroline	Neil Diamond
+Don’t Stop Believin’	Journey
+Livin’ on a Prayer	Bon Jovi
+Take On Me	a-ha
+The Final Countdown	Europe
+Never Gonna Give You Up	Rick Astley
+Hey Jude	The Beatles
+Yellow Submarine	The Beatles
+Smells Like Teen Spirit	Nirvana
+I Will Always Love You	Whitney Houston
+My Heart Will Go On	Céline Dion, Titanic
+All I Want for Christmas Is You	Mariah Carey
+Barbie Girl	Aqua
+Who Let the Dogs Out	Baha Men
+Africa	Toto
+Careless Whisper	George Michael
+Mr. Brightside	The Killers
+Toxic	Britney Spears
+Mary Had a Little Lamb
+Si tu as de la joie au cœur
+London Bridge Is Falling Down
+L’araignée Gipsy
+La Berceuse de Brahms	Brahms
+Ce n’est qu’un au revoir
+Douce nuit
+We Wish You a Merry Christmas
+Le petit renne au nez rouge
+Ghostbusters	Ray Parker Jr.
+Générique de La Famille Addams	Vic Mizzy
+Thème d’Indiana Jones	John Williams
+Thème de Rocky	Bill Conti
+La Marche impériale	Star Wars
+Générique de Batman (1966)	Neal Hefti
+Générique de Pokémon	Pokémon
+Générique de Bob l’éponge	Nickelodeon
+Thème du Parrain	Nino Rota
+Générique de Friends	The Rembrandts
+Le lion est mort ce soir	The Tokens
+The Entertainer	Scott Joplin
+Le Lac des cygnes	Tchaïkovski
+Danse de la fée Dragée	Tchaïkovski
+Une petite musique de nuit	Mozart
+La Chevauchée des Walkyries	Wagner
+L’air du Toréador	Bizet, Carmen
+Le Beau Danube bleu	Johann Strauss
+Mamma Mia	ABBA
+Waka Waka	Shakira
+Dynamite	BTS
+Bad Romance	Lady Gaga
+Single Ladies	Beyoncé
+Ice Ice Baby	Vanilla Ice
+Wonderwall	Oasis
+Smoke on the Water	Deep Purple
+Another One Bites the Dust	Queen
+Sweet Child O’ Mine	Guns N’ Roses
+La Bamba	Ritchie Valens
 @dck_2ec716e4	a8c63e8a	Enfants	Des dinosaures, des bulles, se brosser les dents et faire le robot. Facile à mimer, pensé pour les petits joueurs.
 Chien
 Chat

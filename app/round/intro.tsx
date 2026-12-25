@@ -99,7 +99,12 @@ export default function RoundIntroScreen() {
   const background = teams > 1 && turn ? turn.team.color : palette.purple;
   const ink = cardTextOn(background);
   const teamLabel = teams > 1 && turn && session ? teamName(turn.team, session.teams) : null;
-  const who = turn?.playerName ? t('round.intro.youreUp', { name: turn.playerName }) : t('round.intro.phoneOnForehead');
+  const drawing = session?.settings.mode === 'draw';
+  const who = turn?.playerName
+    ? t('round.intro.youreUp', { name: turn.playerName })
+    : drawing
+      ? t('round.intro.drawHeadline')
+      : t('round.intro.phoneOnForehead');
 
   if (notice && !ready) {
     return (
@@ -169,11 +174,13 @@ export default function RoundIntroScreen() {
             </View>
           ) : null}
           <Text style={[styles.hint, { color: ink }, upright && styles.centred]}>
-            {settings.inputMode === 'tilt'
-              ? t('round.intro.hintTilt')
-              : settings.inputMode === 'swipe'
-                ? t('round.intro.hintSwipe')
-                : t('round.intro.hintTap')}
+            {drawing
+              ? t('round.intro.hintDraw')
+              : settings.inputMode === 'tilt'
+                ? t('round.intro.hintTilt')
+                : settings.inputMode === 'swipe'
+                  ? t('round.intro.hintSwipe')
+                  : t('round.intro.hintTap')}
           </Text>
         </View>
 
@@ -216,7 +223,8 @@ type Notice = { emoji: string; overline: string; title: string; rule: string; ti
 
 /**
  * What the room needs to hear before this round, if anything: a new phase in
- * three-round mode, a chaos twist, or the banned-words rule on the first round.
+ * three-round mode, a chaos twist, or the mode's rule (banned words, sounds
+ * only, draw it) on the first round.
  */
 function announcement(session: Session): Notice | null {
   const open = session.rounds.find((round) => round.endedAt === null);
@@ -242,6 +250,24 @@ function announcement(session: Session): Notice | null {
       title: t('round.intro.bannedTitle'),
       rule: t('round.intro.bannedRule'),
       tint: palette.red,
+    };
+  }
+  if (first && session.settings.mode === 'sounds') {
+    return {
+      emoji: '🔊',
+      overline: t('round.intro.soundsOverline'),
+      title: t('round.intro.soundsTitle'),
+      rule: t('round.intro.soundsRule'),
+      tint: palette.blue,
+    };
+  }
+  if (first && session.settings.mode === 'draw') {
+    return {
+      emoji: '✏️',
+      overline: t('round.intro.drawOverline'),
+      title: t('round.intro.drawTitle'),
+      rule: t('round.intro.drawRule'),
+      tint: palette.green,
     };
   }
 

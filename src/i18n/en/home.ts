@@ -75,14 +75,20 @@ export const home = {
       classic: 'Classic',
       taboo: 'Banned',
       threeRounds: '3 Rounds',
+      sounds: 'Sounds',
+      draw: 'Draw',
     },
     // Hint line above the deck carousel for each mode.
     hints: {
       classic: 'Tap to play',
       taboo: 'Tap to play · some words are off limits',
       threeRounds: 'Tap to play · same cards, three ways',
+      sounds: 'Tap to play · sound effects, no words',
+      draw: 'Tap to play · draw the card',
     },
     modeLabel: '{mode} mode',
+    // Screen reader label for the arrow at the end of the mode tabs.
+    moreModes: 'More modes',
     roundLengthLabel: 'Round length {seconds} seconds. Tap to change.',
     // Round length on the timer button, e.g. "60s". Keep very short.
     roundLengthShort: '{seconds}s',

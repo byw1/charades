@@ -83,6 +83,8 @@ export const MODES: readonly { mode: GameMode; label: MessageKey; hint: MessageK
   { mode: 'classic', label: 'home.play.modes.classic', hint: 'home.play.hints.classic' },
   { mode: 'taboo', label: 'home.play.modes.taboo', hint: 'home.play.hints.taboo' },
   { mode: 'threeRounds', label: 'home.play.modes.threeRounds', hint: 'home.play.hints.threeRounds' },
+  { mode: 'sounds', label: 'home.play.modes.sounds', hint: 'home.play.hints.sounds' },
+  { mode: 'draw', label: 'home.play.modes.draw', hint: 'home.play.hints.draw' },
 ];
 
 const LENS = 62;
@@ -132,6 +134,24 @@ export function PlayPage({
   // phone all take some away, so the title is fitted to what is really left
   // rather than to a share of the screen, which overflowed onto the controls.
   const [finder, setFinder] = useState(0);
+  // The mode row scrolls when it is wider than the screen; the chosen mode
+  // is scrolled into view, including when it changes from elsewhere.
+  const modeScroll = useRef<ScrollView>(null);
+  const modeViewport = useRef(0);
+  const modeTabs = useRef<Partial<Record<GameMode, { x: number; width: number }>>>({});
+  const modeContent = useRef(0);
+  const modeOffset = useRef(0);
+  const [moreModes, setMoreModes] = useState(false);
+  const updateModeHint = () =>
+    setMoreModes(modeContent.current - modeViewport.current - modeOffset.current > 8);
+  const showMode = (target: GameMode) => {
+    const tab = modeTabs.current[target];
+    if (!tab || !modeViewport.current) return;
+    modeScroll.current?.scrollTo({ x: Math.max(0, tab.x + tab.width / 2 - modeViewport.current / 2), animated: true });
+  };
+  useEffect(() => {
+    showMode(mode);
+  }, [mode]);
 
   // Keep the carousel on the selected lens when the page first lays out,
   // when the rail changes size (turning the phone), and when the decks are
@@ -262,25 +282,70 @@ export function PlayPage({
   const controls = (
     <View style={[styles.bottom, sideways && styles.bottomSideways]}>
       <View style={styles.modeRow}>
-        <View style={styles.modes} accessibilityRole="tablist">
-          {MODES.map((item) => {
-            const active = item.mode === mode;
-            return (
-              <Tap
-                key={item.mode}
-                onPress={() => onMode(item.mode)}
-                squish={0.92}
-                accessibilityRole="tab"
-                accessibilityState={{ selected: active }}
-                accessibilityLabel={t('home.play.modeLabel', { mode: t(item.label) })}
-                contentStyle={[styles.mode, active && styles.modeActive]}
-              >
-                <RNText style={[styles.modeText, active && styles.modeTextActive]} allowFontScaling={false}>
-                  {t(item.label)}
-                </RNText>
-              </Tap>
-            );
-          })}
+        {/* More modes than fit a small phone: the row scrolls sideways and
+            keeps the chosen one in view. */}
+        <View style={styles.modesWrap}>
+          <ScrollView
+            ref={modeScroll}
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            style={styles.modesScroll}
+            contentContainerStyle={styles.modes}
+            accessibilityRole="tablist"
+            scrollEventThrottle={32}
+            onLayout={(event) => {
+              modeViewport.current = event.nativeEvent.layout.width;
+              updateModeHint();
+            }}
+            onContentSizeChange={(contentWidth) => {
+              modeContent.current = contentWidth;
+              updateModeHint();
+            }}
+            onScroll={(event) => {
+              modeOffset.current = event.nativeEvent.contentOffset.x;
+              updateModeHint();
+            }}
+          >
+            {MODES.map((item) => {
+              const active = item.mode === mode;
+              return (
+                <View
+                  key={item.mode}
+                  onLayout={(event) => {
+                    const { x, width: tabWidth } = event.nativeEvent.layout;
+                    modeTabs.current[item.mode] = { x, width: tabWidth };
+                    if (active) showMode(item.mode);
+                  }}
+                >
+                  <Tap
+                    onPress={() => onMode(item.mode)}
+                    squish={0.92}
+                    accessibilityRole="tab"
+                    accessibilityState={{ selected: active }}
+                    accessibilityLabel={t('home.play.modeLabel', { mode: t(item.label) })}
+                    contentStyle={[styles.mode, active && styles.modeActive]}
+                  >
+                    <RNText style={[styles.modeText, active && styles.modeTextActive]} allowFontScaling={false}>
+                      {t(item.label)}
+                    </RNText>
+                  </Tap>
+                </View>
+              );
+            })}
+          </ScrollView>
+          {/* A row cut off at a tab's edge looks complete: an arrow says there
+              are more modes, and takes you to them. */}
+          {moreModes ? (
+            <Tap
+              onPress={() => modeScroll.current?.scrollToEnd({ animated: true })}
+              squish={0.9}
+              accessibilityLabel={t('home.play.moreModes')}
+              style={styles.moreModes}
+              contentStyle={styles.moreModesFace}
+            >
+              <Icon name="forward" size={14} color={color.ink} weight={3.5} />
+            </Tap>
+          ) : null}
         </View>
         {/* One tap cycles the round length: 30, 60, 90 seconds. */}
         <Tap
@@ -459,7 +524,7 @@ const styles = StyleSheet.create({
   meta: { fontFamily: font.bold, fontSize: 15, lineHeight: 20, opacity: 0.85 },
   bottom: { alignItems: 'center', gap: space.md, paddingBottom: space.md },
   hint: { fontFamily: font.heavy, fontSize: 15, lineHeight: 20, paddingHorizontal: gutter },
-  modeRow: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
+  modeRow: { flexDirection: 'row', alignItems: 'center', gap: space.sm, maxWidth: '100%', paddingHorizontal: gutter },
   timer: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -470,12 +535,26 @@ const styles = StyleSheet.create({
     backgroundColor: color.scrim,
   },
   timerText: { fontFamily: font.heavy, fontSize: 14, lineHeight: 18, color: color.bone },
+  modesWrap: { flexShrink: 1, justifyContent: 'center' },
+  moreModes: { position: 'absolute', right: 4 },
+  moreModesFace: {
+    width: 26,
+    height: 26,
+    borderRadius: 13,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: color.bone,
+  },
+  modesScroll: {
+    flexGrow: 0,
+    flexShrink: 1,
+    borderRadius: radius.pill,
+    backgroundColor: color.scrim,
+  },
   modes: {
     flexDirection: 'row',
     gap: 4,
     padding: 4,
-    borderRadius: radius.pill,
-    backgroundColor: color.scrim,
   },
   mode: { paddingHorizontal: 14, paddingVertical: 7, borderRadius: radius.pill },
   modeActive: { backgroundColor: color.bone },

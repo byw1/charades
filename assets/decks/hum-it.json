@@ -1,0 +1,666 @@
+{
+  "schemaVersion": 1,
+  "id": "dck_7fa54091",
+  "name": "Hum It",
+  "description": "No words, no lyrics. Hum it, whistle it, beatbox it until your team names that tune.",
+  "author": "Deckhead",
+  "language": "en",
+  "accentColor": "#FF6D00",
+  "emoji": "🎶",
+  "tags": [
+    "music",
+    "party"
+  ],
+  "createdAt": "2026-12-25T00:00:00Z",
+  "updatedAt": "2026-12-25T00:00:00Z",
+  "cards": [
+    {
+      "id": "crd_f884c7e1",
+      "text": "Happy Birthday",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_18f96717",
+      "text": "Twinkle, Twinkle, Little Star",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_fb564b89",
+      "text": "Jingle Bells",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_10127789",
+      "text": "Old MacDonald Had a Farm",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_40c722fe",
+      "text": "The Wheels on the Bus",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_09c90a55",
+      "text": "Row, Row, Row Your Boat",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_118c881f",
+      "text": "Head, Shoulders, Knees and Toes",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_4dc7b614",
+      "text": "Baby Shark",
+      "note": "Pinkfong",
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_4cc80521",
+      "text": "Let It Go",
+      "note": "Frozen",
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_e6e1b455",
+      "text": "Hakuna Matata",
+      "note": "The Lion King",
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_062dbc73",
+      "text": "Under the Sea",
+      "note": "The Little Mermaid",
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_373185a7",
+      "text": "Star Wars theme",
+      "note": "John Williams",
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_dd8b6c4f",
+      "text": "Jaws theme",
+      "note": "Da-dum. Da-dum.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_41fa1cb7",
+      "text": "Mission: Impossible theme",
+      "note": "Tom Cruise films",
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_128e239d",
+      "text": "The Pink Panther theme",
+      "note": "Henry Mancini",
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_24c0694c",
+      "text": "James Bond theme",
+      "note": "007",
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_9fb4d1c2",
+      "text": "Harry Potter theme",
+      "note": "Hedwig’s Theme",
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_83aa9112",
+      "text": "Pirates of the Caribbean theme",
+      "note": "He’s a Pirate",
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_ed17fee5",
+      "text": "Jurassic Park theme",
+      "note": "John Williams",
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_aa9d7a6b",
+      "text": "Game of Thrones theme",
+      "note": "Ramin Djawadi",
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_08d3441d",
+      "text": "The Simpsons theme",
+      "note": "Danny Elfman",
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_42f0a537",
+      "text": "Super Mario theme",
+      "note": "Nintendo",
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_a7932f27",
+      "text": "Tetris theme",
+      "note": "Korobeiniki",
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_e2f4b0a5",
+      "text": "Ode to Joy",
+      "note": "Beethoven",
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_3545e307",
+      "text": "Für Elise",
+      "note": "Beethoven",
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_9b7a7e2a",
+      "text": "Beethoven’s Fifth",
+      "note": "Da-da-da-dum",
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_8d62212d",
+      "text": "Wedding March",
+      "note": "Here comes the bride",
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_e15f390f",
+      "text": "Can-can",
+      "note": "Offenbach",
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_aa20dede",
+      "text": "William Tell Overture",
+      "note": "Rossini",
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_6c533528",
+      "text": "In the Hall of the Mountain King",
+      "note": "Grieg",
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_cd02f84f",
+      "text": "Flight of the Bumblebee",
+      "note": "Rimsky-Korsakov",
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_fe6d0016",
+      "text": "Canon in D",
+      "note": "Pachelbel",
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_86f70f3a",
+      "text": "La Cucaracha",
+      "note": "Mexican folk song",
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_61d9a962",
+      "text": "Bella Ciao",
+      "note": "Italian folk song",
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_963201ce",
+      "text": "Bohemian Rhapsody",
+      "note": "Queen",
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_8c0c6a8c",
+      "text": "We Will Rock You",
+      "note": "Queen",
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_a44c90c9",
+      "text": "Billie Jean",
+      "note": "Michael Jackson",
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_914024e6",
+      "text": "Thriller",
+      "note": "Michael Jackson",
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_50a2624b",
+      "text": "Dancing Queen",
+      "note": "ABBA",
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_aaf1e9c9",
+      "text": "Y.M.C.A.",
+      "note": "Village People",
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_b94aac8c",
+      "text": "Macarena",
+      "note": "Los del Río",
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_5988c9c0",
+      "text": "Gangnam Style",
+      "note": "PSY",
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_35b81125",
+      "text": "Despacito",
+      "note": "Luis Fonsi",
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_edbd3bb4",
+      "text": "Shape of You",
+      "note": "Ed Sheeran",
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_84e8a04f",
+      "text": "Uptown Funk",
+      "note": "Bruno Mars",
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_91960878",
+      "text": "Happy",
+      "note": "Pharrell Williams",
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_a8097161",
+      "text": "Shake It Off",
+      "note": "Taylor Swift",
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_092699c0",
+      "text": "Blinding Lights",
+      "note": "The Weeknd",
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_f57c1421",
+      "text": "Bad Guy",
+      "note": "Billie Eilish",
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_fea52938",
+      "text": "Rolling in the Deep",
+      "note": "Adele",
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_ffd7bbf3",
+      "text": "Seven Nation Army",
+      "note": "The White Stripes",
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_bedd595e",
+      "text": "Eye of the Tiger",
+      "note": "Survivor",
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_5b8ade01",
+      "text": "Sweet Caroline",
+      "note": "Neil Diamond",
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_407cf77e",
+      "text": "Don’t Stop Believin’",
+      "note": "Journey",
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_1fce2d3b",
+      "text": "Livin’ on a Prayer",
+      "note": "Bon Jovi",
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_c380bc14",
+      "text": "Take On Me",
+      "note": "a-ha",
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_091b3a00",
+      "text": "The Final Countdown",
+      "note": "Europe",
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_95dbc3f5",
+      "text": "Never Gonna Give You Up",
+      "note": "Rick Astley",
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_1306ce4b",
+      "text": "Hey Jude",
+      "note": "The Beatles",
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_d0c734b5",
+      "text": "Yellow Submarine",
+      "note": "The Beatles",
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_c1b1c4be",
+      "text": "Smells Like Teen Spirit",
+      "note": "Nirvana",
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_96b40b90",
+      "text": "I Will Always Love You",
+      "note": "Whitney Houston",
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_118bb914",
+      "text": "My Heart Will Go On",
+      "note": "Celine Dion, Titanic",
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_465a82f8",
+      "text": "All I Want for Christmas Is You",
+      "note": "Mariah Carey",
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_d6789c18",
+      "text": "Barbie Girl",
+      "note": "Aqua",
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_7e77b514",
+      "text": "Who Let the Dogs Out",
+      "note": "Baha Men",
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_02435890",
+      "text": "Africa",
+      "note": "Toto",
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_a6f059f8",
+      "text": "Careless Whisper",
+      "note": "George Michael",
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_7021df61",
+      "text": "Mr. Brightside",
+      "note": "The Killers",
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_c50f502c",
+      "text": "Toxic",
+      "note": "Britney Spears",
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_bc49e279",
+      "text": "Mary Had a Little Lamb",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_01234c17",
+      "text": "If You’re Happy and You Know It",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_5392c02c",
+      "text": "London Bridge Is Falling Down",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_484a00dd",
+      "text": "Itsy Bitsy Spider",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_b6089ea5",
+      "text": "Brahms’ Lullaby",
+      "note": "Brahms",
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_693e8d57",
+      "text": "Auld Lang Syne",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_82942b6e",
+      "text": "Silent Night",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_e343f5d3",
+      "text": "We Wish You a Merry Christmas",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_4be326cf",
+      "text": "Rudolph the Red-Nosed Reindeer",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_3362c088",
+      "text": "Ghostbusters",
+      "note": "Ray Parker Jr.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_6a55578d",
+      "text": "The Addams Family theme",
+      "note": "Vic Mizzy",
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_0a8fe7d6",
+      "text": "Indiana Jones theme",
+      "note": "John Williams",
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_04427b46",
+      "text": "Rocky theme",
+      "note": "Bill Conti",
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_cba487cc",
+      "text": "The Imperial March",
+      "note": "Star Wars",
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_6b2e8dd6",
+      "text": "Batman theme (1966)",
+      "note": "Neal Hefti",
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_46c25352",
+      "text": "Pokémon theme",
+      "note": "Pokémon",
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_01b82e11",
+      "text": "SpongeBob SquarePants theme",
+      "note": "Nickelodeon",
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_2cb2abdf",
+      "text": "The Godfather theme",
+      "note": "Nino Rota",
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_4012bcb5",
+      "text": "Friends theme",
+      "note": "The Rembrandts",
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_a539178e",
+      "text": "The Lion Sleeps Tonight",
+      "note": "The Tokens",
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_fa97ed01",
+      "text": "The Entertainer",
+      "note": "Scott Joplin",
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_93828fb5",
+      "text": "Swan Lake",
+      "note": "Tchaikovsky",
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_06e14132",
+      "text": "Dance of the Sugar Plum Fairy",
+      "note": "Tchaikovsky",
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_e8bc5b8c",
+      "text": "Eine kleine Nachtmusik",
+      "note": "Mozart",
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_4f7e9d57",
+      "text": "Ride of the Valkyries",
+      "note": "Wagner",
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_2b0548a5",
+      "text": "Toreador Song",
+      "note": "Bizet, Carmen",
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_f95ad0ca",
+      "text": "The Blue Danube",
+      "note": "Johann Strauss II",
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_8c2da65d",
+      "text": "Mamma Mia",
+      "note": "ABBA",
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_cbd7ee5f",
+      "text": "Waka Waka",
+      "note": "Shakira",
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_65d7d88e",
+      "text": "Dynamite",
+      "note": "BTS",
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_034c3c88",
+      "text": "Bad Romance",
+      "note": "Lady Gaga",
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_9335a87f",
+      "text": "Single Ladies",
+      "note": "Beyoncé",
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_047cd61a",
+      "text": "Ice Ice Baby",
+      "note": "Vanilla Ice",
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_54530d03",
+      "text": "Wonderwall",
+      "note": "Oasis",
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_b5d21464",
+      "text": "Smoke on the Water",
+      "note": "Deep Purple",
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_8f3b9fd2",
+      "text": "Another One Bites the Dust",
+      "note": "Queen",
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_43990c73",
+      "text": "Sweet Child O’ Mine",
+      "note": "Guns N’ Roses",
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_d0157da0",
+      "text": "La Bamba",
+      "note": "Ritchie Valens",
+      "difficulty": "medium"
+    }
+  ]
+}
