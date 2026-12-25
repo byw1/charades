@@ -244,6 +244,14 @@ export const es: Messages = {
       brightnessDetail: 'Para leer la carta en un cuarto oscuro.',
     },
 
+    access: {
+      heading: 'Accesibilidad',
+      colorBlind: 'Colores para daltonismo',
+      colorBlindDetail: 'Acertar parpadea en azul y pasar en ámbar, y los colores de los equipos se distinguen fácilmente.',
+      largerText: 'Texto más grande',
+      largerTextDetail: 'Menús y botones un tamaño más grandes. Las cartas ya llenan la pantalla. El tamaño de texto de tu teléfono se sigue aplicando.',
+    },
+
     family: {
       heading: 'Familia',
       mode: 'Modo familiar',
@@ -600,6 +608,8 @@ export const es: Messages = {
       gotIt: 'Acierto',
       pass: 'Paso',
       swipeA11y: 'Lanza la carta hacia arriba o a la derecha si la adivinaste, hacia abajo o a la izquierda para pasar',
+      secondsLeftA11y_one: 'Queda {count} segundo',
+      secondsLeftA11y_other: 'Quedan {count} segundos',
       hatEmpty: '¡Sombrero vacío!',
       buzzerBadge: '⏰ ¡Última oportunidad!',
       buzzerBeater: '¡Sobre la bocina!',

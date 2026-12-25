@@ -49,6 +49,14 @@ export default function SettingsScreen() {
     ]);
   };
 
+  const setLaunch = useSettingsStore((s) => s.setLaunch);
+  const switchAccess = (key: 'colorBlind' | 'largerText', value: boolean) => {
+    Alert.alert(t('settings.switchTheme.title'), t('settings.switchTheme.message'), [
+      { text: t('settings.switchTheme.cancel'), style: 'cancel' },
+      { text: t('settings.switchTheme.confirm'), onPress: () => setLaunch(key, value) },
+    ]);
+  };
+
   const confirmReset = () => {
     Alert.alert(
       t('settings.reset.title'),
@@ -141,6 +149,29 @@ export default function SettingsScreen() {
               detail={t('settings.feel.brightnessDetail')}
               value={settings.boostBrightness}
               onChange={(value) => set('boostBrightness', value)}
+              last
+            />
+          </Group>
+        </View>
+
+        <View>
+          <SectionLabel>{t('settings.access.heading')}</SectionLabel>
+          <Group>
+            <SwitchRow
+              icon="eye"
+              tint={palette.blue}
+              title={t('settings.access.colorBlind')}
+              detail={t('settings.access.colorBlindDetail')}
+              value={settings.colorBlind}
+              onChange={(value) => switchAccess('colorBlind', value)}
+            />
+            <SwitchRow
+              icon="search"
+              tint={palette.purple}
+              title={t('settings.access.largerText')}
+              detail={t('settings.access.largerTextDetail')}
+              value={settings.largerText}
+              onChange={(value) => switchAccess('largerText', value)}
               last
             />
           </Group>

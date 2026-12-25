@@ -244,6 +244,14 @@ export const ko: Messages = {
       brightnessDetail: '어두운 방에서도 카드가 잘 보이게.',
     },
 
+    access: {
+      heading: '손쉬운 사용',
+      colorBlind: '색각 이상 배려 색상',
+      colorBlindDetail: '맞히면 파란색, 패스하면 호박색으로 깜박이고, 팀 색상도 쉽게 구분돼요.',
+      largerText: '더 큰 글씨',
+      largerTextDetail: '메뉴와 버튼 글씨를 한 단계 크게 해요. 카드는 원래 화면을 가득 채워요. 휴대폰의 글자 크기 설정도 그대로 적용돼요.',
+    },
+
     family: {
       heading: '가족',
       mode: '가족 모드',
@@ -600,6 +608,8 @@ export const ko: Messages = {
       gotIt: '정답',
       pass: '패스',
       swipeA11y: '맞히면 카드를 위나 오른쪽으로, 패스는 아래나 왼쪽으로 던지세요',
+      secondsLeftA11y_one: '{count}초 남음',
+      secondsLeftA11y_other: '{count}초 남음',
       hatEmpty: '모자가 비었어요!',
       buzzerBadge: '⏰ 마지막 기회!',
       buzzerBeater: '버저비터!',

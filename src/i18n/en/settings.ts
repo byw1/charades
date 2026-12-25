@@ -60,6 +60,16 @@ export const settings = {
     brightnessDetail: 'So the card reads in a dark room.',
   },
 
+  access: {
+    heading: 'Accessibility',
+    /** switch title, keep short */
+    colorBlind: 'Color-blind colors',
+    colorBlindDetail: 'Got it flashes blue and pass flashes amber, and team colors stay easy to tell apart.',
+    /** switch title, keep short */
+    largerText: 'Larger text',
+    largerTextDetail: 'Menus and buttons a size bigger. Cards already fill the screen. Your phone’s text size still applies.',
+  },
+
   family: {
     heading: 'Family',
     mode: 'Family mode',

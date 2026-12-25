@@ -1,5 +1,5 @@
 import { useRouter } from 'expo-router';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { DIFFICULTY_CHOICES, HAT_SIZES, ROUND_SECONDS_PRESETS, type DifficultyChoice, type GameMode, type WinCondition } from '@/game/types';
 import { canHaveTournament, createTournament, makeTournamentId } from '@/game/tournament';
 import { useDatabase } from '@/hooks/useDatabase';
@@ -13,7 +13,7 @@ import { useLayout } from '@/ui/layout';
 import { Footer, Screen } from '@/ui/Screen';
 import { SectionLabel } from '@/ui/Section';
 import { StepHeader } from '@/ui/StepHeader';
-import { Text } from '@/ui/Text';
+import { readingTextGrowth, Text } from '@/ui/Text';
 import { gutter, space } from '@/ui/tokens';
 
 // Labels are catalog keys, translated while rendering.
@@ -29,6 +29,9 @@ const MODES: { mode: GameMode; label: MessageKey; emoji: string; help: MessageKe
   { mode: 'taboo', label: 'newGame.settings.modes.taboo.label', emoji: '🚫', help: 'newGame.settings.modes.taboo.help' },
   { mode: 'threeRounds', label: 'newGame.settings.modes.threeRounds.label', emoji: '🎩', help: 'newGame.settings.modes.threeRounds.help' },
 ];
+
+/** Narrowest screen, in points at the standard text size, that fits all four difficulty chips in one row. */
+const DIFFICULTY_ACROSS_WIDTH = 430;
 
 const DIFFICULTY: Record<DifficultyChoice, { label: MessageKey; emoji: string }> = {
   any: { label: 'newGame.settings.difficulty.any', emoji: '🎲' },
@@ -47,6 +50,11 @@ const SCORE_TARGETS = [10, 15, 20, 30];
 export default function NewGameSettingsScreen() {
   const router = useRouter();
   const { short } = useLayout();
+  // Four difficulty chips with an emoji each only fit across a wide phone.
+  // On a small one, or with bigger text, they go two by two rather than
+  // cutting their names off.
+  const { width, fontScale } = useWindowDimensions();
+  const difficultyAcross = width >= DIFFICULTY_ACROSS_WIDTH * readingTextGrowth(fontScale);
   const database = useDatabase();
 
   const deckIds = useNewGameStore((s) => s.deckIds);
@@ -143,6 +151,7 @@ export default function NewGameSettingsScreen() {
                 grow
                 emoji={DIFFICULTY[choice].emoji}
                 label={t(DIFFICULTY[choice].label)}
+                style={difficultyAcross ? null : styles.half}
                 selected={settings.difficulty === choice}
                 onPress={() => setDifficulty(choice)}
               />

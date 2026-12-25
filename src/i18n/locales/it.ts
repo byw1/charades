@@ -244,6 +244,14 @@ export const it: Messages = {
       brightnessDetail: 'Così la carta si legge anche al buio.',
     },
 
+    access: {
+      heading: 'Accessibilità',
+      colorBlind: 'Colori per daltonici',
+      colorBlindDetail: 'Indovinato lampeggia in blu e passo in ambra, e i colori delle squadre restano facili da distinguere.',
+      largerText: 'Testo più grande',
+      largerTextDetail: 'Menu e pulsanti una taglia più grandi. Le carte riempiono già lo schermo. Vale comunque la dimensione del testo del telefono.',
+    },
+
     family: {
       heading: 'Famiglia',
       mode: 'Modalità famiglia',
@@ -599,6 +607,8 @@ export const it: Messages = {
       gotIt: 'Indovinata',
       pass: 'Passo',
       swipeA11y: 'Lancia la carta in alto o a destra se l’hai indovinata, in basso o a sinistra per passare',
+      secondsLeftA11y_one: 'Manca {count} secondo',
+      secondsLeftA11y_other: 'Mancano {count} secondi',
       hatEmpty: 'Cappello vuoto!',
       buzzerBadge: '⏰ Ultima occasione!',
       buzzerBeater: 'Sulla sirena!',

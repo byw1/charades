@@ -244,6 +244,14 @@ export const zhHans: Messages = {
       brightnessDetail: '暗的房间里也能看清卡片。',
     },
 
+    access: {
+      heading: '辅助功能',
+      colorBlind: '色盲友好配色',
+      colorBlindDetail: '猜中闪蓝色，跳过闪琥珀色，队伍颜色也更容易区分。',
+      largerText: '更大的文字',
+      largerTextDetail: '菜单和按钮文字放大一级。卡片本来就占满屏幕。手机自身的文字大小设置依然有效。',
+    },
+
     family: {
       heading: '家庭',
       mode: '家庭模式',
@@ -599,6 +607,8 @@ export const zhHans: Messages = {
       gotIt: '猜中',
       pass: '跳过',
       swipeA11y: '猜中就把卡片甩向上方或右边，跳过就甩向下方或左边',
+      secondsLeftA11y_one: '还剩 {count} 秒',
+      secondsLeftA11y_other: '还剩 {count} 秒',
       hatEmpty: '帽子空啦！',
       buzzerBadge: '⏰ 最后机会！',
       buzzerBeater: '压哨绝杀！',

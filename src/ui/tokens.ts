@@ -1,3 +1,5 @@
+import { launchPrefs } from './launchPrefs';
+
 /**
  * Design tokens.
  *
@@ -121,33 +123,25 @@ const light: ColorSet = {
 export const themes: Record<Scheme, ColorSet> = { dark, light };
 
 /**
- * The scheme, decided once at launch.
+ * Colour-blind palette for got it and pass.
  *
- * Styles across the app are built once when their file loads, so the theme has
- * to be known before any of them are. It is read synchronously from the saved
- * settings, falling back to the phone's appearance for "system", and changing
- * it reloads the app (see useSettings). Anywhere without native modules — the
- * logic tests — gets dark.
+ * Green and orange look almost the same to the one in twelve men with
+ * red-green colour blindness. Blue and amber stay far apart for every kind
+ * (src/ui/colorVision.test.ts checks), the pairing colour-blind-safe charts
+ * use. The flash still carries its word and emoji too.
  */
-function launchScheme(): Scheme {
-  try {
-    // eslint-disable-next-line @typescript-eslint/no-require-imports -- must run before any style is built
-    const Storage = (require('expo-sqlite/kv-store') as { default: { getItemSync(key: string): string | null } }).default;
-    const raw = Storage.getItemSync('settings.v1');
-    const choice = raw ? (JSON.parse(raw) as { theme?: unknown }).theme : undefined;
-    if (choice === 'light' || choice === 'dark') return choice;
-    if (choice !== 'system') return 'dark';
-    // eslint-disable-next-line @typescript-eslint/no-require-imports -- see above
-    const { Appearance } = require('react-native') as typeof import('react-native');
-    return Appearance.getColorScheme() === 'light' ? 'light' : 'dark';
-  } catch {
-    return 'dark';
-  }
-}
+export const colorBlindOutcomes: Record<Scheme, { correct: string; pass: string }> = {
+  dark: { correct: '#3D8BFF', pass: '#FFB000' },
+  light: { correct: '#1F6FE0', pass: '#A86A00' },
+};
 
-export const scheme: Scheme = launchScheme();
+/**
+ * The scheme and palette, decided once at launch from the saved settings (see
+ * launchPrefs). Changing either reloads the app.
+ */
+export const scheme: Scheme = launchPrefs.scheme;
 
-export const color: ColorSet = themes[scheme];
+export const color: ColorSet = launchPrefs.colorBlind ? { ...themes[scheme], ...colorBlindOutcomes[scheme] } : themes[scheme];
 
 /**
  * Deck colours offered in the editor and used by the bundled decks.
