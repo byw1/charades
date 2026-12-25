@@ -1,6 +1,6 @@
 import { dayKey, streakFrom } from './stats';
 import { roundSeconds } from './twists';
-import type { Session } from './types';
+import { warmUpSeconds, type Session } from './types';
 
 /**
  * A game night, wrapped: the numbers worth putting in a story.
@@ -95,7 +95,9 @@ export function wrapNight(sessions: readonly Session[], now: Date): Wrapped | nu
 
       cardsGuessed += correct;
       if (correct > 0 && (!bestRound || correct > bestRound.cards)) {
-        bestRound = { name: who, cards: correct, seconds: roundSeconds(session.settings, round.twist) };
+        const length = roundSeconds(session.settings, round.twist);
+        // A new player's warm-up round was shorter than the game's rounds.
+        bestRound = { name: who, cards: correct, seconds: round.warmUp ? warmUpSeconds(length) : length };
       }
 
       if (round.playerName) {
