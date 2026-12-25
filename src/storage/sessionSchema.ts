@@ -1,4 +1,4 @@
-import type { GameMode, Outcome, Phase, Round, RoundResult, Session, SessionSettings, Team, WinCondition } from '@/game/types';
+import type { GameMode, Outcome, Phase, PowerUp, Round, RoundResult, Session, SessionSettings, Team, WinCondition } from '@/game/types';
 import { clampHatSize, clampRoundSeconds, defaultSettings, DIFFICULTY_CHOICES } from '@/game/types';
 
 /**
@@ -64,7 +64,10 @@ function parseSettings(value: unknown): SessionSettings | null {
   const inputMode = value.inputMode === 'tilt' || value.inputMode === 'swipe' ? value.inputMode : 'tap';
   // Sessions written before game modes existed were all classic, with no
   // twists and no forfeits, which is exactly what the defaults say.
-  const mode: GameMode = value.mode === 'taboo' || value.mode === 'threeRounds' ? value.mode : 'classic';
+  const mode: GameMode =
+    value.mode === 'taboo' || value.mode === 'threeRounds' || value.mode === 'speedRun' || value.mode === 'hotPotato'
+      ? value.mode
+      : 'classic';
 
   return {
     roundSeconds: clampRoundSeconds(isFiniteNumber(value.roundSeconds) ? value.roundSeconds : 60),
@@ -80,6 +83,8 @@ function parseSettings(value: unknown): SessionSettings | null {
     streakBonus: value.streakBonus === true,
     // Games saved before difficulty existed drew from every card.
     difficulty: DIFFICULTY_CHOICES.find((choice) => choice === value.difficulty) ?? 'any',
+    allPlay: value.allPlay === true,
+    powerUps: value.powerUps === true,
   };
 }
 
@@ -114,6 +119,9 @@ function parseResult(value: unknown): RoundResult | null {
   };
   if (outcome === 'pass' && isString(value.busted) && value.busted) result.busted = value.busted;
   if (outcome === 'correct' && value.buzzerBeater === true) result.buzzerBeater = true;
+  if (value.allPlay === true) result.allPlay = true;
+  if (outcome === 'correct' && isString(value.stolenBy) && value.stolenBy) result.stolenBy = value.stolenBy;
+  if (value.powerUp === 'skip' || value.powerUp === 'double') result.powerUp = value.powerUp;
   return result;
 }
 
@@ -139,6 +147,12 @@ function parseRound(value: unknown): Round | null {
   };
   if (isString(value.twist) && value.twist) round.twist = value.twist;
   if (value.phase === 1 || value.phase === 2 || value.phase === 3) round.phase = value.phase as Phase;
+  if (Array.isArray(value.powerUps)) {
+    const used = value.powerUps.filter((p): p is PowerUp => p === 'skip' || p === 'freeze' || p === 'double');
+    if (used.length > 0) round.powerUps = used;
+  }
+  if (isFiniteNumber(value.speedRunMs) && value.speedRunMs > 0) round.speedRunMs = value.speedRunMs;
+  if (value.hotPotato === true) round.hotPotato = true;
   return round;
 }
 

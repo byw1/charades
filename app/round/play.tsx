@@ -8,9 +8,13 @@ import { clockBeat, TICK_FROM_SECONDS } from '@/game/clock';
 import { remainingMs } from '@/game/round';
 import { currentStreak, justEarnedStreakBonus, STREAK_BONUS_EVERY, STREAK_SHOWN_FROM } from '@/game/streak';
 import { tapOutcome, THROW_DISTANCE, throwOutcome, type ThrowDirection } from '@/game/swipe';
+import { isAllPlayCard } from '@/game/allPlay';
+import { holder } from '@/game/hotPotato';
+import { powerUpsLeft, powerUpsOn } from '@/game/powerUps';
+import { speedRunCardsLeft } from '@/game/speedRun';
 import { phaseInfo } from '@/game/threeRounds';
 import { twistById } from '@/game/twists';
-import type { Outcome } from '@/game/types';
+import type { Outcome, PowerUp } from '@/game/types';
 import { useHaptics } from '@/hooks/useHaptics';
 import { useRoundScreenMode } from '@/hooks/useRoundScreenMode';
 import { useSessionStore } from '@/hooks/useSessionStore';
@@ -18,7 +22,7 @@ import { useSettings, useSettingsStore } from '@/hooks/useSettings';
 import { useSounds } from '@/hooks/useSounds';
 import { useTilt } from '@/hooks/useTilt';
 import { t } from '@/i18n';
-import { phaseTitle, twistTitle } from '@/i18n/gameText';
+import { phaseTitle, teamName, twistTitle } from '@/i18n/gameText';
 import { Button } from '@/ui/Button';
 import { CardFace } from '@/ui/CardFace';
 import { CircleButton } from '@/ui/CircleButton';
@@ -28,11 +32,16 @@ import { FlashOverlay } from '@/ui/FlashOverlay';
 import { Icon } from '@/ui/Icon';
 import { useLayout } from '@/ui/layout';
 import { Mascot } from '@/ui/Mascot';
+import { AllPlayBar, PowerUpBar, RoomPill, Shout, useFrozen } from '@/ui/RoundExtras';
 import { CardEnter, CardExit, dragTurn, PopIn, Pulse } from '@/ui/motion';
 import { TimerBar } from '@/ui/TimerBar';
 import { color, flashMs, font, palette, radius, space } from '@/ui/tokens';
 
 const TIME_UP_MASCOT = 150;
+/** How long "Pass to…" or a steal stays up. */
+const SHOUT_MS = 1_300;
+const NO_TEAMS: never[] = [];
+const NO_ROUNDS: never[] = [];
 
 /**
  * The round.
@@ -58,6 +67,15 @@ export default function RoundPlayScreen() {
   const pauseRound = useSessionStore((s) => s.pauseRound);
   const resumeRound = useSessionStore((s) => s.resumeRound);
   const tick = useSessionStore((s) => s.tick);
+  const freezeClock = useSessionStore((s) => s.freeze);
+  const armDouble = useSessionStore((s) => s.armDouble);
+  const teams = useSessionStore((s) => s.session?.teams) ?? NO_TEAMS;
+  const allPlayRule = useSessionStore((s) => s.session?.settings.allPlay ?? false);
+  const pastRounds = useSessionStore((s) => s.session?.rounds) ?? NO_ROUNDS;
+  const boosts = useSessionStore((s) => (s.session ? powerUpsOn(s.session) : false));
+  const speedRun = mode === 'speedRun';
+  // Hot potato hides the clock: nobody knows when the fuse blows.
+  const hotPotato = mode === 'hotPotato';
   const readRound = useSessionStore.getState;
   const endRound = useSessionStore((s) => s.endRound);
   const resetSession = useSessionStore((s) => s.reset);
@@ -87,6 +105,22 @@ export default function RoundPlayScreen() {
   const buzzed = useRef(false);
   /** The last card was got in the buzzer-beater window. */
   const [beatTheBuzzer, setBeatTheBuzzer] = useState(false);
+  /** A moment's shout for the room: pass the phone, or a stolen card. */
+  const [shout, setShout] = useState<{ text: string; tint: string; id: number } | null>(null);
+  const shoutTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  // It follows the got-it flash rather than hiding under it.
+  const showShout = useCallback((text: string, tint: string) => {
+    clearTimeout(shoutTimer.current);
+    shoutTimer.current = setTimeout(() => {
+      setShout((current) => ({ text, tint, id: (current?.id ?? 0) + 1 }));
+      shoutTimer.current = setTimeout(() => setShout(null), SHOUT_MS);
+    }, flashMs);
+  }, []);
+  useEffect(() => () => clearTimeout(shoutTimer.current), []);
+  // An all-play card is open to every team: any of them can shout it out.
+  const allPlayNow =
+    allPlayRule && teams.length > 1 && !hotPotato && mode !== 'threeRounds' && !!openRound && !!state.card && isAllPlayCard(openRound.id, state.results.length);
+  const frozen = useFrozen(state.phase === 'running' ? state.runningSince : null, state.usedPowerUps.includes('freeze'));
   /** Answered cards on their way off the screen, newest last. */
   const [leaving, setLeaving] = useState<
     { id: number; card: PoolCard; direction: ExitDirection; from?: { x: number; y: number } }[]
@@ -128,13 +162,14 @@ export default function RoundPlayScreen() {
         tick(at);
         return;
       }
-      setClosingSecond(beat.closingSecond);
+      // A hidden fuse gives nothing away: no warning, no ticking.
+      if (!hotPotato) setClosingSecond(beat.closingSecond);
       // A few ms late is fine; early would wake to nothing and loop.
       id = setTimeout(step, beat.nextInMs + 5);
     };
     step();
     return () => clearTimeout(id);
-  }, [readRound, state.buzzerUntil, state.phase, state.runningSince, tick]);
+  }, [hotPotato, readRound, state.buzzerUntil, state.phase, state.runningSince, tick]);
 
   useEffect(() => () => flashTimers.current.forEach(clearTimeout), []);
 
@@ -203,7 +238,13 @@ export default function RoundPlayScreen() {
   }, [haptics, router, sound, state.phase]);
 
   const onResolve = useCallback(
-    (outcome: Outcome, busted?: string, by: AnswerSource = 'finger', thrown?: { direction: ThrowDirection; x: number; y: number }) => {
+    (
+      outcome: Outcome,
+      busted?: string,
+      by: AnswerSource = 'finger',
+      thrown?: { direction: ThrowDirection; x: number; y: number },
+      boost: { skip?: boolean; stolenBy?: string } = {},
+    ) => {
       if (state.phase !== 'running' && state.phase !== 'buzzer') return;
       const atTheBuzzer = state.phase === 'buzzer';
       // A pass in the buzzer-beater window just lets the round end.
@@ -213,7 +254,11 @@ export default function RoundPlayScreen() {
       }
 
       const card = state.card;
-      resolve(outcome, Date.now(), busted ? { busted } : undefined);
+      resolve(outcome, Date.now(), {
+        ...(busted ? { busted } : {}),
+        ...(allPlayNow ? { allPlay: true } : {}),
+        ...boost,
+      });
       const results = readRound().roundState.results;
       const bonus = streakRule && outcome === 'correct' && justEarnedStreakBonus(results);
 
@@ -233,6 +278,17 @@ export default function RoundPlayScreen() {
         setLeaving((current) => [...current.slice(-2), { id: leavingId.current, card, direction, from }]);
       }
 
+      // Hot potato: the phone changes hands. A steal: the room hears who.
+      const stealer = boost.stolenBy ? teams.find((team) => team.id === boost.stolenBy) : undefined;
+      const nextHolder = hotPotato && outcome === 'correct' && openRound ? holder(teams, openRound.teamId, results) : undefined;
+      if (stealer) showShout(t('games.play.stolen', { team: teamName(stealer, teams) }), stealer.color);
+      else if (hotPotato && outcome === 'correct' && readRound().roundState.phase === 'running') {
+        showShout(
+          teams.length > 1 && nextHolder ? t('games.play.passTo', { team: teamName(nextHolder, teams) }) : t('games.play.passOn'),
+          teams.length > 1 && nextHolder ? nextHolder.color : palette.orange,
+        );
+      }
+
       flashId.current += 1;
       const id = flashId.current;
       setFlash(busted ? { outcome, id, busted } : { outcome, id });
@@ -240,7 +296,7 @@ export default function RoundPlayScreen() {
       const timer = setTimeout(() => setFlash((current) => (current?.id === id ? null : current)), busted ? flashMs * 2 : flashMs);
       flashTimers.current = [...flashTimers.current.slice(-4), timer];
     },
-    [haptics, readRound, resolve, sound, state.card, state.phase, streakRule],
+    [haptics, readRound, resolve, sound, state.card, state.phase, streakRule, allPlayNow, hotPotato, teams, openRound, showShout],
   );
 
   /**
@@ -253,13 +309,14 @@ export default function RoundPlayScreen() {
    * answer.
    */
   const onTilt = useCallback((outcome: Outcome) => onResolve(outcome, undefined, 'tilt'), [onResolve]);
-  const tiltChosen = settings.inputMode === 'tilt';
+  // Hot potato is played in the hand, so tilt gives way to the finger.
+  const tiltChosen = settings.inputMode === 'tilt' && !hotPotato;
   const { available: tiltAvailable } = useTilt({
     enabled: tiltChosen && (state.phase === 'running' || state.phase === 'buzzer'),
     onGesture: onTilt,
   });
   const tilting = tiltChosen && tiltAvailable;
-  const swiping = settings.inputMode === 'swipe';
+  const swiping = settings.inputMode === 'swipe' || (hotPotato && settings.inputMode === 'tilt');
 
   const pause = () => {
     pausedByHand.current = true;
@@ -288,11 +345,15 @@ export default function RoundPlayScreen() {
   // The two full-screen shouts, fitted to the width they get so neither breaks
   // mid-word or runs off the edge. Upright they sit under the mascot and can
   // take two lines; sideways they share the row with it.
-  const timeUpLabel = beatTheBuzzer
-    ? t('round.play.buzzerBeater')
-    : state.cleared
-      ? t('round.play.hatEmpty')
-      : t('round.play.timesUp');
+  const timeUpLabel = hotPotato && state.timedOut
+    ? t('games.play.boom')
+    : speedRun && state.cleared
+      ? t('games.play.speedRunCleared')
+      : beatTheBuzzer
+        ? t('round.play.buzzerBeater')
+        : state.cleared
+          ? t('round.play.hatEmpty')
+          : t('round.play.timesUp');
   const timeUpFit = upright
     ? fitCardText(timeUpLabel, width - space.xl * 2, 240, { maxSize: 96, minSize: 40, maxLines: 2 })
     : fitCardText(timeUpLabel, width - TIME_UP_MASCOT - space.lg - space.xl * 2, 200, { maxSize: 104, minSize: 40, maxLines: 1 });
@@ -335,7 +396,8 @@ export default function RoundPlayScreen() {
   const accent = card?.accentColor ?? color.brand;
   const atTheBuzzer = state.phase === 'buzzer';
   const warning = (closingSecond !== null && state.phase === 'running') || atTheBuzzer;
-  const got = state.results.filter((result) => result.outcome === 'correct').length;
+  // A card another team stole is not on this team's tally.
+  const got = state.results.filter((result) => result.outcome === 'correct' && !result.stolenBy).length;
   const streak = currentStreak(state.results);
   // Under the streak-bonus rule, every fifth in a row says what it earned.
   const bonusNow = streakRule && streak >= STREAK_BONUS_EVERY && streak % STREAK_BONUS_EVERY === 0;
@@ -349,17 +411,39 @@ export default function RoundPlayScreen() {
       : null;
   // A microphone in use should never be a secret.
   const badge = rule;
+  // For the room, along the bottom: cards to go, who holds the potato, a boost waiting.
+  const potatoHolder = hotPotato && teams.length > 1 && openRound ? holder(teams, openRound.teamId, state.results) : undefined;
+  const roomNote = frozen
+    ? t('games.play.frozen')
+    : state.doubleArmed
+      ? t('games.play.doubleArmed')
+      : speedRun
+        ? t('games.play.speedRunLeft', { count: speedRunCardsLeft(state.results) })
+        : potatoHolder
+          ? t('games.play.holding', { team: teamName(potatoHolder, teams) })
+          : null;
+  const powerLeft = boosts && openRound ? powerUpsLeft(pastRounds, openRound.teamId, state.usedPowerUps) : null;
+  const usePowerUp = (powerUp: PowerUp) => {
+    haptics.select();
+    if (powerUp === 'skip') onResolve('pass', undefined, 'finger', undefined, { skip: true });
+    else if (powerUp === 'freeze') freezeClock(Date.now());
+    else armDouble();
+  };
+  const thieves = allPlayNow && openRound ? teams.filter((team) => team.id !== openRound.teamId) : [];
+  const lowerEdge = upright ? insets.bottom + 16 : 16;
 
   return (
     <View style={styles.screen}>
       <View style={[styles.card, { backgroundColor: accent }]}>
-        <TimerBar
-          durationMs={state.durationMs}
-          bankedMs={state.bankedMs}
-          runningSince={state.phase === 'running' ? state.runningSince : null}
-          warning={warning}
-          top={upright ? insets.top + 2 : undefined}
-        />
+        {hotPotato ? null : (
+          <TimerBar
+            durationMs={state.durationMs}
+            bankedMs={state.bankedMs}
+            runningSince={state.phase === 'running' && !frozen ? state.runningSince : null}
+            warning={warning}
+            top={upright ? insets.top + 2 : undefined}
+          />
+        )}
         {card ? (
           // Follows the holder's finger, leaning as it goes, like a card on a
           // dating app. Keyed per deal inside, so each new card drops in.
@@ -470,7 +554,18 @@ export default function RoundPlayScreen() {
           buzzer-beater window, so a last-second swipe or tap still counts. */}
       {state.phase === 'running' || atTheBuzzer ? <TouchLayer drag={drag} onAnswer={(outcome, thrown) => onResolve(outcome, undefined, 'finger', thrown)} taps={!tilting && !swiping} /> : null}
 
+      {state.phase === 'running' && roomNote ? <RoomPill text={roomNote} bottom={lowerEdge + (powerLeft ? 48 : 0)} /> : null}
+      {state.phase === 'running' && powerLeft ? <PowerUpBar left={powerLeft} onUse={usePowerUp} bottom={lowerEdge} /> : null}
+      {(state.phase === 'running' || atTheBuzzer) && thieves.length > 0 ? (
+        <AllPlayBar
+          thieves={thieves.map((team) => ({ ...team, name: teamName(team, teams) }))}
+          top={(upright ? insets.top : 0) + 64}
+          onSteal={(teamId) => onResolve('correct', undefined, 'finger', undefined, { stolenBy: teamId })}
+        />
+      ) : null}
+
       {flash ? <FlashOverlay key={flash.id} outcome={flash.outcome} busted={flash.busted} /> : null}
+      {shout ? <Shout key={shout.id} text={shout.text} tint={shout.tint} /> : null}
 
       {state.phase === 'ended' ? (
         <View style={[styles.timeUp, upright && styles.stacked]} pointerEvents="none">

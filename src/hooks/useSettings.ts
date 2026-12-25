@@ -85,7 +85,7 @@ function sanitise(stored: Partial<Record<keyof Settings, unknown>>): Settings {
   // Settings saved before the warm-up round existed belong to someone who has
   // been through the intro, and most likely played: no warm-up for them.
   if (stored.warmedUp === undefined && stored.onboarded === true) settings.warmedUp = true;
-  if (!['classic', 'taboo', 'threeRounds'].includes(settings.quickMode)) settings.quickMode = 'classic';
+  if (!['classic', 'taboo', 'threeRounds', 'speedRun', 'hotPotato'].includes(settings.quickMode)) settings.quickMode = 'classic';
   settings.quickSeconds = clampRoundSeconds(settings.quickSeconds);
   if (!INPUT_MODES.includes(settings.inputMode)) settings.inputMode = defaultAppSettings.inputMode;
   if (!THEMES.includes(settings.theme)) settings.theme = defaultAppSettings.theme;

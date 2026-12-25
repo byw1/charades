@@ -28,7 +28,12 @@ const MODES: { mode: GameMode; label: MessageKey; emoji: string; help: MessageKe
   { mode: 'classic', label: 'newGame.settings.modes.classic.label', emoji: '🗣️', help: 'newGame.settings.modes.classic.help' },
   { mode: 'taboo', label: 'newGame.settings.modes.taboo.label', emoji: '🚫', help: 'newGame.settings.modes.taboo.help' },
   { mode: 'threeRounds', label: 'newGame.settings.modes.threeRounds.label', emoji: '🎩', help: 'newGame.settings.modes.threeRounds.help' },
+  { mode: 'speedRun', label: 'games.modes.speedRun.label', emoji: '🏁', help: 'games.modes.speedRun.help' },
+  { mode: 'hotPotato', label: 'games.modes.hotPotato.label', emoji: '🥔', help: 'games.modes.hotPotato.help' },
 ];
+
+/** A speed run needs longer: these are its time limits, not round lengths. */
+const SPEED_RUN_SECONDS_PRESETS = [60, 120, 180] as const;
 
 const DIFFICULTY: Record<DifficultyChoice, { label: MessageKey; emoji: string }> = {
   any: { label: 'newGame.settings.difficulty.any', emoji: '🎲' },
@@ -58,6 +63,9 @@ export default function NewGameSettingsScreen() {
   const setChaos = useNewGameStore((s) => s.setChaos);
   const setForfeits = useNewGameStore((s) => s.setForfeits);
   const setStreakBonus = useNewGameStore((s) => s.setStreakBonus);
+  const setAllPlay = useNewGameStore((s) => s.setAllPlay);
+  const setPowerUps = useNewGameStore((s) => s.setPowerUps);
+  const manyTeams = useNewGameStore((s) => s.mode === 'teams' && s.teams.length > 1);
   const setHatSize = useNewGameStore((s) => s.setHatSize);
   const setDifficulty = useNewGameStore((s) => s.setDifficulty);
   const threeRounds = settings.mode === 'threeRounds';
@@ -112,6 +120,8 @@ export default function NewGameSettingsScreen() {
                 emoji={option.emoji}
                 label={t(option.label)}
                 detail={t(option.help)}
+                // Three across upright, so every mode's name still fits.
+                style={short ? null : styles.third}
                 selected={settings.mode === option.mode}
                 onPress={() => setGameMode(option.mode)}
               />
@@ -156,7 +166,7 @@ export default function NewGameSettingsScreen() {
         <View>
           <SectionLabel>{t('newGame.settings.roundLength')}</SectionLabel>
           <View style={styles.row}>
-            {ROUND_SECONDS_PRESETS.map((preset) => (
+            {(settings.mode === 'speedRun' ? SPEED_RUN_SECONDS_PRESETS : ROUND_SECONDS_PRESETS).map((preset) => (
               <Chip
                 key={preset}
                 grow
@@ -245,10 +255,12 @@ export default function NewGameSettingsScreen() {
 
         <View>
           <SectionLabel>{t('newGame.settings.extras')}</SectionLabel>
+          {/* Up to five extras: two by two upright, rather than squeezed into one row. */}
           <View style={styles.row}>
             {threeRounds ? null : (
               <Chip
                 grow
+                style={short ? null : styles.half}
                 emoji="🌀"
                 label={t('newGame.settings.chaos.label')}
                 detail={t('newGame.settings.chaos.detail')}
@@ -259,6 +271,7 @@ export default function NewGameSettingsScreen() {
             )}
             <Chip
               grow
+              style={short ? null : styles.half}
               emoji="😈"
               label={t('newGame.settings.forfeits.label')}
               detail={t('newGame.settings.forfeits.detail')}
@@ -268,6 +281,7 @@ export default function NewGameSettingsScreen() {
             />
             <Chip
               grow
+              style={short ? null : styles.half}
               emoji="🔥"
               label={t('newGame.settings.streakBonus.label')}
               detail={t('newGame.settings.streakBonus.detail')}
@@ -275,6 +289,32 @@ export default function NewGameSettingsScreen() {
               onPress={() => setStreakBonus(!settings.streakBonus)}
               accessibilityLabel={t(settings.streakBonus ? 'newGame.settings.streakBonus.a11yOn' : 'newGame.settings.streakBonus.a11yOff')}
             />
+            {/* Stealing needs someone to steal from. */}
+            {manyTeams && settings.mode !== 'hotPotato' && !threeRounds ? (
+              <Chip
+                grow
+                style={short ? null : styles.half}
+                emoji="⚡"
+                label={t('games.extras.allPlay.label')}
+                detail={t('games.extras.allPlay.detail')}
+                selected={settings.allPlay}
+                onPress={() => setAllPlay(!settings.allPlay)}
+                accessibilityLabel={t(settings.allPlay ? 'games.extras.allPlay.a11yOn' : 'games.extras.allPlay.a11yOff')}
+              />
+            ) : null}
+            {/* Hot potato has no clock to freeze and no one team's turn to boost. */}
+            {settings.mode !== 'hotPotato' ? (
+              <Chip
+                grow
+                style={short ? null : styles.half}
+                emoji="🎒"
+                label={t('games.extras.powerUps.label')}
+                detail={t('games.extras.powerUps.detail')}
+                selected={settings.powerUps}
+                onPress={() => setPowerUps(!settings.powerUps)}
+                accessibilityLabel={t(settings.powerUps ? 'games.extras.powerUps.a11yOn' : 'games.extras.powerUps.a11yOff')}
+              />
+            ) : null}
           </View>
         </View>
       </ScrollView>
@@ -303,6 +343,7 @@ const styles = StyleSheet.create({
   body: { paddingTop: space.xs, paddingBottom: space.xl, gap: space.lg },
   row: { flexDirection: 'row', gap: space.sm + 2, paddingHorizontal: gutter, flexWrap: 'wrap' },
   half: { minWidth: '45%' },
+  third: { minWidth: '30%' },
   sub: { paddingTop: space.sm + 4 },
   note: { paddingHorizontal: gutter, paddingTop: space.sm },
 });

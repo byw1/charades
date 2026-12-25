@@ -3,6 +3,7 @@ import { common } from './common';
 import { decks } from './decks';
 import { editor } from './editor';
 import { game } from './game';
+import { games } from './games';
 import { home } from './home';
 import { newGame } from './newGame';
 import { round } from './round';
@@ -16,6 +17,6 @@ import { wrapped } from './wrapped';
  * Every UI string in English, the language the app is written in and the one
  * any other language falls back to. One file per area of the app.
  */
-export const en = { common, home, welcome, settings, wrapped, newGame, game, round, decks, editor, ui, tournament } as const;
+export const en = { common, home, welcome, settings, wrapped, newGame, game, round, decks, editor, ui, tournament, games } as const;
 
 export type Messages = DeepString<typeof en>;

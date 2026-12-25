@@ -83,6 +83,8 @@ export const MODES: readonly { mode: GameMode; label: MessageKey; hint: MessageK
   { mode: 'classic', label: 'home.play.modes.classic', hint: 'home.play.hints.classic' },
   { mode: 'taboo', label: 'home.play.modes.taboo', hint: 'home.play.hints.taboo' },
   { mode: 'threeRounds', label: 'home.play.modes.threeRounds', hint: 'home.play.hints.threeRounds' },
+  { mode: 'speedRun', label: 'games.modes.speedRunTab', hint: 'games.modes.speedRunHint' },
+  { mode: 'hotPotato', label: 'games.modes.hotPotatoTab', hint: 'games.modes.hotPotatoHint' },
 ];
 
 const LENS = 62;

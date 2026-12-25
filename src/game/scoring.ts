@@ -1,3 +1,6 @@
+import { stolenCounts } from './allPlay';
+import { hotPotatoPoints } from './hotPotato';
+import { speedRunBonus } from './speedRun';
 import { streakBonusPoints } from './streak';
 import { hatProgress } from './threeRounds';
 import { correctValue } from './twists';
@@ -31,23 +34,51 @@ export type PlayerStanding = {
 };
 
 /**
- * Score for one round. Passes only cost anything when a penalty is set, and a
- * correct card is worth more than one only under the double points twist.
+ * Score for one round, for the team that played it. Passes only cost anything
+ * when a penalty is set, and a free skip never does. A correct card is worth
+ * more than one only under the double points twist or power-up, and a card
+ * another team stole scores for them, not here.
  */
 export function scoreRound(results: readonly RoundResult[], passPenalty: number, perCorrect = 1): number {
-  return results.reduce(
-    (total, result) => total + (result.outcome === 'correct' ? perCorrect : -passPenalty),
-    0,
-  );
+  return results.reduce((total, result) => {
+    if (result.outcome === 'correct') {
+      if (result.stolenBy) return total;
+      return total + perCorrect * (result.powerUp === 'double' ? 2 : 1);
+    }
+    return result.powerUp === 'skip' ? total : total - passPenalty;
+  }, 0);
 }
 
 /**
  * Score for a round, with its twist applied, plus a point for every five in a
- * row when the streak-bonus house rule is on.
+ * row when the streak-bonus house rule is on, and a speed run's time bonus.
+ * A hot potato round scores nothing for the cards: see roundPoints.
  */
-export function roundScore(round: Pick<Round, 'results' | 'twist'>, passPenalty: number, streakBonus = false): number {
+export function roundScore(
+  round: Pick<Round, 'results' | 'twist'> & Partial<Pick<Round, 'speedRunMs' | 'hotPotato'>>,
+  passPenalty: number,
+  streakBonus = false,
+): number {
+  if (round.hotPotato) return 0;
   const bonus = streakBonus ? streakBonusPoints(round.results) : 0;
-  return scoreRound(round.results, passPenalty, correctValue(round.twist)) + bonus;
+  return scoreRound(round.results, passPenalty, correctValue(round.twist)) + bonus + speedRunBonus(round);
+}
+
+/**
+ * Every team's points from one round: the playing team's score, any
+ * all-play cards other teams stole, and in hot potato a point for every team
+ * not left holding the phone.
+ */
+export function roundPoints(round: Round, session: Pick<Session, 'settings' | 'teams'>): Map<string, number> {
+  const { passPenalty, streakBonus, mode } = session.settings;
+  if (mode === 'hotPotato') return hotPotatoPoints(round, session.teams);
+
+  const points = new Map<string, number>([[round.teamId, roundScore(round, passPenalty, streakBonus)]]);
+  const perStolen = correctValue(round.twist);
+  for (const [teamId, count] of stolenCounts(round.results)) {
+    points.set(teamId, (points.get(teamId) ?? 0) + count * perStolen);
+  }
+  return points;
 }
 
 export function countOutcomes(results: readonly RoundResult[]): { correct: number; passed: number } {
@@ -81,15 +112,25 @@ export function standings(session: Session): Standing[] {
     });
   });
 
+  const hotPotato = session.settings.mode === 'hotPotato';
   for (const round of session.rounds) {
     const standing = byTeam.get(round.teamId);
     if (!standing) continue;
 
-    const { correct, passed } = countOutcomes(round.results);
+    const { correct, passed } = countOutcomes(round.results.filter((result) => !result.stolenBy));
     standing.correct += correct;
     standing.passed += passed;
-    standing.score += roundScore(round, session.settings.passPenalty, session.settings.streakBonus);
-    standing.roundsPlayed += 1;
+    for (const [teamId, points] of roundPoints(round, session)) {
+      const team = byTeam.get(teamId);
+      if (team) team.score += points;
+    }
+    for (const [teamId, count] of stolenCounts(round.results)) {
+      const team = byTeam.get(teamId);
+      if (team) team.correct += count;
+    }
+    // Every team plays in a hot potato round, so every team has had a go.
+    if (hotPotato) byTeam.forEach((team) => (team.roundsPlayed += 1));
+    else standing.roundsPlayed += 1;
   }
 
   const order = new Map(session.teams.map((team, index) => [team.id, index]));
@@ -124,10 +165,10 @@ export function playerStandings(session: Session): PlayerStanding[] {
       roundsPlayed: 0,
     };
 
-    const { correct, passed } = countOutcomes(round.results);
+    const { correct, passed } = countOutcomes(round.results.filter((result) => !result.stolenBy));
     existing.correct += correct;
     existing.passed += passed;
-    existing.score += roundScore(round, session.settings.passPenalty, session.settings.streakBonus);
+    existing.score += roundPoints(round, session).get(round.teamId) ?? 0;
     existing.roundsPlayed += 1;
 
     byPlayer.set(key, existing);
@@ -194,16 +235,17 @@ export function evaluateWinCondition(session: Session, poolExhausted = false): W
  * the busted word, since the room has just agreed nobody said it.
  */
 export function withOutcome(result: RoundResult, outcome: RoundResult['outcome']): RoundResult {
-  if (outcome === 'correct' && result.busted !== undefined) {
-    const { busted: _dropped, ...rest } = result;
-    return { ...rest, outcome };
+  const next: RoundResult = { ...result, outcome };
+  if (outcome === 'correct') {
+    delete next.busted;
+    if (next.powerUp === 'skip') delete next.powerUp;
+  } else {
+    // Nor is a card the room took back a buzzer beater, a steal, or doubled.
+    delete next.buzzerBeater;
+    delete next.stolenBy;
+    if (next.powerUp === 'double') delete next.powerUp;
   }
-  // Nor is a card the room took back a buzzer beater.
-  if (outcome === 'pass' && result.buzzerBeater) {
-    const { buzzerBeater: _dropped, ...rest } = result;
-    return { ...rest, outcome };
-  }
-  return { ...result, outcome };
+  return next;
 }
 
 /** Applies a recap edit. Returns a new session; the original is untouched. */
