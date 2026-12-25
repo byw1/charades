@@ -4,8 +4,8 @@
   "main": "expo-router/entry",
   "scripts": {
     "start": "expo start",
-    "ios": "expo start --ios",
-    "android": "expo start --android",
+    "ios": "expo run:ios",
+    "android": "expo run:android",
     "setup": "node scripts/setup.mjs",
     "phone:add": "npx eas-cli@latest device:create",
     "phone": "npx eas-cli@latest build --profile preview --platform ios",
@@ -16,6 +16,7 @@
     "test": "jest"
   },
   "dependencies": {
+    "@bacons/apple-targets": "^5.0.0",
     "@expo-google-fonts/bricolage-grotesque": "^0.4.1",
     "@expo-google-fonts/plus-jakarta-sans": "^0.4.2",
     "expo": "~57.0.27",

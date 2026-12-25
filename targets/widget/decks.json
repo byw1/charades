@@ -1,0 +1,446 @@
+{
+  "decks": [
+    {
+      "id": "dck_188b4d21",
+      "emoji": "🌹",
+      "accentColor": "#FF3D8B",
+      "teen": true,
+      "cardCount": 100,
+      "names": {
+        "en": "Reality TV",
+        "de": "Reality-TV",
+        "es": "Reality shows",
+        "fr": "Téléréalité",
+        "it": "Reality show",
+        "ja": "リアリティ＆バラエティ",
+        "ko": "예능 & 리얼리티",
+        "pt-BR": "Reality Shows",
+        "zh-Hans": "综艺真人秀"
+      }
+    },
+    {
+      "id": "dck_1cb54222",
+      "emoji": "🏀",
+      "accentColor": "#2EA8FF",
+      "teen": false,
+      "cardCount": 100,
+      "names": {
+        "en": "Sports",
+        "de": "Sport",
+        "es": "Deportes",
+        "fr": "Sport",
+        "it": "Sport",
+        "ja": "スポーツ",
+        "ko": "스포츠",
+        "pt-BR": "Esportes",
+        "zh-Hans": "体育"
+      }
+    },
+    {
+      "id": "dck_1fe18086",
+      "emoji": "🎮",
+      "accentColor": "#FF3B47",
+      "teen": false,
+      "cardCount": 100,
+      "names": {
+        "en": "Anime & Gaming",
+        "de": "Anime & Gaming",
+        "es": "Anime y videojuegos",
+        "fr": "Manga & jeux vidéo",
+        "it": "Anime e videogiochi",
+        "ja": "アニメ＆ゲーム",
+        "ko": "애니 & 게임",
+        "pt-BR": "Animes & Games",
+        "zh-Hans": "动漫与游戏"
+      }
+    },
+    {
+      "id": "dck_2788fedb",
+      "emoji": "⛄",
+      "accentColor": "#D32F2F",
+      "teen": false,
+      "cardCount": 60,
+      "names": {
+        "en": "Winter Holidays",
+        "de": "Winterfeste",
+        "es": "Fiestas decembrinas",
+        "fr": "Fêtes de fin d'année",
+        "it": "Feste d'inverno",
+        "ja": "冬のイベント",
+        "ko": "겨울 축제",
+        "pt-BR": "Natal e Ano-Novo",
+        "zh-Hans": "冬日节庆"
+      }
+    },
+    {
+      "id": "dck_2ec716e4",
+      "emoji": "🧸",
+      "accentColor": "#FFB300",
+      "teen": false,
+      "cardCount": 100,
+      "names": {
+        "en": "Kids",
+        "de": "Kinder",
+        "es": "Niños",
+        "fr": "Enfants",
+        "it": "Bambini",
+        "ja": "こども",
+        "ko": "어린이",
+        "pt-BR": "Infantil",
+        "zh-Hans": "儿童"
+      }
+    },
+    {
+      "id": "dck_3135ed82",
+      "emoji": "📼",
+      "accentColor": "#E040FB",
+      "teen": false,
+      "cardCount": 100,
+      "names": {
+        "en": "2010s Throwback",
+        "de": "Zurück in die 2010er",
+        "es": "Nostalgia 2010s",
+        "fr": "Nostalgie 2010",
+        "it": "Ritorno agli anni 2010",
+        "ja": "2010年代あるある",
+        "ko": "2010년대 추억 소환",
+        "pt-BR": "Nostalgia anos 2010",
+        "zh-Hans": "2010年代回忆杀"
+      }
+    },
+    {
+      "id": "dck_37a64828",
+      "emoji": "💬",
+      "accentColor": "#E040FB",
+      "teen": false,
+      "cardCount": 100,
+      "names": {
+        "en": "Movie & TV Quotes",
+        "de": "Film- & Serienzitate",
+        "es": "Frases de cine y TV",
+        "fr": "Répliques cultes",
+        "it": "Battute di film e serie",
+        "ja": "映画＆ドラマの名台詞",
+        "ko": "영화 & 드라마 명대사",
+        "pt-BR": "Frases de Filmes e Séries",
+        "zh-Hans": "影视经典台词"
+      }
+    },
+    {
+      "id": "dck_4ea33ff1",
+      "emoji": "💅",
+      "accentColor": "#E040FB",
+      "teen": true,
+      "cardCount": 100,
+      "names": {
+        "en": "Gen Z Slang",
+        "de": "Gen-Z-Slang",
+        "es": "Jerga Gen Z",
+        "fr": "Argot de la Gen Z",
+        "it": "Slang Gen Z",
+        "ja": "若者言葉",
+        "ko": "MZ 신조어",
+        "pt-BR": "Gírias da Geração Z",
+        "zh-Hans": "Z世代网络热词"
+      }
+    },
+    {
+      "id": "dck_55b0838d",
+      "emoji": "📱",
+      "accentColor": "#5B5BFF",
+      "teen": false,
+      "cardCount": 100,
+      "names": {
+        "en": "Viral Internet",
+        "de": "Viral im Netz",
+        "es": "Internet viral",
+        "fr": "Viral sur Internet",
+        "it": "Internet virale",
+        "ja": "ネットでバズったもの",
+        "ko": "인터넷 밈",
+        "pt-BR": "Viral na Internet",
+        "zh-Hans": "网络爆梗"
+      }
+    },
+    {
+      "id": "dck_5731c307",
+      "emoji": "😜",
+      "accentColor": "#5B5BFF",
+      "teen": false,
+      "cardCount": 100,
+      "names": {
+        "en": "Emoji Charades",
+        "de": "Emoji-Pantomime",
+        "es": "Mímica con emojis",
+        "fr": "Devinettes emoji",
+        "it": "Mimo con le emoji",
+        "ja": "絵文字ジェスチャー",
+        "ko": "이모지 몸으로 말해요",
+        "pt-BR": "Mímica de Emoji",
+        "zh-Hans": "表情包猜猜猜"
+      }
+    },
+    {
+      "id": "dck_5f19a58b",
+      "emoji": "🍟",
+      "accentColor": "#FFE500",
+      "teen": false,
+      "cardCount": 100,
+      "names": {
+        "en": "Snacks & Fast Food",
+        "de": "Snacks & Fast Food",
+        "es": "Botanas y comida rápida",
+        "fr": "Snacks & fast-food",
+        "it": "Snack e fast food",
+        "ja": "お菓子＆ファストフード",
+        "ko": "과자 & 패스트푸드",
+        "pt-BR": "Lanches & Fast-Food",
+        "zh-Hans": "零食快餐"
+      }
+    },
+    {
+      "id": "dck_703a8f29",
+      "emoji": "⭐",
+      "accentColor": "#9B5CFF",
+      "teen": false,
+      "cardCount": 100,
+      "names": {
+        "en": "Celebrities",
+        "de": "Promis",
+        "es": "Celebridades",
+        "fr": "Célébrités",
+        "it": "Vip",
+        "ja": "有名人",
+        "ko": "유명인",
+        "pt-BR": "Famosos",
+        "zh-Hans": "明星名人"
+      }
+    },
+    {
+      "id": "dck_7f210d51",
+      "emoji": "🎓",
+      "accentColor": "#FFE500",
+      "teen": true,
+      "cardCount": 100,
+      "names": {
+        "en": "College Life",
+        "de": "Unileben",
+        "es": "Vida universitaria",
+        "fr": "Vie étudiante",
+        "it": "Vita da universitari",
+        "ja": "大学生活あるある",
+        "ko": "대학 생활",
+        "pt-BR": "Vida na Faculdade",
+        "zh-Hans": "大学生活"
+      }
+    },
+    {
+      "id": "dck_9eb7ee7f",
+      "emoji": "🎃",
+      "accentColor": "#FF6D00",
+      "teen": false,
+      "cardCount": 60,
+      "names": {
+        "en": "Halloween",
+        "de": "Halloween",
+        "es": "Halloween y Día de Muertos",
+        "fr": "Halloween",
+        "it": "Halloween",
+        "ja": "ハロウィン",
+        "ko": "핼러윈",
+        "pt-BR": "Halloween",
+        "zh-Hans": "万圣节"
+      }
+    },
+    {
+      "id": "dck_a1f9ed16",
+      "emoji": "💘",
+      "accentColor": "#EC407A",
+      "teen": false,
+      "cardCount": 60,
+      "names": {
+        "en": "Valentine’s Day",
+        "de": "Valentinstag",
+        "es": "Día del Amor y la Amistad",
+        "fr": "Saint-Valentin",
+        "it": "San Valentino",
+        "ja": "バレンタインデー",
+        "ko": "밸런타인데이",
+        "pt-BR": "Dia dos Namorados",
+        "zh-Hans": "情人节"
+      }
+    },
+    {
+      "id": "dck_b5a8aab1",
+      "emoji": "🎤",
+      "accentColor": "#00C2B2",
+      "teen": false,
+      "cardCount": 100,
+      "names": {
+        "en": "Music Icons",
+        "de": "Musik-Ikonen",
+        "es": "Íconos de la música",
+        "fr": "Icônes de la musique",
+        "it": "Icone della musica",
+        "ja": "音楽スター",
+        "ko": "음악 아이콘",
+        "pt-BR": "Ícones da Música",
+        "zh-Hans": "音乐巨星"
+      }
+    },
+    {
+      "id": "dck_bb222cd4",
+      "emoji": "🎭",
+      "accentColor": "#9B5CFF",
+      "teen": false,
+      "cardCount": 100,
+      "names": {
+        "en": "Act It Out",
+        "de": "Pantomime",
+        "es": "Actúalo",
+        "fr": "Mime-le !",
+        "it": "Mimo",
+        "ja": "ジェスチャーで演じろ",
+        "ko": "몸으로 말해요",
+        "pt-BR": "Mímica",
+        "zh-Hans": "你比我猜"
+      }
+    },
+    {
+      "id": "dck_c0d5d05f",
+      "emoji": "🍕",
+      "accentColor": "#FF3B47",
+      "teen": false,
+      "cardCount": 100,
+      "names": {
+        "en": "Food & Drink",
+        "de": "Essen & Trinken",
+        "es": "Comida y bebida",
+        "fr": "Bouffe & boissons",
+        "it": "Cibo e bevande",
+        "ja": "食べ物＆飲み物",
+        "ko": "음식 & 음료",
+        "pt-BR": "Comes & Bebes",
+        "zh-Hans": "美食饮品"
+      }
+    },
+    {
+      "id": "dck_db944067",
+      "emoji": "🍿",
+      "accentColor": "#FF3D8B",
+      "teen": false,
+      "cardCount": 100,
+      "names": {
+        "en": "Movie Night",
+        "de": "Filmabend",
+        "es": "Noche de películas",
+        "fr": "Soirée ciné",
+        "it": "Serata film",
+        "ja": "映画ナイト",
+        "ko": "영화의 밤",
+        "pt-BR": "Noite de Cinema",
+        "zh-Hans": "电影之夜"
+      }
+    },
+    {
+      "id": "dck_e8366425",
+      "emoji": "🏖️",
+      "accentColor": "#00ACC1",
+      "teen": false,
+      "cardCount": 60,
+      "names": {
+        "en": "Summer",
+        "de": "Sommer",
+        "es": "Verano",
+        "fr": "Été",
+        "it": "Estate",
+        "ja": "夏",
+        "ko": "여름",
+        "pt-BR": "Verão",
+        "zh-Hans": "夏日"
+      }
+    },
+    {
+      "id": "dck_ee9c1331",
+      "emoji": "🦁",
+      "accentColor": "#00C2B2",
+      "teen": false,
+      "cardCount": 100,
+      "names": {
+        "en": "Animals",
+        "de": "Tiere",
+        "es": "Animales",
+        "fr": "Animaux",
+        "it": "Animali",
+        "ja": "どうぶつ",
+        "ko": "동물",
+        "pt-BR": "Animais",
+        "zh-Hans": "动物世界"
+      }
+    },
+    {
+      "id": "dck_ffde7880",
+      "emoji": "🏠",
+      "accentColor": "#2EA8FF",
+      "teen": false,
+      "cardCount": 100,
+      "names": {
+        "en": "Home Sweet Home",
+        "de": "Trautes Heim",
+        "es": "Hogar, dulce hogar",
+        "fr": "À la maison",
+        "it": "Casa dolce casa",
+        "ja": "おうちのもの",
+        "ko": "즐거운 나의 집",
+        "pt-BR": "Lar, Doce Lar",
+        "zh-Hans": "居家好物"
+      }
+    }
+  ],
+  "seasons": [
+    {
+      "deckId": "dck_9eb7ee7f",
+      "from": [
+        10,
+        1
+      ],
+      "to": [
+        11,
+        2
+      ]
+    },
+    {
+      "deckId": "dck_2788fedb",
+      "from": [
+        12,
+        1
+      ],
+      "to": [
+        1,
+        6
+      ]
+    },
+    {
+      "deckId": "dck_a1f9ed16",
+      "from": [
+        2,
+        1
+      ],
+      "to": [
+        2,
+        15
+      ]
+    },
+    {
+      "deckId": "dck_e8366425",
+      "from": [
+        6,
+        1
+      ],
+      "to": [
+        8,
+        31
+      ]
+    }
+  ]
+}

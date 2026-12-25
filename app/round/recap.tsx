@@ -1,11 +1,13 @@
 import { useRouter } from 'expo-router';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { Animated, ScrollView, StyleSheet, View } from 'react-native';
+import { dailyResult } from '@/game/daily';
 import { countOutcomes, roundScore } from '@/game/scoring';
 import { streakBonusPoints } from '@/game/streak';
 import { whoseTurn } from '@/game/session';
 import { twistById } from '@/game/twists';
 import type { Outcome, RoundResult } from '@/game/types';
+import { useDailyStore } from '@/hooks/useDaily';
 import { useDatabase } from '@/hooks/useDatabase';
 import { useHaptics } from '@/hooks/useHaptics';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
@@ -49,6 +51,9 @@ export default function RoundRecapScreen() {
   const cleared = useSessionStore((s) => s.roundState.cleared);
   const overrideResult = useSessionStore((s) => s.overrideResult);
   const commitRound = useSessionStore((s) => s.commitRound);
+  const completeSession = useSessionStore((s) => s.completeSession);
+  const roundMs = useSessionStore((s) => s.roundState.bankedMs);
+  const recordDaily = useDailyStore((s) => s.record);
 
   const [saving, setSaving] = useState(false);
   const haptics = useHaptics();
@@ -102,7 +107,24 @@ export default function RoundRecapScreen() {
     setSaving(true);
 
     try {
-      await commitRound(database.db, new Date().toISOString());
+      const now = new Date();
+      const committed = await commitRound(database.db, now.toISOString());
+      // The daily challenge is one round: it ends here, with a score to share.
+      if (committed?.daily) {
+        await completeSession(database.db, now.toISOString());
+        const played = committed.rounds.at(-1);
+        const replay = useDailyStore.getState().history.some((r) => r.day === committed.daily?.day);
+        recordDaily(
+          dailyResult({
+            date: new Date(committed.daily.day + 'T12:00:00'),
+            deckId: committed.daily.deckId,
+            results: played?.results ?? results,
+            endedAtMs: roundMs,
+          }),
+        );
+        router.replace(replay ? '/daily?replay=1' : '/daily');
+        return;
+      }
       router.replace('/round/standings');
     } finally {
       setSaving(false);
@@ -160,7 +182,11 @@ export default function RoundRecapScreen() {
 
           {cleared ? (
             <Text variant="caption" tone="muted">
-              {openRound?.phase === 3 ? t('round.recap.clearedGameOver') : t('round.recap.clearedPhase')}
+              {session?.daily
+                ? t('daily.recapAllDone')
+                : openRound?.phase === 3
+                  ? t('round.recap.clearedGameOver')
+                  : t('round.recap.clearedPhase')}
             </Text>
           ) : null}
 
