@@ -164,15 +164,56 @@ describe('persistence', () => {
     store().beginRound('rnd_1', '2026-07-26T18:00:00Z');
     store().start(0);
 
-    const first = store().roundState.card!;
     store().resolve('pass', 100);
-    store().overrideResult(poolCardKey(first), 'correct');
+    store().overrideResult(0, 'correct');
 
     store().endRound(10_000);
     await store().commitRound(asDb(), '2026-07-26T18:01:00Z');
 
     const stored = await getSession(db, 'ses_1');
     expect(stored?.rounds[0]?.results[0]?.outcome).toBe('correct');
+  });
+
+  it('fixes one answer when the same card came up twice in a round', () => {
+    // Three-round mode: a passed card goes back in the hat and can come round
+    // again before the clock runs out.
+    start({ mode: 'threeRounds', hatSize: 2 });
+    store().beginRound('rnd_1', '2026-07-26T18:00:00Z');
+    store().start(0);
+
+    const first = poolCardKey(store().roundState.card!);
+    store().resolve('pass', 100);
+    store().resolve('pass', 200);
+    expect(poolCardKey(store().roundState.card!)).toBe(first);
+    store().resolve('correct', 300);
+
+    store().overrideResult(0, 'correct');
+    const outcomes = store().roundState.results.map((r) => [r.cardId === first, r.outcome]);
+    expect(outcomes).toEqual([
+      [true, 'correct'],
+      [false, 'pass'],
+      [true, 'correct'],
+    ]);
+
+    store().overrideResult(2, 'pass');
+    expect(store().roundState.results[0]?.outcome).toBe('correct');
+    expect(store().roundState.results[2]?.outcome).toBe('pass');
+  });
+
+  it('counts the decks as used up when a round starts on the recycled pile', async () => {
+    // Every card seen, the last one still on screen as time ran out: the
+    // next round's first card is where the decks run out.
+    start({ winCondition: { kind: 'deckExhausted' } }, [makeJustPlayTeam()]);
+    store().beginRound('rnd_1', '2026-07-26T18:00:00Z');
+    store().start(0);
+    for (let i = 0; i < 39; i += 1) store().resolve('correct', (i + 1) * 100);
+    expect(store().poolExhausted).toBe(false);
+    store().endRound(60_000);
+    await store().commitRound(asDb(), '2026-07-26T18:01:00Z');
+
+    store().beginRound('rnd_2', '2026-07-26T18:02:00Z');
+    store().start(0);
+    expect(store().poolExhausted).toBe(true);
   });
 
   it('marks the session complete so it stops being resumable', async () => {

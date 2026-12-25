@@ -17,8 +17,8 @@ export const round = {
     youreUp: "{name}, you’re up",
     /** big headline when players have no names */
     phoneOnForehead: "Phone on your forehead",
-    hintTilt: "Tip down if you got it, up to pass",
-    hintSwipe: "Swipe up if you got it, down to pass",
+    hintTilt: "Tip down if you got it, up to pass. Or throw the card: right got it, left pass",
+    hintSwipe: "Throw the card right if you got it, left to pass",
     hintTap: "Tap the top if you got it, the bottom to pass",
     /** screen reader label; {who} is the headline above, {count} the 3-2-1 countdown number */
     countdownA11y: "{who}. Starting in {count}. Tap to start now.",
@@ -59,7 +59,7 @@ export const round = {
     gotIt: "Got it",
     /** screen reader label for the bottom half of the screen (skip the card) */
     pass: "Pass",
-    swipeA11y: "Swipe up for got it, down to pass",
+    swipeA11y: "Throw the card up or right for got it, down or left to pass",
     /** huge text when every card in the hat has been guessed; keep very short */
     hatEmpty: "Hat’s empty!",
     /** pill for the room in the moment after time runs out, while the card can still be got */

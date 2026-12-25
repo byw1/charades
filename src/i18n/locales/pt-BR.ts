@@ -166,14 +166,14 @@ export const ptBR: Messages = {
     controls: {
       tilt: {
         caption: 'Incline pra baixo se acertou',
-        detail: 'Incline pra cima pra pular. Quem acertar mais cartas antes do tempo acabar vence.',
+        detail: 'Incline para cima para passar, ou jogue a carta: direita se acertou, esquerda para passar. Quem acertar mais cartas antes do tempo acabar vence.',
         tryIt: 'Teste: segure o celular em pé e incline para baixo',
         triedGot: '✅ Acertou! É assim que pontua',
         triedPass: 'Isso é passar. Incline para baixo para pontuar',
       },
       swipe: {
-        caption: 'Deslize pra cima se acertou',
-        detail: 'Deslize pra baixo pra pular, em qualquer lugar da tela. Quem acertar mais cartas antes do tempo acabar vence.',
+        caption: 'Jogue a carta para a direita se acertou',
+        detail: 'Jogue para a esquerda para passar, em qualquer lugar da tela. Quem acertar mais cartas antes do tempo acabar vence.',
       },
       tap: {
         caption: 'Toque em cima se acertou',
@@ -212,12 +212,12 @@ export const ptBR: Messages = {
       tilt: {
         label: 'Inclinar',
         detail: 'Baixo acertou, cima pula',
-        note: 'Inclinar substitui o toque durante a rodada inteira, então uma mão encostada na tela não responde por você. Se o sensor de movimento não funcionar, o toque assume sozinho.',
+        note: 'Inclinar substitui o toque durante a rodada inteira, então uma mão encostada na tela não responde por você. Se o sensor de movimento não funcionar, o toque assume sozinho. Jogar a carta com o dedo também funciona.',
       },
       swipe: {
         label: 'Deslizar',
-        detail: 'Cima acertou, baixo pula',
-        note: 'Deslize em qualquer lugar da tela: pra cima acertou, pra baixo pula. Sem mirar, e mão encostada não conta.',
+        detail: 'Direita/cima: acertou, esquerda/baixo: passa',
+        note: 'Arraste a carta e jogue: para cima ou para a direita se acertou, para baixo ou para a esquerda para passar. Sem mirar, e uma mão apoiada não conta.',
       },
       tap: {
         label: 'Tocar',
@@ -571,8 +571,8 @@ export const ptBR: Messages = {
     intro: {
       youreUp: '{name}, sua vez',
       phoneOnForehead: 'Celular na testa',
-      hintTilt: 'Incline pra baixo se acertou, pra cima pra pular',
-      hintSwipe: 'Deslize pra cima se acertou, pra baixo pra pular',
+      hintTilt: 'Incline para baixo se acertou, para cima para passar. Ou jogue a carta: direita acertou, esquerda passa',
+      hintSwipe: 'Jogue a carta para a direita se acertou, para a esquerda para passar',
       hintTap: 'Toque em cima se acertou, embaixo pra pular',
       countdownA11y: '{who}. Começando em {count}. Toque para começar agora.',
       tapWhenReady: 'Toque quando estiver pronto',
@@ -600,7 +600,7 @@ export const ptBR: Messages = {
       pause: 'Pausar',
       gotIt: 'Acertou',
       pass: 'Pular',
-      swipeA11y: 'Deslize pra cima se acertou, pra baixo pra pular',
+      swipeA11y: 'Jogue a carta para cima ou para a direita se acertou, para baixo ou para a esquerda para passar',
       hatEmpty: 'Chapéu vazio!',
       buzzerBadge: '⏰ Última chance!',
       buzzerBeater: 'No estouro do cronômetro!',

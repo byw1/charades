@@ -55,6 +55,12 @@ describe('wrapNight', () => {
     expect(wrapped.deckIds.sort()).toEqual(['dck_a', 'dck_b']);
   });
 
+  it('gives a warm-up best round its own, shorter length', () => {
+    const warm = { ...round('Sam', tonight(20), [r('d/a', 'correct', 2_000), r('d/b', 'correct', 4_000)]), warmUp: true as const };
+    const wrapped = wrapNight([game('s1', [warm])], now)!;
+    expect(wrapped.bestRound).toEqual({ name: 'Sam', cards: 2, seconds: 30 });
+  });
+
   it('lists the night’s misses, most-passed first, leaving out cards guessed later', () => {
     const sessions = [
       game('s1', [
