@@ -444,31 +444,34 @@ export default function RoundPlayScreen() {
         </View>
       ) : null}
 
-      {/* For the room, not the holder: how the round is going. */}
-      <View style={[styles.tally, pillTop]} pointerEvents="none" accessible={false}>
-        <Icon name="check" size={18} color={onAccent} weight={3.5} />
-        <Text style={[styles.tallyText, { color: onAccent }]} allowFontScaling={false}>
-          {got}
-        </Text>
-        {/* On a roll: a fire pill that pops again with every card added. */}
-        {streak >= STREAK_SHOWN_FROM ? (
-          <PopIn key={streak} style={styles.streak}>
-            <Text style={styles.streakText} allowFontScaling={false}>
-              🔥{streak}
-              {bonusNow ? ` · ${t('round.play.streakBonusPill')}` : ''}
+      {/* For the room, not the holder: how the round is going, and the rule in
+          force (a chaos twist or the hat's phase). One row, so a long rule and
+          a streak pill can't land on top of each other: if they don't both
+          fit, the rule drops to a second line. */}
+      <View style={[styles.pills, pillTop]} pointerEvents="none" accessible={false}>
+        <View style={styles.tally}>
+          <Icon name="check" size={18} color={onAccent} weight={3.5} />
+          <Text style={[styles.tallyText, { color: onAccent }]} allowFontScaling={false}>
+            {got}
+          </Text>
+          {/* On a roll: a fire pill that pops again with every card added. */}
+          {streak >= STREAK_SHOWN_FROM ? (
+            <PopIn key={streak} style={styles.streak}>
+              <Text style={styles.streakText} allowFontScaling={false}>
+                🔥{streak}
+                {bonusNow ? ` · ${t('round.play.streakBonusPill')}` : ''}
+              </Text>
+            </PopIn>
+          ) : null}
+        </View>
+        {badge ? (
+          <View style={styles.badge}>
+            <Text style={[styles.badgeText, { color: onAccent }]} allowFontScaling={false} numberOfLines={1}>
+              {badge}
             </Text>
-          </PopIn>
+          </View>
         ) : null}
       </View>
-
-      {/* The rule in force, for the room: a chaos twist or the hat's phase. */}
-      {badge ? (
-        <View style={[styles.badge, pillTop]} pointerEvents="none" accessible={false}>
-          <Text style={[styles.badgeText, { color: onAccent }]} allowFontScaling={false} numberOfLines={1}>
-            {badge}
-          </Text>
-        </View>
-      ) : null}
 
       {/* Time's run out but the card is still up: for the room, a last chance. */}
       {atTheBuzzer ? (
@@ -678,10 +681,18 @@ const styles = StyleSheet.create({
   blank: {
     flex: 1,
   },
-  tally: {
+  pills: {
     position: 'absolute',
     top: 30,
+    left: 52,
     right: 52,
+    // Tally first, from the right; the rule wraps under it when both don't fit.
+    flexDirection: 'row-reverse',
+    flexWrap: 'wrap',
+    alignItems: 'flex-start',
+    gap: 6,
+  },
+  tally: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 4,
@@ -691,10 +702,9 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(0,0,0,0.22)',
   },
   badge: {
-    position: 'absolute',
-    top: 30,
-    left: 52,
-    maxWidth: '55%',
+    flexShrink: 1,
+    // Pushed to the left edge, on the tally's line or the one under it.
+    marginRight: 'auto',
     paddingHorizontal: space.sm + 4,
     paddingVertical: 4,
     borderRadius: radius.pill,

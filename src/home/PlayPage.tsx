@@ -524,6 +524,8 @@ const styles = StyleSheet.create({
   meta: { fontFamily: font.bold, fontSize: 15, lineHeight: 20, opacity: 0.85 },
   bottom: { alignItems: 'center', gap: space.md, paddingBottom: space.md },
   hint: { fontFamily: font.heavy, fontSize: 15, lineHeight: 20, paddingHorizontal: gutter },
+  // The modes scroll inside their own row, so on a small phone, either way
+  // up, the timer stays beside them rather than going off the screen.
   modeRow: { flexDirection: 'row', alignItems: 'center', gap: space.sm, maxWidth: '100%', paddingHorizontal: gutter },
   timer: {
     flexDirection: 'row',
