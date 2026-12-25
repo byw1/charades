@@ -157,14 +157,14 @@ export const fr: Messages = {
     controls: {
       tilt: {
         caption: 'Penche vers le bas si tu as trouvé',
-        detail: 'Vers le haut pour passer. Le plus de cartes avant la fin gagne.',
+        detail: 'Penche vers le haut pour passer, ou lance la carte : à droite si tu as trouvé, à gauche pour passer. Le plus de cartes avant la fin du temps gagne.',
         tryIt: 'Essaie : tiens le téléphone droit, puis penche-le vers le bas',
         triedGot: '✅ Trouvé ! C’est comme ça qu’on marque',
         triedPass: 'Ça, c’est passer. Penche-le vers le bas pour marquer',
       },
       swipe: {
-        caption: 'Glisse vers le haut si tu as trouvé',
-        detail: 'Vers le bas pour passer, n’importe où sur l’écran. Le plus de cartes avant la fin gagne.',
+        caption: 'Lance la carte à droite si tu as trouvé',
+        detail: 'Lance-la à gauche pour passer, n’importe où sur l’écran. Le plus de cartes avant la fin du temps gagne.',
       },
       tap: {
         caption: 'Touche en haut si tu as trouvé',
@@ -199,12 +199,12 @@ export const fr: Messages = {
       tilt: {
         label: 'Pencher',
         detail: 'Bas : trouvé, haut : passer',
-        note: 'Pencher remplace le toucher pendant toute la manche : une main posée sur l’écran ne peut pas répondre à ta place. Si le capteur de mouvement ne réagit pas, le toucher prend le relais tout seul.',
+        note: 'Pencher remplace le toucher pendant toute la manche : une main posée sur l’écran ne peut pas répondre à ta place. Si le capteur de mouvement ne réagit pas, le toucher prend le relais tout seul. Lancer la carte du doigt marche aussi.',
       },
       swipe: {
         label: 'Glisser',
-        detail: 'Haut : trouvé, bas : passer',
-        note: 'Glisse n’importe où sur l’écran : vers le haut pour trouvé, vers le bas pour passer. Pas besoin de viser, et une main posée ne compte pas.',
+        detail: 'Droite/haut : trouvé, gauche/bas : passer',
+        note: 'Fais glisser la carte et lance-la : en haut ou à droite si tu as trouvé, en bas ou à gauche pour passer. Pas besoin de viser, et une main posée ne compte pas.',
       },
       tap: {
         label: 'Toucher',
@@ -548,8 +548,8 @@ export const fr: Messages = {
     intro: {
       youreUp: '{name}, à toi',
       phoneOnForehead: 'Téléphone sur le front',
-      hintTilt: 'Penche vers le bas si tu as trouvé, vers le haut pour passer',
-      hintSwipe: 'Glisse vers le haut si tu as trouvé, vers le bas pour passer',
+      hintTilt: 'Penche vers le bas si tu as trouvé, vers le haut pour passer. Ou lance la carte : droite trouvé, gauche passer',
+      hintSwipe: 'Lance la carte à droite si tu as trouvé, à gauche pour passer',
       hintTap: 'Touche en haut si tu as trouvé, en bas pour passer',
       countdownA11y: '{who}. Début dans {count}. Touche pour commencer tout de suite.',
       tapWhenReady: 'Touche quand tu es prêt',
@@ -575,7 +575,7 @@ export const fr: Messages = {
       pause: 'Pause',
       gotIt: 'Trouvé',
       pass: 'Passer',
-      swipeA11y: 'Glisse vers le haut pour trouvé, vers le bas pour passer',
+      swipeA11y: 'Lance la carte vers le haut ou à droite si tu as trouvé, vers le bas ou à gauche pour passer',
       hatEmpty: 'Chapeau vide !',
       buzzerBadge: '⏰ Dernière chance !',
       buzzerBeater: 'Au buzzer !',

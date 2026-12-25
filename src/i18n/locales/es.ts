@@ -165,14 +165,14 @@ export const es: Messages = {
     controls: {
       tilt: {
         caption: 'Inclínalo hacia abajo si aciertas',
-        detail: 'Hacia arriba para pasar. Gana quien acierte más cartas antes de que acabe el tiempo.',
+        detail: 'Inclínalo hacia arriba para pasar, o lanza la carta: derecha si la adivinaste, izquierda para pasar. Gana quien adivine más cartas antes de que se acabe el tiempo.',
         tryIt: 'Pruébalo: sostén el móvil y inclínalo hacia abajo',
         triedGot: '✅ ¡Acertada! Así se puntúa',
         triedPass: 'Eso es pasar. Inclínalo hacia abajo para puntuar',
       },
       swipe: {
-        caption: 'Desliza hacia arriba si aciertas',
-        detail: 'Hacia abajo para pasar, en cualquier parte de la pantalla. Gana quien acierte más cartas antes de que acabe el tiempo.',
+        caption: 'Lanza la carta a la derecha si la adivinaste',
+        detail: 'Lánzala a la izquierda para pasar, en cualquier parte de la pantalla. Gana quien adivine más cartas antes de que se acabe el tiempo.',
       },
       tap: {
         caption: 'Toca arriba si aciertas',
@@ -211,12 +211,12 @@ export const es: Messages = {
       tilt: {
         label: 'Inclinar',
         detail: 'Abajo acierto, arriba paso',
-        note: 'Inclinar sustituye a tocar durante toda la ronda, así una mano apoyada en la pantalla no responde por ti. Si el sensor de movimiento no responde, se activa tocar automáticamente.',
+        note: 'Inclinar sustituye a tocar durante toda la ronda, así una mano apoyada en la pantalla no responde por ti. Si el sensor de movimiento no responde, se activa tocar automáticamente. Lanzar la carta con el dedo también funciona.',
       },
       swipe: {
         label: 'Deslizar',
-        detail: 'Arriba acierto, abajo paso',
-        note: 'Desliza en cualquier parte de la pantalla: arriba si aciertas, abajo para pasar. Sin apuntar, y una mano apoyada no cuenta.',
+        detail: 'Derecha/arriba: la tienes; izquierda/abajo: pasar',
+        note: 'Arrastra la carta y lánzala: arriba o a la derecha si la adivinaste, abajo o a la izquierda para pasar. Sin apuntar, y una mano apoyada no cuenta.',
       },
       tap: {
         label: 'Tocar',
@@ -570,8 +570,8 @@ export const es: Messages = {
     intro: {
       youreUp: '{name}, te toca',
       phoneOnForehead: 'Teléfono a la frente',
-      hintTilt: 'Abajo si aciertas, arriba para pasar',
-      hintSwipe: 'Desliza arriba si aciertas, abajo para pasar',
+      hintTilt: 'Inclina hacia abajo si la adivinaste, hacia arriba para pasar. O lanza la carta: derecha la tienes, izquierda pasas',
+      hintSwipe: 'Lanza la carta a la derecha si la adivinaste, a la izquierda para pasar',
       hintTap: 'Toca arriba si aciertas, abajo para pasar',
       countdownA11y: '{who}. Empieza en {count}. Toca para empezar ya.',
       tapWhenReady: 'Toca cuando estés listo',
@@ -599,7 +599,7 @@ export const es: Messages = {
       pause: 'Pausa',
       gotIt: 'Acierto',
       pass: 'Paso',
-      swipeA11y: 'Desliza arriba si aciertas, abajo para pasar',
+      swipeA11y: 'Lanza la carta hacia arriba o a la derecha si la adivinaste, hacia abajo o a la izquierda para pasar',
       hatEmpty: '¡Sombrero vacío!',
       buzzerBadge: '⏰ ¡Última oportunidad!',
       buzzerBeater: '¡Sobre la bocina!',

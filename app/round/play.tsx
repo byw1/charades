@@ -1,13 +1,13 @@
 import { useRouter } from 'expo-router';
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { AppState, Pressable, StyleSheet, Text, View } from 'react-native';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { Animated, AppState, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { cardExitDirection, type AnswerSource, type ExitDirection } from '@/game/cardExit';
 import type { PoolCard } from '@/game/cardDrawer';
 import { clockBeat, TICK_FROM_SECONDS } from '@/game/clock';
 import { remainingMs } from '@/game/round';
 import { currentStreak, justEarnedStreakBonus, STREAK_BONUS_EVERY, STREAK_SHOWN_FROM } from '@/game/streak';
-import { swipeOutcome, tapOutcome } from '@/game/swipe';
+import { tapOutcome, THROW_DISTANCE, throwOutcome, type ThrowDirection } from '@/game/swipe';
 import { phaseInfo } from '@/game/threeRounds';
 import { twistById } from '@/game/twists';
 import type { Outcome } from '@/game/types';
@@ -28,9 +28,9 @@ import { FlashOverlay } from '@/ui/FlashOverlay';
 import { Icon } from '@/ui/Icon';
 import { useLayout } from '@/ui/layout';
 import { Mascot } from '@/ui/Mascot';
-import { CardEnter, CardExit, PopIn, Pulse } from '@/ui/motion';
+import { CardEnter, CardExit, dragTurn, PopIn, Pulse } from '@/ui/motion';
 import { TimerBar } from '@/ui/TimerBar';
-import { color, flashMs, font, radius, space } from '@/ui/tokens';
+import { color, flashMs, font, palette, radius, space } from '@/ui/tokens';
 
 const TIME_UP_MASCOT = 150;
 
@@ -88,8 +88,17 @@ export default function RoundPlayScreen() {
   /** The last card was got in the buzzer-beater window. */
   const [beatTheBuzzer, setBeatTheBuzzer] = useState(false);
   /** Answered cards on their way off the screen, newest last. */
-  const [leaving, setLeaving] = useState<{ id: number; card: PoolCard; direction: ExitDirection }[]>([]);
+  const [leaving, setLeaving] = useState<
+    { id: number; card: PoolCard; direction: ExitDirection; from?: { x: number; y: number } }[]
+  >([]);
   const leavingId = useRef(0);
+  /** Where the holder's finger has dragged the card, in points from the middle. */
+  const [drag] = useState<Drag>(() => ({ xy: new Animated.ValueXY({ x: 0, y: 0 }), got: new Animated.Value(0), pass: new Animated.Value(0) }));
+  // A new card, or the round ending, puts the card back in the middle before
+  // anything is drawn, so the next card never appears where the last was let go.
+  useLayoutEffect(() => {
+    resetDrag(drag);
+  }, [drag, state.results.length, state.phase]);
 
   useRoundScreenMode({ boostBrightness: settings.boostBrightness });
 
@@ -194,7 +203,7 @@ export default function RoundPlayScreen() {
   }, [haptics, router, sound, state.phase]);
 
   const onResolve = useCallback(
-    (outcome: Outcome, busted?: string, by: AnswerSource = 'finger') => {
+    (outcome: Outcome, busted?: string, by: AnswerSource = 'finger', thrown?: { direction: ThrowDirection; x: number; y: number }) => {
       if (state.phase !== 'running' && state.phase !== 'buzzer') return;
       const atTheBuzzer = state.phase === 'buzzer';
       // A pass in the buzzer-beater window just lets the round end.
@@ -218,8 +227,10 @@ export default function RoundPlayScreen() {
       // The answered card flies off the way the holder moved.
       if (card) {
         leavingId.current += 1;
-        const direction = cardExitDirection(by, outcome);
-        setLeaving((current) => [...current.slice(-2), { id: leavingId.current, card, direction }]);
+        // A thrown card carries on from where the finger let go of it.
+        const direction = thrown?.direction ?? cardExitDirection(by, outcome);
+        const from = thrown ? { x: thrown.x, y: thrown.y } : undefined;
+        setLeaving((current) => [...current.slice(-2), { id: leavingId.current, card, direction, from }]);
       }
 
       flashId.current += 1;
@@ -350,16 +361,37 @@ export default function RoundPlayScreen() {
           top={upright ? insets.top + 2 : undefined}
         />
         {card ? (
-          // Keyed per deal, so each new card drops in, even a repeat.
-          <CardEnter key={state.results.length} style={styles.blank}>
-            <CardFace
-              text={card.text}
-              accentColor={accent}
-              note={card.note}
-              image={card.image}
-              taboo={mode === 'taboo' ? card.taboo : undefined}
-            />
-          </CardEnter>
+          // Follows the holder's finger, leaning as it goes, like a card on a
+          // dating app. Keyed per deal inside, so each new card drops in.
+          <Animated.View
+            style={[
+              styles.blank,
+              {
+                transform: [
+                  { translateX: drag.xy.x },
+                  { translateY: drag.xy.y },
+                  {
+                    rotate: drag.xy.x.interpolate({
+                      inputRange: [-width, width],
+                      outputRange: [`${dragTurn(-width, width)}deg`, `${dragTurn(width, width)}deg`],
+                      extrapolate: 'clamp',
+                    }),
+                  },
+                ],
+              },
+            ]}
+          >
+            <CardEnter key={state.results.length} style={styles.blank}>
+              <CardFace
+                text={card.text}
+                accentColor={accent}
+                note={card.note}
+                image={card.image}
+                taboo={mode === 'taboo' ? card.taboo : undefined}
+              />
+            </CardEnter>
+            <DragStamps drag={drag} />
+          </Animated.View>
         ) : (
           <View style={styles.blank} />
         )}
@@ -367,6 +399,7 @@ export default function RoundPlayScreen() {
           <CardExit
             key={gone.id}
             direction={gone.direction}
+            from={gone.from}
             onDone={() => setLeaving((current) => current.filter((item) => item.id !== gone.id))}
           >
             <CardFace
@@ -432,7 +465,7 @@ export default function RoundPlayScreen() {
           bottom half answers too. Tilt games leave taps off, so a palm
           resting on the screen does nothing. It stays up through the
           buzzer-beater window, so a last-second swipe or tap still counts. */}
-      {state.phase === 'running' || atTheBuzzer ? <TouchLayer onAnswer={(outcome) => onResolve(outcome)} taps={!tilting && !swiping} /> : null}
+      {state.phase === 'running' || atTheBuzzer ? <TouchLayer drag={drag} onAnswer={(outcome, thrown) => onResolve(outcome, undefined, 'finger', thrown)} taps={!tilting && !swiping} /> : null}
 
       {flash ? <FlashOverlay key={flash.id} outcome={flash.outcome} busted={flash.busted} /> : null}
 
@@ -465,25 +498,90 @@ export default function RoundPlayScreen() {
   );
 }
 
+/** The card under the holder's finger: where it is, and how near each answer. */
+type Drag = { xy: Animated.ValueXY; got: Animated.Value; pass: Animated.Value };
+
+function resetDrag(drag: Drag) {
+  drag.xy.setValue({ x: 0, y: 0 });
+  drag.got.setValue(0);
+  drag.pass.setValue(0);
+}
+
+/**
+ * Shows how near letting go is to an answer: only the answer the drag is
+ * heading for, by whichever way it has gone further, fully shown once
+ * letting go would throw it.
+ */
+function updateStamps(drag: Drag, dx: number, dy: number) {
+  const across = Math.abs(dx) > Math.abs(dy);
+  const along = across ? dx : -dy;
+  const shown = Math.min(1, Math.max(0, (Math.abs(along) - 12) / (THROW_DISTANCE - 12)));
+  drag.got.setValue(along > 0 ? shown : 0);
+  drag.pass.setValue(along < 0 ? shown : 0);
+}
+
+/**
+ * GOT IT and PASS stamps that fade in on the card as it is dragged toward
+ * either answer, so the holder's friends see what letting go will do.
+ */
+function DragStamps({ drag }: { drag: Drag }) {
+  return (
+    <View style={StyleSheet.absoluteFill} pointerEvents="none" accessible={false}>
+      <Animated.View style={[styles.stamp, styles.stampGot, { opacity: drag.got }]}>
+        <Text style={[styles.stampText, { color: palette.greenDeep }]} allowFontScaling={false} numberOfLines={1}>
+          {t('round.play.gotIt')}
+        </Text>
+      </Animated.View>
+      <Animated.View style={[styles.stamp, styles.stampPass, { opacity: drag.pass }]}>
+        <Text style={[styles.stampText, { color: palette.orangeDeep }]} allowFontScaling={false} numberOfLines={1}>
+          {t('round.play.pass')}
+        </Text>
+      </Animated.View>
+    </View>
+  );
+}
+
+
 /**
  * A full-screen layer that turns a finger into an answer. The rules for what
  * counts live in /src/game/swipe, where they are tested.
  *
- * A swipe answers the moment it has gone far enough, while the finger is
- * still moving, so it feels instant. One touch answers one card at most.
+ * The card follows the finger. Let go after dragging it far enough, or flick
+ * it, and it is thrown: right or up for got it, left or down to pass.
+ * Anything less and it springs back. In tap mode a quick tap on the top or
+ * bottom half answers too.
  */
-function TouchLayer({ onAnswer, taps }: { onAnswer: (outcome: Outcome) => void; taps: boolean }) {
-  const start = useRef<{ x: number; y: number; t: number; done: boolean } | null>(null);
+function TouchLayer({
+  drag,
+  onAnswer,
+  taps,
+}: {
+  drag: Drag;
+  onAnswer: (outcome: Outcome, thrown?: { direction: ThrowDirection; x: number; y: number }) => void;
+  taps: boolean;
+}) {
+  const start = useRef<{ x: number; y: number; t: number } | null>(null);
+  /** The last two finger positions, for how fast it was moving on release. */
+  const recent = useRef<{ x: number; y: number; t: number }[]>([]);
   const height = useRef(0);
 
-  const swipeSoFar = (pageX: number, pageY: number, timestamp: number) => {
-    const from = start.current;
-    if (!from || from.done) return;
-    const dy = pageY - from.y;
-    const outcome = swipeOutcome(pageX - from.x, dy, dy / Math.max(1, timestamp - from.t));
-    if (!outcome) return;
-    from.done = true;
-    onAnswer(outcome);
+  const track = (x: number, y: number, t: number) => {
+    recent.current = [...recent.current.slice(-4), { x, y, t }];
+  };
+
+  const velocity = () => {
+    const samples = recent.current;
+    const last = samples[samples.length - 1];
+    // Measured over the last ~80ms: one event is too jumpy, a whole drag too slow.
+    const first = samples.find((sample) => last && last.t - sample.t <= 80) ?? samples[0];
+    if (!first || !last || last.t <= first.t) return { vx: 0, vy: 0 };
+    return { vx: (last.x - first.x) / (last.t - first.t), vy: (last.y - first.y) / (last.t - first.t) };
+  };
+
+  const springBack = () => {
+    Animated.spring(drag.xy, { toValue: { x: 0, y: 0 }, friction: 6, tension: 120, useNativeDriver: false }).start();
+    Animated.timing(drag.got, { toValue: 0, duration: 120, useNativeDriver: false }).start();
+    Animated.timing(drag.pass, { toValue: 0, duration: 120, useNativeDriver: false }).start();
   };
 
   return (
@@ -494,28 +592,44 @@ function TouchLayer({ onAnswer, taps }: { onAnswer: (outcome: Outcome) => void; 
       }}
       onStartShouldSetResponder={() => true}
       onMoveShouldSetResponder={() => true}
-      // Nothing else on the round screen should take a swipe away mid-gesture.
+      // Nothing else on the round screen should take a drag away mid-gesture.
       onResponderTerminationRequest={() => false}
       onResponderGrant={(event) => {
         const { pageX, pageY, timestamp } = event.nativeEvent;
-        start.current = { x: pageX, y: pageY, t: timestamp, done: false };
+        drag.xy.stopAnimation();
+        start.current = { x: pageX, y: pageY, t: timestamp };
+        recent.current = [{ x: pageX, y: pageY, t: timestamp }];
       }}
       onResponderMove={(event) => {
+        const from = start.current;
+        if (!from) return;
         const { pageX, pageY, timestamp } = event.nativeEvent;
-        swipeSoFar(pageX, pageY, timestamp);
+        track(pageX, pageY, timestamp);
+        drag.xy.setValue({ x: pageX - from.x, y: pageY - from.y });
+        updateStamps(drag, pageX - from.x, pageY - from.y);
       }}
       onResponderRelease={(event) => {
-        const { pageX, pageY, locationY, timestamp } = event.nativeEvent;
-        // A quick flick can lift before a move event shows how far it went.
-        swipeSoFar(pageX, pageY, timestamp);
         const from = start.current;
         start.current = null;
-        if (!from || from.done || !taps) return;
-        const outcome = tapOutcome(pageX - from.x, pageY - from.y, timestamp - from.t, locationY, height.current);
-        if (outcome) onAnswer(outcome);
+        if (!from) return;
+        const { pageX, pageY, locationY, timestamp } = event.nativeEvent;
+        track(pageX, pageY, timestamp);
+        const dx = pageX - from.x;
+        const dy = pageY - from.y;
+        const { vx, vy } = velocity();
+
+        const thrown = throwOutcome(dx, dy, vx, vy);
+        if (thrown) {
+          onAnswer(thrown.outcome, { direction: thrown.direction, x: dx, y: dy });
+          return;
+        }
+        const tapped = taps ? tapOutcome(dx, dy, timestamp - from.t, locationY, height.current) : null;
+        if (tapped) onAnswer(tapped);
+        springBack();
       }}
       onResponderTerminate={() => {
         start.current = null;
+        springBack();
       }}
       accessible
       accessibilityRole="adjustable"
@@ -607,6 +721,24 @@ const styles = StyleSheet.create({
   },
   hitAreas: {
     ...StyleSheet.absoluteFill,
+  },
+  stamp: {
+    position: 'absolute',
+    top: '30%',
+    paddingHorizontal: 14,
+    paddingVertical: 6,
+    borderWidth: 5,
+    borderRadius: radius.md,
+    backgroundColor: 'rgba(255,255,255,0.92)',
+  },
+  stampGot: { left: 24, borderColor: palette.greenDeep, transform: [{ rotate: '-14deg' }] },
+  stampPass: { right: 24, borderColor: palette.orangeDeep, transform: [{ rotate: '14deg' }] },
+  stampText: {
+    fontFamily: font.display,
+    fontSize: 34,
+    lineHeight: 40,
+    letterSpacing: 1,
+    textTransform: 'uppercase',
   },
   paused: {
     flex: 1,
