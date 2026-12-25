@@ -503,6 +503,189 @@ Salvadanaio	monete	risparmi	maialino	soldi
 Foglietti adesivi	Post-it	gialli	promemoria	carta
 Estintore	spruzzare	rosso	emergenza	schiuma
 Router Wi-Fi	internet	password	lucine	segnale
+@dck_3c3e15f6	ac8c0da2	Baby shower	Passeggini, fasciature, poppate notturne e indovinare la data del parto. Per accogliere qualcuno di molto piccolo.
+Cambiare il pannolino	salviette	bebè	puzza	fasciatoio
+Biberon	latte	nutrire	tettarella	tiepido
+Ciuccio	succhiare	bocca	bebè	calmare
+Passeggino	spingere	ruote	passeggiata	carrozzina
+Sedia a dondolo	avanti	indietro	cameretta	cullare
+Gender reveal	rosa	azzurro	maschio	femmina
+Pancione	incinta	rotondo	gravidanza	crescere
+Torta di pannolini	torre	regalo	arrotolati	nastro
+Far fare il ruttino	colpetti	schiena	spalla	aria
+Fasciare il neonato	avvolgere	copertina	stretto	burrito
+Seggiolino auto	allacciare	guidare	sicurezza	cinture
+Ecografia	immagine	battito	dottoressa	schermo
+Voglie in gravidanza	cetriolini	gelato	strano	mangiare
+Baby monitor	ascoltare	telecamera	notte	cameretta
+Ninna nanna	cantare	dormire	cullare	dolce
+Cicogna	uccello	consegna	fagotto	becco
+Tutina
+Sonaglio
+Bavaglino
+Culla
+Ora del bagnetto
+Primi passi
+Prima parola
+Cucù, eccolo!
+Dentizione
+Pancia in giù
+Gattonare
+Scarpine da neonato
+Scegliere il nome
+Indovinare la data del parto
+Indovina l’omogeneizzato
+Borsa per il cambio
+Notti in bianco
+Camminare come una papera
+Nausea mattutina
+Giostrina sulla culla
+Borotalco
+Preparare la borsa per l’ospedale
+Contrazioni
+Gemelli
+Il bebè scalcia
+Cullare il bebè per farlo dormire
+Libro dei nomi
+Gara del biberon
+Misurare il pancione con lo spago
+Braccialetto dell’ospedale
+Dipingere la cameretta
+Montare la culla
+Rigurgito
+Pannolino che perde
+Poppata di mezzanotte
+Insegnargli a dormire
+Futuro papà agitato
+Nonna che fa la maglia
+Vestiti passati dai cugini
+Orsacchiotto
+Mattoncini
+Bagnetto con la schiuma
+Risatine del bebè
+Ora del pisolino
+@dck_28b9ca18	72be4965	Addio al nubilato	Veli, fasce, karaoke e il discorso della damigella d’onore. Energia da grande serata, ma pulita.
+Fascia da futura sposa	nastro	spalla	matrimonio	indossare
+Velo	matrimonio	testa	pizzo	sposa
+Damigella d’onore	migliore amica	discorso	sposa	matrimonio
+Damigelle	vestiti	uguali	corteo	amiche
+Karaoke	cantare	microfono	canzone	palco
+Giro in limousine	macchina lunga	autista	elegante	lusso
+Diadema	corona	principessa	brillare	testa
+Lancio del bouquet	fiori	prendere	tirare	single
+Scegliere l’abito da sposa	negozio	specchio	provare	bianco
+Giornata alla spa	massaggio	relax	maschera	accappatoio
+Cabina per foto	accessori	striscia	posa	foto
+Anello di fidanzamento	diamante	dito	proposta	brillare
+Paura di sposarsi	nervosa	scappare	dubbi	altare
+Primo ballo	matrimonio	coppia	lento	canzone
+Save the date	biglietto	matrimonio	invito	calendario
+Prova della torta	gusti	pasticceria	matrimonio	assaggiare
+Magliette uguali
+Pista da ballo
+Selfie di gruppo
+Selfie con l’anello
+Pigiama party
+Battaglia di cuscini
+Weekend al mare
+Viaggio in macchina
+Brunch
+Palla da discoteca
+Ballo di gruppo
+Cappello da cowgirl
+Sfida di playback
+Caccia al tesoro
+Gioco degli sposi
+Raccontare la storia d’amore
+Sposa isterica
+Wedding planner
+Qualcosa di vecchio, qualcosa di nuovo
+Prepararsi insieme
+Trucco e parrucco
+Sparacoriandoli
+Fotocamera istantanea
+Piangere durante il discorso
+Torta nuziale
+Camminare verso l’altare
+Scambiarsi le promesse
+Prove del matrimonio
+Aprire i regali
+Lanciare petali di rosa
+Braccialetti luminosi
+Ballare sui tacchi
+Piedi doloranti dal ballo
+Festa in terrazza
+Servizio fotografico al tramonto
+Coroncina di fiori
+Braccialetti dell’amicizia
+Battute che capiamo solo noi
+Obbligo o verità
+Due verità e una bugia
+Camminata al rallentatore
+Dormire fino a tardi
+Festa in piscina in hotel
+Ordinare il servizio in camera
+@dck_0422d42c	60ebe6e6	Festa di compleanno	Candeline, torta, pentolacce e il regalo che fingi di adorare. Per ogni età, dal primo al quarantesimo.
+Spegnere le candeline	torta	desiderio	fiamma	soffiare
+Esprimere un desiderio	occhi chiusi	candeline	segreto	speranza
+Pentolaccia	bastone	caramelle	benda	colpire
+Festa a sorpresa	nascondersi	luci	gridare	segreto
+Aprire i regali	pacchetti	scartare	carta	fiocco
+Cappellino da festa	cono	elastico	testa	punta
+Tanti auguri a te	cantare	tutti	tavola	applaudire
+Castello gonfiabile	saltare	bambini	scarpe	aria
+Gioco della sedia	musica	sedersi	gioco	cerchio
+Attacca la coda all’asino	benda	poster	girare	gioco
+Animale di palloncino	torcere	pagliaccio	cane	cigolare
+Sacchetto di dolcetti	portare via	caramelle	invitati	ricordo
+Lingua di Menelik	soffiare	arrotolare	rumore	bocca
+Torta gelato	congelata	fetta	dolce	freddo
+Trucca bimbi	guance	farfalla	tigre	pennello
+Candeline magiche	riaccendere	ancora	soffiare	scherzo
+Cupcake
+Stelle filanti
+Coriandoli
+Carta da regalo
+Biglietto con i soldi dentro
+Colazione a letto
+Pigiama party
+Festa al bowling
+Laser tag
+Caccia al tesoro
+Statue musicali
+Mago
+Pagliaccio
+Un regalo che non volevi
+Biglietto di ringraziamento
+I diciotto anni
+Gli anta
+Camerieri che cantano al ristorante
+Compiere un anno e spiaccicare la torta
+Contare le candeline
+Prendersi la fetta più grande
+Scuotere un regalo per indovinarlo
+Corona di compleanno
+Organizzare la festa
+Candeline a numero
+Arco di palloncini
+Far scoppiare un palloncino
+Voce all’elio
+Pizza party
+Fontana di cioccolato
+Piscina di palline
+Corsa nei sacchi
+Corsa con l’uovo nel cucchiaio
+Patata bollente
+Spettacolo di burattini
+Macchina delle bolle
+Torta crollata
+Scrivere il nome sulla torta
+Cantare stonati
+Regalo più grande del bambino
+Invitato che arriva tardi
+Pulire dopo la festa
+Compiere cent’anni
+Giochi da festa
 @dck_703a8f29	0d6ff4db	Vip	Star del cinema, comici, creator e icone. Fai l'imitazione: lo indovineranno tutti.
 Zendaya	Euphoria	Spider-Man	Dune	Disney
 Timothée Chalamet	Dune	Wonka	Chiamami col tuo nome	francese
@@ -604,6 +787,107 @@ Principe Harry	Meghan	Spare	rosso	reale
 Albert Einstein	E=mc²	genio	capelli spettinati	relatività
 Marilyn Monroe	vestito bianco	bionda	Happy Birthday Mr. President	icona
 Leonardo da Vinci	Gioconda	pittore	inventore	Rinascimento
+@dck_83d82a74	d2e33fe3	In classe	Compiti a sorpresa, ricreazione, gite e il supplente. Fatto per giocare a scuola.
+Alzare la mano	domanda	braccio	risposta	maestra
+Compito a sorpresa	verifica	domande	lamentarsi	imprevisto
+Compiti a casa	esercizi	sera	scheda	consegnare
+Ricreazione	cortile	pausa	fuori	giocare
+Scuolabus	giallo	viaggio	autista	fermata
+Gita scolastica	museo	autorizzazione	pullman	uscita
+Mostra e racconta	portare	mostrare	classe	oggetto
+Gara di spelling	lettere	parola	sfida	palco
+Fiera della scienza	progetto	cartellone	esperimento	giudici
+Prova di evacuazione	allarme	fila	fuori	esercitazione
+Temperamatite	punta	girare	trucioli	matita
+Supplente	nuovo	assente	appello	sostituire
+Cestino del pranzo	panino	mensa	merenda	portare
+Pagella	voti	genitori	quadrimestre	firmare
+Scuola chiusa per neve	annullata	slittino	casa	inverno
+Esperimento del vulcano	bicarbonato	aceto	lava	eruzione
+Zaino
+Libro della biblioteca
+Lavagna
+Colla stick
+Forbici
+Righello
+Gomma
+Calcolatrice
+Microscopio
+Mappamondo
+Foto di classe
+Ora di ginnastica
+Palla prigioniera
+Ora di arte
+Suonare il flauto dolce
+Tabelline
+Mettersi in fila
+Permesso per il bagno
+Scheda del libro
+Il cocco della maestra
+Aula di informatica
+Ultimo giorno di scuola
+Passarsi i bigliettini
+Addormentarsi in classe
+Spillatrice
+Evidenziatore
+Pastelli a cera
+Pennello
+Goniometro
+Libro di testo
+Astuccio
+Post-it
+Perforatrice
+Armadietto
+Fontanella
+Infermeria della scuola
+Ufficio del preside
+Nonno vigile
+Campanella
+Fare l’appello
+Lavoro di gruppo
+Leggere ad alta voce
+Dettato
+Copiare i compiti
+Il cane mi ha mangiato i compiti
+Criceto della classe
+Giornata dello sport
+Tiro alla fune
+Saltare la corda
+Campana
+Arrampicata sul castello
+Giocare ad acchiapparella
+Lezione di musica
+Lezione di storia
+Interrogazione di geografia
+Modellino del sistema solare
+Piantare i semi
+Ciclo di vita della farfalla
+Frazioni
+Divisioni in colonna
+Esercizi di bella calligrafia
+Scrivere una poesia
+Recita scolastica
+Gara di talenti
+Festa da ballo della scuola
+Annuario
+Primo giorno di scuola
+Comprare il materiale scolastico
+Assemblea d’istituto
+Giornata in pigiama
+Giornata delle acconciature pazze
+Giorno della foto
+Colloqui con i genitori
+Scrivere sulla lavagna bianca
+Stellina d’oro
+Sedersi in primo banco
+Sussurrare a un amico
+La bibliotecaria che fa “shh”
+Oggetti smarriti
+Battaglia di cibo in mensa
+Lente d’ingrandimento
+Fare un aeroplanino di carta
+Scarabocchiare sul quaderno
+Aspettare la campanella
 @dck_7f210d51	1b5e4ca2	Vita da universitari	Coinquilini, sessione d'esami e la mensa. Ognuno ha una storia per almeno metà di queste carte.
 Studentato	residenza	stanza	posto letto	fuorisede
 Coinquilino	condividere	casa	vivere insieme	turni
