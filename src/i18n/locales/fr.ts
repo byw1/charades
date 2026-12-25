@@ -229,6 +229,14 @@ export const fr: Messages = {
       brightness: 'Luminosité max',
       brightnessDetail: 'Pour lire la carte dans une pièce sombre.',
     },
+    access: {
+      heading: 'Accessibilité',
+      colorBlind: 'Couleurs pour daltoniens',
+      colorBlindDetail: 'Trouvé clignote en bleu et passer en ambre, et les couleurs des équipes restent faciles à distinguer.',
+      largerText: 'Texte plus grand',
+      largerTextDetail: 'Menus et boutons une taille au-dessus. Les cartes remplissent déjà l’écran. La taille du texte de ton téléphone s’applique toujours.',
+    },
+
     family: {
       heading: 'Famille',
       mode: 'Mode famille',
@@ -576,6 +584,8 @@ export const fr: Messages = {
       gotIt: 'Trouvé',
       pass: 'Passer',
       swipeA11y: 'Lance la carte vers le haut ou à droite si tu as trouvé, vers le bas ou à gauche pour passer',
+      secondsLeftA11y_one: '{count} seconde restante',
+      secondsLeftA11y_other: '{count} secondes restantes',
       hatEmpty: 'Chapeau vide !',
       buzzerBadge: '⏰ Dernière chance !',
       buzzerBeater: 'Au buzzer !',

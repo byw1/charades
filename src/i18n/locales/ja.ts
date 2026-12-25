@@ -244,6 +244,14 @@ export const ja: Messages = {
       brightnessDetail: '暗い部屋でもカードが読めるように。',
     },
 
+    access: {
+      heading: 'アクセシビリティ',
+      colorBlind: '色覚サポートカラー',
+      colorBlindDetail: '当たりは青、パスはアンバーに光り、チームの色も見分けやすくなります。',
+      largerText: '文字を大きく',
+      largerTextDetail: 'メニューとボタンの文字を一段大きくします。カードはもとから画面いっぱいです。端末の文字サイズ設定もそのまま反映されます。',
+    },
+
     family: {
       heading: 'ファミリー',
       mode: 'ファミリーモード',
@@ -599,6 +607,8 @@ export const ja: Messages = {
       gotIt: '正解',
       pass: 'パス',
       swipeA11y: '当たりならカードを上か右に、パスなら下か左に投げる',
+      secondsLeftA11y_one: '残り{count}秒',
+      secondsLeftA11y_other: '残り{count}秒',
       hatEmpty: '帽子が空っぽ！',
       buzzerBadge: '⏰ ラストチャンス！',
       buzzerBeater: 'ブザービーター！',

@@ -244,6 +244,14 @@ export const ptBR: Messages = {
       brightnessDetail: 'Pra dar pra ler a carta no escuro.',
     },
 
+    access: {
+      heading: 'Acessibilidade',
+      colorBlind: 'Cores para daltonismo',
+      colorBlindDetail: 'Acertou pisca em azul e passar em âmbar, e as cores dos times ficam fáceis de distinguir.',
+      largerText: 'Texto maior',
+      largerTextDetail: 'Menus e botões um tamanho maior. As cartas já ocupam a tela toda. O tamanho de texto do seu celular continua valendo.',
+    },
+
     family: {
       heading: 'Família',
       mode: 'Modo família',
@@ -600,6 +608,8 @@ export const ptBR: Messages = {
       gotIt: 'Acertou',
       pass: 'Pular',
       swipeA11y: 'Jogue a carta para cima ou para a direita se acertou, para baixo ou para a esquerda para passar',
+      secondsLeftA11y_one: 'Falta {count} segundo',
+      secondsLeftA11y_other: 'Faltam {count} segundos',
       hatEmpty: 'Chapéu vazio!',
       buzzerBadge: '⏰ Última chance!',
       buzzerBeater: 'No estouro do cronômetro!',

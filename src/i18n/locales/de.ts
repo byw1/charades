@@ -244,6 +244,14 @@ export const de: Messages = {
       brightnessDetail: 'Damit man die Karte auch im Dunkeln liest.',
     },
 
+    access: {
+      heading: 'Bedienungshilfen',
+      colorBlind: 'Farben bei Farbenblindheit',
+      colorBlindDetail: '„Hab’s“ blinkt blau und Passen bernsteinfarben, und Teamfarben bleiben gut unterscheidbar.',
+      largerText: 'Größere Schrift',
+      largerTextDetail: 'Menüs und Buttons eine Stufe größer. Karten füllen schon den ganzen Bildschirm. Die Textgröße deines Handys gilt weiterhin.',
+    },
+
     family: {
       heading: 'Familie',
       mode: 'Familienmodus',
@@ -600,6 +608,8 @@ export const de: Messages = {
       gotIt: 'Hab’s',
       pass: 'Passen',
       swipeA11y: 'Karte nach oben oder rechts werfen für „hab’s“, nach unten oder links zum Passen',
+      secondsLeftA11y_one: 'Noch {count} Sekunde',
+      secondsLeftA11y_other: 'Noch {count} Sekunden',
       hatEmpty: 'Hut ist leer!',
       buzzerBadge: '⏰ Letzte Chance!',
       buzzerBeater: 'Mit dem Schlusspfiff!',

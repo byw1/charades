@@ -60,6 +60,9 @@ export const round = {
     /** screen reader label for the bottom half of the screen (skip the card) */
     pass: "Pass",
     swipeA11y: "Throw the card up or right for got it, down or left to pass",
+    /** screen reader announcement near the end of a round */
+    secondsLeftA11y_one: "{count} second left",
+    secondsLeftA11y_other: "{count} seconds left",
     /** huge text when every card in the hat has been guessed; keep very short */
     hatEmpty: "Hat’s empty!",
     /** pill for the room in the moment after time runs out, while the card can still be got */

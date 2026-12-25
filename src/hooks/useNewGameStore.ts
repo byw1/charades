@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { TOURNAMENT_WIN_CONDITION, tournamentSettings } from '@/game/tournament';
-import { makeJustPlayTeam, makeTeams, normalisePlayerNames } from '@/game/teams';
+import { makeJustPlayTeam, makeTeams, normalisePlayerNames, teamPalette } from '@/game/teams';
+import { launchPrefs } from '@/ui/launchPrefs';
 import { defaultTeamName } from '@/i18n/gameText';
 import { clampHatSize, defaultSettings, type DifficultyChoice, type GameMode, type SessionSettings, type Team, type WinCondition } from '@/game/types';
 
@@ -50,13 +51,19 @@ export type NewGameStore = {
 
 /** Fresh teams with default names in the phone's language. Once created, a name is the players' to edit. */
 function localisedTeams(count: number): Team[] {
-  return makeTeams(count).map((team, i) => ({ ...team, name: defaultTeamName(i) }));
+  return coloured(makeTeams(count)).map((team, i) => ({ ...team, name: defaultTeamName(i) }));
+}
+
+/** Team colours from the colour-blind palette when that setting is on. */
+function coloured(teams: Team[]): Team[] {
+  const palette = teamPalette(launchPrefs.colorBlind);
+  return teams.map((team, i) => ({ ...team, color: palette[i % palette.length]! }));
 }
 
 const initial = {
   deckIds: [] as string[],
   mode: 'justPlay' as TeamMode,
-  teams: makeTeams(2),
+  teams: coloured(makeTeams(2)),
   soloPlayers: [] as string[],
   settings: defaultSettings,
   tournament: false,

@@ -1,6 +1,6 @@
 import { useRouter } from 'expo-router';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { Animated, AppState, Pressable, StyleSheet, Text, View } from 'react-native';
+import { AccessibilityInfo, Animated, AppState, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { cardExitDirection, type AnswerSource, type ExitDirection } from '@/game/cardExit';
 import type { PoolCard } from '@/game/cardDrawer';
@@ -137,6 +137,14 @@ export default function RoundPlayScreen() {
   }, [readRound, state.buzzerUntil, state.phase, state.runningSince, tick]);
 
   useEffect(() => () => flashTimers.current.forEach(clearTimeout), []);
+
+  // VoiceOver hears the clock too: ten seconds out, and again at five. Only
+  // the time is spoken, never the card, which would give the answer away.
+  useEffect(() => {
+    if (closingSecond === 10 || closingSecond === 5) {
+      AccessibilityInfo.announceForAccessibility(t('round.play.secondsLeftA11y', { count: closingSecond }));
+    }
+  }, [closingSecond]);
 
   /**
    * An incoming call backgrounds the app. The timer pauses rather than running
