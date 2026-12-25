@@ -1,0 +1,393 @@
+{
+  "name": "哼出来",
+  "description": "不能说话，不能唱词。哼、吹口哨、beatbox，直到队友猜出歌名。",
+  "cards": {
+    "Happy Birthday": "祝你生日快乐",
+    "Twinkle, Twinkle, Little Star": "小星星",
+    "Jingle Bells": "铃儿响叮当",
+    "Old MacDonald Had a Farm": "王老先生有块地",
+    "The Wheels on the Bus": "公交车的轮子",
+    "Row, Row, Row Your Boat": "两只老虎",
+    "Head, Shoulders, Knees and Toes": "头儿肩膀膝脚趾",
+    "Baby Shark": [
+      "鲨鱼宝宝",
+      "碰碰狐"
+    ],
+    "Let It Go": [
+      "随它吧",
+      "冰雪奇缘"
+    ],
+    "Hakuna Matata": [
+      "哈库拿玛塔塔",
+      "狮子王"
+    ],
+    "Under the Sea": [
+      "在海底",
+      "小美人鱼"
+    ],
+    "Star Wars theme": [
+      "星球大战主题曲",
+      "约翰·威廉姆斯"
+    ],
+    "Jaws theme": [
+      "大白鲨主题曲",
+      "噔噔。噔噔。"
+    ],
+    "Mission: Impossible theme": [
+      "碟中谍主题曲",
+      "汤姆·克鲁斯的电影"
+    ],
+    "The Pink Panther theme": [
+      "粉红豹主题曲",
+      "亨利·曼西尼"
+    ],
+    "James Bond theme": [
+      "007主题曲",
+      "詹姆斯·邦德"
+    ],
+    "Harry Potter theme": [
+      "哈利·波特主题曲",
+      "海德薇格主题"
+    ],
+    "Pirates of the Caribbean theme": [
+      "加勒比海盗主题曲",
+      "He’s a Pirate"
+    ],
+    "Jurassic Park theme": [
+      "侏罗纪公园主题曲",
+      "约翰·威廉姆斯"
+    ],
+    "Game of Thrones theme": [
+      "权力的游戏主题曲",
+      "拉民·贾瓦迪"
+    ],
+    "The Simpsons theme": [
+      "辛普森一家主题曲",
+      "丹尼·艾夫曼"
+    ],
+    "Super Mario theme": [
+      "超级马里奥主题曲",
+      "任天堂"
+    ],
+    "Tetris theme": [
+      "俄罗斯方块音乐",
+      "货郎"
+    ],
+    "Ode to Joy": [
+      "欢乐颂",
+      "贝多芬"
+    ],
+    "Für Elise": [
+      "致爱丽丝",
+      "贝多芬"
+    ],
+    "Beethoven’s Fifth": [
+      "命运交响曲",
+      "贝多芬第五交响曲"
+    ],
+    "Wedding March": [
+      "婚礼进行曲",
+      "新娘入场"
+    ],
+    "Can-can": [
+      "康康舞曲",
+      "奥芬巴赫"
+    ],
+    "William Tell Overture": [
+      "威廉·退尔序曲",
+      "罗西尼"
+    ],
+    "In the Hall of the Mountain King": [
+      "在山魔王的宫殿里",
+      "格里格"
+    ],
+    "Flight of the Bumblebee": [
+      "野蜂飞舞",
+      "里姆斯基-科萨科夫"
+    ],
+    "Canon in D": [
+      "卡农",
+      "帕赫贝尔"
+    ],
+    "La Cucaracha": [
+      "蟑螂之歌",
+      "墨西哥民歌"
+    ],
+    "Bella Ciao": [
+      "啊朋友再见",
+      "意大利民歌"
+    ],
+    "Bohemian Rhapsody": [
+      "Bohemian Rhapsody",
+      "Queen"
+    ],
+    "We Will Rock You": [
+      "We Will Rock You",
+      "Queen"
+    ],
+    "Billie Jean": [
+      "Billie Jean",
+      "Michael Jackson"
+    ],
+    "Thriller": [
+      "Thriller",
+      "Michael Jackson"
+    ],
+    "Dancing Queen": [
+      "舞后",
+      "ABBA"
+    ],
+    "Y.M.C.A.": [
+      "Y.M.C.A.",
+      "Village People"
+    ],
+    "Macarena": [
+      "Macarena",
+      "Los del Río"
+    ],
+    "Gangnam Style": [
+      "江南Style",
+      "PSY"
+    ],
+    "Despacito": [
+      "Despacito",
+      "Luis Fonsi"
+    ],
+    "Shape of You": [
+      "Shape of You",
+      "Ed Sheeran"
+    ],
+    "Uptown Funk": [
+      "Uptown Funk",
+      "Bruno Mars"
+    ],
+    "Happy": [
+      "Happy",
+      "Pharrell Williams"
+    ],
+    "Shake It Off": [
+      "Shake It Off",
+      "Taylor Swift"
+    ],
+    "Blinding Lights": [
+      "Blinding Lights",
+      "The Weeknd"
+    ],
+    "Bad Guy": [
+      "Bad Guy",
+      "Billie Eilish"
+    ],
+    "Rolling in the Deep": [
+      "Rolling in the Deep",
+      "Adele"
+    ],
+    "Seven Nation Army": [
+      "Seven Nation Army",
+      "The White Stripes"
+    ],
+    "Eye of the Tiger": [
+      "Eye of the Tiger",
+      "Survivor"
+    ],
+    "Sweet Caroline": [
+      "Sweet Caroline",
+      "Neil Diamond"
+    ],
+    "Don’t Stop Believin’": [
+      "Don’t Stop Believin’",
+      "Journey"
+    ],
+    "Livin’ on a Prayer": [
+      "Livin’ on a Prayer",
+      "Bon Jovi"
+    ],
+    "Take On Me": [
+      "Take On Me",
+      "a-ha"
+    ],
+    "The Final Countdown": [
+      "The Final Countdown",
+      "Europe"
+    ],
+    "Never Gonna Give You Up": [
+      "Never Gonna Give You Up",
+      "Rick Astley"
+    ],
+    "Hey Jude": [
+      "Hey Jude",
+      "The Beatles"
+    ],
+    "Yellow Submarine": [
+      "Yellow Submarine",
+      "The Beatles"
+    ],
+    "Smells Like Teen Spirit": [
+      "Smells Like Teen Spirit",
+      "Nirvana"
+    ],
+    "I Will Always Love You": [
+      "I Will Always Love You",
+      "Whitney Houston"
+    ],
+    "My Heart Will Go On": [
+      "我心永恒",
+      "席琳·迪翁，泰坦尼克号"
+    ],
+    "All I Want for Christmas Is You": [
+      "All I Want for Christmas Is You",
+      "Mariah Carey"
+    ],
+    "Barbie Girl": [
+      "Barbie Girl",
+      "Aqua"
+    ],
+    "Who Let the Dogs Out": [
+      "Who Let the Dogs Out",
+      "Baha Men"
+    ],
+    "Africa": [
+      "Africa",
+      "Toto"
+    ],
+    "Careless Whisper": [
+      "Careless Whisper",
+      "George Michael"
+    ],
+    "Mr. Brightside": [
+      "Mr. Brightside",
+      "The Killers"
+    ],
+    "Toxic": [
+      "Toxic",
+      "Britney Spears"
+    ],
+    "Mary Had a Little Lamb": "玛丽有只小羊羔",
+    "If You’re Happy and You Know It": "如果感到幸福你就拍拍手",
+    "London Bridge Is Falling Down": "伦敦桥要倒了",
+    "Itsy Bitsy Spider": "小蜘蛛",
+    "Brahms’ Lullaby": [
+      "勃拉姆斯摇篮曲",
+      "勃拉姆斯"
+    ],
+    "Auld Lang Syne": "友谊地久天长",
+    "Silent Night": "平安夜",
+    "We Wish You a Merry Christmas": "祝你圣诞快乐",
+    "Rudolph the Red-Nosed Reindeer": "红鼻子驯鹿鲁道夫",
+    "Ghostbusters": [
+      "捉鬼敢死队",
+      "小雷·帕克"
+    ],
+    "The Addams Family theme": [
+      "亚当斯一家主题曲",
+      "维克·米兹"
+    ],
+    "Indiana Jones theme": [
+      "夺宝奇兵主题曲",
+      "约翰·威廉姆斯"
+    ],
+    "Rocky theme": [
+      "洛奇主题曲",
+      "比尔·康蒂"
+    ],
+    "The Imperial March": [
+      "帝国进行曲",
+      "星球大战，达斯·维达"
+    ],
+    "Batman theme (1966)": [
+      "蝙蝠侠主题曲（1966）",
+      "尼尔·赫夫蒂"
+    ],
+    "Pokémon theme": [
+      "宝可梦主题曲",
+      "宝可梦"
+    ],
+    "SpongeBob SquarePants theme": [
+      "海绵宝宝主题曲",
+      "尼克国际儿童频道"
+    ],
+    "The Godfather theme": [
+      "教父主题曲",
+      "尼诺·罗塔"
+    ],
+    "Friends theme": [
+      "老友记主题曲",
+      "伦勃朗乐队"
+    ],
+    "The Lion Sleeps Tonight": [
+      "今夜狮子睡了",
+      "托肯斯乐队"
+    ],
+    "The Entertainer": [
+      "艺人",
+      "斯科特·乔普林"
+    ],
+    "Swan Lake": [
+      "天鹅湖",
+      "柴可夫斯基"
+    ],
+    "Dance of the Sugar Plum Fairy": [
+      "糖梅仙子之舞",
+      "柴可夫斯基"
+    ],
+    "Eine kleine Nachtmusik": [
+      "G大调弦乐小夜曲",
+      "莫扎特"
+    ],
+    "Ride of the Valkyries": [
+      "女武神的骑行",
+      "瓦格纳"
+    ],
+    "Toreador Song": [
+      "斗牛士之歌",
+      "比才《卡门》"
+    ],
+    "The Blue Danube": [
+      "蓝色多瑙河",
+      "小约翰·施特劳斯"
+    ],
+    "Mamma Mia": [
+      "Mamma Mia",
+      "ABBA"
+    ],
+    "Waka Waka": [
+      "Waka Waka",
+      "夏奇拉"
+    ],
+    "Dynamite": [
+      "Dynamite",
+      "防弹少年团"
+    ],
+    "Bad Romance": [
+      "Bad Romance",
+      "Lady Gaga"
+    ],
+    "Single Ladies": [
+      "Single Ladies",
+      "Beyoncé"
+    ],
+    "Ice Ice Baby": [
+      "Ice Ice Baby",
+      "Vanilla Ice"
+    ],
+    "Wonderwall": [
+      "Wonderwall",
+      "Oasis"
+    ],
+    "Smoke on the Water": [
+      "Smoke on the Water",
+      "Deep Purple"
+    ],
+    "Another One Bites the Dust": [
+      "Another One Bites the Dust",
+      "Queen"
+    ],
+    "Sweet Child O’ Mine": [
+      "Sweet Child O’ Mine",
+      "Guns N’ Roses"
+    ],
+    "La Bamba": [
+      "La Bamba",
+      "Ritchie Valens"
+    ]
+  }
+}

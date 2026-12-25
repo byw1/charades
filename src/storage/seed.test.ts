@@ -14,8 +14,8 @@ import { createTestDriver, type TestDriver } from './testDriver';
  * is not trusted because it happens to live in the repo.
  */
 describe('bundled deck content', () => {
-  it('ships twenty-two decks', () => {
-    expect(bundledDeckDocuments).toHaveLength(22);
+  it('ships twenty-three decks', () => {
+    expect(bundledDeckDocuments).toHaveLength(23);
   });
 
   /**

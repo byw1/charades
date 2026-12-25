@@ -1170,6 +1170,115 @@ Maçã do amor	vermelha	palito	doce	festa junina
 Doce de abóbora	coco	caseiro	laranja	colher
 Decoração de Halloween	enfeites	teias	abóboras	assustadora
 Fantasiar o pet	cachorro	fantasia	fofo	roupinha
+@dck_7fa54091	b1c07fb0	Cantarola	Sem palavras, sem letra. Cantarole, assobie, faça beatbox até o seu time acertar a música.
+Parabéns pra você
+Brilha, brilha, estrelinha
+Bate o sino
+Seu Lobato tinha um sítio
+As rodas do ônibus
+Rema, rema, rema o barquinho
+Cabeça, ombro, joelho e pé
+Baby Shark	Pinkfong
+Livre estou	Frozen
+Hakuna Matata	O Rei Leão
+Aqui no mar	A Pequena Sereia
+Tema de Star Wars	John Williams
+Tema de Tubarão	Tã-dã. Tã-dã.
+Tema de Missão: Impossível	Filmes do Tom Cruise
+Tema da Pantera Cor-de-Rosa	Henry Mancini
+Tema de James Bond	007
+Tema de Harry Potter	Hedwig’s Theme
+Tema de Piratas do Caribe	He’s a Pirate
+Tema de Jurassic Park	John Williams
+Tema de Game of Thrones	Ramin Djawadi
+Abertura de Os Simpsons	Danny Elfman
+Música do Super Mario	Nintendo
+Música do Tetris	Korobeiniki
+Hino à Alegria	Beethoven
+Pour Elise	Beethoven
+A Quinta de Beethoven	Tã-tã-tã-tããã
+Marcha nupcial	Lá vem a noiva
+Can-can	Offenbach
+Abertura de Guilherme Tell	Rossini
+Na gruta do rei da montanha	Grieg
+O voo do besouro	Rimsky-Korsakov
+Cânone em ré	Pachelbel
+La Cucaracha	Canção popular mexicana
+Bella Ciao	Canção popular italiana
+Bohemian Rhapsody	Queen
+We Will Rock You	Queen
+Billie Jean	Michael Jackson
+Thriller	Michael Jackson
+Dancing Queen	ABBA
+Y.M.C.A.	Village People
+Macarena	Los del Río
+Gangnam Style	PSY
+Despacito	Luis Fonsi
+Shape of You	Ed Sheeran
+Uptown Funk	Bruno Mars
+Happy	Pharrell Williams
+Shake It Off	Taylor Swift
+Blinding Lights	The Weeknd
+Bad Guy	Billie Eilish
+Rolling in the Deep	Adele
+Seven Nation Army	The White Stripes
+Eye of the Tiger	Survivor
+Sweet Caroline	Neil Diamond
+Don’t Stop Believin’	Journey
+Livin’ on a Prayer	Bon Jovi
+Take On Me	a-ha
+The Final Countdown	Europe
+Never Gonna Give You Up	Rick Astley
+Hey Jude	The Beatles
+Yellow Submarine	The Beatles
+Smells Like Teen Spirit	Nirvana
+I Will Always Love You	Whitney Houston
+My Heart Will Go On	Celine Dion, Titanic
+All I Want for Christmas Is You	Mariah Carey
+Barbie Girl	Aqua
+Who Let the Dogs Out	Baha Men
+Africa	Toto
+Careless Whisper	George Michael
+Mr. Brightside	The Killers
+Toxic	Britney Spears
+Maria tinha um carneirinho
+Se você está contente, bata palmas
+A ponte de Londres
+A dona aranha
+Canção de ninar de Brahms	Brahms
+Valsa da despedida
+Noite feliz
+We Wish You a Merry Christmas
+Rudolph, a rena do nariz vermelho
+Os Caça-Fantasmas	Ray Parker Jr.
+Tema da Família Addams	Vic Mizzy
+Tema de Indiana Jones	John Williams
+Tema de Rocky	Bill Conti
+A Marcha Imperial	Star Wars
+Tema do Batman (1966)	Neal Hefti
+Abertura de Pokémon	Pokémon
+Abertura do Bob Esponja	Nickelodeon
+Tema de O Poderoso Chefão	Nino Rota
+Abertura de Friends	The Rembrandts
+The Lion Sleeps Tonight	The Tokens
+The Entertainer	Scott Joplin
+O Lago dos Cisnes	Tchaikovsky
+Dança da Fada Açucarada	Tchaikovsky
+Pequena Serenata Noturna	Mozart
+A Cavalgada das Valquírias	Wagner
+Canção do Toureiro	Bizet, Carmen
+Danúbio Azul	Johann Strauss
+Mamma Mia	ABBA
+Waka Waka	Shakira
+Dynamite	BTS
+Bad Romance	Lady Gaga
+Single Ladies	Beyoncé
+Ice Ice Baby	Vanilla Ice
+Wonderwall	Oasis
+Smoke on the Water	Deep Purple
+Another One Bites the Dust	Queen
+Sweet Child O’ Mine	Guns N’ Roses
+La Bamba	Ritchie Valens
 @dck_2ec716e4	a8c63e8a	Infantil	Dinossauros, bolinhas de sabão, escovar os dentes e virar robô. Fácil de imitar, feito para os pequenos.
 Cachorro
 Gato

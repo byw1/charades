@@ -1,0 +1,393 @@
+{
+  "name": "ハミングで当てて",
+  "description": "言葉も歌詞もなし。ハミング、口笛、ボイパでチームに曲名を当ててもらおう。",
+  "cards": {
+    "Happy Birthday": "ハッピーバースデートゥーユー",
+    "Twinkle, Twinkle, Little Star": "きらきら星",
+    "Jingle Bells": "ジングルベル",
+    "Old MacDonald Had a Farm": "ゆかいな牧場",
+    "The Wheels on the Bus": "バスのうた",
+    "Row, Row, Row Your Boat": "かえるの合唱",
+    "Head, Shoulders, Knees and Toes": "あたま かた ひざ ポン",
+    "Baby Shark": [
+      "ベイビーシャーク",
+      "Pinkfong"
+    ],
+    "Let It Go": [
+      "レット・イット・ゴー〜ありのままで〜",
+      "アナと雪の女王"
+    ],
+    "Hakuna Matata": [
+      "ハクナ・マタタ",
+      "ライオン・キング"
+    ],
+    "Under the Sea": [
+      "アンダー・ザ・シー",
+      "リトル・マーメイド"
+    ],
+    "Star Wars theme": [
+      "スター・ウォーズのテーマ",
+      "ジョン・ウィリアムズ"
+    ],
+    "Jaws theme": [
+      "ジョーズのテーマ",
+      "ダーダン、ダーダン"
+    ],
+    "Mission: Impossible theme": [
+      "ミッション：インポッシブルのテーマ",
+      "トム・クルーズの映画"
+    ],
+    "The Pink Panther theme": [
+      "ピンク・パンサーのテーマ",
+      "ヘンリー・マンシーニ"
+    ],
+    "James Bond theme": [
+      "ジェームズ・ボンドのテーマ",
+      "007"
+    ],
+    "Harry Potter theme": [
+      "ハリー・ポッターのテーマ",
+      "ヘドウィグのテーマ"
+    ],
+    "Pirates of the Caribbean theme": [
+      "パイレーツ・オブ・カリビアンのテーマ",
+      "彼こそが海賊"
+    ],
+    "Jurassic Park theme": [
+      "ジュラシック・パークのテーマ",
+      "ジョン・ウィリアムズ"
+    ],
+    "Game of Thrones theme": [
+      "ゲーム・オブ・スローンズのテーマ",
+      "ラミン・ジャヴァディ"
+    ],
+    "The Simpsons theme": [
+      "ザ・シンプソンズのテーマ",
+      "ダニー・エルフマン"
+    ],
+    "Super Mario theme": [
+      "スーパーマリオのテーマ",
+      "任天堂"
+    ],
+    "Tetris theme": [
+      "テトリスのテーマ",
+      "コロブチカ"
+    ],
+    "Ode to Joy": [
+      "歓喜の歌",
+      "ベートーヴェン「第九」"
+    ],
+    "Für Elise": [
+      "エリーゼのために",
+      "ベートーヴェン"
+    ],
+    "Beethoven’s Fifth": [
+      "運命",
+      "ベートーヴェンの交響曲第5番"
+    ],
+    "Wedding March": [
+      "結婚行進曲",
+      "花嫁入場"
+    ],
+    "Can-can": [
+      "天国と地獄",
+      "オッフェンバック、運動会の定番"
+    ],
+    "William Tell Overture": [
+      "ウィリアム・テル序曲",
+      "ロッシーニ"
+    ],
+    "In the Hall of the Mountain King": [
+      "山の魔王の宮殿にて",
+      "グリーグ"
+    ],
+    "Flight of the Bumblebee": [
+      "熊蜂の飛行",
+      "リムスキー＝コルサコフ"
+    ],
+    "Canon in D": [
+      "パッヘルベルのカノン",
+      "パッヘルベル"
+    ],
+    "La Cucaracha": [
+      "ラ・クカラチャ",
+      "メキシコ民謡"
+    ],
+    "Bella Ciao": [
+      "ベラ・チャオ",
+      "イタリア民謡"
+    ],
+    "Bohemian Rhapsody": [
+      "ボヘミアン・ラプソディ",
+      "クイーン"
+    ],
+    "We Will Rock You": [
+      "ウィ・ウィル・ロック・ユー",
+      "クイーン"
+    ],
+    "Billie Jean": [
+      "Billie Jean",
+      "Michael Jackson"
+    ],
+    "Thriller": [
+      "Thriller",
+      "Michael Jackson"
+    ],
+    "Dancing Queen": [
+      "Dancing Queen",
+      "ABBA"
+    ],
+    "Y.M.C.A.": [
+      "Y.M.C.A.",
+      "Village People"
+    ],
+    "Macarena": [
+      "恋のマカレナ",
+      "ロス・デル・リオ"
+    ],
+    "Gangnam Style": [
+      "江南スタイル",
+      "PSY"
+    ],
+    "Despacito": [
+      "Despacito",
+      "Luis Fonsi"
+    ],
+    "Shape of You": [
+      "Shape of You",
+      "Ed Sheeran"
+    ],
+    "Uptown Funk": [
+      "Uptown Funk",
+      "Bruno Mars"
+    ],
+    "Happy": [
+      "Happy",
+      "Pharrell Williams"
+    ],
+    "Shake It Off": [
+      "Shake It Off",
+      "Taylor Swift"
+    ],
+    "Blinding Lights": [
+      "Blinding Lights",
+      "The Weeknd"
+    ],
+    "Bad Guy": [
+      "Bad Guy",
+      "Billie Eilish"
+    ],
+    "Rolling in the Deep": [
+      "Rolling in the Deep",
+      "Adele"
+    ],
+    "Seven Nation Army": [
+      "Seven Nation Army",
+      "The White Stripes"
+    ],
+    "Eye of the Tiger": [
+      "Eye of the Tiger",
+      "Survivor"
+    ],
+    "Sweet Caroline": [
+      "Sweet Caroline",
+      "Neil Diamond"
+    ],
+    "Don’t Stop Believin’": [
+      "Don’t Stop Believin’",
+      "Journey"
+    ],
+    "Livin’ on a Prayer": [
+      "Livin’ on a Prayer",
+      "Bon Jovi"
+    ],
+    "Take On Me": [
+      "Take On Me",
+      "a-ha"
+    ],
+    "The Final Countdown": [
+      "The Final Countdown",
+      "Europe"
+    ],
+    "Never Gonna Give You Up": [
+      "Never Gonna Give You Up",
+      "Rick Astley"
+    ],
+    "Hey Jude": [
+      "Hey Jude",
+      "The Beatles"
+    ],
+    "Yellow Submarine": [
+      "Yellow Submarine",
+      "The Beatles"
+    ],
+    "Smells Like Teen Spirit": [
+      "Smells Like Teen Spirit",
+      "Nirvana"
+    ],
+    "I Will Always Love You": [
+      "I Will Always Love You",
+      "Whitney Houston"
+    ],
+    "My Heart Will Go On": [
+      "マイ・ハート・ウィル・ゴー・オン",
+      "セリーヌ・ディオン、タイタニック"
+    ],
+    "All I Want for Christmas Is You": [
+      "All I Want for Christmas Is You",
+      "Mariah Carey"
+    ],
+    "Barbie Girl": [
+      "Barbie Girl",
+      "Aqua"
+    ],
+    "Who Let the Dogs Out": [
+      "Who Let the Dogs Out",
+      "Baha Men"
+    ],
+    "Africa": [
+      "Africa",
+      "Toto"
+    ],
+    "Careless Whisper": [
+      "Careless Whisper",
+      "George Michael"
+    ],
+    "Mr. Brightside": [
+      "Mr. Brightside",
+      "The Killers"
+    ],
+    "Toxic": [
+      "Toxic",
+      "Britney Spears"
+    ],
+    "Mary Had a Little Lamb": "メリーさんのひつじ",
+    "If You’re Happy and You Know It": "幸せなら手をたたこう",
+    "London Bridge Is Falling Down": "ロンドン橋落ちた",
+    "Itsy Bitsy Spider": "ちっちゃなクモさん",
+    "Brahms’ Lullaby": [
+      "ブラームスの子守歌",
+      "ブラームス"
+    ],
+    "Auld Lang Syne": "蛍の光",
+    "Silent Night": "きよしこの夜",
+    "We Wish You a Merry Christmas": "おめでとうクリスマス",
+    "Rudolph the Red-Nosed Reindeer": "赤鼻のトナカイ",
+    "Ghostbusters": [
+      "ゴーストバスターズ",
+      "レイ・パーカー・ジュニア"
+    ],
+    "The Addams Family theme": [
+      "アダムス・ファミリーのテーマ",
+      "ヴィック・ミジー"
+    ],
+    "Indiana Jones theme": [
+      "インディ・ジョーンズのテーマ",
+      "ジョン・ウィリアムズ"
+    ],
+    "Rocky theme": [
+      "ロッキーのテーマ",
+      "ビル・コンティ"
+    ],
+    "The Imperial March": [
+      "帝国のマーチ",
+      "スター・ウォーズ、ダース・ベイダー"
+    ],
+    "Batman theme (1966)": [
+      "バットマンのテーマ（1966）",
+      "ニール・ヘフティ"
+    ],
+    "Pokémon theme": [
+      "めざせポケモンマスター",
+      "ポケモン"
+    ],
+    "SpongeBob SquarePants theme": [
+      "スポンジ・ボブのテーマ",
+      "ニコロデオン"
+    ],
+    "The Godfather theme": [
+      "ゴッドファーザー 愛のテーマ",
+      "ニーノ・ロータ"
+    ],
+    "Friends theme": [
+      "フレンズのテーマ",
+      "ザ・レンブランツ"
+    ],
+    "The Lion Sleeps Tonight": [
+      "ライオンは寝ている",
+      "ザ・トーケンズ"
+    ],
+    "The Entertainer": [
+      "ジ・エンターテイナー",
+      "スコット・ジョプリン"
+    ],
+    "Swan Lake": [
+      "白鳥の湖",
+      "チャイコフスキー"
+    ],
+    "Dance of the Sugar Plum Fairy": [
+      "金平糖の精の踊り",
+      "チャイコフスキー"
+    ],
+    "Eine kleine Nachtmusik": [
+      "アイネ・クライネ・ナハトムジーク",
+      "モーツァルト"
+    ],
+    "Ride of the Valkyries": [
+      "ワルキューレの騎行",
+      "ワーグナー"
+    ],
+    "Toreador Song": [
+      "闘牛士の歌",
+      "ビゼー「カルメン」"
+    ],
+    "The Blue Danube": [
+      "美しく青きドナウ",
+      "ヨハン・シュトラウス2世"
+    ],
+    "Mamma Mia": [
+      "Mamma Mia",
+      "ABBA"
+    ],
+    "Waka Waka": [
+      "ワカ・ワカ",
+      "シャキーラ"
+    ],
+    "Dynamite": [
+      "Dynamite",
+      "BTS"
+    ],
+    "Bad Romance": [
+      "Bad Romance",
+      "Lady Gaga"
+    ],
+    "Single Ladies": [
+      "Single Ladies",
+      "Beyoncé"
+    ],
+    "Ice Ice Baby": [
+      "Ice Ice Baby",
+      "Vanilla Ice"
+    ],
+    "Wonderwall": [
+      "Wonderwall",
+      "Oasis"
+    ],
+    "Smoke on the Water": [
+      "Smoke on the Water",
+      "Deep Purple"
+    ],
+    "Another One Bites the Dust": [
+      "Another One Bites the Dust",
+      "Queen"
+    ],
+    "Sweet Child O’ Mine": [
+      "Sweet Child O’ Mine",
+      "Guns N’ Roses"
+    ],
+    "La Bamba": [
+      "La Bamba",
+      "Ritchie Valens"
+    ]
+  }
+}

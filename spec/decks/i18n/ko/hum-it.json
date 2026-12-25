@@ -1,0 +1,393 @@
+{
+  "name": "허밍으로 맞혀 봐",
+  "description": "말도 가사도 없이. 허밍, 휘파람, 비트박스로 팀이 노래 제목을 맞히게 하세요.",
+  "cards": {
+    "Happy Birthday": "생일 축하합니다",
+    "Twinkle, Twinkle, Little Star": "반짝반짝 작은 별",
+    "Jingle Bells": "징글벨",
+    "Old MacDonald Had a Farm": "맥도날드 할아버지",
+    "The Wheels on the Bus": "버스 바퀴",
+    "Row, Row, Row Your Boat": "떴다 떴다 비행기",
+    "Head, Shoulders, Knees and Toes": "머리 어깨 무릎 발",
+    "Baby Shark": [
+      "아기상어",
+      "핑크퐁"
+    ],
+    "Let It Go": [
+      "렛 잇 고",
+      "겨울왕국"
+    ],
+    "Hakuna Matata": [
+      "하쿠나 마타타",
+      "라이온 킹"
+    ],
+    "Under the Sea": [
+      "언더 더 씨",
+      "인어공주"
+    ],
+    "Star Wars theme": [
+      "스타워즈 테마",
+      "존 윌리엄스"
+    ],
+    "Jaws theme": [
+      "죠스 테마",
+      "빠밤. 빠밤."
+    ],
+    "Mission: Impossible theme": [
+      "미션 임파서블 테마",
+      "톰 크루즈 영화"
+    ],
+    "The Pink Panther theme": [
+      "핑크 팬더 테마",
+      "헨리 맨시니"
+    ],
+    "James Bond theme": [
+      "제임스 본드 테마",
+      "007"
+    ],
+    "Harry Potter theme": [
+      "해리 포터 테마",
+      "헤드윅 테마"
+    ],
+    "Pirates of the Caribbean theme": [
+      "캐리비안의 해적 테마",
+      "He’s a Pirate"
+    ],
+    "Jurassic Park theme": [
+      "쥬라기 공원 테마",
+      "존 윌리엄스"
+    ],
+    "Game of Thrones theme": [
+      "왕좌의 게임 테마",
+      "라민 자와디"
+    ],
+    "The Simpsons theme": [
+      "심슨 가족 테마",
+      "대니 엘프먼"
+    ],
+    "Super Mario theme": [
+      "슈퍼 마리오 테마",
+      "닌텐도"
+    ],
+    "Tetris theme": [
+      "테트리스 테마",
+      "코로베이니키"
+    ],
+    "Ode to Joy": [
+      "환희의 송가",
+      "베토벤"
+    ],
+    "Für Elise": [
+      "엘리제를 위하여",
+      "베토벤"
+    ],
+    "Beethoven’s Fifth": [
+      "베토벤 운명 교향곡",
+      "빠빠빠밤"
+    ],
+    "Wedding March": [
+      "결혼 행진곡",
+      "신부 입장"
+    ],
+    "Can-can": [
+      "캉캉",
+      "오펜바흐"
+    ],
+    "William Tell Overture": [
+      "윌리엄 텔 서곡",
+      "로시니"
+    ],
+    "In the Hall of the Mountain King": [
+      "산왕의 궁전에서",
+      "그리그"
+    ],
+    "Flight of the Bumblebee": [
+      "왕벌의 비행",
+      "림스키코르사코프"
+    ],
+    "Canon in D": [
+      "파헬벨의 캐논",
+      "파헬벨"
+    ],
+    "La Cucaracha": [
+      "라 쿠카라차",
+      "멕시코 민요"
+    ],
+    "Bella Ciao": [
+      "벨라 차오",
+      "이탈리아 민요"
+    ],
+    "Bohemian Rhapsody": [
+      "Bohemian Rhapsody",
+      "Queen"
+    ],
+    "We Will Rock You": [
+      "We Will Rock You",
+      "Queen"
+    ],
+    "Billie Jean": [
+      "Billie Jean",
+      "Michael Jackson"
+    ],
+    "Thriller": [
+      "Thriller",
+      "Michael Jackson"
+    ],
+    "Dancing Queen": [
+      "Dancing Queen",
+      "ABBA"
+    ],
+    "Y.M.C.A.": [
+      "Y.M.C.A.",
+      "Village People"
+    ],
+    "Macarena": [
+      "Macarena",
+      "Los del Río"
+    ],
+    "Gangnam Style": [
+      "강남스타일",
+      "싸이"
+    ],
+    "Despacito": [
+      "Despacito",
+      "Luis Fonsi"
+    ],
+    "Shape of You": [
+      "Shape of You",
+      "Ed Sheeran"
+    ],
+    "Uptown Funk": [
+      "Uptown Funk",
+      "Bruno Mars"
+    ],
+    "Happy": [
+      "Happy",
+      "Pharrell Williams"
+    ],
+    "Shake It Off": [
+      "Shake It Off",
+      "Taylor Swift"
+    ],
+    "Blinding Lights": [
+      "Blinding Lights",
+      "The Weeknd"
+    ],
+    "Bad Guy": [
+      "Bad Guy",
+      "Billie Eilish"
+    ],
+    "Rolling in the Deep": [
+      "Rolling in the Deep",
+      "Adele"
+    ],
+    "Seven Nation Army": [
+      "Seven Nation Army",
+      "The White Stripes"
+    ],
+    "Eye of the Tiger": [
+      "Eye of the Tiger",
+      "Survivor"
+    ],
+    "Sweet Caroline": [
+      "Sweet Caroline",
+      "Neil Diamond"
+    ],
+    "Don’t Stop Believin’": [
+      "Don’t Stop Believin’",
+      "Journey"
+    ],
+    "Livin’ on a Prayer": [
+      "Livin’ on a Prayer",
+      "Bon Jovi"
+    ],
+    "Take On Me": [
+      "Take On Me",
+      "a-ha"
+    ],
+    "The Final Countdown": [
+      "The Final Countdown",
+      "Europe"
+    ],
+    "Never Gonna Give You Up": [
+      "Never Gonna Give You Up",
+      "Rick Astley"
+    ],
+    "Hey Jude": [
+      "Hey Jude",
+      "The Beatles"
+    ],
+    "Yellow Submarine": [
+      "Yellow Submarine",
+      "The Beatles"
+    ],
+    "Smells Like Teen Spirit": [
+      "Smells Like Teen Spirit",
+      "Nirvana"
+    ],
+    "I Will Always Love You": [
+      "I Will Always Love You",
+      "Whitney Houston"
+    ],
+    "My Heart Will Go On": [
+      "My Heart Will Go On",
+      "셀린 디온, 타이타닉"
+    ],
+    "All I Want for Christmas Is You": [
+      "All I Want for Christmas Is You",
+      "Mariah Carey"
+    ],
+    "Barbie Girl": [
+      "Barbie Girl",
+      "Aqua"
+    ],
+    "Who Let the Dogs Out": [
+      "Who Let the Dogs Out",
+      "Baha Men"
+    ],
+    "Africa": [
+      "Africa",
+      "Toto"
+    ],
+    "Careless Whisper": [
+      "Careless Whisper",
+      "George Michael"
+    ],
+    "Mr. Brightside": [
+      "Mr. Brightside",
+      "The Killers"
+    ],
+    "Toxic": [
+      "Toxic",
+      "Britney Spears"
+    ],
+    "Mary Had a Little Lamb": "메리의 어린 양",
+    "If You’re Happy and You Know It": "우리 모두 다 같이 손뼉을",
+    "London Bridge Is Falling Down": "런던 다리 무너진다",
+    "Itsy Bitsy Spider": "거미가 줄을 타고 올라갑니다",
+    "Brahms’ Lullaby": [
+      "브람스의 자장가",
+      "브람스"
+    ],
+    "Auld Lang Syne": "석별의 정",
+    "Silent Night": "고요한 밤 거룩한 밤",
+    "We Wish You a Merry Christmas": "즐거운 성탄 보내세요",
+    "Rudolph the Red-Nosed Reindeer": "루돌프 사슴코",
+    "Ghostbusters": [
+      "고스트버스터즈",
+      "레이 파커 주니어"
+    ],
+    "The Addams Family theme": [
+      "아담스 패밀리 테마",
+      "빅 미지"
+    ],
+    "Indiana Jones theme": [
+      "인디아나 존스 테마",
+      "존 윌리엄스"
+    ],
+    "Rocky theme": [
+      "록키 테마",
+      "빌 콘티"
+    ],
+    "The Imperial March": [
+      "제국의 행진",
+      "스타워즈, 다스 베이더"
+    ],
+    "Batman theme (1966)": [
+      "배트맨 테마 (1966)",
+      "닐 헤프티"
+    ],
+    "Pokémon theme": [
+      "포켓몬스터 주제가",
+      "포켓몬"
+    ],
+    "SpongeBob SquarePants theme": [
+      "네모바지 스폰지밥 주제가",
+      "니켈로디언"
+    ],
+    "The Godfather theme": [
+      "대부 테마",
+      "니노 로타"
+    ],
+    "Friends theme": [
+      "프렌즈 주제가",
+      "렘브란츠"
+    ],
+    "The Lion Sleeps Tonight": [
+      "The Lion Sleeps Tonight",
+      "토큰스"
+    ],
+    "The Entertainer": [
+      "엔터테이너",
+      "스콧 조플린"
+    ],
+    "Swan Lake": [
+      "백조의 호수",
+      "차이콥스키"
+    ],
+    "Dance of the Sugar Plum Fairy": [
+      "사탕 요정의 춤",
+      "차이콥스키"
+    ],
+    "Eine kleine Nachtmusik": [
+      "아이네 클라이네 나흐트무지크",
+      "모차르트"
+    ],
+    "Ride of the Valkyries": [
+      "발키리의 기행",
+      "바그너"
+    ],
+    "Toreador Song": [
+      "투우사의 노래",
+      "비제, 카르멘"
+    ],
+    "The Blue Danube": [
+      "아름답고 푸른 도나우",
+      "요한 슈트라우스 2세"
+    ],
+    "Mamma Mia": [
+      "Mamma Mia",
+      "ABBA"
+    ],
+    "Waka Waka": [
+      "Waka Waka",
+      "Shakira"
+    ],
+    "Dynamite": [
+      "Dynamite",
+      "방탄소년단"
+    ],
+    "Bad Romance": [
+      "Bad Romance",
+      "Lady Gaga"
+    ],
+    "Single Ladies": [
+      "Single Ladies",
+      "Beyoncé"
+    ],
+    "Ice Ice Baby": [
+      "Ice Ice Baby",
+      "Vanilla Ice"
+    ],
+    "Wonderwall": [
+      "Wonderwall",
+      "Oasis"
+    ],
+    "Smoke on the Water": [
+      "Smoke on the Water",
+      "Deep Purple"
+    ],
+    "Another One Bites the Dust": [
+      "Another One Bites the Dust",
+      "Queen"
+    ],
+    "Sweet Child O’ Mine": [
+      "Sweet Child O’ Mine",
+      "Guns N’ Roses"
+    ],
+    "La Bamba": [
+      "La Bamba",
+      "Ritchie Valens"
+    ]
+  }
+}

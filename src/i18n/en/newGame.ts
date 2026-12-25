@@ -72,6 +72,10 @@ export const newGame = {
       taboo: { label: 'Banned', help: 'Some words off limits' },
       /** Three phases with the same cards: describe, one word, then mime. */
       threeRounds: { label: '3 Rounds', help: 'Talk, one word, act' },
+      /** No words: clues are sound effects only. */
+      sounds: { label: 'Sounds only', help: 'Noises, no words' },
+      /** The clue-giver sketches the card on the phone. */
+      draw: { label: 'Draw it', help: 'Sketch the card' },
     },
     /** How many cards go in the hat in three-round mode. */
     hatSize_one: '{count} card',

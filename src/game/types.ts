@@ -24,8 +24,24 @@ export type WinCondition =
  * - threeRounds: one hat of cards played three times — say anything, then
  *   one word, then act it out — so every phase gets easier to remember and
  *   funnier to watch.
+ * - sounds: no words at all. The room gives clues with sound effects only:
+ *   beeps, animal noises, engines, whatever gets it across.
+ * - draw: the clue-giver holds the phone, peeks at the word and sketches it
+ *   on the screen for their team to guess. No forehead.
  */
-export type GameMode = 'classic' | 'taboo' | 'threeRounds';
+export type GameMode =
+  | 'classic' | 'taboo' | 'threeRounds'
+  | 'sounds' | 'draw';
+
+/** Every game mode, for anything that checks a stored value is still one. */
+export const GAME_MODES: readonly GameMode[] = [
+  'classic', 'taboo', 'threeRounds',
+  'sounds', 'draw',
+];
+
+export function isGameMode(value: unknown): value is GameMode {
+  return typeof value === 'string' && (GAME_MODES as readonly string[]).includes(value);
+}
 
 /** A phase of three-round mode. */
 export type Phase = 1 | 2 | 3;
@@ -77,12 +93,31 @@ export type Round = {
 export type DifficultyChoice = 'any' | 'easy' | 'medium' | 'hard';
 export const DIFFICULTY_CHOICES: readonly DifficultyChoice[] = ['any', 'easy', 'medium', 'hard'];
 
+export type InputMode = 'tap' | 'tilt' | 'swipe';
+
+/**
+ * How cards are answered in a round: the player's chosen input, unless the
+ * mode needs another. 'buttons' means on-screen Got it and Pass buttons only,
+ * for a mode where the phone is held in front of the player and a finger on
+ * the screen is busy doing something else, like drawing.
+ */
+export type RoundInput = InputMode | 'buttons';
+
+export function inputModeFor(mode: GameMode, chosen: InputMode): RoundInput {
+  switch (mode) {
+    case 'draw':
+      return 'buttons';
+    default:
+      return chosen;
+  }
+}
+
 export type SessionSettings = {
   /** 30 | 60 | 90, or custom 15-180. */
   roundSeconds: number;
   /** 0 or 1. Default 0. */
   passPenalty: number;
-  inputMode: 'tap' | 'tilt' | 'swipe';
+  inputMode: InputMode;
   winCondition: WinCondition;
   shuffleAcrossDecks: boolean;
   mode: GameMode;
@@ -174,6 +209,9 @@ export function settingsForMode(mode: GameMode): SessionSettings {
       return { ...defaultSettings, mode, passPenalty: 1 };
     case 'threeRounds':
       return { ...defaultSettings, mode, winCondition: { kind: 'allPhases' } };
+    case 'sounds':
+    case 'draw':
+      return { ...defaultSettings, mode };
     case 'classic':
       return defaultSettings;
   }

@@ -9,6 +9,7 @@ import emojiCharades from '../../assets/decks/emoji-charades.json';
 import films from '../../assets/decks/films.json';
 import foodAndDrink from '../../assets/decks/food-and-drink.json';
 import halloween from '../../assets/decks/halloween.json';
+import humIt from '../../assets/decks/hum-it.json';
 import genZSlang from '../../assets/decks/gen-z-slang.json';
 import kids from '../../assets/decks/kids.json';
 import musicIcons from '../../assets/decks/music-icons.json';
@@ -48,6 +49,7 @@ export const bundledDeckDocuments: readonly unknown[] = [
   viralInternet,
   realityTv,
   musicIcons,
+  humIt,
   animeAndGaming,
   throwback,
   snacksAndFastFood,

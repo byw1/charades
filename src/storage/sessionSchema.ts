@@ -1,5 +1,5 @@
 import type { GameMode, Outcome, Phase, Round, RoundResult, Session, SessionSettings, Team, WinCondition } from '@/game/types';
-import { clampHatSize, clampRoundSeconds, defaultSettings, DIFFICULTY_CHOICES } from '@/game/types';
+import { clampHatSize, clampRoundSeconds, defaultSettings, DIFFICULTY_CHOICES, isGameMode } from '@/game/types';
 
 /**
  * Session parsing.
@@ -64,7 +64,7 @@ function parseSettings(value: unknown): SessionSettings | null {
   const inputMode = value.inputMode === 'tilt' || value.inputMode === 'swipe' ? value.inputMode : 'tap';
   // Sessions written before game modes existed were all classic, with no
   // twists and no forfeits, which is exactly what the defaults say.
-  const mode: GameMode = value.mode === 'taboo' || value.mode === 'threeRounds' ? value.mode : 'classic';
+  const mode: GameMode = isGameMode(value.mode) ? value.mode : 'classic';
 
   return {
     roundSeconds: clampRoundSeconds(isFiniteNumber(value.roundSeconds) ? value.roundSeconds : 60),

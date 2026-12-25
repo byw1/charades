@@ -1170,6 +1170,115 @@ E-girl	眼线	爱心	双马尾	二次元
 南瓜拿铁	星巴克	秋天	肉桂	咖啡
 万圣节装饰	院子	蜘蛛网	充气	布置
 给宠物变装	狗	衣服	可爱	打扮
+@dck_7fa54091	b1c07fb0	哼出来	不能说话，不能唱词。哼、吹口哨、beatbox，直到队友猜出歌名。
+祝你生日快乐
+小星星
+铃儿响叮当
+王老先生有块地
+公交车的轮子
+两只老虎
+头儿肩膀膝脚趾
+鲨鱼宝宝	碰碰狐
+随它吧	冰雪奇缘
+哈库拿玛塔塔	狮子王
+在海底	小美人鱼
+星球大战主题曲	约翰·威廉姆斯
+大白鲨主题曲	噔噔。噔噔。
+碟中谍主题曲	汤姆·克鲁斯的电影
+粉红豹主题曲	亨利·曼西尼
+007主题曲	詹姆斯·邦德
+哈利·波特主题曲	海德薇格主题
+加勒比海盗主题曲	He’s a Pirate
+侏罗纪公园主题曲	约翰·威廉姆斯
+权力的游戏主题曲	拉民·贾瓦迪
+辛普森一家主题曲	丹尼·艾夫曼
+超级马里奥主题曲	任天堂
+俄罗斯方块音乐	货郎
+欢乐颂	贝多芬
+致爱丽丝	贝多芬
+命运交响曲	贝多芬第五交响曲
+婚礼进行曲	新娘入场
+康康舞曲	奥芬巴赫
+威廉·退尔序曲	罗西尼
+在山魔王的宫殿里	格里格
+野蜂飞舞	里姆斯基-科萨科夫
+卡农	帕赫贝尔
+蟑螂之歌	墨西哥民歌
+啊朋友再见	意大利民歌
+Bohemian Rhapsody	Queen
+We Will Rock You	Queen
+Billie Jean	Michael Jackson
+Thriller	Michael Jackson
+舞后	ABBA
+Y.M.C.A.	Village People
+Macarena	Los del Río
+江南Style	PSY
+Despacito	Luis Fonsi
+Shape of You	Ed Sheeran
+Uptown Funk	Bruno Mars
+Happy	Pharrell Williams
+Shake It Off	Taylor Swift
+Blinding Lights	The Weeknd
+Bad Guy	Billie Eilish
+Rolling in the Deep	Adele
+Seven Nation Army	The White Stripes
+Eye of the Tiger	Survivor
+Sweet Caroline	Neil Diamond
+Don’t Stop Believin’	Journey
+Livin’ on a Prayer	Bon Jovi
+Take On Me	a-ha
+The Final Countdown	Europe
+Never Gonna Give You Up	Rick Astley
+Hey Jude	The Beatles
+Yellow Submarine	The Beatles
+Smells Like Teen Spirit	Nirvana
+I Will Always Love You	Whitney Houston
+我心永恒	席琳·迪翁，泰坦尼克号
+All I Want for Christmas Is You	Mariah Carey
+Barbie Girl	Aqua
+Who Let the Dogs Out	Baha Men
+Africa	Toto
+Careless Whisper	George Michael
+Mr. Brightside	The Killers
+Toxic	Britney Spears
+玛丽有只小羊羔
+如果感到幸福你就拍拍手
+伦敦桥要倒了
+小蜘蛛
+勃拉姆斯摇篮曲	勃拉姆斯
+友谊地久天长
+平安夜
+祝你圣诞快乐
+红鼻子驯鹿鲁道夫
+捉鬼敢死队	小雷·帕克
+亚当斯一家主题曲	维克·米兹
+夺宝奇兵主题曲	约翰·威廉姆斯
+洛奇主题曲	比尔·康蒂
+帝国进行曲	星球大战，达斯·维达
+蝙蝠侠主题曲（1966）	尼尔·赫夫蒂
+宝可梦主题曲	宝可梦
+海绵宝宝主题曲	尼克国际儿童频道
+教父主题曲	尼诺·罗塔
+老友记主题曲	伦勃朗乐队
+今夜狮子睡了	托肯斯乐队
+艺人	斯科特·乔普林
+天鹅湖	柴可夫斯基
+糖梅仙子之舞	柴可夫斯基
+G大调弦乐小夜曲	莫扎特
+女武神的骑行	瓦格纳
+斗牛士之歌	比才《卡门》
+蓝色多瑙河	小约翰·施特劳斯
+Mamma Mia	ABBA
+Waka Waka	夏奇拉
+Dynamite	防弹少年团
+Bad Romance	Lady Gaga
+Single Ladies	Beyoncé
+Ice Ice Baby	Vanilla Ice
+Wonderwall	Oasis
+Smoke on the Water	Deep Purple
+Another One Bites the Dust	Queen
+Sweet Child O’ Mine	Guns N’ Roses
+La Bamba	Ritchie Valens
 @dck_2ec716e4	a8c63e8a	儿童	恐龙、吹泡泡、刷牙，还有假装自己是机器人。简单好演，专为小朋友准备。
 小狗
 小猫

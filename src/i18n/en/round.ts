@@ -17,6 +17,18 @@ export const round = {
     youreUp: "{name}, you’re up",
     /** big headline when players have no names */
     phoneOnForehead: "Phone on your forehead",
+    /** big headline in draw mode when players have no names */
+    drawHeadline: "Get ready to draw",
+    /** draw mode; 'Got it' is the round.play.gotIt button */
+    hintDraw: "Hold the eye to see the word. Tap Got it when your team guesses",
+    /** overline pill, all caps; sound-effects-only mode */
+    soundsOverline: "🔊 SOUNDS ONLY",
+    soundsTitle: "No words allowed",
+    soundsRule: "Clue-givers can only make sound effects: beeps, animal noises, engines, anything but words. Say a real word and it’s a pass.",
+    /** overline pill, all caps; draw mode */
+    drawOverline: "✏️ DRAW IT",
+    drawTitle: "Draw it, don’t say it",
+    drawRule: "Hold the phone so your team can see it. Press and hold the eye to peek at the word, then draw. No letters, no numbers, no talking.",
     hintTilt: "Tip down if you got it, up to pass. Or throw the card: right got it, left pass",
     hintSwipe: "Throw the card right if you got it, left to pass",
     hintTap: "Tap the top if you got it, the bottom to pass",
@@ -70,6 +82,18 @@ export const round = {
     streakBonusPill: '+1 bonus',
     /** huge text when the timer runs out; keep very short */
     timesUp: "Time’s up!",
+    /** small pill for the room in sound-effects-only mode */
+    soundsBadge: "🔊 Sounds only",
+    /** small pill for the room in draw mode */
+    drawBadge: "✏️ Draw it",
+    /** draw mode: button the drawer holds down to see the word; keep short */
+    peek: "Hold to peek",
+    peekA11y: "Hold to see the word. Your team shouldn’t look.",
+    /** draw mode: wipe the drawing; keep short */
+    clear: "Clear",
+    /** draw mode: remove the last line; keep short */
+    undo: "Undo",
+    canvasA11y: "Drawing area. Draw the word for your team.",
   },
 
   recap: {
