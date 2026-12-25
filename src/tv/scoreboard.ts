@@ -116,13 +116,20 @@ function gamePayload(input: TvInput, session: Session, tournament: Tournament | 
   const playing = open && input.roundState.phase !== 'ended' ? open : null;
   // The round in progress is not in the session until it is committed, so
   // its points are added on top: the TV ticks up with every card.
-  const livePoints = playing ? roundScore({ results: input.roundState.results, twist: playing.twist }, session.settings.passPenalty) : 0;
+  // Scored the same way the round will be once it is in, streak bonus and
+  // all, so the TV does not jump when the recap is saved.
+  const livePoints = playing
+    ? roundScore({ results: input.roundState.results, twist: playing.twist }, session.settings.passPenalty, session.settings.streakBonus)
+    : 0;
 
   const win = sessionWinState(session, input.poolExhausted);
   const winners = new Set(win.over ? win.winners.map((w) => w.teamId) : []);
 
-  const rows: TvRow[] = solo
-    ? playerStandings(session).map((player, index) => ({
+  // One team with no names has no players to list: show its total, as the
+  // phone does, rather than an empty board.
+  const players = solo ? playerStandings(session) : [];
+  const rows: TvRow[] = solo && players.length > 0
+    ? players.map((player, index) => ({
         name: player.playerName,
         color: TEAM_COLORS[index % TEAM_COLORS.length]!,
         score: player.score + (playing && playing.playerName === player.playerName ? livePoints : 0),
