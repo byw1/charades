@@ -108,15 +108,18 @@ export default function RoundPlayScreen() {
   /** A moment's shout for the room: pass the phone, or a stolen card. */
   const [shout, setShout] = useState<{ text: string; tint: string; id: number } | null>(null);
   const shoutTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  // It follows the got-it flash rather than hiding under it.
   const showShout = useCallback((text: string, tint: string) => {
     clearTimeout(shoutTimer.current);
-    setShout((current) => ({ text, tint, id: (current?.id ?? 0) + 1 }));
-    shoutTimer.current = setTimeout(() => setShout(null), SHOUT_MS);
+    shoutTimer.current = setTimeout(() => {
+      setShout((current) => ({ text, tint, id: (current?.id ?? 0) + 1 }));
+      shoutTimer.current = setTimeout(() => setShout(null), SHOUT_MS);
+    }, flashMs);
   }, []);
   useEffect(() => () => clearTimeout(shoutTimer.current), []);
   // An all-play card is open to every team: any of them can shout it out.
   const allPlayNow =
-    allPlayRule && teams.length > 1 && !hotPotato && !!openRound && !!state.card && isAllPlayCard(openRound.id, state.results.length);
+    allPlayRule && teams.length > 1 && !hotPotato && mode !== 'threeRounds' && !!openRound && !!state.card && isAllPlayCard(openRound.id, state.results.length);
   const frozen = useFrozen(state.phase === 'running' ? state.runningSince : null, state.usedPowerUps.includes('freeze'));
   /** Answered cards on their way off the screen, newest last. */
   const [leaving, setLeaving] = useState<
@@ -393,7 +396,8 @@ export default function RoundPlayScreen() {
   const accent = card?.accentColor ?? color.brand;
   const atTheBuzzer = state.phase === 'buzzer';
   const warning = (closingSecond !== null && state.phase === 'running') || atTheBuzzer;
-  const got = state.results.filter((result) => result.outcome === 'correct').length;
+  // A card another team stole is not on this team's tally.
+  const got = state.results.filter((result) => result.outcome === 'correct' && !result.stolenBy).length;
   const streak = currentStreak(state.results);
   // Under the streak-bonus rule, every fifth in a row says what it earned.
   const bonusNow = streakRule && streak >= STREAK_BONUS_EVERY && streak % STREAK_BONUS_EVERY === 0;

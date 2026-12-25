@@ -87,7 +87,8 @@ export default function RoundRecapScreen() {
   const { landscape } = useLayout();
   const upright = !landscape;
 
-  const { correct, passed } = useMemo(() => countOutcomes(results), [results]);
+  // Cards another team stole count for them, not here.
+  const { correct, passed } = useMemo(() => countOutcomes(results.filter((result) => !result.stolenBy)), [results]);
   const penalty = session?.settings.passPenalty ?? 0;
   const openRound = session?.rounds.find((round) => round.endedAt === null);
   const twist = twistById(openRound?.twist);

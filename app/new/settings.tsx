@@ -120,6 +120,8 @@ export default function NewGameSettingsScreen() {
                 emoji={option.emoji}
                 label={t(option.label)}
                 detail={t(option.help)}
+                // Three across upright, so every mode's name still fits.
+                style={short ? null : styles.third}
                 selected={settings.mode === option.mode}
                 onPress={() => setGameMode(option.mode)}
               />
@@ -253,10 +255,12 @@ export default function NewGameSettingsScreen() {
 
         <View>
           <SectionLabel>{t('newGame.settings.extras')}</SectionLabel>
+          {/* Up to five extras: two by two upright, rather than squeezed into one row. */}
           <View style={styles.row}>
             {threeRounds ? null : (
               <Chip
                 grow
+                style={short ? null : styles.half}
                 emoji="🌀"
                 label={t('newGame.settings.chaos.label')}
                 detail={t('newGame.settings.chaos.detail')}
@@ -267,6 +271,7 @@ export default function NewGameSettingsScreen() {
             )}
             <Chip
               grow
+              style={short ? null : styles.half}
               emoji="😈"
               label={t('newGame.settings.forfeits.label')}
               detail={t('newGame.settings.forfeits.detail')}
@@ -276,6 +281,7 @@ export default function NewGameSettingsScreen() {
             />
             <Chip
               grow
+              style={short ? null : styles.half}
               emoji="🔥"
               label={t('newGame.settings.streakBonus.label')}
               detail={t('newGame.settings.streakBonus.detail')}
@@ -284,9 +290,10 @@ export default function NewGameSettingsScreen() {
               accessibilityLabel={t(settings.streakBonus ? 'newGame.settings.streakBonus.a11yOn' : 'newGame.settings.streakBonus.a11yOff')}
             />
             {/* Stealing needs someone to steal from. */}
-            {manyTeams && settings.mode !== 'hotPotato' ? (
+            {manyTeams && settings.mode !== 'hotPotato' && !threeRounds ? (
               <Chip
                 grow
+                style={short ? null : styles.half}
                 emoji="⚡"
                 label={t('games.extras.allPlay.label')}
                 detail={t('games.extras.allPlay.detail')}
@@ -299,6 +306,7 @@ export default function NewGameSettingsScreen() {
             {settings.mode !== 'hotPotato' ? (
               <Chip
                 grow
+                style={short ? null : styles.half}
                 emoji="🎒"
                 label={t('games.extras.powerUps.label')}
                 detail={t('games.extras.powerUps.detail')}
@@ -335,6 +343,7 @@ const styles = StyleSheet.create({
   body: { paddingTop: space.xs, paddingBottom: space.xl, gap: space.lg },
   row: { flexDirection: 'row', gap: space.sm + 2, paddingHorizontal: gutter, flexWrap: 'wrap' },
   half: { minWidth: '45%' },
+  third: { minWidth: '30%' },
   sub: { paddingTop: space.sm + 4 },
   note: { paddingHorizontal: gutter, paddingTop: space.sm },
 });
