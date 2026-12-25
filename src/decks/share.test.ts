@@ -13,6 +13,7 @@ import {
   MAX_QR_PARTS,
   PAYLOAD_PREFIX,
   routeForIncoming,
+  webLinkFor,
   QR_PART_LIMIT,
   QR_PAYLOAD_LIMIT,
   splitForQr,
@@ -183,8 +184,18 @@ describe('deep links', () => {
     const deck = deckOf(20);
     const link = deckLink(deck);
 
-    expect(link.startsWith('charades://deck?d=')).toBe(true);
+    expect(link.startsWith('https://bywilliaml.com/charades/add?d=')).toBe(true);
     expect(decodeDeck(payloadFromLink(link)!).ok).toBe(true);
+  });
+
+  it('still reads charades:// links from older builds', () => {
+    const payload = encodeDeck(deckOf(5));
+    expect(payloadFromLink(`charades://deck?d=${payload}`)).toBe(payload);
+  });
+
+  it('reads a deck after a # as well as after a ?', () => {
+    const payload = encodeDeck(deckOf(5));
+    expect(payloadFromLink(`https://bywilliaml.com/charades/add#d=${payload}`)).toBe(payload);
   });
 
   it('survives a link that has been percent-encoded in transit', () => {
@@ -442,7 +453,19 @@ describe('routeForIncoming', () => {
     expect(decodeDeck(payload).ok).toBe(true);
   });
 
+  it('opens a web deck link, the way iOS hands over a universal link', () => {
+    const payload = encodeDeck(deckOf(12));
+    const route = routeForIncoming(webLinkFor(payload))!;
+    expect(decodeURIComponent(route.split('payload=')[1]!)).toBe(payload);
+  });
+
+  it('sends a web deck link with no deck in it home', () => {
+    expect(routeForIncoming('https://bywilliaml.com/charades/add')).toBe('/');
+    expect(routeForIncoming('https://bywilliaml.com/charades/add?from=messages')).toBe('/');
+  });
+
   it('leaves anything else to the router', () => {
+    expect(routeForIncoming('https://bywilliaml.com/charades/additional')).toBeNull();
     expect(routeForIncoming('deckhead://settings')).toBeNull();
     expect(routeForIncoming('/decks/abc')).toBeNull();
     expect(routeForIncoming('')).toBeNull();
