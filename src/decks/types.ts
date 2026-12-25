@@ -37,6 +37,12 @@ export type Card = {
    */
   image?: string;
   /**
+   * A voice clip you recorded, as an AAC data URI. It plays when the card is
+   * guessed, as the reveal, and can be replayed in the recap. Lives inside
+   * the deck like a photo, so files carry it and codes and links leave it out.
+   */
+  audio?: string;
+  /**
    * How hard the card is to get across. Bundled cards carry one; a card
    * without one plays at every difficulty, so your own decks never drop out
    * of a game because nobody rated them.
@@ -118,6 +124,16 @@ export const MAX_TABOO_WORD_LENGTH = 32;
  * imported files, so one huge image cannot stall the app.
  */
 export const MAX_IMAGE_DATA_LENGTH = 600_000;
+
+/** Longest voice clip a card can hold. A reveal, not a song. */
+export const MAX_VOICE_SECONDS = 6;
+
+/**
+ * Upper bound on a voice clip's data URI. The recorder makes mono AAC at
+ * 32 kbps, so six seconds is about 32 KB of base64; the cap leaves room for
+ * clips recorded at other settings and keeps one file from stalling the app.
+ */
+export const MAX_AUDIO_DATA_LENGTH = 200_000;
 
 /** Text longer than this still saves, but wrecks legibility at arm's length. */
 export const CARD_TEXT_SOFT_CAP = 60;

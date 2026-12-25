@@ -6,6 +6,7 @@ import { useHaptics } from '@/hooks/useHaptics';
 import { type InputMode, useSettings, useSettingsStore } from '@/hooks/useSettings';
 import { t, type MessageKey } from '@/i18n';
 import { PRIVACY_POLICY_URL, SUPPORT_URL } from '@/links';
+import { LooksPicker } from '@/looks/LooksPicker';
 import { Chip } from '@/ui/Chip';
 import { Icon, type IconName } from '@/ui/Icon';
 import { Screen } from '@/ui/Screen';
@@ -114,6 +115,8 @@ export default function SettingsScreen() {
             {t('settings.look.note')}
           </Text>
         </View>
+
+        <LooksPicker />
 
         <View>
           <SectionLabel>{t('settings.feel.heading')}</SectionLabel>

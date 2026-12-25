@@ -1,5 +1,7 @@
 import type { Messages } from '../en';
 import { tournamentIt } from './tournament';
+import { voiceIt } from './voice';
+import { looksIt } from './looks';
 
 export const it: Messages = {
   common: {
@@ -1081,4 +1083,6 @@ export const it: Messages = {
     },
   },
   tournament: tournamentIt,
+  voice: voiceIt,
+  looks: looksIt,
 };

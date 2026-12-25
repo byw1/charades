@@ -1,6 +1,6 @@
 import { useRouter } from 'expo-router';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
-import { Animated, ScrollView, StyleSheet, View } from 'react-native';
+import { Animated, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { countOutcomes, roundScore } from '@/game/scoring';
 import { streakBonusPoints } from '@/game/streak';
 import { whoseTurn } from '@/game/session';
@@ -13,7 +13,9 @@ import { useRoundScreenMode } from '@/hooks/useRoundScreenMode';
 import { findPoolCard, useSessionStore } from '@/hooks/useSessionStore';
 import { t } from '@/i18n';
 import { teamName, twistTitle } from '@/i18n/gameText';
+import { playVoice } from '@/media/voice';
 import { Button } from '@/ui/Button';
+import { Icon } from '@/ui/Icon';
 import { Confetti } from '@/ui/Confetti';
 import { Mascot, type MascotMood } from '@/ui/Mascot';
 import { PopIn } from '@/ui/motion';
@@ -280,9 +282,22 @@ function RecapCard({ result, onFlip }: { result: RoundResult; onFlip: (next: Out
       }
       contentStyle={[styles.card, { borderColor: tint }]}
     >
-      <Text variant="heading" numberOfLines={2}>
-        {cardText}
-      </Text>
+      <View style={styles.cardTop}>
+        <Text variant="heading" numberOfLines={2} style={styles.cardText}>
+          {cardText}
+        </Text>
+        {card?.audio ? (
+          <Pressable
+            onPress={() => playVoice(card.audio)}
+            hitSlop={8}
+            accessibilityRole="button"
+            accessibilityLabel={t('voice.recap.playA11y', { card: cardText })}
+            style={({ pressed }) => [styles.voice, pressed && styles.voicePressed]}
+          >
+            <Icon name="sound" size={16} color={color.text} weight={2.6} />
+          </Pressable>
+        ) : null}
+      </View>
       <Text style={[styles.status, { color: tint }]} numberOfLines={2}>
         {result.busted ? t('round.recap.statusBusted', { word: result.busted }) : clock(result.atMs)}
         {/* The clue-giver hint. Shown here, never on the card. */}
@@ -330,6 +345,10 @@ const styles = StyleSheet.create({
     borderLeftWidth: 6,
     backgroundColor: color.surfaceRaised,
   },
+  cardTop: { flexDirection: 'row', alignItems: 'flex-start', gap: 6 },
+  cardText: { flex: 1 },
+  voice: { width: 28, height: 28, borderRadius: 14, alignItems: 'center', justifyContent: 'center', backgroundColor: color.glass },
+  voicePressed: { opacity: 0.6 },
   status: { fontFamily: font.heavy, fontSize: 13, lineHeight: 18 },
   time: { fontFamily: font.medium, color: color.textMuted },
   empty: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: space.xs, padding: space.lg },

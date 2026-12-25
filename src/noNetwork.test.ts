@@ -108,12 +108,29 @@ describe('offline guarantee: how the app is built', () => {
     }
   });
 
-  it('never asks for the microphone', () => {
+  /**
+   * The microphone is for one thing: recording your own voice for a card,
+   * kept inside the deck. Never speech recognition, never in the background,
+   * and only the voice card code may touch the recorder.
+   */
+  it('asks for the microphone only to record a voice card', () => {
     const config = JSON.stringify(expo);
-    expect(config).not.toMatch(/speech|NSMicrophoneUsageDescription/i);
+    expect(config).not.toMatch(/speech/i);
+    const reasons = new Set<unknown>();
     for (const plugin of expo.plugins as unknown[]) {
-      if (Array.isArray(plugin)) expect([plugin[0], (plugin[1] as { microphonePermission?: unknown }).microphonePermission ?? false]).toEqual([plugin[0], false]);
+      if (!Array.isArray(plugin)) continue;
+      const options = (plugin[1] ?? {}) as { microphonePermission?: unknown; enableBackgroundRecording?: unknown };
+      if (options.microphonePermission !== undefined) reasons.add(options.microphonePermission);
+      expect([plugin[0], options.enableBackgroundRecording ?? false]).toEqual([plugin[0], false]);
     }
+    expect([...reasons]).toHaveLength(1);
+    expect(String([...reasons][0])).toMatch(/record your own voice for a card/);
+
+    const recorderUsers = SOURCE_DIRS.flatMap((dir) => sourceFiles(join(ROOT, dir)))
+      .filter((file) => /useAudioRecorder|requestRecordingPermissionsAsync|AudioRecorder\b/.test(readFileSync(file, 'utf8')))
+      .map((file) => relative(ROOT, file))
+      .sort();
+    expect(recorderUsers).toEqual(['src/editor/VoiceRecorder.tsx', 'src/media/voice.ts']);
   });
 
   /** What lets src/decks/translationAssets.ts read its files with no network. */

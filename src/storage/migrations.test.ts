@@ -130,7 +130,7 @@ describe('schema at the latest version', () => {
         'favorite',
       ]);
       // Taboo words and photos arrived in version 3, your-card marks in 5, difficulty in 6.
-      expect(db.columnNames('cards')).toEqual(['id', 'deckId', 'text', 'note', 'position', 'taboo', 'image', 'mine', 'hidden', 'difficulty']);
+      expect(db.columnNames('cards')).toEqual(['id', 'deckId', 'text', 'note', 'position', 'taboo', 'image', 'mine', 'hidden', 'difficulty', 'audio']);
     } finally {
       db.close();
     }
@@ -273,10 +273,10 @@ describe('upgrading a device that already has data', () => {
           VALUES ('crd_00000002', 'dck_00000002', 'Fire drill at 3am', 'Room 204', 0);
       `);
 
-      expect(await migrate(db)).toEqual([3, 4, 5, 6]);
+      expect(await migrate(db)).toEqual([3, 4, 5, 6, 7]);
 
       const card = db.raw.prepare('SELECT * FROM cards WHERE deckId = ?').get('dck_00000002');
-      expect(card).toMatchObject({ text: 'Fire drill at 3am', note: 'Room 204', taboo: null, image: null, difficulty: null });
+      expect(card).toMatchObject({ text: 'Fire drill at 3am', note: 'Room 204', taboo: null, image: null, difficulty: null, audio: null });
     } finally {
       db.close();
     }

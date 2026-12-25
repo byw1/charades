@@ -318,6 +318,30 @@ describe('file names', () => {
   });
 });
 
+describe('voice clips and sharing', () => {
+  const clip = `data:audio/mp4;base64,${'A'.repeat(4000)}`;
+
+  it('keeps voice clips out of codes and links, and in files', () => {
+    const plain = deckOf(12);
+    const deck = { ...plain, cards: plain.cards.map((c, i) => (i < 3 ? { ...c, audio: clip } : c)) };
+    const size = measure(deck);
+    expect(size.voices).toBe(3);
+    expect(size.photos).toBe(0);
+
+    const viaCode = decodeDeck(size.payload);
+    if (!viaCode.ok) throw new Error(viaCode.message);
+    expect(viaCode.deck.cards.some((c) => c.audio)).toBe(false);
+    expect(viaCode.deck.cards).toHaveLength(12);
+
+    const viaFile = decodeDeck(size.filePayload);
+    if (!viaFile.ok) throw new Error(viaFile.message);
+    expect(viaFile.deck.cards.filter((c) => c.audio)).toHaveLength(3);
+
+    const viaLink = decodeDeck(payloadFromLink(deckLink(deck))!);
+    expect(viaLink.ok && viaLink.deck.cards.some((c) => c.audio)).toBe(false);
+  });
+});
+
 describe('photos and sharing', () => {
   const photo = `data:image/jpeg;base64,${'A'.repeat(4000)}`;
   const withPhotos = () => addPhotoCards(deckOf(12), [photo, photo], NOW);

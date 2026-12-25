@@ -5,6 +5,7 @@ import { useShallow } from 'zustand/react/shallow';
 import { clampRoundSeconds, type GameMode } from '@/game/types';
 import { DECK_SORTS, type DeckSort } from '@/home/deckOrder';
 import type { ThemeChoice } from '@/ui/tokens';
+import { DEFAULT_ACCENT, isAccentId, type AccentId } from '@/ui/accents';
 import { DEFAULTS_VERSION, parseDefaultsVersion, upgradeSettings } from './settingsUpgrade';
 
 /**
@@ -33,6 +34,8 @@ export type Settings = {
   inputMode: InputMode;
   /** Dark, light for daylight, or whatever the phone is set to. */
   theme: ThemeChoice;
+  /** The accent colour: yellow, or a color theme unlocked by playing. */
+  accent: AccentId;
   /** How decks are ordered after favourites. */
   deckSort: DeckSort;
   boostBrightness: boolean;
@@ -63,6 +66,7 @@ export const defaultAppSettings: Settings = {
   sound: true,
   inputMode: 'tilt',
   theme: 'dark',
+  accent: DEFAULT_ACCENT,
   deckSort: 'played',
   boostBrightness: true,
   onboarded: false,
@@ -89,6 +93,7 @@ function sanitise(stored: Partial<Record<keyof Settings, unknown>>): Settings {
   settings.quickSeconds = clampRoundSeconds(settings.quickSeconds);
   if (!INPUT_MODES.includes(settings.inputMode)) settings.inputMode = defaultAppSettings.inputMode;
   if (!THEMES.includes(settings.theme)) settings.theme = defaultAppSettings.theme;
+  if (!isAccentId(settings.accent)) settings.accent = defaultAppSettings.accent;
   if (!DECK_SORTS.some((s) => s.key === settings.deckSort)) settings.deckSort = defaultAppSettings.deckSort;
   return settings;
 }
@@ -140,6 +145,8 @@ type SettingsStore = Settings & {
    * a second and nothing is lost: the game, decks and settings are all saved.
    */
   setTheme(theme: ThemeChoice): void;
+  /** The same for the accent colour: saved, then the app reloads into it. */
+  setAccent(accent: AccentId): void;
   resetAll(): void;
 };
 
@@ -162,9 +169,21 @@ export const useSettingsStore = create<SettingsStore>((set, get) => ({
     void reloadAppAsync('Theme changed').catch(() => undefined);
   },
 
+  setAccent(accent) {
+    const next = { ...get(), accent };
+    set({ accent });
+    try {
+      Storage.setItemSync(STORAGE_KEY, JSON.stringify(pick(next)));
+    } catch {
+      return;
+    }
+    void reloadAppAsync('Color theme changed').catch(() => undefined);
+  },
+
   resetAll() {
-    // Resetting preferences is not a reason to sit through the intro again.
-    const next = { ...defaultAppSettings, onboarded: get().onboarded, warmedUp: get().warmedUp };
+    // Resetting preferences is not a reason to sit through the intro again,
+    // and a color theme you earned is not a preference to lose: it stays.
+    const next = { ...defaultAppSettings, onboarded: get().onboarded, warmedUp: get().warmedUp, accent: get().accent };
     set(next);
     persist(next);
   },

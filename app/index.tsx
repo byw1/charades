@@ -15,6 +15,8 @@ import { DecksPage } from '@/home/DecksPage';
 import { MePage } from '@/home/MePage';
 import { mixLens, PlayPage, type Lens } from '@/home/PlayPage';
 import { useDatabase } from '@/hooks/useDatabase';
+import { celebrateLooks } from '@/looks/celebrate';
+import { recordUnlocks } from '@/looks/unlocked';
 import { useNewGameStore } from '@/hooks/useNewGameStore';
 import { useSessionStore } from '@/hooks/useSessionStore';
 import { useTournamentStore } from '@/hooks/useTournamentStore';
@@ -96,6 +98,7 @@ export default function HomeScreen() {
         const now = new Date();
         const current = playStats(history, now);
         setStats(current);
+        celebrateLooks(recordUnlocks(current), () => router.push('/settings'));
         setFriends({ board: friendBoard(history), rivalry: topRivalry(history) });
         setPlays(playCounts(history));
       })();
@@ -103,7 +106,7 @@ export default function HomeScreen() {
       return () => {
         cancelled = true;
       };
-    }, [database]),
+    }, [database, router]),
   );
 
   useFocusEffect(

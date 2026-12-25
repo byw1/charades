@@ -1,6 +1,6 @@
 # Privacy Policy
 
-_Last updated: 9 October 2026_
+_Last updated: 25 December 2026_
 
 The published copy lives at <https://bywilliaml.com/charades/privacy>; keep
 the two in step.
@@ -17,7 +17,7 @@ test that fails the build if anything tries to.
 
 ## What stays on your phone
 
-The decks you make (including any photos you add to cards), your games, your
+The decks you make (including any photos and voice clips you add to cards), your games, your
 scores and streak, and your settings are stored on your device only. Nobody
 else, including us, can see them. Deleting the app deletes them.
 
@@ -31,8 +31,8 @@ choose where it goes.
 
 When you share a deck, the whole deck is packed into the QR code, link or file
 itself. It goes only where you send it — straight to the person you share it
-with — and never passes through anyone else's server. Photos on cards travel
-only in files, never in codes or links.
+with — and never passes through anyone else's server. Photos and voice clips on
+cards travel only in files, never in codes or links.
 
 ## Permissions
 
@@ -41,9 +41,12 @@ only in files, never in codes or links.
   hands Charades only the photos you choose.
 - **Motion** — for the tilt controls, to tell when you tip the phone to
   answer. Nothing is recorded.
+- **Microphone** — only when you choose to record your own voice for a card.
+  The clip is kept inside that deck on your phone, plays when the card is
+  guessed, and goes when the card goes. Charades never listens at any other
+  time and never turns speech into text.
 
-Charades never asks for the microphone, notifications, contacts or your
-location.
+Charades never asks for notifications, contacts or your location.
 
 ## Third parties
 

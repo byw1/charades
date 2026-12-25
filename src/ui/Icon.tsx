@@ -42,6 +42,7 @@ export type IconName =
   | 'heartFilled'
   | 'sort'
   | 'sound'
+  | 'mic'
   | 'infinity'
   | 'pause';
 
@@ -250,6 +251,8 @@ function shape(name: IconName, s: Stroke, fill: string) {
       return <Path d="M7 4 V20 M3.5 16.5 L7 20 L10.5 16.5 M17 20 V4 M13.5 7.5 L17 4 L20.5 7.5" {...s} />;
     case 'sound':
       return <Path d="M4 9.5 H7.5 L12 5.5 V18.5 L7.5 14.5 H4 Z M15.5 9 C16.5 10 16.5 14 15.5 15 M18.5 6.5 C21 9 21 15 18.5 17.5" {...s} />;
+    case 'mic':
+      return <Path d="M12 3.5 A3 3 0 0 1 15 6.5 V11.5 A3 3 0 0 1 9 11.5 V6.5 A3 3 0 0 1 12 3.5 Z M5.5 11 A6.5 6.5 0 0 0 18.5 11 M12 17.5 V20.5" {...s} />;
     case 'pause':
       return <Path d="M9 6 V18 M15 6 V18" {...s} />;
     case 'infinity':

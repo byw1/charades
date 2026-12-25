@@ -356,6 +356,17 @@ describe('photos and Taboo words on cards', () => {
     expect(updateCard(withPhoto, id, { image: null }, T).cards[0]).not.toHaveProperty('image');
   });
 
+  it('sets, keeps and removes a voice clip, and counts it as a change', () => {
+    const clip = 'data:audio/mp4;base64,AAAA';
+    const deck = addCard(createDeck({ now: T }), 'Meatloaf', T);
+    const id = deck.cards[0]!.id;
+    const withVoice = updateCard(deck, id, { audio: clip }, T);
+    expect(withVoice.cards[0]).toMatchObject({ id, audio: clip });
+    expect(hasChanges(deck, withVoice)).toBe(true);
+    expect(updateCard(withVoice, id, { text: 'Meat loaf' }, T).cards[0]!.audio).toBe(clip);
+    expect(updateCard(withVoice, id, { audio: null }, T).cards[0]).not.toHaveProperty('audio');
+  });
+
   it('sets Taboo words from a comma list and drops the field when emptied', () => {
     const deck = addCard(createDeck({ now: T }), 'Jaws', T);
     const id = deck.cards[0]!.id;

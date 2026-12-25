@@ -17,6 +17,8 @@ import { useDeckEditor } from '@/hooks/useDeckEditor';
 import { useHaptics } from '@/hooks/useHaptics';
 import { t } from '@/i18n';
 import { pickPhotos, takePhoto } from '@/media/photos';
+import { playVoice } from '@/media/voice';
+import { VoiceRecorder } from '@/editor/VoiceRecorder';
 import { getDeck, upsertDeck } from '@/storage/deckRepo';
 import { fitCardText } from '@/ui/fitText';
 import { READABLE_WIDTH, useLayout } from '@/ui/layout';
@@ -104,6 +106,7 @@ function Editor({ initial, isNew }: { initial: Deck; isNew: boolean }) {
   const [tabooOpen, setTabooOpen] = useState<ReadonlySet<string>>(() => new Set());
   const [busyPhoto, setBusyPhoto] = useState(false);
   const [pickingEmoji, setPickingEmoji] = useState(false);
+  const [recordingFor, setRecordingFor] = useState<string | null>(null);
   const { width } = useLayout();
 
   const { draft } = editor;
@@ -146,6 +149,17 @@ function Editor({ initial, isNew }: { initial: Deck; isNew: boolean }) {
       { text: t('common.cancel'), style: 'cancel' as const },
     ]);
   };
+
+  /** A card's clip: play it, record it again, or take it off. */
+  const voiceFor = (cardId: string, clip: string) => {
+    Alert.alert(t('voice.menu.title'), undefined, [
+      { text: t('voice.menu.play'), onPress: () => playVoice(clip) },
+      { text: t('voice.menu.rerecord'), onPress: () => setRecordingFor(cardId) },
+      { text: t('voice.menu.remove'), style: 'destructive', onPress: () => editor.updateCard(cardId, { audio: null }) },
+      { text: t('common.cancel'), style: 'cancel' },
+    ]);
+  };
+  const recordingCard = recordingFor ? draft.cards.find((card) => card.id === recordingFor) : undefined;
 
   const toggleTaboo = (cardId: string) =>
     setTabooOpen((open) => {
@@ -449,6 +463,19 @@ function Editor({ initial, isNew }: { initial: Deck; isNew: boolean }) {
                     {item.image ? null : (
                       <Extra label={t('editor.card.addPhoto')} hint={t('editor.card.addPhotoHint', { index: index + 1 })} onPress={() => photoFor(item.id, false)} />
                     )}
+                    {item.audio ? (
+                      <Extra
+                        label={t('voice.card.hasVoice')}
+                        hint={t('voice.card.hasVoiceHint', { index: index + 1 })}
+                        onPress={() => voiceFor(item.id, item.audio as string)}
+                      />
+                    ) : (
+                      <Extra
+                        label={t('voice.card.addVoice')}
+                        hint={t('voice.card.addVoiceHint', { index: index + 1 })}
+                        onPress={() => setRecordingFor(item.id)}
+                      />
+                    )}
                     {showTaboo ? null : (
                       <Extra label={t('editor.card.addTaboo')} hint={t('editor.card.addTabooHint', { index: index + 1 })} onPress={() => toggleTaboo(item.id)} />
                     )}
@@ -474,6 +501,19 @@ function Editor({ initial, isNew }: { initial: Deck; isNew: boolean }) {
             );
           }}
         />
+
+        {recordingCard ? (
+          <VoiceRecorder
+            key={recordingCard.id}
+            cardText={recordingCard.text}
+            existing={recordingCard.audio ?? null}
+            onSave={(clip) => {
+              editor.updateCard(recordingCard.id, { audio: clip });
+              setRecordingFor(null);
+            }}
+            onClose={() => setRecordingFor(null)}
+          />
+        ) : null}
 
         <EmojiPicker
           visible={pickingEmoji}
@@ -649,7 +689,7 @@ const styles = StyleSheet.create({
   cardBody: { flex: 1, gap: 2 },
   cardInput: { paddingVertical: space.sm + 2 },
   thumb: { width: 52, height: 52, borderRadius: radius.sm, marginTop: 2 },
-  extras: { flexDirection: 'row', gap: space.md, paddingTop: 2 },
+  extras: { flexDirection: 'row', flexWrap: 'wrap', columnGap: space.md, rowGap: 2, paddingTop: 2 },
   extra: { paddingVertical: 2, borderRadius: radius.sm },
   tabooInput: { paddingVertical: space.xs + 2, fontSize: 15 },
   bulkRow: { flexDirection: 'row', gap: space.sm },

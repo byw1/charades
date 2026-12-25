@@ -89,7 +89,7 @@ export default function ShareDeckScreen() {
       const file = new File(Paths.cache, deckFileName(deck));
       if (file.exists) file.delete();
       file.create();
-      // The file carries photos; codes and links cannot.
+      // The file carries photos and voice clips; codes and links cannot.
       file.write(size.filePayload);
 
       if (await Sharing.isAvailableAsync()) {
@@ -162,6 +162,11 @@ export default function ShareDeckScreen() {
         {size.photos > 0 ? (
           <Text variant="caption" tone="muted" align="center" style={styles.pad}>
             {t('decks.share.photosNote', { count: size.photos })}
+          </Text>
+        ) : null}
+        {size.voices > 0 ? (
+          <Text variant="caption" tone="muted" align="center" style={styles.pad}>
+            {t('voice.shareNote', { count: size.voices })}
           </Text>
         ) : null}
 
