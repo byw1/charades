@@ -1,4 +1,5 @@
 import type { Messages } from '../en';
+import { gamesIt } from './games';
 import { tournamentIt } from './tournament';
 
 export const it: Messages = {
@@ -1081,4 +1082,5 @@ export const it: Messages = {
     },
   },
   tournament: tournamentIt,
+  games: gamesIt,
 };

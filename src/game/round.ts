@@ -1,5 +1,5 @@
 import { drawNext, poolCardKey, type DrawerState, type PoolCard } from './cardDrawer';
-import type { Outcome, RoundResult } from './types';
+import type { Outcome, PowerUp, RoundResult } from './types';
 
 /**
  * The round, as a pure state machine.
@@ -48,12 +48,20 @@ export type RoundState = {
   buzzerMs: number;
   /** In the buzzer-beater window: when it closes. Null otherwise. */
   buzzerUntil: number | null;
+  /** Speed run: got this many and the round is cleared. Null for no target. */
+  targetCorrect: number | null;
+  /** Set when the clock, not a hand, ended the round. */
+  timedOut: boolean;
+  /** Power-ups spent this round. */
+  usedPowerUps: PowerUp[];
+  /** Double points is armed: the next card got is worth two. */
+  doubleArmed: boolean;
 };
 
 export function createRound(
   durationMs: number,
   drawer: DrawerState,
-  options: { retireCorrect?: boolean; buzzerMs?: number } = {},
+  options: { retireCorrect?: boolean; buzzerMs?: number; targetCorrect?: number } = {},
 ): RoundState {
   return {
     phase: 'intro',
@@ -68,7 +76,16 @@ export function createRound(
     cleared: false,
     buzzerMs: Math.max(0, options.buzzerMs ?? 0),
     buzzerUntil: null,
+    targetCorrect: options.targetCorrect && options.targetCorrect > 0 ? options.targetCorrect : null,
+    timedOut: false,
+    usedPowerUps: [],
+    doubleArmed: false,
   };
+}
+
+/** Cards the playing team got itself, leaving out any another team stole. */
+function ownCorrect(results: readonly RoundResult[]): number {
+  return results.filter((r) => r.outcome === 'correct' && !r.stolenBy).length;
 }
 
 /** Cards that may not be drawn again this round. */
@@ -118,16 +135,23 @@ export function resolveCard(
   pool: readonly PoolCard[],
   outcome: Outcome,
   now: number,
-  extra: { busted?: string } = {},
+  extra: { busted?: string; allPlay?: boolean; stolenBy?: string; skip?: boolean } = {},
 ): RoundState {
-  if (state.phase === 'buzzer') return beatTheBuzzer(state, outcome);
+  if (state.phase === 'buzzer') return beatTheBuzzer(state, outcome, extra);
   if (state.phase !== 'running' || !state.card) return state;
 
   const at = elapsedMs(state, now);
   const result: RoundResult = { cardId: poolCardKey(state.card), outcome, atMs: at };
   // A busted card is a pass with a reason, so it can only ever be a pass.
   if (extra.busted && outcome === 'pass') result.busted = extra.busted;
-  const results = [...state.results, result];
+  const boosted = withBoosts(state, result, extra);
+  state = boosted.state;
+  const results = [...state.results, boosted.result];
+
+  // Speed run: the last card cleared ends the run there and then.
+  if (state.targetCorrect !== null && ownCorrect(results) >= state.targetCorrect) {
+    return { ...state, phase: 'ended', results, card: null, bankedMs: at, runningSince: null, cleared: true };
+  }
 
   // The card counts even if the clock ran out while it was on screen — the
   // player saw it and answered. Ending is checked after recording, not before.
@@ -161,11 +185,62 @@ export function resolveCard(
  * An answer in the buzzer-beater window. Got it counts, at the buzzer; a pass
  * just lets the round end, scoring nothing, as time running out always has.
  */
-function beatTheBuzzer(state: RoundState, outcome: Outcome): RoundState {
-  const ended = end(state);
+function beatTheBuzzer(state: RoundState, outcome: Outcome, extra: { allPlay?: boolean; stolenBy?: string } = {}): RoundState {
+  const ended = { ...end(state), timedOut: true };
   if (outcome !== 'correct' || !state.card) return ended;
   const result: RoundResult = { cardId: poolCardKey(state.card), outcome, atMs: state.durationMs, buzzerBeater: true };
-  return { ...ended, results: [...state.results, result] };
+  const boosted = withBoosts(ended, result, extra);
+  return { ...boosted.state, results: [...state.results, boosted.result] };
+}
+
+/**
+ * The extras a result can carry: all-play, a steal, a free skip, and the
+ * double points power-up, which is spent on the first card the playing
+ * team itself gets.
+ */
+function withBoosts(
+  state: RoundState,
+  base: RoundResult,
+  extra: { allPlay?: boolean; stolenBy?: string; skip?: boolean },
+): { state: RoundState; result: RoundResult } {
+  const result = { ...base };
+  if (extra.allPlay) result.allPlay = true;
+  if (extra.allPlay && extra.stolenBy && result.outcome === 'correct') result.stolenBy = extra.stolenBy;
+  if (extra.skip && result.outcome === 'pass' && !result.busted && !state.usedPowerUps.includes('skip')) {
+    result.powerUp = 'skip';
+    return { state: { ...state, usedPowerUps: [...state.usedPowerUps, 'skip'] }, result };
+  }
+  if (state.doubleArmed && result.outcome === 'correct' && !result.stolenBy) {
+    result.powerUp = 'double';
+    return { state: { ...state, doubleArmed: false }, result };
+  }
+  return { state, result };
+}
+
+/**
+ * The freeze power-up: the clock stops for a while with the card still up.
+ * The running stretch is banked and the next one starts in the future, so
+ * elapsed time simply does not move until then.
+ */
+export function freeze(state: RoundState, now: number, ms: number): RoundState {
+  if (state.phase !== 'running' || state.usedPowerUps.includes('freeze')) return state;
+  return {
+    ...state,
+    bankedMs: elapsedMs(state, now),
+    runningSince: now + ms,
+    usedPowerUps: [...state.usedPowerUps, 'freeze'],
+  };
+}
+
+/** Whether a freeze is holding the clock still right now. */
+export function isFrozen(state: RoundState, now: number): boolean {
+  return state.phase === 'running' && state.runningSince !== null && state.runningSince > now;
+}
+
+/** The double points power-up: the next card the team gets counts twice. */
+export function armDouble(state: RoundState): RoundState {
+  if (state.phase !== 'running' || state.usedPowerUps.includes('double')) return state;
+  return { ...state, doubleArmed: true, usedPowerUps: [...state.usedPowerUps, 'double'] };
 }
 
 /** Banks elapsed time and stops the clock. Used when the app backgrounds. */
@@ -178,6 +253,7 @@ export function pause(state: RoundState, now: number): RoundState {
 
 export function resume(state: RoundState, now: number): RoundState {
   if (state.phase !== 'paused') return state;
+  // A freeze that was still holding when the round paused is used up.
   if (state.bankedMs >= state.durationMs) return end(state);
   return { ...state, phase: 'running', runningSince: now };
 }
@@ -195,10 +271,12 @@ export function end(state: RoundState, now?: number): RoundState {
  * closing, or no window, ends it.
  */
 export function tick(state: RoundState, now: number): RoundState {
-  if (state.phase === 'buzzer') return state.buzzerUntil !== null && now >= state.buzzerUntil ? end(state) : state;
+  if (state.phase === 'buzzer') {
+    return state.buzzerUntil !== null && now >= state.buzzerUntil ? { ...end(state), timedOut: true } : state;
+  }
   if (state.phase !== 'running' || !isTimeUp(state, now)) return state;
   if (state.buzzerMs > 0 && state.card) {
     return { ...state, phase: 'buzzer', bankedMs: state.durationMs, runningSince: null, buzzerUntil: now + state.buzzerMs };
   }
-  return end(state, now);
+  return { ...end(state, now), timedOut: true };
 }

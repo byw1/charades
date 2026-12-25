@@ -4,6 +4,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { makeRoundId } from '@/game/ids';
 import { whoseTurn } from '@/game/session';
+import { SPEED_RUN_CARDS } from '@/game/speedRun';
 import { phaseInfo } from '@/game/threeRounds';
 import { twistById } from '@/game/twists';
 import type { Session } from '@/game/types';
@@ -99,7 +100,13 @@ export default function RoundIntroScreen() {
   const background = teams > 1 && turn ? turn.team.color : palette.purple;
   const ink = cardTextOn(background);
   const teamLabel = teams > 1 && turn && session ? teamName(turn.team, session.teams) : null;
-  const who = turn?.playerName ? t('round.intro.youreUp', { name: turn.playerName }) : t('round.intro.phoneOnForehead');
+  // Hot potato is played with the phone in hand, where the clue-giver can see it.
+  const hotPotato = session?.settings.mode === 'hotPotato';
+  const who = turn?.playerName
+    ? t('round.intro.youreUp', { name: turn.playerName })
+    : hotPotato
+      ? t('games.intro.hotPotatoWho')
+      : t('round.intro.phoneOnForehead');
 
   if (notice && !ready) {
     return (
@@ -169,7 +176,9 @@ export default function RoundIntroScreen() {
             </View>
           ) : null}
           <Text style={[styles.hint, { color: ink }, upright && styles.centred]}>
-            {settings.inputMode === 'tilt'
+            {hotPotato
+              ? t('games.intro.hotPotatoHint')
+              : settings.inputMode === 'tilt'
               ? t('round.intro.hintTilt')
               : settings.inputMode === 'swipe'
                 ? t('round.intro.hintSwipe')
@@ -245,6 +254,49 @@ function announcement(session: Session): Notice | null {
     };
   }
 
+  if (first) return firstRoundNotice(session);
+  return null;
+}
+
+/** The new game types and house rules, explained once, before the first round. */
+function firstRoundNotice(session: Session): Notice | null {
+  const { mode, allPlay, powerUps } = session.settings;
+  if (mode === 'speedRun') {
+    return {
+      emoji: '🏁',
+      overline: t('games.intro.speedRunOverline'),
+      title: t('games.intro.speedRunTitle', { count: SPEED_RUN_CARDS }),
+      rule: t('games.intro.speedRunRule', { count: SPEED_RUN_CARDS }),
+      tint: palette.yellow,
+    };
+  }
+  if (mode === 'hotPotato') {
+    return {
+      emoji: '🥔',
+      overline: t('games.intro.hotPotatoOverline'),
+      title: t('games.intro.hotPotatoTitle'),
+      rule: t(session.teams.length > 1 ? 'games.intro.hotPotatoRule' : 'games.intro.hotPotatoRuleSolo'),
+      tint: palette.orange,
+    };
+  }
+  if (allPlay && session.teams.length > 1) {
+    return {
+      emoji: '⚡',
+      overline: t('games.intro.allPlayOverline'),
+      title: t('games.intro.allPlayTitle'),
+      rule: t('games.intro.allPlayRule'),
+      tint: palette.yellow,
+    };
+  }
+  if (powerUps) {
+    return {
+      emoji: '🎒',
+      overline: t('games.intro.powerUpsOverline'),
+      title: t('games.intro.powerUpsTitle'),
+      rule: t('games.intro.powerUpsRule'),
+      tint: palette.green,
+    };
+  }
   return null;
 }
 

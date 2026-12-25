@@ -6,9 +6,12 @@ import * as round from '@/game/round';
 import { BUZZER_BEATER_MS, type RoundState } from '@/game/round';
 import { withOutcome } from '@/game/scoring';
 import * as session from '@/game/session';
+import { fuseMs } from '@/game/hotPotato';
+import { FREEZE_MS } from '@/game/powerUps';
+import { SPEED_RUN_CARDS } from '@/game/speedRun';
 import { fillHat, hatProgress } from '@/game/threeRounds';
 import { pickTwist, roundSeconds } from '@/game/twists';
-import { warmUpSeconds, type Outcome, type Session, type SessionSettings, type Team } from '@/game/types';
+import { warmUpSeconds, type Outcome, type Round, type Session, type SessionSettings, type Team } from '@/game/types';
 import { MIN_PLAYABLE_CARDS } from '@/decks/types';
 import { saveSession } from '@/storage/sessionRepo';
 
@@ -58,7 +61,10 @@ export type SessionStore = {
    */
   beginRound(roundId: string, nowIso: string, seed?: number, options?: { warmUp?: boolean }): void;
   start(now: number): void;
-  resolve(outcome: Outcome, now: number, extra?: { busted?: string }): void;
+  resolve(outcome: Outcome, now: number, extra?: { busted?: string; allPlay?: boolean; stolenBy?: string; skip?: boolean }): void;
+  /** Power-ups: stop the clock for a while, or make the next card count twice. */
+  freeze(now: number): void;
+  armDouble(): void;
   pauseRound(now: number): void;
   resumeRound(now: number): void;
   endRound(now: number): void;
@@ -191,7 +197,26 @@ export const useSessionStore = create<SessionStore>((set, get) => ({
       return;
     }
 
+    const { mode } = current.settings;
     const twist = current.settings.chaos ? pickTwist(session.previousTwist(current), random) : null;
+
+    if (mode === 'speedRun' || mode === 'hotPotato') {
+      // No warm-up and no buzzer beater: a speed run is a race against a
+      // fixed limit every team gets, and a fuse that has blown has blown.
+      const speedRun = mode === 'speedRun';
+      const durationMs = speedRun ? roundSeconds(current.settings, twist) * 1_000 : fuseMs(current.settings.roundSeconds, random);
+      const opened = session.beginRound(current, roundId, nowIso, { twist });
+      set({
+        session: speedRun ? withOpenRound(opened, { speedRunMs: durationMs }) : opened,
+        roundPool: get().pool,
+        roundState: round.createRound(
+          durationMs,
+          { seen: current.seenCardIds, reshuffleCount: 0 },
+          speedRun ? { targetCorrect: SPEED_RUN_CARDS } : {},
+        ),
+      });
+      return;
+    }
 
     set({
       session: session.beginRound(current, roundId, nowIso, { twist, warmUp }),
@@ -213,6 +238,14 @@ export const useSessionStore = create<SessionStore>((set, get) => ({
     // A three-round hat emptying is the phase ending, not the decks running out.
     const exhausted = next.reshuffled && !next.retireCorrect;
     set({ roundState: next, poolExhausted: get().poolExhausted || exhausted });
+  },
+
+  freeze(now) {
+    set({ roundState: round.freeze(get().roundState, now, FREEZE_MS) });
+  },
+
+  armDouble() {
+    set({ roundState: round.armDouble(get().roundState) });
   },
 
   pauseRound(now) {
@@ -255,7 +288,13 @@ export const useSessionStore = create<SessionStore>((set, get) => ({
     const { session: current, roundState } = get();
     if (!current) return null;
 
-    const committed = session.completeRound(current, {
+    // What the round spent and how it ended go on the round, so the
+    // standings, power-ups left and a resumed game all agree.
+    const stamped = withOpenRound(current, {
+      ...(roundState.usedPowerUps.length > 0 ? { powerUps: [...roundState.usedPowerUps] } : {}),
+      ...(current.settings.mode === 'hotPotato' && roundState.timedOut ? { hotPotato: true as const } : {}),
+    });
+    const committed = session.completeRound(stamped, {
       results: roundState.results,
       // The hat has its own bookkeeping; seen cards are for normal games.
       seenCardIds: isThreeRounds(current) ? current.seenCardIds : [...roundState.drawer.seen],
@@ -287,6 +326,15 @@ export const useSessionStore = create<SessionStore>((set, get) => ({
     });
   },
 }));
+
+/** The session with extra fields set on the round in progress. */
+function withOpenRound(current: Session, extra: Partial<Round>): Session {
+  if (Object.keys(extra).length === 0) return current;
+  return {
+    ...current,
+    rounds: current.rounds.map((r) => (r.endedAt === null ? { ...r, ...extra } : r)),
+  };
+}
 
 /** Looks a card up by its composite key, for the recap. */
 export function findPoolCard(pool: readonly PoolCard[], cardId: string): PoolCard | undefined {

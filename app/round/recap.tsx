@@ -2,10 +2,14 @@ import { useRouter } from 'expo-router';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { Animated, ScrollView, StyleSheet, View } from 'react-native';
 import { countOutcomes, roundScore } from '@/game/scoring';
+import { stolenCounts } from '@/game/allPlay';
+import { holder } from '@/game/hotPotato';
+import { speedRunBonus, speedRunCardsLeft, speedRunClearedAtMs } from '@/game/speedRun';
 import { streakBonusPoints } from '@/game/streak';
 import { whoseTurn } from '@/game/session';
 import { twistById } from '@/game/twists';
-import type { Outcome, RoundResult } from '@/game/types';
+import { POWER_UP_EMOJI } from '@/game/powerUps';
+import type { Outcome, PowerUp, RoundResult, Team } from '@/game/types';
 import { useDatabase } from '@/hooks/useDatabase';
 import { useHaptics } from '@/hooks/useHaptics';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
@@ -47,6 +51,8 @@ export default function RoundRecapScreen() {
   const results = useSessionStore((s) => s.roundState.results);
   const reshuffled = useSessionStore((s) => s.roundState.reshuffled && !s.roundState.retireCorrect);
   const cleared = useSessionStore((s) => s.roundState.cleared);
+  const timedOut = useSessionStore((s) => s.roundState.timedOut);
+  const usedPowerUps = useSessionStore((s) => s.roundState.usedPowerUps);
   const overrideResult = useSessionStore((s) => s.overrideResult);
   const commitRound = useSessionStore((s) => s.commitRound);
 
@@ -86,7 +92,18 @@ export default function RoundRecapScreen() {
   const openRound = session?.rounds.find((round) => round.endedAt === null);
   const twist = twistById(openRound?.twist);
   const streakRule = session?.settings.streakBonus ?? false;
-  const score = useMemo(() => roundScore({ results, twist: twist?.id }, penalty, streakRule), [results, twist, penalty, streakRule]);
+  const mode = session?.settings.mode;
+  const speedRunMs = openRound?.speedRunMs;
+  // Hot potato scores the round, not the cards: see the line below the tiles.
+  const score = roundScore({ results, twist: twist?.id, speedRunMs, hotPotato: mode === 'hotPotato' ? true : undefined }, penalty, streakRule);
+  const extraLines = gameLines({
+    results,
+    speedRunMs,
+    hotPotato: mode === 'hotPotato' && timedOut,
+    teams: session?.teams ?? [],
+    startTeamId: openRound?.teamId,
+    usedPowerUps,
+  });
   const bonus = streakRule ? streakBonusPoints(results) : 0;
   const buzzerBeater = results.some((result) => result.buzzerBeater && result.outcome === 'correct');
 
@@ -158,7 +175,13 @@ export default function RoundRecapScreen() {
             </Text>
           ) : null}
 
-          {cleared ? (
+          {extraLines.map((line) => (
+            <Text key={line} variant="caption" tone="muted">
+              {line}
+            </Text>
+          ))}
+
+          {cleared && mode !== 'speedRun' ? (
             <Text variant="caption" tone="muted">
               {openRound?.phase === 3 ? t('round.recap.clearedGameOver') : t('round.recap.clearedPhase')}
             </Text>
@@ -334,3 +357,39 @@ const styles = StyleSheet.create({
   time: { fontFamily: font.medium, color: color.textMuted },
   empty: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: space.xs, padding: space.lg },
 });
+
+/**
+ * The recap's lines for speed run, hot potato, steals and power-ups: how
+ * fast the run was, who got caught holding the potato, and what was spent.
+ */
+function gameLines(input: {
+  results: readonly RoundResult[];
+  speedRunMs: number | undefined;
+  hotPotato: boolean;
+  teams: readonly Team[];
+  startTeamId: string | undefined;
+  usedPowerUps: readonly PowerUp[];
+}): string[] {
+  const lines: string[] = [];
+  if (input.speedRunMs) {
+    const at = speedRunClearedAtMs(input.results);
+    lines.push(
+      at === null
+        ? t('games.recap.speedRunShort', { count: speedRunCardsLeft(input.results) })
+        : t('games.recap.speedRunCleared', {
+            seconds: Math.max(1, Math.ceil(at / 1000)),
+            bonus: speedRunBonus({ results: [...input.results], speedRunMs: input.speedRunMs }),
+          }),
+    );
+  }
+  if (input.hotPotato) {
+    const caught = input.teams.length > 1 && input.startTeamId ? holder(input.teams, input.startTeamId, input.results) : undefined;
+    lines.push(caught ? t('games.recap.boomTeam', { team: teamName(caught, input.teams) }) : t('games.recap.boomSolo'));
+  }
+  const stolen = [...stolenCounts(input.results).values()].reduce((sum, count) => sum + count, 0);
+  if (stolen > 0) lines.push(t('games.recap.stolen', { count: stolen }));
+  if (input.usedPowerUps.length > 0) {
+    lines.push(t('games.recap.powerUps', { list: input.usedPowerUps.map((powerUp) => POWER_UP_EMOJI[powerUp]).join(' ') }));
+  }
+  return lines;
+}

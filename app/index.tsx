@@ -168,7 +168,8 @@ export default function HomeScreen() {
   // One tap plays an endless game: keep passing the phone round until you
   // stop. Three-round mode still ends when the hat is cleared.
   const quickPlay = (lens: Lens) => {
-    const settings = { ...settingsForMode(quickMode), roundSeconds: quickSeconds };
+    // A speed run keeps its own, longer time limit.
+    const settings = { ...settingsForMode(quickMode), ...(quickMode === 'speedRun' ? {} : { roundSeconds: quickSeconds }) };
     void start({
       deckIds: lens.deckIds,
       teams: [makeJustPlayTeam()],

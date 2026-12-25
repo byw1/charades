@@ -2,7 +2,7 @@ import { create } from 'zustand';
 import { TOURNAMENT_WIN_CONDITION, tournamentSettings } from '@/game/tournament';
 import { makeJustPlayTeam, makeTeams, normalisePlayerNames } from '@/game/teams';
 import { defaultTeamName } from '@/i18n/gameText';
-import { clampHatSize, defaultSettings, type DifficultyChoice, type GameMode, type SessionSettings, type Team, type WinCondition } from '@/game/types';
+import { clampHatSize, defaultSettings, SPEED_RUN_SECONDS, type DifficultyChoice, type GameMode, type SessionSettings, type Team, type WinCondition } from '@/game/types';
 
 /**
  * Draft state for the three-step new game flow.
@@ -39,6 +39,8 @@ export type NewGameStore = {
   setChaos(on: boolean): void;
   setForfeits(on: boolean): void;
   setStreakBonus(on: boolean): void;
+  setAllPlay(on: boolean): void;
+  setPowerUps(on: boolean): void;
   setHatSize(size: number): void;
   setDifficulty(difficulty: DifficultyChoice): void;
   setTournament(on: boolean): void;
@@ -129,6 +131,9 @@ export const useNewGameStore = create<NewGameStore>((set, get) => ({
       const settings: SessionSettings = { ...s.settings, mode };
       if (mode === 'taboo') settings.passPenalty = 1;
       if (mode === 'threeRounds') settings.winCondition = { kind: 'allPhases' };
+      // Ten cards takes longer than a minute; a normal round is shorter.
+      if (mode === 'speedRun') settings.roundSeconds = SPEED_RUN_SECONDS;
+      if (mode !== 'speedRun' && s.settings.mode === 'speedRun') settings.roundSeconds = defaultSettings.roundSeconds;
       // Leaving three rounds puts back a win condition that means something.
       if (mode !== 'threeRounds' && s.settings.winCondition.kind === 'allPhases') {
         settings.winCondition = defaultSettings.winCondition;
@@ -147,6 +152,14 @@ export const useNewGameStore = create<NewGameStore>((set, get) => ({
 
   setStreakBonus(streakBonus) {
     set((s) => ({ settings: { ...s.settings, streakBonus } }));
+  },
+
+  setAllPlay(allPlay) {
+    set((s) => ({ settings: { ...s.settings, allPlay } }));
+  },
+
+  setPowerUps(powerUps) {
+    set((s) => ({ settings: { ...s.settings, powerUps } }));
   },
 
   setHatSize(size) {
