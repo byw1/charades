@@ -280,7 +280,9 @@ export default function RoundPlayScreen() {
   const timeUpLabel = beatTheBuzzer
     ? t('round.play.buzzerBeater')
     : state.cleared
-      ? t('round.play.hatEmpty')
+      ? state.oneShot
+        ? t('daily.allDone')
+        : t('round.play.hatEmpty')
       : t('round.play.timesUp');
   const timeUpFit = upright
     ? fitCardText(timeUpLabel, width - space.xl * 2, 240, { maxSize: 96, minSize: 40, maxLines: 2 })
@@ -331,7 +333,10 @@ export default function RoundPlayScreen() {
   const onAccent = cardTextOn(accent);
   const twist = twistById(openRound?.twist);
   const phase = openRound?.phase ? phaseInfo(openRound.phase) : null;
-  const rule = phase
+  const daily = useSessionStore.getState().session?.daily;
+  const rule = daily
+    ? t('daily.badge', { count: Math.min(state.results.length + 1, hatLeft), total: hatLeft })
+    : phase
     ? t('round.play.phaseBadge', { emoji: phase.emoji, title: phaseTitle(phase.phase), count: Math.max(0, hatLeft - got) })
     : twist
       ? `${twist.emoji} ${twistTitle(twist.id)}`

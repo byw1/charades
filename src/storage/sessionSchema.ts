@@ -177,5 +177,8 @@ export function parseSession(raw: string): Session | null {
     completedAt: isString(value.completedAt) ? value.completedAt : null,
   };
   if (Array.isArray(value.hat)) session.hat = value.hat.filter(isString);
+  if (isRecord(value.daily) && isString(value.daily.day) && isString(value.daily.deckId)) {
+    session.daily = { day: value.daily.day, deckId: value.daily.deckId };
+  }
   return session;
 }

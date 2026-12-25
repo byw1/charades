@@ -44,6 +44,11 @@ export type RoundState = {
   retireCorrect: boolean;
   /** Set when retiring emptied the hat, which ends the round early. */
   cleared: boolean;
+  /**
+   * The daily challenge: every card comes up once, got or passed, and the
+   * round ends when the last one is answered rather than recycling.
+   */
+  oneShot: boolean;
   /** Length of the buzzer-beater window; zero for none. */
   buzzerMs: number;
   /** In the buzzer-beater window: when it closes. Null otherwise. */
@@ -53,7 +58,7 @@ export type RoundState = {
 export function createRound(
   durationMs: number,
   drawer: DrawerState,
-  options: { retireCorrect?: boolean; buzzerMs?: number } = {},
+  options: { retireCorrect?: boolean; buzzerMs?: number; oneShot?: boolean } = {},
 ): RoundState {
   return {
     phase: 'intro',
@@ -66,13 +71,15 @@ export function createRound(
     reshuffled: false,
     retireCorrect: options.retireCorrect ?? false,
     cleared: false,
+    oneShot: options.oneShot ?? false,
     buzzerMs: Math.max(0, options.buzzerMs ?? 0),
     buzzerUntil: null,
   };
 }
 
 /** Cards that may not be drawn again this round. */
-function retiredKeys(state: Pick<RoundState, 'retireCorrect'>, results: readonly RoundResult[]): string[] {
+function retiredKeys(state: Pick<RoundState, 'retireCorrect' | 'oneShot'>, results: readonly RoundResult[]): string[] {
+  if (state.oneShot) return results.map((r) => r.cardId);
   return state.retireCorrect ? results.filter((r) => r.outcome === 'correct').map((r) => r.cardId) : [];
 }
 
@@ -144,7 +151,7 @@ export function resolveCard(
       card: null,
       bankedMs: at,
       runningSince: null,
-      cleared: state.retireCorrect,
+      cleared: state.retireCorrect || state.oneShot,
     };
   }
 

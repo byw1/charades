@@ -8,7 +8,8 @@ import { withOutcome } from '@/game/scoring';
 import * as session from '@/game/session';
 import { fillHat, hatProgress } from '@/game/threeRounds';
 import { pickTwist, roundSeconds } from '@/game/twists';
-import { warmUpSeconds, type Outcome, type Session, type SessionSettings, type Team } from '@/game/types';
+import { DAILY_ROUND_SECONDS } from '@/game/daily';
+import { warmUpSeconds, type DailyTag, type Outcome, type Session, type SessionSettings, type Team } from '@/game/types';
 import { MIN_PLAYABLE_CARDS } from '@/decks/types';
 import { saveSession } from '@/storage/sessionRepo';
 
@@ -47,6 +48,8 @@ export type SessionStore = {
     settings: SessionSettings;
     now: string;
     seed: number;
+    /** The daily challenge: the decks hold just the day's ten cards. */
+    daily?: DailyTag;
   }): Session;
 
   /** Rehydrates a stored session. Decks are reloaded and the pool rebuilt. */
@@ -120,6 +123,7 @@ export const useSessionStore = create<SessionStore>((set, get) => ({
       settings,
       now: input.now,
       ...(hat ? { hat } : {}),
+      ...(input.daily ? { daily: input.daily } : {}),
     });
 
     const pool = hat ? hatCards(all, hat) : all;
@@ -186,6 +190,21 @@ export const useSessionStore = create<SessionStore>((set, get) => ({
           lengthMs(current.settings.roundSeconds),
           { seen: [], reshuffleCount: 0 },
           { retireCorrect: true, buzzerMs: BUZZER_BEATER_MS },
+        ),
+      });
+      return;
+    }
+
+    // The daily challenge: one minute, every card once, no warm-up or twist,
+    // so everyone's score is out of the same ten cards and the same clock.
+    if (current.daily) {
+      set({
+        session: session.beginRound(current, roundId, nowIso),
+        roundPool: get().pool,
+        roundState: round.createRound(
+          DAILY_ROUND_SECONDS * 1_000,
+          { seen: [], reshuffleCount: 0 },
+          { oneShot: true, buzzerMs: BUZZER_BEATER_MS },
         ),
       });
       return;

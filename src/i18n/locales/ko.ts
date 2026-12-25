@@ -1,5 +1,6 @@
 import type { Messages } from '../en';
 import { tournamentKo } from './tournament';
+import { dailyKo } from './daily';
 
 export const ko: Messages = {
   common: {
@@ -1086,4 +1087,5 @@ export const ko: Messages = {
     },
   },
   tournament: tournamentKo,
+  daily: dailyKo,
 };

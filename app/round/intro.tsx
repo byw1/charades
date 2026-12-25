@@ -222,6 +222,12 @@ function announcement(session: Session): Notice | null {
   const open = session.rounds.find((round) => round.endedAt === null);
   if (!open) return null;
 
+  // The daily challenge's rules are read before the phone goes up: it is
+  // one go, so nobody should learn them halfway through.
+  if (session.daily) {
+    return { emoji: '📅', overline: t('daily.intro.overline'), title: t('daily.intro.title'), rule: t('daily.intro.rule'), tint: palette.blue };
+  }
+
   if (open.phase) {
     const firstOfPhase = !session.rounds.some((round) => round.endedAt !== null && round.phase === open.phase);
     if (!firstOfPhase) return null;

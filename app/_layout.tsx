@@ -62,6 +62,7 @@ export default function RootLayout() {
         <Stack.Screen name="settings" options={{ presentation: 'modal', animation: 'slide_from_bottom' }} />
         <Stack.Screen name="wrapped" options={{ presentation: 'modal', animation: 'slide_from_bottom' }} />
         <Stack.Screen name="round" options={{ animation: 'fade', gestureEnabled: false }} />
+        <Stack.Screen name="daily" options={{ animation: 'fade', gestureEnabled: false }} />
       </Stack>
       {/* Puts the score on a TV when the phone is mirrored to one. */}
       <TvScoreboard />
