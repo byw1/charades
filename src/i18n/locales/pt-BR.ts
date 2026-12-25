@@ -1,5 +1,7 @@
 import type { Messages } from '../en';
 import { tournamentPtBR } from './tournament';
+import { voicePtBR } from './voice';
+import { looksPtBR } from './looks';
 
 export const ptBR: Messages = {
   common: {
@@ -1086,4 +1088,6 @@ export const ptBR: Messages = {
     },
   },
   tournament: tournamentPtBR,
+  voice: voicePtBR,
+  looks: looksPtBR,
 };

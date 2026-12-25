@@ -140,6 +140,17 @@ export const migrations: readonly Migration[] = [
       ALTER TABLE cards ADD COLUMN difficulty TEXT;
     `,
   },
+  {
+    version: 7,
+    name: 'voice cards',
+    /**
+     * A recorded voice clip, as an AAC data URI, kept in the card like a
+     * photo so it travels with a deck file. Nullable: most cards have none.
+     */
+    up: `
+      ALTER TABLE cards ADD COLUMN audio TEXT;
+    `,
+  },
 ];
 
 /**

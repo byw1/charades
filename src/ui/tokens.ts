@@ -10,6 +10,8 @@
  * Deliberately not Snapchat's: no ghost, and a warmer yellow than theirs.
  */
 
+import { ACCENTS, DEFAULT_ACCENT, isAccentId, type AccentId } from './accents';
+
 export const palette = {
   yellow: '#FFE500',
   yellowDeep: '#E6CE00',
@@ -129,12 +131,23 @@ export const themes: Record<Scheme, ColorSet> = { dark, light };
  * it reloads the app (see useSettings). Anywhere without native modules — the
  * logic tests — gets dark.
  */
-function launchScheme(): Scheme {
+function launchSettings(): { theme?: unknown; accent?: unknown } {
   try {
     // eslint-disable-next-line @typescript-eslint/no-require-imports -- must run before any style is built
     const Storage = (require('expo-sqlite/kv-store') as { default: { getItemSync(key: string): string | null } }).default;
     const raw = Storage.getItemSync('settings.v1');
-    const choice = raw ? (JSON.parse(raw) as { theme?: unknown }).theme : undefined;
+    const parsed: unknown = raw ? JSON.parse(raw) : null;
+    return parsed && typeof parsed === 'object' ? (parsed as { theme?: unknown; accent?: unknown }) : {};
+  } catch {
+    return {};
+  }
+}
+
+const saved = launchSettings();
+
+function launchScheme(): Scheme {
+  try {
+    const choice = saved.theme;
     if (choice === 'light' || choice === 'dark') return choice;
     if (choice !== 'system') return 'dark';
     // eslint-disable-next-line @typescript-eslint/no-require-imports -- see above
@@ -147,7 +160,25 @@ function launchScheme(): Scheme {
 
 export const scheme: Scheme = launchScheme();
 
-export const color: ColorSet = themes[scheme];
+/**
+ * The accent, also decided once at launch: an unlockable color theme swaps
+ * the yellow for another colour (see accents.ts). Changing it reloads the app
+ * the same way changing the scheme does.
+ */
+export const accentId: AccentId = isAccentId(saved.accent) ? saved.accent : DEFAULT_ACCENT;
+
+function withAccent(set: ColorSet, which: Scheme, id: AccentId): ColorSet {
+  if (id === DEFAULT_ACCENT) return set;
+  const accent = ACCENTS[id];
+  return {
+    ...set,
+    brand: accent.brand,
+    brandDeep: accent.brandDeep,
+    brandText: which === 'light' ? accent.lightText : accent.brand,
+  };
+}
+
+export const color: ColorSet = withAccent(themes[scheme], scheme, accentId);
 
 /**
  * Deck colours offered in the editor and used by the bundled decks.

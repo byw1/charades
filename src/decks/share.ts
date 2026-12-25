@@ -142,19 +142,19 @@ export function forSharing(deck: Deck): Deck {
 }
 
 /**
- * The deck without its photos.
+ * The deck without its photos and voice clips.
  *
- * A single photo is bigger than a whole QR code can hold, so codes and links
- * carry the words only. A photo card still works without its photo: its text
- * is the answer. Files carry everything.
+ * A single photo or voice clip is bigger than a whole QR code can hold, so
+ * codes and links carry the words only. A photo or voice card still works
+ * without them: its text is the answer. Files carry everything.
  */
 export function withoutPhotos(deck: Deck): Deck {
-  if (!deck.cards.some((card) => card.image)) return deck;
+  if (!deck.cards.some((card) => card.image || card.audio)) return deck;
   return {
     ...deck,
     cards: deck.cards.map((card) => {
-      if (!card.image) return card;
-      const { image: _photo, ...rest } = card;
+      if (!card.image && !card.audio) return card;
+      const { image: _photo, audio: _voice, ...rest } = card;
       return rest;
     }),
   };
@@ -164,7 +164,11 @@ export function photoCount(deck: Deck): number {
   return deck.cards.filter((card) => card.image).length;
 }
 
-/** `charades://deck?d=<payload>`, without photos. */
+export function voiceCount(deck: Deck): number {
+  return deck.cards.filter((card) => card.audio).length;
+}
+
+/** `charades://deck?d=<payload>`, without photos or voice clips. */
 export function deckLink(deck: Deck): string {
   return `${DECK_LINK_SCHEME}://deck?d=${encodeDeck(withoutPhotos(deck))}`;
 }
@@ -256,6 +260,8 @@ export type ShareSize = {
    */
   qrParts: string[] | null;
   photos: number;
+  /** Cards with a recorded voice, which only a file carries. */
+  voices: number;
   /** Roughly how much smaller the compressed form is, for the export screen. */
   compressionRatio: number;
 };
@@ -264,17 +270,19 @@ export function measure(deck: Deck): ShareSize {
   const lean = withoutPhotos(deck);
   const payload = encodeDeck(lean);
   const photos = photoCount(deck);
+  const voices = voiceCount(deck);
   const raw = JSON.stringify(lean).length;
   const fits = fitsInQr(payload);
   const parts = fits ? null : splitForQr(payload);
 
   return {
     payload,
-    filePayload: photos > 0 ? encodeDeck(deck) : payload,
+    filePayload: photos > 0 || voices > 0 ? encodeDeck(deck) : payload,
     bytes: payload.length,
     fitsQr: fits,
     qrParts: parts && parts.length <= MAX_QR_PARTS ? parts : null,
     photos,
+    voices,
     compressionRatio: raw === 0 ? 1 : payload.length / raw,
   };
 }

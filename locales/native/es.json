@@ -1,6 +1,7 @@
 {
   "ios": {
     "NSCameraUsageDescription": "Charades usa la cámara para escanear códigos de mazos y hacer fotos para tus propias cartas. Nada sale de tu teléfono a menos que lo compartas.",
+    "NSMicrophoneUsageDescription": "Charades usa el micrófono solo cuando grabas tu propia voz para una carta. La grabación se queda en tu teléfono, dentro de tu mazo.",
     "NSMotionUsageDescription": "Charades usa el movimiento para el control por inclinación: inclina el teléfono hacia abajo si aciertas y hacia arriba para pasar. No se graba nada.",
     "NSPhotoLibraryUsageDescription": "Charades te permite elegir fotos para tus propias cartas. Se quedan en tu teléfono, dentro de tus mazos."
   }

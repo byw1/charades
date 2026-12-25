@@ -312,6 +312,30 @@ describe('Taboo words', () => {
   });
 });
 
+describe('voice cards', () => {
+  const clip = 'data:audio/mp4;base64,AAAAHGZ0eXBNNEEgAAAAAE00QSBpc29tbXA0Mg==';
+
+  it('keeps a voice clip carried as a data URI', () => {
+    const cards = validDeck().cards.map((c, i) => (i === 0 ? { ...c, audio: clip } : c));
+    const { deck } = expectOk(validateDeck(validDeck({ cards })));
+    expect(deck.cards[0]!.audio).toBe(clip);
+    expect(deck.cards[1]).not.toHaveProperty('audio');
+  });
+
+  it('refuses a web address or anything that is not audio', () => {
+    for (const audio of ['https://example.com/a.m4a', 'data:text/html;base64,PHNjcmlwdD4=', 42]) {
+      const cards = validDeck().cards.map((c, i) => (i === 0 ? { ...c, audio } : c));
+      const { errors } = expectFail(validateDeck(validDeck({ cards })));
+      expect(errors[0]!.path).toBe('cards[0].audio');
+    }
+  });
+
+  it('refuses a clip too long to be a card', () => {
+    const cards = validDeck().cards.map((c, i) => (i === 0 ? { ...c, audio: `data:audio/mp4;base64,${'A'.repeat(250_000)}` } : c));
+    expectFail(validateDeck(validDeck({ cards })));
+  });
+});
+
 describe('photo cards', () => {
   const jpeg = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAP==';
 

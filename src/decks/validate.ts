@@ -5,6 +5,7 @@ import {
   type Card,
   type Deck,
   MAX_DECK_EMOJI_LENGTH,
+  MAX_AUDIO_DATA_LENGTH,
   MAX_IMAGE_DATA_LENGTH,
   MAX_TABOO_WORD_LENGTH,
   MAX_TABOO_WORDS,
@@ -55,6 +56,9 @@ const MAX_CARDS = 2000;
 
 /** JPEG, PNG or WebP, base64-encoded. Nothing that could be fetched. */
 const IMAGE_DATA_URI = /^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/]+={0,2}$/;
+
+/** AAC in an MPEG-4 box, base64-encoded: what the voice recorder makes. */
+const AUDIO_DATA_URI = /^data:audio\/(?:mp4|m4a|x-m4a|aac);base64,[A-Za-z0-9+/]+={0,2}$/;
 
 /** Trims, drops blanks and de-duplicates case-insensitively. */
 export function normaliseTaboo(words: readonly string[]): string[] {
@@ -291,6 +295,17 @@ export function validateDeck(input: unknown): ValidationResult {
         }
       }
 
+      let audio: string | null = null;
+      if (raw.audio !== undefined && raw.audio !== null) {
+        if (typeof raw.audio !== 'string' || !AUDIO_DATA_URI.test(raw.audio)) {
+          fail(`${path}.audio`, t('voice.validation.bad', { index: index + 1 }));
+        } else if (raw.audio.length > MAX_AUDIO_DATA_LENGTH) {
+          fail(`${path}.audio`, t('voice.validation.tooLarge', { index: index + 1 }));
+        } else {
+          audio = raw.audio;
+        }
+      }
+
       // An unknown difficulty is dropped rather than failing the deck: it is a
       // hint for filtering, and a newer build may add levels this one lacks.
       const difficulty = isDifficulty(raw.difficulty) ? raw.difficulty : null;
@@ -299,6 +314,7 @@ export function validateDeck(input: unknown): ValidationResult {
         const card: Card = { id: cardId, text, note };
         if (taboo.length > 0) card.taboo = taboo;
         if (image) card.image = image;
+        if (audio) card.audio = audio;
         if (difficulty) card.difficulty = difficulty;
         cards.push(card);
       }

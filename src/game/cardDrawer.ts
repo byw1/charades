@@ -22,6 +22,8 @@ export type PoolCard = {
   accentColor: string;
   taboo?: readonly string[];
   image?: string;
+  /** A voice clip that plays when the card is guessed. */
+  audio?: string;
 };
 
 /** The parts of a deck the pool is built from. */
@@ -34,6 +36,7 @@ export type PoolSourceDeck = {
     note: string | null;
     taboo?: readonly string[];
     image?: string;
+    audio?: string;
     difficulty?: string;
   }[];
 };
@@ -106,6 +109,7 @@ export function buildPool(
       };
       if (card.taboo && card.taboo.length > 0) pooled.taboo = card.taboo;
       if (card.image) pooled.image = card.image;
+      if (card.audio) pooled.audio = card.audio;
       return pooled;
     }),
   );

@@ -83,6 +83,7 @@ describe('deck repository', () => {
           { id: makeCardId(), text: 'Jaws', note: null, taboo: ['shark', 'beach'] },
           { id: makeCardId(), text: 'Our dog', note: null, image: 'data:image/jpeg;base64,AAAA' },
           { id: makeCardId(), text: 'Plain', note: null },
+          { id: makeCardId(), text: 'Meatloaf', note: null, audio: 'data:audio/mp4;base64,AAAA' },
         ],
       });
       await save(deck);
@@ -91,6 +92,7 @@ describe('deck repository', () => {
       expect(loaded?.cards).toEqual(deck.cards);
       expect(loaded?.cards[2]).not.toHaveProperty('taboo');
       expect(loaded?.cards[2]).not.toHaveProperty('image');
+      expect(loaded?.cards[2]).not.toHaveProperty('audio');
     });
 
     it('returns a deck exactly as it went in', async () => {

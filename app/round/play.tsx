@@ -16,6 +16,7 @@ import { useRoundScreenMode } from '@/hooks/useRoundScreenMode';
 import { useSessionStore } from '@/hooks/useSessionStore';
 import { useSettings, useSettingsStore } from '@/hooks/useSettings';
 import { useSounds } from '@/hooks/useSounds';
+import { playVoice } from '@/media/voice';
 import { useTilt } from '@/hooks/useTilt';
 import { t } from '@/i18n';
 import { phaseTitle, twistTitle } from '@/i18n/gameText';
@@ -223,6 +224,8 @@ export default function RoundPlayScreen() {
       if (atTheBuzzer) setBeatTheBuzzer(true);
       // The room goes wild for a buzzer beater or a five-in-a-row bonus.
       sound(atTheBuzzer || bonus ? 'cheer' : outcome === 'correct' ? 'correct' : busted ? 'busted' : 'pass');
+      // A voice card plays its clip as the reveal, once the room has got it.
+      if (outcome === 'correct' && card?.audio && settings.sound) playVoice(card.audio);
 
       // The answered card flies off the way the holder moved.
       if (card) {
@@ -240,7 +243,7 @@ export default function RoundPlayScreen() {
       const timer = setTimeout(() => setFlash((current) => (current?.id === id ? null : current)), busted ? flashMs * 2 : flashMs);
       flashTimers.current = [...flashTimers.current.slice(-4), timer];
     },
-    [haptics, readRound, resolve, sound, state.card, state.phase, streakRule],
+    [haptics, readRound, resolve, settings.sound, sound, state.card, state.phase, streakRule],
   );
 
   /**

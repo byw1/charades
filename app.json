@@ -87,6 +87,15 @@
       "expo-router",
       "expo-font",
       [
+        "expo-audio",
+        {
+          "microphonePermission": "Charades uses the microphone only when you record your own voice for a card. The clip stays on your phone, inside your deck.",
+          "recordAudioAndroid": true,
+          "enableBackgroundPlayback": false,
+          "enableBackgroundRecording": false
+        }
+      ],
+      [
         "expo-splash-screen",
         {
           "backgroundColor": "#0A0A0D",
@@ -98,7 +107,7 @@
         "expo-camera",
         {
           "cameraPermission": "Charades uses the camera to scan deck codes and to take photos for your own cards. Nothing leaves your phone unless you share it.",
-          "microphonePermission": false,
+          "microphonePermission": "Charades uses the microphone only when you record your own voice for a card. The clip stays on your phone, inside your deck.",
           "recordAudioAndroid": false
         }
       ],
@@ -113,7 +122,7 @@
         {
           "photosPermission": "Charades lets you pick photos for your own cards. They stay on your phone, inside your decks.",
           "cameraPermission": "Charades uses the camera to scan deck codes and to take photos for your own cards. Nothing leaves your phone unless you share it.",
-          "microphonePermission": false
+          "microphonePermission": "Charades uses the microphone only when you record your own voice for a card. The clip stays on your phone, inside your deck."
         }
       ],
       [
@@ -142,6 +151,18 @@
               "ko",
               "zh-Hans"
             ]
+          }
+        }
+      ],
+      [
+        "./plugins/withAlternateAppIcons",
+        {
+          "icons": {
+            "IconBubblegum": "./assets/app-icons/bubblegum.png",
+            "IconElectric": "./assets/app-icons/electric.png",
+            "IconLagoon": "./assets/app-icons/lagoon.png",
+            "IconGrape": "./assets/app-icons/grape.png",
+            "IconGold": "./assets/app-icons/gold.png"
           }
         }
       ]

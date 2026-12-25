@@ -76,6 +76,8 @@ export type CardFields = {
   taboo?: readonly string[] | null;
   /** Null removes the photo. */
   image?: string | null;
+  /** Null removes the voice clip. */
+  audio?: string | null;
 };
 
 /**
@@ -95,7 +97,7 @@ export function updateCard(deck: Deck, cardId: string, fields: CardFields, now: 
     const note =
       fields.note === undefined ? card.note : fields.note === null ? null : fields.note.trim() || null;
 
-    const { taboo: oldTaboo, image: oldImage, ...rest } = card;
+    const { taboo: oldTaboo, image: oldImage, audio: oldAudio, ...rest } = card;
     const next: Card = { ...rest, text, note };
 
     const taboo = fields.taboo === undefined ? oldTaboo : fields.taboo ? normaliseTaboo(fields.taboo) : [];
@@ -103,6 +105,9 @@ export function updateCard(deck: Deck, cardId: string, fields: CardFields, now: 
 
     const image = fields.image === undefined ? oldImage : fields.image;
     if (image) next.image = image;
+
+    const audio = fields.audio === undefined ? oldAudio : fields.audio;
+    if (audio) next.audio = audio;
 
     return next;
   });
@@ -279,6 +284,7 @@ export function hasChanges(original: Deck, draft: Deck): boolean {
       other.text !== card.text ||
       other.note !== card.note ||
       other.image !== card.image ||
+      other.audio !== card.audio ||
       (other.taboo ?? []).join('\u0000') !== (card.taboo ?? []).join('\u0000')
     );
   });
