@@ -2,7 +2,6 @@ import { Redirect, useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useMemo, useRef, useState } from 'react';
 import { Alert, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { featuredDeckIds, isKidsDeck, visibleDecks } from '@/decks/audience';
-import { deckOfTheDay } from '@/decks/deckOfTheDay';
 import { DEFAULT_DECK_EMOJI, MIN_PLAYABLE_CARDS, type DeckSummary } from '@/decks/types';
 import { friendBoard, topRivalry, type Friend, type Rivalry } from '@/game/friends';
 import { playStats, type PlayStats } from '@/game/stats';
@@ -69,8 +68,7 @@ export default function HomeScreen() {
   const [saved, setSaved] = useState<Session | null>(null);
   const [stats, setStats] = useState<PlayStats | null>(null);
   const [friends, setFriends] = useState<{ board: Friend[]; rivalry: Rivalry | null }>({ board: [], rivalry: null });
-  // Null until someone picks a deck: until then Play sits on Tonight's pick.
-  const [lensIndex, setLensIndex] = useState<number | null>(null);
+  const [lensIndex, setLensIndex] = useState(0);
   const [plays, setPlays] = useState<ReadonlyMap<string, number>>(() => new Map());
   const [peeking, setPeeking] = useState<Lens | null>(null);
   const deckSort = useSettingsStore((s) => s.deckSort);
@@ -145,15 +143,7 @@ export default function HomeScreen() {
     [found, familyMode, deckSort, plays, boosted],
   );
 
-  // Tonight's pick is the deck of the day: picked from every built-in deck by
-  // the date alone, so it matches the widget and the daily challenge.
-  const pickId = useMemo(() => (all ? (deckOfTheDay(all, new Date())?.id ?? null) : null), [all]);
-
-  const lenses = useMemo<Lens[]>(() => (ordered ? buildLenses(ordered, featured, pickId) : []), [ordered, featured, pickId]);
-
-  // Play opens on Tonight's pick. After someone picks a deck the carousel
-  // stays wherever they left it.
-  const pickIndex = Math.max(0, lenses.findIndex((lens) => lens.pick));
+  const lenses = useMemo<Lens[]>(() => (ordered ? buildLenses(ordered, featured) : []), [ordered, featured]);
 
   if (!onboarded) return <Redirect href="/welcome" />;
 
@@ -189,7 +179,7 @@ export default function HomeScreen() {
     const next = all.map((d) => (d.id === id ? { ...d, favorite: !lens.favorite } : d));
     setAll(next);
     // The deck moves in the order; keep it under the shutter as it does.
-    const reordered = buildLenses(orderDecks(visibleDecks(next, familyMode), deckSort, plays, boosted), featured, pickId);
+    const reordered = buildLenses(orderDecks(visibleDecks(next, familyMode), deckSort, plays, boosted), featured);
     setLensIndex(Math.max(0, reordered.findIndex((l) => l.key === id)));
   };
 
@@ -254,7 +244,7 @@ export default function HomeScreen() {
         />
         <PlayPage
           lenses={lenses}
-          selected={Math.min(lensIndex ?? pickIndex, Math.max(0, lenses.length - 1))}
+          selected={Math.min(lensIndex, Math.max(0, lenses.length - 1))}
           onSelect={setLensIndex}
           onPlay={quickPlay}
           onSetup={setup}
@@ -331,11 +321,8 @@ export default function HomeScreen() {
   );
 }
 
-/**
- * The carousel: Mix first, then Tonight's pick (when it is a playable deck on
- * this phone), then every other deck in the chosen order.
- */
-function buildLenses(ordered: DeckSummary[], featured: ReadonlySet<string>, pickId: string | null): Lens[] {
+/** The carousel: Mix first, then every deck in the chosen order. */
+function buildLenses(ordered: DeckSummary[], featured: ReadonlySet<string>): Lens[] {
   const decks: Lens[] = ordered.map((d) => ({
     key: d.id,
     name: d.name,
@@ -345,11 +332,8 @@ function buildLenses(ordered: DeckSummary[], featured: ReadonlySet<string>, pick
     emoji: d.emoji ?? DEFAULT_DECK_EMOJI,
     favorite: d.favorite,
     inSeason: featured.has(d.id),
-    pick: d.id === pickId && d.cardCount >= MIN_PLAYABLE_CARDS,
   }));
-  const pick = decks.find((lens) => lens.pick);
-  const rest = decks.filter((lens) => lens !== pick);
-  return [mixLens(ordered), ...(pick ? [pick] : []), ...rest];
+  return [mixLens(ordered), ...decks];
 }
 
 /** Between tournament matches there is no game to resume, but there is a bracket. */

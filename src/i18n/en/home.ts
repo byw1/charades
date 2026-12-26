@@ -86,7 +86,6 @@ export const home = {
     roundLengthLabel: 'Round length {seconds} seconds. Tap to change.',
     // Round length on the timer button, e.g. "60s". Keep very short.
     roundLengthShort: '{seconds}s',
-    tonightsPick: '🌙 Tonight’s pick',
     surprise: 'Surprise me',
     surpriseLabel: 'Surprise me: spin to a random deck and mode',
     surprised: 'Surprise! {mode} it is. Tap to play',

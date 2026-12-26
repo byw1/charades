@@ -13,7 +13,6 @@ import { useLayout } from '@/ui/layout';
 import { Loader } from '@/ui/Loader';
 import { Icon, type IconName } from '@/ui/Icon';
 import { Mascot } from '@/ui/Mascot';
-import { Sticker } from '@/ui/Social';
 import { Float, PopIn } from '@/ui/motion';
 import { Tap } from '@/ui/Tap';
 import { Text } from '@/ui/Text';
@@ -34,8 +33,6 @@ export type Lens = {
   favorite?: boolean;
   /** A seasonal deck that is in season today. */
   inSeason?: boolean;
-  /** Tonight's pick: the deck of the day, the same on every phone. */
-  pick?: boolean;
 };
 
 /**
@@ -173,8 +170,7 @@ export function PlayPage({
   // action pills and the gaps between them.
   const roomy = finder === 0 || finder > (sideways ? 220 : 300);
   const badgeSize = sideways ? 60 : roomy ? 88 : 64;
-  // Tonight's pick adds its sticker above the deck's.
-  const chrome = badgeSize + space.xs + 20 + 16 + 30 + space.sm * 4 + (lens.pick ? 36 : 0);
+  const chrome = badgeSize + space.xs + 20 + 16 + 30 + space.sm * 4;
   const titleRoom = finder > 0 ? Math.max(36, finder - chrome) : height * (sideways ? 0.3 : 0.28);
   const title = fitCardText(lens.name, titleWidth, Math.min(titleRoom, height * (sideways ? 0.3 : 0.28)), {
     maxSize: sideways ? 60 : 84,
@@ -265,14 +261,7 @@ export function PlayPage({
           );
         })}
       </View>
-      {lens.pick ? (
-        <PopIn key={`pick-${lens.key}`}>
-          <Sticker tint={palette.yellow} tilt={-4}>
-            {t('home.play.tonightsPick')}
-          </Sticker>
-        </PopIn>
-      ) : null}
-            {/* Keyed by deck, so every swipe pops the new deck's sticker in. */}
+      {/* Keyed by deck, so every swipe pops the new deck's sticker in. */}
       <PopIn key={lens.key} style={styles.badge}>
         <EmojiSticker emoji={lens.emoji} size={badgeSize} tilt={-8} />
       </PopIn>

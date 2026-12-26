@@ -89,7 +89,6 @@ export const ko: Messages = {
       modeLabel: '{mode} 모드',
       roundLengthLabel: '라운드 시간 {seconds}초. 탭해서 변경.',
       roundLengthShort: '{seconds}초',
-      tonightsPick: '🌙 오늘의 추천',
       surprise: '랜덤 뽑기',
       surpriseLabel: '랜덤 뽑기: 덱과 모드를 무작위로 골라요',
       surprised: '짜잔! {mode}(으)로 결정. 덱을 탭해서 시작하세요',

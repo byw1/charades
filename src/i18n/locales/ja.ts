@@ -89,7 +89,6 @@ export const ja: Messages = {
       modeLabel: '{mode}モード',
       roundLengthLabel: 'ラウンドの長さ{seconds}秒。タップで変更。',
       roundLengthShort: '{seconds}秒',
-      tonightsPick: '🌙 今夜のおすすめ',
       surprise: 'おまかせ',
       surpriseLabel: 'おまかせ：デッキとモードをランダムに選びます',
       surprised: 'サプライズ！{mode}で決まり。デッキをタップしてスタート',

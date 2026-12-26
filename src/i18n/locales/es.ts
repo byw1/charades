@@ -89,7 +89,6 @@ export const es: Messages = {
       modeLabel: 'Modo {mode}',
       roundLengthLabel: 'Duración de la ronda: {seconds} segundos. Toca para cambiarla.',
       roundLengthShort: '{seconds}s',
-      tonightsPick: '🌙 La de hoy',
       surprise: 'Sorpréndeme',
       surpriseLabel: 'Sorpréndeme: gira hasta un mazo y un modo al azar',
       surprised: '¡Sorpresa! Toca {mode}. Toca el mazo para jugar',

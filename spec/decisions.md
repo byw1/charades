@@ -820,17 +820,13 @@ those few images are committed in `docs/images`. The rest of the store art
 stays out of git in `/store/`; all of it is made by `scripts/store-art` from
 the real app. Both are covered by TRADEMARK.md, not the code licence.
 
-## Day-one wow: swipe by default, Tonight's pick, a bigger countdown, a winner picture, Surprise me
+## Day-one wow: swipe by default, a bigger countdown, a winner picture, Surprise me
 
 Swipe is the default answer mode. The product owner asked for dating-app
 throwing and said tilt "isn't that good", so phones still on tilt move to
 swipe once (`settingsUpgrade.ts`, version 4); anyone who picks tilt again
 keeps it. First launch teaches whichever mode is set, and for swipe that is a
 practice card to throw, using the round's own throw rules.
-
-Tonight's pick is the deck of the day (`src/decks/deckOfTheDay.ts`), shared
-with the daily challenge and the home screen widget so all three show the same
-deck. Play opens on it, second in the carousel after Mix, with a sticker.
 
 Surprise me spins the carousel like a slot machine to a random playable deck
 and a random mode, then stops: the room gets a beat to react before the

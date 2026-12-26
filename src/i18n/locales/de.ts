@@ -89,7 +89,6 @@ export const de: Messages = {
       modeLabel: 'Modus {mode}',
       roundLengthLabel: 'Rundenlänge {seconds} Sekunden. Tippen zum Ändern.',
       roundLengthShort: '{seconds} s',
-      tonightsPick: '🌙 Tipp des Abends',
       surprise: 'Überrasch mich',
       surpriseLabel: 'Überrasch mich: dreht zu einem zufälligen Deck und Modus',
       surprised: 'Überraschung! Es wird {mode}. Tippe aufs Deck zum Spielen',

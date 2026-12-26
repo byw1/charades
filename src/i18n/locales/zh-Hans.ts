@@ -89,7 +89,6 @@ export const zhHans: Messages = {
       modeLabel: '{mode}模式',
       roundLengthLabel: '每轮 {seconds} 秒。点一下更改。',
       roundLengthShort: '{seconds}秒',
-      tonightsPick: '🌙 今晚推荐',
       surprise: '随便来',
       surpriseLabel: '随便来：随机转到一副卡组和一种模式',
       surprised: '惊喜！就玩{mode}。点卡组开始',

@@ -89,7 +89,6 @@ export const ptBR: Messages = {
       modeLabel: 'Modo {mode}',
       roundLengthLabel: 'Rodada de {seconds} segundos. Toque para mudar.',
       roundLengthShort: '{seconds}s',
-      tonightsPick: '🌙 A escolha de hoje',
       surprise: 'Me surpreenda',
       surpriseLabel: 'Me surpreenda: gira até um baralho e um modo aleatórios',
       surprised: 'Surpresa! Vai ser {mode}. Toque no baralho para jogar',
