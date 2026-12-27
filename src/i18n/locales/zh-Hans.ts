@@ -1,5 +1,5 @@
 import type { Messages } from '../en';
-import { tournamentZhHans } from './tournament';
+import { tvZhHans } from './tv';
 
 export const zhHans: Messages = {
   common: {
@@ -1069,5 +1069,5 @@ export const zhHans: Messages = {
       migrationFailed: '卡组数据库更新失败（步骤 {step}，{name}）。',
     },
   },
-  tournament: tournamentZhHans,
+  tv: tvZhHans,
 };

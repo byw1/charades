@@ -1,5 +1,5 @@
 import type { Messages } from '../en';
-import { tournamentKo } from './tournament';
+import { tvKo } from './tv';
 
 export const ko: Messages = {
   common: {
@@ -1074,5 +1074,5 @@ export const ko: Messages = {
       migrationFailed: '덱 데이터베이스를 업데이트하지 못했어요({step}단계, {name}).',
     },
   },
-  tournament: tournamentKo,
+  tv: tvKo,
 };
