@@ -54,8 +54,6 @@ export type PlayPageProps = {
   onPlay: (lens: Lens) => void;
   onSetup: (lens: Lens) => void;
   onOpenDeck: (lens: Lens) => void;
-  streak: number;
-  playedToday: boolean;
   onMe: () => void;
   /** A banner for a half-played game, if there is one. */
   resume?: ReactNode;
@@ -105,8 +103,6 @@ export function PlayPage({
   onPlay,
   onSetup,
   onOpenDeck,
-  streak,
-  playedToday,
   onMe,
   resume,
   starting,
@@ -361,16 +357,7 @@ export function PlayPage({
             <Mascot size={40} animated={false} />
           </Tap>
 
-          {streak > 0 ? (
-            <View style={styles.streak} accessible accessibilityLabel={t('home.play.streakLabel', { count: streak })}>
-              <RNText style={styles.streakText}>
-                🔥 {streak}
-                {playedToday ? '' : ' ⏳'}
-              </RNText>
-            </View>
-          ) : (
-            <View />
-          )}
+          <View />
 
           <View style={styles.topRight}>
             <Tap onPress={onSort} accessibilityLabel={t('home.play.sortLabel', { sort: sortLabel })} contentStyle={styles.sort}>
@@ -436,13 +423,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  streak: {
-    backgroundColor: color.scrim,
-    borderRadius: radius.pill,
-    paddingHorizontal: 14,
-    paddingVertical: 7,
-  },
-  streakText: { fontFamily: font.heavy, fontSize: 16, lineHeight: 20, color: color.bone },
   resume: { paddingHorizontal: gutter, paddingTop: space.md },
   body: { flex: 1 },
   bodySideways: { flexDirection: 'row' },

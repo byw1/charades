@@ -93,9 +93,7 @@ export default function HomeScreen() {
         if (cancelled) return;
         setAll(decks);
         setSaved(session);
-        const now = new Date();
-        const current = playStats(history, now);
-        setStats(current);
+        setStats(playStats(history));
         setFriends({ board: friendBoard(history), rivalry: topRivalry(history) });
         setPlays(playCounts(history));
       })();
@@ -265,8 +263,6 @@ export default function HomeScreen() {
             const id = lens.deckIds[0];
             if (id) router.push(`/decks/${id}`);
           }}
-          streak={stats?.streak ?? 0}
-          playedToday={stats?.playedToday ?? false}
           onMe={() => goTo(2)}
           resume={
             saved ? (

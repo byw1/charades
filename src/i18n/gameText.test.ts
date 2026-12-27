@@ -38,7 +38,7 @@ describe('game text catalog', () => {
   });
 
   it('has every badge', () => {
-    const all = badges({ rounds: 0, games: 0, cardsGuessed: 0, bestRound: 0, streak: 0, playedToday: false } as Parameters<typeof badges>[0]);
+    const all = badges({ rounds: 0, games: 0, cardsGuessed: 0, bestRound: 0 } as Parameters<typeof badges>[0]);
     for (const badge of all) {
       expect(badgeTitle(badge.id)).toBe(badge.title);
       expect(badgeHint(badge.id)).toBe(badge.hint);

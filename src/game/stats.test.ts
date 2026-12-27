@@ -1,4 +1,4 @@
-import { badges, dayKey, playStats, streakFrom } from './stats';
+import { badges, dayKey, playStats } from './stats';
 import type { Round, Session } from './types';
 import { defaultSettings } from './types';
 
@@ -42,84 +42,40 @@ describe('dayKey', () => {
   });
 });
 
-describe('streakFrom', () => {
-  const today = day(2026, 10, 7);
-
-  it('is zero with no games', () => {
-    expect(streakFrom(new Set(), today)).toBe(0);
-  });
-
-  it('counts consecutive days ending today', () => {
-    const days = new Set(['2026-10-05', '2026-10-06', '2026-10-07']);
-    expect(streakFrom(days, today)).toBe(3);
-  });
-
-  it('survives until tomorrow: not having played yet today keeps yesterday’s streak', () => {
-    const days = new Set(['2026-10-05', '2026-10-06']);
-    expect(streakFrom(days, today)).toBe(2);
-  });
-
-  it('breaks after a whole missed day', () => {
-    const days = new Set(['2026-10-04', '2026-10-05']);
-    expect(streakFrom(days, today)).toBe(0);
-  });
-
-  it('stops at the first gap', () => {
-    const days = new Set(['2026-10-01', '2026-10-02', '2026-10-06', '2026-10-07']);
-    expect(streakFrom(days, today)).toBe(2);
-  });
-
-  it('runs across a month boundary', () => {
-    const days = new Set(['2026-09-29', '2026-09-30', '2026-10-01']);
-    expect(streakFrom(days, day(2026, 10, 1))).toBe(3);
-  });
-
-  it('runs across the night the clocks go back', () => {
-    // Europe and the US both change clocks in late October and early November.
-    const days = new Set(['2026-10-24', '2026-10-25', '2026-10-26', '2026-11-01', '2026-11-02']);
-    expect(streakFrom(days, day(2026, 10, 26))).toBe(3);
-    expect(streakFrom(days, day(2026, 11, 2))).toBe(2);
-  });
-});
-
 describe('playStats', () => {
-  const now = day(2026, 10, 7);
-
   it('is all zeros for a new player', () => {
-    expect(playStats([], now)).toEqual({
+    expect(playStats([])).toEqual({
       games: 0,
       rounds: 0,
       cardsGuessed: 0,
       bestRound: 0,
-      streak: 0,
-      playedToday: false,
     });
   });
 
   it('adds up finished rounds across games', () => {
-    const stats = playStats(
-      [session([round(day(2026, 10, 6), 4, 2), round(day(2026, 10, 6), 7)]), session([round(day(2026, 10, 7), 3)])],
-      now,
-    );
-    expect(stats).toMatchObject({ games: 2, rounds: 3, cardsGuessed: 14, bestRound: 7, streak: 2, playedToday: true });
+    const stats = playStats([
+      session([round(day(2026, 10, 6), 4, 2), round(day(2026, 10, 6), 7)]),
+      session([round(day(2026, 10, 7), 3)]),
+    ]);
+    expect(stats).toMatchObject({ games: 2, rounds: 3, cardsGuessed: 14, bestRound: 7 });
   });
 
   it('ignores a round that never finished', () => {
-    const stats = playStats([session([round(day(2026, 10, 7), 5), round(null, 9)])], now);
+    const stats = playStats([session([round(day(2026, 10, 7), 5), round(null, 9)])]);
     expect(stats).toMatchObject({ rounds: 1, cardsGuessed: 5, bestRound: 5 });
   });
 
   it('does not count a game that never got past the intro', () => {
-    expect(playStats([session([round(null, 0)])], now).games).toBe(0);
+    expect(playStats([session([round(null, 0)])]).games).toBe(0);
   });
 
   it('counts passes toward nothing', () => {
-    expect(playStats([session([round(day(2026, 10, 7), 0, 6)])], now).cardsGuessed).toBe(0);
+    expect(playStats([session([round(day(2026, 10, 7), 0, 6)])]).cardsGuessed).toBe(0);
   });
 });
 
 describe('badges', () => {
-  const zero = { games: 0, rounds: 0, cardsGuessed: 0, bestRound: 0, streak: 0, playedToday: false };
+  const zero = { games: 0, rounds: 0, cardsGuessed: 0, bestRound: 0 };
 
   it('starts with everything locked', () => {
     expect(badges(zero).every((b) => !b.earned)).toBe(true);
@@ -134,7 +90,6 @@ describe('badges', () => {
     expect(earned({ ...zero, rounds: 1 })).toEqual(['first']);
     expect(earned({ ...zero, rounds: 1, bestRound: 9 })).toEqual(['first']);
     expect(earned({ ...zero, rounds: 1, bestRound: 10 })).toEqual(['first', 'ten']);
-    expect(earned({ ...zero, streak: 3 })).toEqual(['streak3']);
     expect(earned({ ...zero, cardsGuessed: 100 })).toEqual(['hundred']);
     expect(earned({ ...zero, games: 10 })).toEqual(['regular']);
   });

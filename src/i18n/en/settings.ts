@@ -12,7 +12,7 @@ export const settings = {
 
   reset: {
     title: 'Reset settings?',
-    message: 'Your preferences go back to their defaults. Your decks, games, videos and streak are not touched.',
+    message: 'Your preferences go back to their defaults. Your decks, games and videos are not touched.',
     cancel: 'Keep',
     confirm: 'Reset',
   },

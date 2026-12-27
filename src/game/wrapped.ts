@@ -1,4 +1,4 @@
-import { dayKey, streakFrom } from './stats';
+import { dayKey } from './stats';
 import { roundSeconds } from './twists';
 import { warmUpSeconds, type Session } from './types';
 
@@ -30,7 +30,6 @@ export type Wrapped = {
    */
   missedCardIds: string[];
   deckIds: string[];
-  streak: number;
 };
 
 function endedDay(endedAt: string | null): string | null {
@@ -139,6 +138,5 @@ export function wrapNight(sessions: readonly Session[], now: Date): Wrapped | nu
     mostPassed,
     missedCardIds,
     deckIds: [...deckIds],
-    streak: streakFrom(days, now),
   };
 }

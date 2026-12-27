@@ -123,7 +123,6 @@ export const game = {
   badges: {
     first: { title: 'First game', hint: 'Finish a round' },
     ten: { title: 'Big brain', hint: '10 in one round' },
-    streak3: { title: 'On a roll', hint: '3-day streak' },
     hundred: { title: 'Hundred club', hint: '100 cards guessed' },
     regular: { title: 'Party regular', hint: 'Play 10 games' },
   },
