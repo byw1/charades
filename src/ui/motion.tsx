@@ -189,23 +189,28 @@ export function CardEnter({ children, style }: { children: ReactNode; style?: St
 }
 
 /**
- * Throws an answered card off the screen, up or down, with a little spin, so
- * every answer feels physical. Sits over the next card as it deals in, and
- * tells the caller when it has gone so it can be unmounted.
+ * Throws an answered card off the screen with a little spin, so every answer
+ * feels physical. A card the holder dragged leaves from where the finger let
+ * go and keeps going the way it was thrown; otherwise it goes up or down from
+ * the middle. Sits over the next card as it deals in, and tells the caller
+ * when it has gone so it can be unmounted.
  *
  * With reduced motion on, the card simply goes.
  */
 export function CardExit({
   children,
   direction,
+  from,
   onDone,
 }: {
   children: ReactNode;
-  direction: 'up' | 'down';
+  direction: 'up' | 'down' | 'left' | 'right';
+  /** Where a dragged card was let go, in points from its resting place. */
+  from?: { x: number; y: number };
   onDone: () => void;
 }) {
   const reduced = useReducedMotion();
-  const { height } = useWindowDimensions();
+  const { width, height } = useWindowDimensions();
   const [value] = useState(() => new Animated.Value(0));
 
   useEffect(() => {
@@ -215,8 +220,8 @@ export function CardExit({
     }
     const animation = Animated.timing(value, {
       toValue: 1,
-      duration: 300,
-      easing: Easing.in(Easing.quad),
+      duration: from ? 240 : 300,
+      easing: from ? Easing.out(Easing.quad) : Easing.in(Easing.quad),
       useNativeDriver: true,
     });
     animation.start(({ finished }) => {
@@ -228,7 +233,14 @@ export function CardExit({
   }, [reduced, value]);
 
   if (reduced) return null;
-  const sign = direction === 'up' ? -1 : 1;
+  const start = from ?? { x: 0, y: 0 };
+  const across = direction === 'left' || direction === 'right';
+  const sign = direction === 'up' || direction === 'left' ? -1 : 1;
+  // Off the far edge, carrying on along the line the finger drew.
+  const endX = across ? sign * width * 1.4 : start.x * 1.5;
+  const endY = across ? start.y * 1.5 : sign * height * 1.2;
+  const startTurn = dragTurn(start.x, width);
+  const endTurn = across ? sign * 24 : sign * 9;
 
   return (
     <Animated.View
@@ -237,8 +249,9 @@ export function CardExit({
         StyleSheet.absoluteFill,
         {
           transform: [
-            { translateY: value.interpolate({ inputRange: [0, 1], outputRange: [0, sign * height * 1.2] }) },
-            { rotate: value.interpolate({ inputRange: [0, 1], outputRange: ['0deg', `${sign * 9}deg`] }) },
+            { translateX: value.interpolate({ inputRange: [0, 1], outputRange: [start.x, endX] }) },
+            { translateY: value.interpolate({ inputRange: [0, 1], outputRange: [start.y, endY] }) },
+            { rotate: value.interpolate({ inputRange: [0, 1], outputRange: [`${startTurn}deg`, `${endTurn}deg`] }) },
             { scale: value.interpolate({ inputRange: [0, 1], outputRange: [1, 0.9] }) },
           ],
         },
@@ -247,4 +260,10 @@ export function CardExit({
       {children}
     </Animated.View>
   );
+}
+
+/** How far a card leans while dragged sideways, in degrees: up to 15 either way. */
+export function dragTurn(dx: number, width: number): number {
+  if (width <= 0) return 0;
+  return Math.max(-15, Math.min(15, (dx / width) * 30));
 }

@@ -1,5 +1,5 @@
 import type { Messages } from '../en';
-import { tournamentIt } from './tournament';
+import { tvIt } from './tv';
 
 export const it: Messages = {
   common: {
@@ -57,6 +57,7 @@ export const it: Messages = {
       yours: 'I tuoi',
       free: 'Mazzi gratis',
       inSeason: 'Di stagione',
+      favourites: 'Preferiti',
       makeDeck: 'Crea un mazzo',
       makeDeckDetail: 'Scrivi le carte, incolla una lista o aggiungi foto',
       groupDeckLabel: 'Crea un mazzo sul tuo gruppo',
@@ -89,13 +90,14 @@ export const it: Messages = {
       modeLabel: 'Modalità {mode}',
       roundLengthLabel: 'Durata del round {seconds} secondi. Tocca per cambiare.',
       roundLengthShort: '{seconds}s',
+      surprise: 'Sorprendimi',
+      surpriseLabel: 'Sorprendimi: gira fino a un mazzo e una modalità a caso',
+      surprised: 'Sorpresa! Si gioca a {mode}. Tocca il mazzo per giocare',
       starting: 'Si parte…',
       needsCards_one: 'Serve {count} carta · tocca per aprire',
       needsCards_other: 'Servono {count} carte · tocca per aprire',
       playDeck: 'Gioca {name}',
       yourStats: 'Le tue statistiche',
-      streakLabel_one: '{count} giorno di fila',
-      streakLabel_other: '{count} giorni di fila',
       sortLabel: 'Ordina mazzi. Ora: {sort}',
       teamsAndRules: 'Squadre e regole',
     },
@@ -116,14 +118,9 @@ export const it: Messages = {
       title: 'Tu',
       settings: 'Impostazioni',
       howToPlay: 'Come si gioca',
-      noGames: 'Ancora nessuna partita. La prima fa partire la serie 🔥',
-      streakZero: 'Serie a zero. Gioca oggi per iniziarne una nuova.',
-      streakToday_one: '{count} giorno di fila. Ci vediamo domani?',
-      streakToday_other: '{count} giorni di fila. Ci vediamo domani?',
-      streakPending_one: 'Serie di {count} giorno ⏳ gioca oggi per non perderla',
-      streakPending_other: 'Serie di {count} giorni ⏳ gioca oggi per non perderla',
-      streakUnit_one: 'giorno di fila',
-      streakUnit_other: 'giorni di fila',
+      noGames: 'Ancora nessuna partita. Riunite tutti e giocate la prima 🎉',
+      played_one: '{count} partita giocata. Chi organizza la prossima?',
+      played_other: '{count} partite giocate. Chi organizza la prossima?',
       stats: {
         cardsGuessed: 'Carte indovinate',
         bestRound: 'Round migliore',
@@ -165,14 +162,19 @@ export const it: Messages = {
     controls: {
       tilt: {
         caption: 'Abbassalo se hai indovinato',
-        detail: 'Alzalo per passare. Vince chi indovina più carte prima del tempo.',
+        detail: 'Inclinalo su per passare, oppure lancia la carta: a destra se l’hai indovinata, a sinistra per passare. Vince chi indovina più carte prima della fine del tempo.',
         tryIt: 'Prova: tieni il telefono dritto, poi inclinalo in giù',
         triedGot: '✅ Indovinata! Così si fa punto',
         triedPass: 'Quello è passare. Inclina in giù per fare punto',
       },
       swipe: {
-        caption: 'Scorri su se hai indovinato',
-        detail: 'Scorri giù per passare, ovunque sullo schermo. Vince chi indovina più carte prima del tempo.',
+        caption: 'Lancia la carta a destra se l’hai indovinata',
+        detail: 'Lanciala a sinistra per passare, in qualsiasi punto dello schermo. Vince chi indovina più carte prima della fine del tempo.',
+        tryIt: 'Prova: lancia la carta a destra',
+        triedGot: '✅ Indovinata! Così si fa punto',
+        triedPass: 'Questo è passo. Lanciala a destra per fare punto',
+        card: 'Lanciami',
+        cardA11y: 'Carta di prova. Lanciala a destra se indovinata, a sinistra per passare',
       },
       tap: {
         caption: 'Tocca in alto se hai indovinato',
@@ -200,7 +202,7 @@ export const it: Messages = {
 
     reset: {
       title: 'Ripristinare le impostazioni?',
-      message: 'Le preferenze tornano a quelle predefinite. Mazzi, partite, video e serie restano intatti.',
+      message: 'Le preferenze tornano a quelle predefinite. Mazzi, partite e video restano intatti.',
       cancel: 'Tieni',
       confirm: 'Ripristina',
     },
@@ -211,12 +213,12 @@ export const it: Messages = {
       tilt: {
         label: 'Inclina',
         detail: 'Giù indovinata, su passo',
-        note: 'L’inclinazione sostituisce il tocco per tutto il round, così una mano appoggiata sullo schermo non risponde al posto tuo. Se il sensore di movimento non risponde, il tocco subentra da solo.',
+        note: 'L’inclinazione sostituisce il tocco per tutto il round, così una mano appoggiata sullo schermo non risponde al posto tuo. Se il sensore di movimento non risponde, il tocco subentra da solo. Puoi comunque lanciare la carta con il dito.',
       },
       swipe: {
         label: 'Scorri',
-        detail: 'Su indovinata, giù passo',
-        note: 'Scorri ovunque sullo schermo: su per indovinata, giù per passare. Niente mira, e una mano appoggiata non conta.',
+        detail: 'Destra/su: indovinata, sinistra/giù: passo',
+        note: 'Trascina la carta e lanciala: in alto o a destra se l’hai indovinata, in basso o a sinistra per passare. Niente mira, e una mano appoggiata non conta.',
       },
       tap: {
         label: 'Tocca',
@@ -242,6 +244,14 @@ export const it: Messages = {
       hapticsDetail: 'Le vibrazioni dicono a chi tiene il telefono cos’è successo.',
       brightness: 'Luminosità massima',
       brightnessDetail: 'Così la carta si legge anche al buio.',
+    },
+
+    access: {
+      heading: 'Accessibilità',
+      colorBlind: 'Colori per daltonici',
+      colorBlindDetail: 'Indovinato lampeggia in blu e passo in ambra, e i colori delle squadre restano facili da distinguere.',
+      largerText: 'Testo più grande',
+      largerTextDetail: 'Menu e pulsanti una taglia più grandi. Le carte riempiono già lo schermo. Vale comunque la dimensione del testo del telefono.',
     },
 
     family: {
@@ -299,10 +309,7 @@ export const it: Messages = {
       games_other: '{count} partite',
       rounds_one: '{count} round',
       rounds_other: '{count} round',
-      streak_one: '🔥 {count} giorno di fila',
-      streak_other: '🔥 {count} giorni di fila',
       summary: '{games} · {rounds}',
-      summaryWithStreak: '{games} · {rounds} · {streak}',
       aCard: 'una carta',
       mvp: 'MVP',
       bestRound: 'Round migliore',
@@ -541,7 +548,6 @@ export const it: Messages = {
     badges: {
       first: { title: 'Prima partita', hint: 'Finisci un round' },
       ten: { title: 'Cervellone', hint: '10 in un round' },
-      streak3: { title: 'Inarrestabile', hint: 'Serie di 3 giorni' },
       hundred: { title: 'Club dei 100', hint: '100 carte indovinate' },
       regular: { title: 'Habitué', hint: 'Gioca 10 partite' },
     },
@@ -570,9 +576,10 @@ export const it: Messages = {
     intro: {
       youreUp: '{name}, tocca a te',
       phoneOnForehead: 'Telefono sulla fronte',
-      hintTilt: 'Giù se hai indovinato, su per passare',
-      hintSwipe: 'Scorri su se hai indovinato, giù per passare',
+      hintTilt: 'Inclina giù se l’hai indovinata, su per passare. Oppure lancia la carta: destra indovinata, sinistra passo',
+      hintSwipe: 'Lancia la carta a destra se l’hai indovinata, a sinistra per passare',
       hintTap: 'Tocca in alto se hai indovinato, in basso per passare',
+      go: 'VIA!',
       countdownA11y: '{who}. Si parte tra {count}. Tocca per iniziare subito.',
       tapWhenReady: 'Tocca quando sei pronto',
       noticeA11y: '{overline}. {title}. {rule}. Tocca quando sei pronto.',
@@ -598,7 +605,9 @@ export const it: Messages = {
       pause: 'Pausa',
       gotIt: 'Indovinata',
       pass: 'Passo',
-      swipeA11y: 'Scorri su per indovinata, giù per passare',
+      swipeA11y: 'Lancia la carta in alto o a destra se l’hai indovinata, in basso o a sinistra per passare',
+      secondsLeftA11y_one: 'Manca {count} secondo',
+      secondsLeftA11y_other: 'Mancano {count} secondi',
       hatEmpty: 'Cappello vuoto!',
       buzzerBadge: '⏰ Ultima occasione!',
       buzzerBeater: 'Sulla sirena!',
@@ -619,6 +628,10 @@ export const it: Messages = {
       clearedGameOver: '🎩 Cappello svuotato. Partita finita!',
       clearedPhase: '🎩 Cappello svuotato per questa fase.',
       listLabelFix: 'TOCCANE UNA PER CORREGGERE',
+      listLabelFixHide: 'TOCCA PER CORREGGERE · TIENI PREMUTO PER NASCONDERE',
+      hideAction: 'Nascondi questa carta per sempre',
+      unhideAction: 'Riporta questa carta',
+      hiddenStatus: '🙈 Nascosta dalla prossima partita',
       listLabelEmpty: 'QUESTO ROUND',
       pileGot: 'INDOVINATE',
       pilePassed: 'PASSATE',
@@ -638,6 +651,24 @@ export const it: Messages = {
         onTheBoard: 'Si comincia',
         rough: 'Dura, eh',
       },
+    },
+
+    winner: {
+      overline: 'VINCITORI',
+      tieOverline: 'PAREGGIO',
+      soloOverline: 'FINE PARTITA',
+      soloPoints_one: '{count} punto',
+      soloPoints_other: '{count} punti',
+      soloGot_one: '{count} carta indovinata',
+      soloGot_other: '{count} carte indovinate',
+      scoreLine: '{score} – {other}',
+      points_one: '{count} punto',
+      points_other: '{count} punti',
+      mvp: '⭐ MVP: {name} · {count}',
+      signature: 'Charades · {date}',
+      share: 'Condividi',
+      sharing: 'Salvataggio…',
+      seeScores: 'Vedi i punti',
     },
 
     standings: {
@@ -1080,5 +1111,5 @@ export const it: Messages = {
       migrationFailed: 'Impossibile aggiornare il database dei mazzi (passo {step}, {name}).',
     },
   },
-  tournament: tournamentIt,
+  tv: tvIt,
 };

@@ -12,7 +12,7 @@ export const settings = {
 
   reset: {
     title: 'Reset settings?',
-    message: 'Your preferences go back to their defaults. Your decks, games, videos and streak are not touched.',
+    message: 'Your preferences go back to their defaults. Your decks, games and videos are not touched.',
     cancel: 'Keep',
     confirm: 'Reset',
   },
@@ -25,12 +25,12 @@ export const settings = {
     tilt: {
       label: 'Tilt',
       detail: 'Tip down got it, up pass',
-      note: 'Tilt replaces tap for the whole round, so a hand resting on the screen can’t answer for you. A swipe up or down with a finger still works. If the motion sensor doesn’t respond, tap takes over by itself.',
+      note: 'Tilt replaces tap for the whole round, so a hand resting on the screen can’t answer for you. Throwing the card with a finger still works. If the motion sensor doesn’t respond, tap takes over by itself.',
     },
     swipe: {
       label: 'Swipe',
-      detail: 'Up got it, down pass',
-      note: 'Swipe anywhere on the screen: up for got it, down to pass. No aiming, and a resting hand won’t count.',
+      detail: 'Right/up got it, left/down pass',
+      note: 'Drag the card and throw it: up or right for got it, down or left to pass. No aiming, and a resting hand won’t count.',
     },
     tap: {
       label: 'Tap',
@@ -58,6 +58,16 @@ export const settings = {
     hapticsDetail: 'Buzzes tell the holder what happened.',
     brightness: 'Max brightness',
     brightnessDetail: 'So the card reads in a dark room.',
+  },
+
+  access: {
+    heading: 'Accessibility',
+    /** switch title, keep short */
+    colorBlind: 'Color-blind colors',
+    colorBlindDetail: 'Got it flashes blue and pass flashes amber, and team colors stay easy to tell apart.',
+    /** switch title, keep short */
+    largerText: 'Larger text',
+    largerTextDetail: 'Menus and buttons a size bigger. Cards already fill the screen. Your phone’s text size still applies.',
   },
 
   family: {

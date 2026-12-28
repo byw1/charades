@@ -48,7 +48,13 @@ export const TILT_TRIGGER_DEG = 30;
 /** How long it has to stay past that, in ms. Short: a nod, not a hold. */
 export const TILT_DWELL_MS = 70;
 /** How close to resting it has to come back before the next gesture. */
-export const TILT_RETURN_DEG = 15;
+export const TILT_RETURN_DEG = 18;
+/**
+ * Back from a gesture but settled somewhere new, short of another gesture:
+ * held this steady for this long, that becomes resting. Without it a phone
+ * that came back a little off from where it started never armed again.
+ */
+export const RESETTLE_MS = 350;
 export const TILT_RETURN_MS = 100;
 /** How steady, for how long, before the resting angle is taken. */
 export const SETTLE_JITTER_DEG = 8;
@@ -108,15 +114,27 @@ export function stepTilt(state: TiltState, gravity: GravityReading, now: number)
 
     case 'returning': {
       const baseline = state.baseline ?? 0;
-      if (Math.abs(pitch - baseline) > TILT_RETURN_DEG) return none({ ...state, since: null });
-      if (state.since === null) return none({ ...state, since: now });
-      if (now - state.since < TILT_RETURN_MS) return none(state);
-      // Back at rest: meet the phone halfway, in case it settled a bit off.
-      return none({
-        ...initialTiltState(),
-        phase: 'armed',
-        baseline: clamp((baseline + pitch) / 2, MAX_BASELINE_DEG),
-      });
+      const away = Math.abs(pitch - baseline);
+      if (away <= TILT_RETURN_DEG) {
+        if (state.since === null) return none({ ...state, since: now, anchor: null });
+        if (now - state.since < TILT_RETURN_MS) return none(state);
+        // Back at rest: meet the phone halfway, in case it settled a bit off.
+        return none({
+          ...initialTiltState(),
+          phase: 'armed',
+          baseline: clamp((baseline + pitch) / 2, MAX_BASELINE_DEG),
+        });
+      }
+      // Not back at rest. If it has come most of the way and stays steady
+      // there, take that as the new resting angle rather than waiting forever.
+      // Still tipped as far as a gesture is not most of the way: holding the
+      // phone down counts one card, not a new resting angle.
+      if (away >= TILT_TRIGGER_DEG || Math.abs(pitch) > MAX_REST_DEG) return none({ ...state, since: null, anchor: null });
+      if (state.anchor === null || state.since === null || Math.abs(pitch - state.anchor) > SETTLE_JITTER_DEG) {
+        return none({ ...state, anchor: pitch, since: now });
+      }
+      if (now - state.since < RESETTLE_MS) return none(state);
+      return none({ ...initialTiltState(), phase: 'armed', baseline: clamp(pitch, MAX_BASELINE_DEG) });
     }
 
     case 'armed': {

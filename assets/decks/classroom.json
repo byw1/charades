@@ -1,0 +1,715 @@
+{
+  "schemaVersion": 1,
+  "id": "dck_83d82a74",
+  "name": "Classroom",
+  "description": "Pop quizzes, recess, field trips and the substitute teacher. Made for playing at school.",
+  "author": "Deckhead",
+  "language": "en",
+  "accentColor": "#43A047",
+  "emoji": "🏫",
+  "tags": [
+    "school",
+    "classroom",
+    "family"
+  ],
+  "createdAt": "2026-12-25T00:00:00Z",
+  "updatedAt": "2026-12-25T00:00:00Z",
+  "cards": [
+    {
+      "id": "crd_4d90903f",
+      "text": "Raising your hand",
+      "note": null,
+      "taboo": [
+        "question",
+        "arm",
+        "answer",
+        "teacher"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_8030e957",
+      "text": "Pop quiz",
+      "note": null,
+      "taboo": [
+        "surprise",
+        "test",
+        "questions",
+        "groan"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_50ed3d18",
+      "text": "Homework",
+      "note": null,
+      "taboo": [
+        "assignment",
+        "night",
+        "worksheet",
+        "due"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_e31d690f",
+      "text": "Recess",
+      "note": null,
+      "taboo": [
+        "playground",
+        "break",
+        "outside",
+        "play"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_f070f724",
+      "text": "School bus",
+      "note": null,
+      "taboo": [
+        "yellow",
+        "ride",
+        "driver",
+        "stop"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_eb01d051",
+      "text": "Field trip",
+      "note": null,
+      "taboo": [
+        "museum",
+        "permission slip",
+        "bus",
+        "outing"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_de7ec883",
+      "text": "Show and tell",
+      "note": null,
+      "taboo": [
+        "bring",
+        "share",
+        "class",
+        "object"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_4cd62430",
+      "text": "Spelling bee",
+      "note": null,
+      "taboo": [
+        "letters",
+        "word",
+        "contest",
+        "stage"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_4c443ac7",
+      "text": "Science fair",
+      "note": null,
+      "taboo": [
+        "project",
+        "poster",
+        "experiment",
+        "judges"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_5f11d3a6",
+      "text": "Fire drill",
+      "note": null,
+      "taboo": [
+        "alarm",
+        "line up",
+        "outside",
+        "practice"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_1525d3c0",
+      "text": "Pencil sharpener",
+      "note": null,
+      "taboo": [
+        "point",
+        "crank",
+        "shavings",
+        "twist"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_927e501f",
+      "text": "Substitute teacher",
+      "note": null,
+      "taboo": [
+        "new",
+        "fill in",
+        "sub",
+        "roll call"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_59e4ef6c",
+      "text": "Lunch box",
+      "note": null,
+      "taboo": [
+        "sandwich",
+        "cafeteria",
+        "snack",
+        "pack"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_d0bd7b43",
+      "text": "Report card",
+      "note": null,
+      "taboo": [
+        "grades",
+        "parents",
+        "letters",
+        "term"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_263c8db7",
+      "text": "Snow day",
+      "note": null,
+      "taboo": [
+        "cancelled",
+        "sled",
+        "home",
+        "winter"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_0d7c9b1f",
+      "text": "Volcano experiment",
+      "note": null,
+      "taboo": [
+        "baking soda",
+        "vinegar",
+        "lava",
+        "erupt"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_718e513c",
+      "text": "Backpack",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_8de7b1b5",
+      "text": "Library book",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_56d305ad",
+      "text": "Chalkboard",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_d7f1af0f",
+      "text": "Glue stick",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_f73e6b37",
+      "text": "Scissors",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_6a5598d3",
+      "text": "Ruler",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_fe44cd6a",
+      "text": "Eraser",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_0bf547d0",
+      "text": "Calculator",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_570664c2",
+      "text": "Microscope",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_fed0fab6",
+      "text": "Globe",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_e47240e9",
+      "text": "Class photo",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_a35b0820",
+      "text": "Gym class",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_60949db2",
+      "text": "Dodgeball",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_7f597ee9",
+      "text": "Art class",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_e3b3514d",
+      "text": "Playing the recorder",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_55a0ae6c",
+      "text": "Times tables",
+      "note": null,
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_fd8cc69e",
+      "text": "Lining up",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_a4970e12",
+      "text": "Hall pass",
+      "note": null,
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_3f0c7eff",
+      "text": "Book report",
+      "note": null,
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_e62f9e43",
+      "text": "Teacher’s pet",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_de0de641",
+      "text": "Computer lab",
+      "note": null,
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_53b9feff",
+      "text": "Last day of school",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_fd4b336c",
+      "text": "Passing notes",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_316a1e57",
+      "text": "Falling asleep in class",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_82d2ec91",
+      "text": "Stapler",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_c9ee5624",
+      "text": "Highlighter",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_f1b96dc3",
+      "text": "Crayons",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_3a8ceda7",
+      "text": "Paintbrush",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_2a6ec79a",
+      "text": "Protractor",
+      "note": null,
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_3018e41f",
+      "text": "Textbook",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_7d369339",
+      "text": "Pencil case",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_1c30d54f",
+      "text": "Sticky notes",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_6fc2a173",
+      "text": "Hole punch",
+      "note": null,
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_6ddbf9e4",
+      "text": "Locker",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_2d939144",
+      "text": "Water fountain",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_335d1d74",
+      "text": "School nurse",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_a2d295bd",
+      "text": "Principal’s office",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_c85d1a88",
+      "text": "Crossing guard",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_29c66588",
+      "text": "School bell",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_1cf177b1",
+      "text": "Taking attendance",
+      "note": null,
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_5754a1cc",
+      "text": "Group project",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_bd9aa014",
+      "text": "Reading out loud",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_757bf557",
+      "text": "Spelling test",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_eada9a79",
+      "text": "Copying homework",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_d18f98e3",
+      "text": "The dog ate my homework",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_deb3e21e",
+      "text": "Class hamster",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_4968e5b5",
+      "text": "Sports day",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_cf013830",
+      "text": "Tug of war",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_cb3f65b3",
+      "text": "Jump rope",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_397415a5",
+      "text": "Hopscotch",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_c2bb3d24",
+      "text": "Monkey bars",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_b3b993ba",
+      "text": "Playing tag",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_33b62f33",
+      "text": "Music class",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_4db30c46",
+      "text": "History class",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_63acc561",
+      "text": "Geography quiz",
+      "note": null,
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_a0515aeb",
+      "text": "Solar system model",
+      "note": null,
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_1dc4047d",
+      "text": "Planting seeds",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_29e4e508",
+      "text": "Butterfly life cycle",
+      "note": null,
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_5cfab28c",
+      "text": "Fractions",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_d35793c5",
+      "text": "Long division",
+      "note": null,
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_3cd33666",
+      "text": "Handwriting practice",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_c801d09c",
+      "text": "Writing a poem",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_a18a9fd8",
+      "text": "School play",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_3cc39c80",
+      "text": "Talent show",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_38172a43",
+      "text": "School dance",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_00ae98bc",
+      "text": "Yearbook",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_29b94305",
+      "text": "First day of school",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_f6a97792",
+      "text": "Back-to-school shopping",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_d962229c",
+      "text": "School assembly",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_28f432be",
+      "text": "Pajama day",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_d5b3453c",
+      "text": "Crazy hair day",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_8aa2574e",
+      "text": "Picture day",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_35afc690",
+      "text": "Parent-teacher meeting",
+      "note": null,
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_e0492555",
+      "text": "Writing on the whiteboard",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_d06cae38",
+      "text": "Gold star sticker",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_5a7b1f80",
+      "text": "Sitting in the front row",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_666cc0ba",
+      "text": "Whispering to a friend",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_e8112a4a",
+      "text": "Librarian shushing",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_491b46a5",
+      "text": "Lost and found",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_82460cf0",
+      "text": "Cafeteria food fight",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_c45e9f57",
+      "text": "Magnifying glass",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_bd5e9e49",
+      "text": "Making a paper airplane",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_8e407744",
+      "text": "Doodling in your notebook",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_982f5860",
+      "text": "Waiting for the bell",
+      "note": null,
+      "difficulty": "medium"
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 import type { Messages } from '../en';
-import { tournamentFr } from './tournament';
+import { tvFr } from './tv';
 
 export const fr: Messages = {
   common: {
@@ -53,6 +53,7 @@ export const fr: Messages = {
       yours: 'Les tiens',
       free: 'Paquets gratuits',
       inSeason: 'De saison',
+      favourites: 'Favoris',
       makeDeck: 'Crée un paquet',
       makeDeckDetail: 'Écris des cartes, colle une liste ou ajoute des photos',
       groupDeckLabel: 'Crée un paquet sur ta bande',
@@ -84,13 +85,14 @@ export const fr: Messages = {
       modeLabel: 'Mode {mode}',
       roundLengthLabel: 'Durée de manche : {seconds} secondes. Touche pour changer.',
       roundLengthShort: '{seconds} s',
+      surprise: 'Surprends-moi',
+      surpriseLabel: 'Surprends-moi : tourne jusqu’à un paquet et un mode au hasard',
+      surprised: 'Surprise ! Ce sera {mode}. Touche le paquet pour jouer',
       starting: 'C’est parti…',
       needsCards_one: 'Il faut {count} carte · touche pour ouvrir',
       needsCards_other: 'Il faut {count} cartes · touche pour ouvrir',
       playDeck: 'Jouer à {name}',
       yourStats: 'Tes stats',
-      streakLabel_one: 'Série de {count} jour',
-      streakLabel_other: 'Série de {count} jours',
       sortLabel: 'Trier les paquets. Actuel : {sort}',
       teamsAndRules: 'Équipes et règles',
     },
@@ -109,14 +111,9 @@ export const fr: Messages = {
       title: 'Toi',
       settings: 'Réglages',
       howToPlay: 'Comment jouer',
-      noGames: 'Aucune partie. La première lance ta série 🔥',
-      streakZero: 'Série à zéro. Joue aujourd’hui pour en lancer une.',
-      streakToday_one: '{count} jour d’affilée. Même heure demain ?',
-      streakToday_other: '{count} jours d’affilée. Même heure demain ?',
-      streakPending_one: 'Série de {count} jour ⏳ joue aujourd’hui pour la garder',
-      streakPending_other: 'Série de {count} jours ⏳ joue aujourd’hui pour la garder',
-      streakUnit_one: 'jour de série',
-      streakUnit_other: 'jours de série',
+      noGames: 'Aucune partie. Réunis tout le monde et lancez la première 🎉',
+      played_one: '{count} partie jouée. Qui organise la prochaine ?',
+      played_other: '{count} parties jouées. Qui organise la prochaine ?',
       stats: {
         cardsGuessed: 'Cartes devinées',
         bestRound: 'Meilleure manche',
@@ -157,14 +154,19 @@ export const fr: Messages = {
     controls: {
       tilt: {
         caption: 'Penche vers le bas si tu as trouvé',
-        detail: 'Vers le haut pour passer. Le plus de cartes avant la fin gagne.',
+        detail: 'Penche vers le haut pour passer, ou lance la carte : à droite si tu as trouvé, à gauche pour passer. Le plus de cartes avant la fin du temps gagne.',
         tryIt: 'Essaie : tiens le téléphone droit, puis penche-le vers le bas',
         triedGot: '✅ Trouvé ! C’est comme ça qu’on marque',
         triedPass: 'Ça, c’est passer. Penche-le vers le bas pour marquer',
       },
       swipe: {
-        caption: 'Glisse vers le haut si tu as trouvé',
-        detail: 'Vers le bas pour passer, n’importe où sur l’écran. Le plus de cartes avant la fin gagne.',
+        caption: 'Lance la carte à droite si tu as trouvé',
+        detail: 'Lance-la à gauche pour passer, n’importe où sur l’écran. Le plus de cartes avant la fin du temps gagne.',
+        tryIt: 'Essaie : lance la carte vers la droite',
+        triedGot: '✅ Trouvé ! C’est comme ça qu’on marque',
+        triedPass: 'Ça, c’est passer. Lance-la à droite pour marquer',
+        card: 'Lance-moi',
+        cardA11y: 'Carte d’essai. Lance-la à droite pour trouvé, à gauche pour passer',
       },
       tap: {
         caption: 'Touche en haut si tu as trouvé',
@@ -189,7 +191,7 @@ export const fr: Messages = {
     },
     reset: {
       title: 'Réinitialiser les réglages ?',
-      message: 'Tes préférences reviennent par défaut. Tes paquets, parties, vidéos et ta série ne bougent pas.',
+      message: 'Tes préférences reviennent par défaut. Tes paquets, parties et vidéos ne bougent pas.',
       cancel: 'Garder',
       confirm: 'Réinitialiser',
     },
@@ -199,12 +201,12 @@ export const fr: Messages = {
       tilt: {
         label: 'Pencher',
         detail: 'Bas : trouvé, haut : passer',
-        note: 'Pencher remplace le toucher pendant toute la manche : une main posée sur l’écran ne peut pas répondre à ta place. Si le capteur de mouvement ne réagit pas, le toucher prend le relais tout seul.',
+        note: 'Pencher remplace le toucher pendant toute la manche : une main posée sur l’écran ne peut pas répondre à ta place. Si le capteur de mouvement ne réagit pas, le toucher prend le relais tout seul. Lancer la carte du doigt marche aussi.',
       },
       swipe: {
         label: 'Glisser',
-        detail: 'Haut : trouvé, bas : passer',
-        note: 'Glisse n’importe où sur l’écran : vers le haut pour trouvé, vers le bas pour passer. Pas besoin de viser, et une main posée ne compte pas.',
+        detail: 'Droite/haut : trouvé, gauche/bas : passer',
+        note: 'Fais glisser la carte et lance-la : en haut ou à droite si tu as trouvé, en bas ou à gauche pour passer. Pas besoin de viser, et une main posée ne compte pas.',
       },
       tap: {
         label: 'Toucher',
@@ -229,6 +231,14 @@ export const fr: Messages = {
       brightness: 'Luminosité max',
       brightnessDetail: 'Pour lire la carte dans une pièce sombre.',
     },
+    access: {
+      heading: 'Accessibilité',
+      colorBlind: 'Couleurs pour daltoniens',
+      colorBlindDetail: 'Trouvé clignote en bleu et passer en ambre, et les couleurs des équipes restent faciles à distinguer.',
+      largerText: 'Texte plus grand',
+      largerTextDetail: 'Menus et boutons une taille au-dessus. Les cartes remplissent déjà l’écran. La taille du texte de ton téléphone s’applique toujours.',
+    },
+
     family: {
       heading: 'Famille',
       mode: 'Mode famille',
@@ -281,10 +291,7 @@ export const fr: Messages = {
       games_other: '{count} parties',
       rounds_one: '{count} manche',
       rounds_other: '{count} manches',
-      streak_one: '🔥 Série de {count} jour',
-      streak_other: '🔥 Série de {count} jours',
       summary: '{games} · {rounds}',
-      summaryWithStreak: '{games} · {rounds} · {streak}',
       aCard: 'une carte',
       mvp: 'MVP',
       bestRound: 'Meilleure manche',
@@ -521,7 +528,6 @@ export const fr: Messages = {
     badges: {
       first: { title: 'Première partie', hint: 'Termine une manche' },
       ten: { title: 'Gros cerveau', hint: '10 en une manche' },
-      streak3: { title: 'En feu', hint: 'Série de 3 jours' },
       hundred: { title: 'Club des 100', hint: '100 cartes devinées' },
       regular: { title: 'Pilier de soirée', hint: 'Joue 10 parties' },
     },
@@ -548,9 +554,10 @@ export const fr: Messages = {
     intro: {
       youreUp: '{name}, à toi',
       phoneOnForehead: 'Téléphone sur le front',
-      hintTilt: 'Penche vers le bas si tu as trouvé, vers le haut pour passer',
-      hintSwipe: 'Glisse vers le haut si tu as trouvé, vers le bas pour passer',
+      hintTilt: 'Penche vers le bas si tu as trouvé, vers le haut pour passer. Ou lance la carte : droite trouvé, gauche passer',
+      hintSwipe: 'Lance la carte à droite si tu as trouvé, à gauche pour passer',
       hintTap: 'Touche en haut si tu as trouvé, en bas pour passer',
+      go: 'GO !',
       countdownA11y: '{who}. Début dans {count}. Touche pour commencer tout de suite.',
       tapWhenReady: 'Touche quand tu es prêt',
       noticeA11y: '{overline}. {title}. {rule}. Touche quand tu es prêt.',
@@ -575,7 +582,9 @@ export const fr: Messages = {
       pause: 'Pause',
       gotIt: 'Trouvé',
       pass: 'Passer',
-      swipeA11y: 'Glisse vers le haut pour trouvé, vers le bas pour passer',
+      swipeA11y: 'Lance la carte vers le haut ou à droite si tu as trouvé, vers le bas ou à gauche pour passer',
+      secondsLeftA11y_one: '{count} seconde restante',
+      secondsLeftA11y_other: '{count} secondes restantes',
       hatEmpty: 'Chapeau vide !',
       buzzerBadge: '⏰ Dernière chance !',
       buzzerBeater: 'Au buzzer !',
@@ -595,6 +604,10 @@ export const fr: Messages = {
       clearedGameOver: '🎩 Le chapeau est vide. Partie terminée !',
       clearedPhase: '🎩 Le chapeau est vide pour cette phase.',
       listLabelFix: 'TOUCHE UNE CARTE POUR CORRIGER',
+      listLabelFixHide: 'TOUCHE POUR CORRIGER · MAINTIENS POUR MASQUER',
+      hideAction: 'Masquer cette carte pour de bon',
+      unhideAction: 'Remettre cette carte',
+      hiddenStatus: '🙈 Masquée dès la prochaine partie',
       listLabelEmpty: 'CETTE MANCHE',
       pileGot: 'TROUVÉES',
       pilePassed: 'PASSÉES',
@@ -615,6 +628,24 @@ export const fr: Messages = {
         rough: 'Dur dur',
       },
     },
+    winner: {
+      overline: 'GAGNANTS',
+      tieOverline: 'ÉGALITÉ',
+      soloOverline: 'FIN DE PARTIE',
+      soloPoints_one: '{count} point',
+      soloPoints_other: '{count} points',
+      soloGot_one: '{count} carte trouvée',
+      soloGot_other: '{count} cartes trouvées',
+      scoreLine: '{score} – {other}',
+      points_one: '{count} point',
+      points_other: '{count} points',
+      mvp: '⭐ MVP : {name} · {count}',
+      signature: 'Charades · {date}',
+      share: 'Partager',
+      sharing: 'Enregistrement…',
+      seeScores: 'Voir les scores',
+    },
+
     standings: {
       noGameTitle: 'Aucune partie en cours',
       noGameBody: 'Lances-en une depuis l’accueil.',
@@ -1040,5 +1071,5 @@ export const fr: Messages = {
       migrationFailed: 'Impossible de mettre à jour la base de paquets (étape {step}, {name}).',
     },
   },
-  tournament: tournamentFr,
+  tv: tvFr,
 };

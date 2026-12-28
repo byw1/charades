@@ -1,7 +1,5 @@
 import type { PoolCard } from '@/game/cardDrawer';
 import { createRound, start, resolveCard } from '@/game/round';
-import { seededRandom } from '@/game/random';
-import { beginMatch, createTournament, nextMatch, matchTeams } from '@/game/tournament';
 import { beginRound, completeRound, createSession } from '@/game/session';
 import { makeJustPlayTeam, makeTeams } from '@/game/teams';
 import { defaultSettings, type RoundResult, type Session } from '@/game/types';
@@ -33,8 +31,6 @@ const input = (over: Partial<TvInput>): TvInput => ({
   session: null,
   roundState: idleRound,
   poolExhausted: false,
-  tournament: null,
-  onBracket: false,
   now: 0,
   ...over,
 });
@@ -98,35 +94,22 @@ describe('buildTvPayload', () => {
     expect(payload.headline).toBe('Alex has the phone');
   });
 
-  describe('in a tournament', () => {
-    const tournament = createTournament({
-      id: 'trn_1',
-      teams: makeTeams(4),
-      deckIds: ['dk_a'],
-      settings: { ...defaultSettings, winCondition: { kind: 'rounds', count: 1 } },
-      now: NOW,
-      random: seededRandom(7),
-    });
-
-    it('shows the next match on the bracket', () => {
-      const pair = matchTeams(tournament, nextMatch(tournament)!)!;
-      const payload = buildTvPayload(input({ tournament, onBracket: true }));
-      expect(payload.title).toBe('Semi-finals · Match 1 of 3');
-      expect(payload.headline).toBe(`Next match: ${pair[0].name} v ${pair[1].name}`);
-    });
-
-    it('names the stage during a match and who goes through', () => {
-      const match = nextMatch(tournament)!;
-      const pair = matchTeams(tournament, match)!;
-      let session = createSession({ id: 'ses_m1', deckIds: ['dk_a'], teams: pair, settings: tournament.settings, now: NOW });
-      for (const score of [4, 1]) {
-        session = beginRound(session, `rnd_${score}`, NOW);
-        session = completeRound(session, { results: got(score), seenCardIds: [], now: NOW });
-      }
-      const linked = beginMatch(tournament, match.id, session.id);
-      const payload = buildTvPayload(input({ session, tournament: linked }));
-      expect(payload.title).toBe('Semi-finals · Match 1 of 3');
-      expect(payload.headline).toBe(`${pair[0].name} go through!`);
-    });
+  it('counts the streak bonus live, so the score does not jump when the round is saved', () => {
+    let session = game([], { ...defaultSettings, streakBonus: true });
+    session = beginRound(session, 'rnd_live', NOW);
+    let state = start(idleRound, pool, 1_000);
+    for (let i = 0; i < 5; i += 1) state = resolveCard(state, pool, 'correct', 2_000 + i * 1_000);
+    const payload = buildTvPayload(input({ session, roundState: state, now: 8_000 }));
+    // Five in a row, plus a bonus point.
+    expect(payload.rows.find((r) => r.name === 'Reds')).toMatchObject({ score: 6 });
   });
+
+  it('shows the total when everyone plays as one team with no names', () => {
+    let session = createSession({ id: 'ses_solo', deckIds: ['dk_a'], teams: [makeJustPlayTeam()], settings: defaultSettings, now: NOW });
+    session = beginRound(session, 'rnd_1', NOW);
+    session = completeRound(session, { results: got(4), seenCardIds: [], now: NOW });
+    const payload = buildTvPayload(input({ session }));
+    expect(payload.rows.map((r) => r.score)).toEqual([4]);
+  });
+
 });

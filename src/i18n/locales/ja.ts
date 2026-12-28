@@ -1,5 +1,5 @@
 import type { Messages } from '../en';
-import { tournamentJa } from './tournament';
+import { tvJa } from './tv';
 
 export const ja: Messages = {
   common: {
@@ -57,6 +57,7 @@ export const ja: Messages = {
       yours: 'マイデッキ',
       free: '無料デッキ',
       inSeason: '季節のデッキ',
+      favourites: 'お気に入り',
       makeDeck: 'デッキを作る',
       makeDeckDetail: 'カードを入力、リストを貼り付け、写真を追加',
       groupDeckLabel: '仲間のデッキを作る',
@@ -89,13 +90,14 @@ export const ja: Messages = {
       modeLabel: '{mode}モード',
       roundLengthLabel: 'ラウンドの長さ{seconds}秒。タップで変更。',
       roundLengthShort: '{seconds}秒',
+      surprise: 'おまかせ',
+      surpriseLabel: 'おまかせ：デッキとモードをランダムに選びます',
+      surprised: 'サプライズ！{mode}で決まり。デッキをタップしてスタート',
       starting: 'スタート中…',
       needsCards_one: 'あと{count}枚必要 · タップで開く',
       needsCards_other: 'あと{count}枚必要 · タップで開く',
       playDeck: '{name}をプレイ',
       yourStats: 'あなたの記録',
-      streakLabel_one: '{count}日連続',
-      streakLabel_other: '{count}日連続',
       sortLabel: 'デッキを並べ替え。現在：{sort}',
       teamsAndRules: 'チームとルール',
     },
@@ -116,14 +118,9 @@ export const ja: Messages = {
       title: 'あなた',
       settings: '設定',
       howToPlay: '遊び方',
-      noGames: 'まだゲームがありません。最初の1回で連続記録スタート 🔥',
-      streakZero: '連続記録はゼロ。今日遊んで新記録を始めよう。',
-      streakToday_one: '{count}日連続。明日もこの時間に？',
-      streakToday_other: '{count}日連続。明日もこの時間に？',
-      streakPending_one: '{count}日連続 ⏳ 今日遊んで記録をキープしよう',
-      streakPending_other: '{count}日連続 ⏳ 今日遊んで記録をキープしよう',
-      streakUnit_one: '日連続',
-      streakUnit_other: '日連続',
+      noGames: 'まだゲームがありません。みんなを集めて最初の1回を遊ぼう 🎉',
+      played_one: '{count}ゲーム遊びました。次は誰が集める？',
+      played_other: '{count}ゲーム遊びました。次は誰が集める？',
       stats: {
         cardsGuessed: '当てたカード',
         bestRound: 'ベストラウンド',
@@ -165,14 +162,19 @@ export const ja: Messages = {
     controls: {
       tilt: {
         caption: 'わかったら下に傾ける',
-        detail: '上に傾けるとパス。時間内に一番多く当てた人の勝ち。',
+        detail: 'パスなら上に傾ける。カードを投げてもOK：右で当たり、左でパス。時間内に一番多く当てた人の勝ち。',
         tryIt: '試してみよう：スマホを立てて、下に傾けて',
         triedGot: '✅ 正解！これで得点',
         triedPass: 'それはパス。下に傾けると得点',
       },
       swipe: {
-        caption: 'わかったら上にスワイプ',
-        detail: '画面のどこでも下にスワイプでパス。時間内に一番多く当てた人の勝ち。',
+        caption: '当たりならカードを右に投げよう',
+        detail: 'パスなら左に投げる。画面のどこでもOK。時間内に一番多く当てた人の勝ち。',
+        tryIt: 'やってみよう：カードを右に投げて',
+        triedGot: '✅ 正解！これで得点です',
+        triedPass: 'それはパス。右に投げると得点',
+        card: '投げてね',
+        cardA11y: '練習用カード。右に投げると正解、左に投げるとパス',
       },
       tap: {
         caption: 'わかったら上をタップ',
@@ -200,7 +202,7 @@ export const ja: Messages = {
 
     reset: {
       title: '設定をリセットしますか？',
-      message: '設定が初期状態に戻ります。デッキ、ゲーム、動画、連続記録はそのままです。',
+      message: '設定が初期状態に戻ります。デッキ、ゲーム、動画はそのままです。',
       cancel: 'やめる',
       confirm: 'リセット',
     },
@@ -211,12 +213,12 @@ export const ja: Messages = {
       tilt: {
         label: '傾ける',
         detail: '下で正解、上でパス',
-        note: 'ラウンド中はタップの代わりに傾きで回答するので、画面に手が触れても勝手に回答されません。モーションセンサーが反応しないときは、自動でタップに切り替わります。',
+        note: 'ラウンド中はタップの代わりに傾きで回答するので、画面に手が触れても勝手に回答されません。モーションセンサーが反応しないときは、自動でタップに切り替わります。指でカードを投げることもできます。',
       },
       swipe: {
         label: 'スワイプ',
-        detail: '上で正解、下でパス',
-        note: '画面のどこでもスワイプ：上で正解、下でパス。狙う必要なし、手が触れてもカウントされません。',
+        detail: '右・上で当たり、左・下でパス',
+        note: 'カードをドラッグして投げよう：上か右で当たり、下か左でパス。狙わなくてOK、手を置いただけでは反応しません。',
       },
       tap: {
         label: 'タップ',
@@ -242,6 +244,14 @@ export const ja: Messages = {
       hapticsDetail: '振動で持っている人に結果を伝えます。',
       brightness: '最大の明るさ',
       brightnessDetail: '暗い部屋でもカードが読めるように。',
+    },
+
+    access: {
+      heading: 'アクセシビリティ',
+      colorBlind: '色覚サポートカラー',
+      colorBlindDetail: '当たりは青、パスはアンバーに光り、チームの色も見分けやすくなります。',
+      largerText: '文字を大きく',
+      largerTextDetail: 'メニューとボタンの文字を一段大きくします。カードはもとから画面いっぱいです。端末の文字サイズ設定もそのまま反映されます。',
     },
 
     family: {
@@ -299,10 +309,7 @@ export const ja: Messages = {
       games_other: '{count}ゲーム',
       rounds_one: '{count}ラウンド',
       rounds_other: '{count}ラウンド',
-      streak_one: '🔥 {count}日連続',
-      streak_other: '🔥 {count}日連続',
       summary: '{games} · {rounds}',
-      summaryWithStreak: '{games} · {rounds} · {streak}',
       aCard: 'あるカード',
       mvp: 'MVP',
       bestRound: 'ベストラウンド',
@@ -541,7 +548,6 @@ export const ja: Messages = {
     badges: {
       first: { title: '初ゲーム', hint: '1ラウンド終える' },
       ten: { title: '天才', hint: '1ラウンドで10枚' },
-      streak3: { title: '絶好調', hint: '3日連続' },
       hundred: { title: '100枚クラブ', hint: '100枚正解' },
       regular: { title: 'パーティー常連', hint: '10ゲーム遊ぶ' },
     },
@@ -570,9 +576,10 @@ export const ja: Messages = {
     intro: {
       youreUp: '{name}の番だよ',
       phoneOnForehead: 'スマホをおでこに',
-      hintTilt: 'わかったら下に、パスは上に傾けて',
-      hintSwipe: 'わかったら上に、パスは下にスワイプ',
+      hintTilt: '当たりなら下に傾けて、パスなら上に。カードを投げてもOK：右で当たり、左でパス',
+      hintSwipe: '当たりならカードを右に投げて、パスなら左に',
       hintTap: 'わかったら上を、パスは下をタップ',
+      go: 'スタート！',
       countdownA11y: '{who}。{count}秒後にスタート。タップですぐ始めます。',
       tapWhenReady: '準備ができたらタップ',
       noticeA11y: '{overline}。{title}。{rule}。準備ができたらタップ。',
@@ -598,7 +605,9 @@ export const ja: Messages = {
       pause: '一時停止',
       gotIt: '正解',
       pass: 'パス',
-      swipeA11y: '上にスワイプで正解、下でパス',
+      swipeA11y: '当たりならカードを上か右に、パスなら下か左に投げる',
+      secondsLeftA11y_one: '残り{count}秒',
+      secondsLeftA11y_other: '残り{count}秒',
       hatEmpty: '帽子が空っぽ！',
       buzzerBadge: '⏰ ラストチャンス！',
       buzzerBeater: 'ブザービーター！',
@@ -619,6 +628,10 @@ export const ja: Messages = {
       clearedGameOver: '🎩 帽子が空になりました。ゲーム終了！',
       clearedPhase: '🎩 このフェーズの帽子が空になりました。',
       listLabelFix: '押し間違いはタップで修正',
+      listLabelFixHide: 'タップで修正・長押しで今後非表示',
+      hideAction: 'このカードを今後表示しない',
+      unhideAction: 'このカードを戻す',
+      hiddenStatus: '🙈 次のゲームから非表示',
       listLabelEmpty: 'このラウンド',
       pileGot: '正解',
       pilePassed: 'パス',
@@ -638,6 +651,24 @@ export const ja: Messages = {
         onTheBoard: '得点ゲット',
         rough: '惜しかった',
       },
+    },
+
+    winner: {
+      overline: '優勝',
+      tieOverline: '引き分け',
+      soloOverline: 'ゲーム終了',
+      soloPoints_one: '{count}点',
+      soloPoints_other: '{count}点',
+      soloGot_one: '{count}枚正解',
+      soloGot_other: '{count}枚正解',
+      scoreLine: '{score} – {other}',
+      points_one: '{count}点',
+      points_other: '{count}点',
+      mvp: '⭐ MVP：{name}・{count}点',
+      signature: 'Charades・{date}',
+      share: 'シェア',
+      sharing: '保存中…',
+      seeScores: 'スコアを見る',
     },
 
     standings: {
@@ -1080,5 +1111,5 @@ export const ja: Messages = {
       migrationFailed: 'デッキのデータベースを更新できませんでした（ステップ{step}、{name}）。',
     },
   },
-  tournament: tournamentJa,
+  tv: tvJa,
 };

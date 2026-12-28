@@ -49,6 +49,14 @@ export default function SettingsScreen() {
     ]);
   };
 
+  const setLaunch = useSettingsStore((s) => s.setLaunch);
+  const switchAccess = (key: 'colorBlind' | 'largerText', value: boolean) => {
+    Alert.alert(t('settings.switchTheme.title'), t('settings.switchTheme.message'), [
+      { text: t('settings.switchTheme.cancel'), style: 'cancel' },
+      { text: t('settings.switchTheme.confirm'), onPress: () => setLaunch(key, value) },
+    ]);
+  };
+
   const confirmReset = () => {
     Alert.alert(
       t('settings.reset.title'),
@@ -147,6 +155,29 @@ export default function SettingsScreen() {
         </View>
 
         <View>
+          <SectionLabel>{t('settings.access.heading')}</SectionLabel>
+          <Group>
+            <SwitchRow
+              icon="eye"
+              tint={palette.blue}
+              title={t('settings.access.colorBlind')}
+              detail={t('settings.access.colorBlindDetail')}
+              value={settings.colorBlind}
+              onChange={(value) => switchAccess('colorBlind', value)}
+            />
+            <SwitchRow
+              icon="search"
+              tint={palette.purple}
+              title={t('settings.access.largerText')}
+              detail={t('settings.access.largerTextDetail')}
+              value={settings.largerText}
+              onChange={(value) => switchAccess('largerText', value)}
+              last
+            />
+          </Group>
+        </View>
+
+        <View>
           <SectionLabel>{t('settings.family.heading')}</SectionLabel>
           <Group>
             <SwitchRow
@@ -185,21 +216,21 @@ export default function SettingsScreen() {
   );
 }
 
-// Copy below is message keys, translated on render.
+// Copy below is message keys, translated on render. Swipe, the default, comes first.
 const ANSWER_MODES: readonly { key: InputMode; emoji: string; label: MessageKey; detail: MessageKey; note: MessageKey }[] = [
-  {
-    key: 'tilt',
-    emoji: '🙃',
-    label: 'settings.answer.tilt.label',
-    detail: 'settings.answer.tilt.detail',
-    note: 'settings.answer.tilt.note',
-  },
   {
     key: 'swipe',
     emoji: '☝️',
     label: 'settings.answer.swipe.label',
     detail: 'settings.answer.swipe.detail',
     note: 'settings.answer.swipe.note',
+  },
+  {
+    key: 'tilt',
+    emoji: '🙃',
+    label: 'settings.answer.tilt.label',
+    detail: 'settings.answer.tilt.detail',
+    note: 'settings.answer.tilt.note',
   },
   {
     key: 'tap',

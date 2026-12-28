@@ -137,4 +137,24 @@ describe('tilt', () => {
     const run = play([...nod(40), ...nod(-50), ...nod(40), ...nod(40)], { state: start.state, start: start.now });
     expect(run.gestures).toEqual(['correct', 'pass', 'correct', 'correct']);
   });
+
+  it('arms again when the phone comes back a little off from where it was', () => {
+    const start = play(ontoForehead());
+    // Got it, then back to 12 degrees further forward than before: not at
+    // rest by the old measure, but steady. The next tip still counts.
+    const run = play([...ramp(-10, 40, 120), ...hold(40, 120), ...ramp(40, 12, 120), ...hold(12, 500), ...ramp(12, -30, 120), ...hold(-30, 120)], {
+      state: start.state,
+      start: start.now,
+    });
+    expect(run.gestures).toEqual(['correct', 'pass']);
+  });
+
+  it('does not take a phone still held down as resting', () => {
+    const start = play(ontoForehead());
+    const held = play([...ramp(-10, 40, 120), ...hold(40, 2000), ...ramp(40, -10, 160), ...hold(-10, 300)], {
+      state: start.state,
+      start: start.now,
+    });
+    expect(held.gestures).toEqual(['correct']);
+  });
 });

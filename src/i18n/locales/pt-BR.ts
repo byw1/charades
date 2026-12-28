@@ -1,5 +1,5 @@
 import type { Messages } from '../en';
-import { tournamentPtBR } from './tournament';
+import { tvPtBR } from './tv';
 
 export const ptBR: Messages = {
   common: {
@@ -57,6 +57,7 @@ export const ptBR: Messages = {
       yours: 'Seus',
       free: 'Baralhos grátis',
       inSeason: 'Da estação',
+      favourites: 'Favoritos',
       makeDeck: 'Criar um baralho',
       makeDeckDetail: 'Digite cartas, cole uma lista ou adicione fotos',
       groupDeckLabel: 'Crie um baralho sobre a sua turma',
@@ -89,13 +90,14 @@ export const ptBR: Messages = {
       modeLabel: 'Modo {mode}',
       roundLengthLabel: 'Rodada de {seconds} segundos. Toque para mudar.',
       roundLengthShort: '{seconds}s',
+      surprise: 'Me surpreenda',
+      surpriseLabel: 'Me surpreenda: gira até um baralho e um modo aleatórios',
+      surprised: 'Surpresa! Vai ser {mode}. Toque no baralho para jogar',
       starting: 'Começando…',
       needsCards_one: 'Precisa de {count} carta · toque pra abrir',
       needsCards_other: 'Precisa de {count} cartas · toque pra abrir',
       playDeck: 'Jogar {name}',
       yourStats: 'Suas estatísticas',
-      streakLabel_one: '{count} dia seguido',
-      streakLabel_other: '{count} dias seguidos',
       sortLabel: 'Ordenar baralhos. Agora: {sort}',
       teamsAndRules: 'Times e regras',
     },
@@ -116,14 +118,9 @@ export const ptBR: Messages = {
       title: 'Você',
       settings: 'Ajustes',
       howToPlay: 'Como jogar',
-      noGames: 'Nenhum jogo ainda. O primeiro começa uma sequência 🔥',
-      streakZero: 'Sequência zerada. Jogue hoje pra começar outra.',
-      streakToday_one: '{count} dia seguido. Amanhã no mesmo horário?',
-      streakToday_other: '{count} dias seguidos. Amanhã no mesmo horário?',
-      streakPending_one: '{count} dia seguido ⏳ jogue hoje pra não perder',
-      streakPending_other: '{count} dias seguidos ⏳ jogue hoje pra não perder',
-      streakUnit_one: 'dia seguido',
-      streakUnit_other: 'dias seguidos',
+      noGames: 'Nenhum jogo ainda. Junte a galera e jogue o primeiro 🎉',
+      played_one: '{count} jogo jogado. Quem organiza o próximo?',
+      played_other: '{count} jogos jogados. Quem organiza o próximo?',
       stats: {
         cardsGuessed: 'Cartas acertadas',
         bestRound: 'Melhor rodada',
@@ -165,14 +162,19 @@ export const ptBR: Messages = {
     controls: {
       tilt: {
         caption: 'Incline pra baixo se acertou',
-        detail: 'Incline pra cima pra pular. Quem acertar mais cartas antes do tempo acabar vence.',
+        detail: 'Incline para cima para passar, ou jogue a carta: direita se acertou, esquerda para passar. Quem acertar mais cartas antes do tempo acabar vence.',
         tryIt: 'Teste: segure o celular em pé e incline para baixo',
         triedGot: '✅ Acertou! É assim que pontua',
         triedPass: 'Isso é passar. Incline para baixo para pontuar',
       },
       swipe: {
-        caption: 'Deslize pra cima se acertou',
-        detail: 'Deslize pra baixo pra pular, em qualquer lugar da tela. Quem acertar mais cartas antes do tempo acabar vence.',
+        caption: 'Jogue a carta para a direita se acertou',
+        detail: 'Jogue para a esquerda para passar, em qualquer lugar da tela. Quem acertar mais cartas antes do tempo acabar vence.',
+        tryIt: 'Experimente: jogue a carta para a direita',
+        triedGot: '✅ Acertou! É assim que se pontua',
+        triedPass: 'Isso é passar. Jogue para a direita para pontuar',
+        card: 'Me jogue',
+        cardA11y: 'Carta de treino. Jogue para a direita se acertou, para a esquerda para passar',
       },
       tap: {
         caption: 'Toque em cima se acertou',
@@ -200,7 +202,7 @@ export const ptBR: Messages = {
 
     reset: {
       title: 'Redefinir ajustes?',
-      message: 'Suas preferências voltam ao padrão. Seus baralhos, jogos, vídeos e sequência continuam intactos.',
+      message: 'Suas preferências voltam ao padrão. Seus baralhos, jogos e vídeos continuam intactos.',
       cancel: 'Manter',
       confirm: 'Redefinir',
     },
@@ -211,12 +213,12 @@ export const ptBR: Messages = {
       tilt: {
         label: 'Inclinar',
         detail: 'Baixo acertou, cima pula',
-        note: 'Inclinar substitui o toque durante a rodada inteira, então uma mão encostada na tela não responde por você. Se o sensor de movimento não funcionar, o toque assume sozinho.',
+        note: 'Inclinar substitui o toque durante a rodada inteira, então uma mão encostada na tela não responde por você. Se o sensor de movimento não funcionar, o toque assume sozinho. Jogar a carta com o dedo também funciona.',
       },
       swipe: {
         label: 'Deslizar',
-        detail: 'Cima acertou, baixo pula',
-        note: 'Deslize em qualquer lugar da tela: pra cima acertou, pra baixo pula. Sem mirar, e mão encostada não conta.',
+        detail: 'Direita/cima: acertou, esquerda/baixo: passa',
+        note: 'Arraste a carta e jogue: para cima ou para a direita se acertou, para baixo ou para a esquerda para passar. Sem mirar, e uma mão apoiada não conta.',
       },
       tap: {
         label: 'Tocar',
@@ -242,6 +244,14 @@ export const ptBR: Messages = {
       hapticsDetail: 'A vibração avisa quem está com o celular o que aconteceu.',
       brightness: 'Brilho máximo',
       brightnessDetail: 'Pra dar pra ler a carta no escuro.',
+    },
+
+    access: {
+      heading: 'Acessibilidade',
+      colorBlind: 'Cores para daltonismo',
+      colorBlindDetail: 'Acertou pisca em azul e passar em âmbar, e as cores dos times ficam fáceis de distinguir.',
+      largerText: 'Texto maior',
+      largerTextDetail: 'Menus e botões um tamanho maior. As cartas já ocupam a tela toda. O tamanho de texto do seu celular continua valendo.',
     },
 
     family: {
@@ -299,10 +309,7 @@ export const ptBR: Messages = {
       games_other: '{count} jogos',
       rounds_one: '{count} rodada',
       rounds_other: '{count} rodadas',
-      streak_one: '🔥 {count} dia seguido',
-      streak_other: '🔥 {count} dias seguidos',
       summary: '{games} · {rounds}',
-      summaryWithStreak: '{games} · {rounds} · {streak}',
       aCard: 'uma carta',
       mvp: 'MVP',
       bestRound: 'Melhor rodada',
@@ -541,7 +548,6 @@ export const ptBR: Messages = {
     badges: {
       first: { title: 'Primeiro jogo', hint: 'Termine uma rodada' },
       ten: { title: 'Gênio', hint: '10 em uma rodada' },
-      streak3: { title: 'Embalado', hint: 'Sequência de 3 dias' },
       hundred: { title: 'Clube dos 100', hint: '100 cartas acertadas' },
       regular: { title: 'Figurinha carimbada', hint: 'Jogue 10 jogos' },
     },
@@ -570,9 +576,10 @@ export const ptBR: Messages = {
     intro: {
       youreUp: '{name}, sua vez',
       phoneOnForehead: 'Celular na testa',
-      hintTilt: 'Incline pra baixo se acertou, pra cima pra pular',
-      hintSwipe: 'Deslize pra cima se acertou, pra baixo pra pular',
+      hintTilt: 'Incline para baixo se acertou, para cima para passar. Ou jogue a carta: direita acertou, esquerda passa',
+      hintSwipe: 'Jogue a carta para a direita se acertou, para a esquerda para passar',
       hintTap: 'Toque em cima se acertou, embaixo pra pular',
+      go: 'JÁ!',
       countdownA11y: '{who}. Começando em {count}. Toque para começar agora.',
       tapWhenReady: 'Toque quando estiver pronto',
       noticeA11y: '{overline}. {title}. {rule}. Toque quando estiver pronto.',
@@ -599,7 +606,9 @@ export const ptBR: Messages = {
       pause: 'Pausar',
       gotIt: 'Acertou',
       pass: 'Pular',
-      swipeA11y: 'Deslize pra cima se acertou, pra baixo pra pular',
+      swipeA11y: 'Jogue a carta para cima ou para a direita se acertou, para baixo ou para a esquerda para passar',
+      secondsLeftA11y_one: 'Falta {count} segundo',
+      secondsLeftA11y_other: 'Faltam {count} segundos',
       hatEmpty: 'Chapéu vazio!',
       buzzerBadge: '⏰ Última chance!',
       buzzerBeater: 'No estouro do cronômetro!',
@@ -620,6 +629,10 @@ export const ptBR: Messages = {
       clearedGameOver: '🎩 O chapéu esvaziou. Fim de jogo!',
       clearedPhase: '🎩 O chapéu esvaziou nesta fase.',
       listLabelFix: 'TOQUE EM UMA PARA CORRIGIR',
+      listLabelFixHide: 'TOQUE PARA CORRIGIR · SEGURE PARA OCULTAR',
+      hideAction: 'Ocultar esta carta de vez',
+      unhideAction: 'Trazer esta carta de volta',
+      hiddenStatus: '🙈 Oculta a partir do próximo jogo',
       listLabelEmpty: 'ESTA RODADA',
       pileGot: 'ACERTOU',
       pilePassed: 'PASSOU',
@@ -639,6 +652,24 @@ export const ptBR: Messages = {
         onTheBoard: 'Saiu do zero',
         rough: 'Foi difícil',
       },
+    },
+
+    winner: {
+      overline: 'VENCEDORES',
+      tieOverline: 'EMPATE',
+      soloOverline: 'FIM DE JOGO',
+      soloPoints_one: '{count} ponto',
+      soloPoints_other: '{count} pontos',
+      soloGot_one: '{count} carta acertada',
+      soloGot_other: '{count} cartas acertadas',
+      scoreLine: '{score} – {other}',
+      points_one: '{count} ponto',
+      points_other: '{count} pontos',
+      mvp: '⭐ MVP: {name} · {count}',
+      signature: 'Charades · {date}',
+      share: 'Compartilhar',
+      sharing: 'Salvando…',
+      seeScores: 'Ver placar',
     },
 
     standings: {
@@ -1085,5 +1116,5 @@ export const ptBR: Messages = {
       migrationFailed: 'Não foi possível atualizar o banco de baralhos (etapa {step}, {name}).',
     },
   },
-  tournament: tournamentPtBR,
+  tv: tvPtBR,
 };

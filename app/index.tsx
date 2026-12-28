@@ -8,7 +8,6 @@ import { playStats, type PlayStats } from '@/game/stats';
 import { standings } from '@/game/scoring';
 import { isJustPlay, makeJustPlayTeam } from '@/game/teams';
 import { nextRoundSeconds, settingsForMode, type Session } from '@/game/types';
-import { matchTeams, nextMatch, type Tournament } from '@/game/tournament';
 import { CardPreview } from '@/home/CardPreview';
 import { DECK_SORTS, orderDecks, playCounts } from '@/home/deckOrder';
 import { DecksPage } from '@/home/DecksPage';
@@ -17,7 +16,6 @@ import { mixLens, PlayPage, type Lens } from '@/home/PlayPage';
 import { useDatabase } from '@/hooks/useDatabase';
 import { useNewGameStore } from '@/hooks/useNewGameStore';
 import { useSessionStore } from '@/hooks/useSessionStore';
-import { useTournamentStore } from '@/hooks/useTournamentStore';
 import { useSettingsStore } from '@/hooks/useSettings';
 import { useStartGame } from '@/hooks/useStartGame';
 import { getDeck, listDeckSummaries, searchDeckSummaries, setFavorite } from '@/storage/deckRepo';
@@ -56,7 +54,6 @@ export default function HomeScreen() {
   const bar = useBottomBarHeight();
 
   const resumeSession = useSessionStore((s) => s.resumeSession);
-  const tournament = useTournamentStore((s) => s.tournament);
   const resetDraft = useNewGameStore((s) => s.reset);
   const toggleDeck = useNewGameStore((s) => s.toggleDeck);
   const { start, starting } = useStartGame();
@@ -93,9 +90,7 @@ export default function HomeScreen() {
         if (cancelled) return;
         setAll(decks);
         setSaved(session);
-        const now = new Date();
-        const current = playStats(history, now);
-        setStats(current);
+        setStats(playStats(history));
         setFriends({ board: friendBoard(history), rivalry: topRivalry(history) });
         setPlays(playCounts(history));
       })();
@@ -143,20 +138,7 @@ export default function HomeScreen() {
     [found, familyMode, deckSort, plays, boosted],
   );
 
-  const lenses = useMemo<Lens[]>(() => {
-    if (!ordered) return [];
-    const decks = ordered.map((d) => ({
-      key: d.id,
-      name: d.name,
-      accent: d.accentColor,
-      deckIds: [d.id],
-      cardCount: d.cardCount,
-      emoji: d.emoji ?? DEFAULT_DECK_EMOJI,
-      favorite: d.favorite,
-      inSeason: featured.has(d.id),
-    }));
-    return [mixLens(ordered), ...decks];
-  }, [ordered, featured]);
+  const lenses = useMemo<Lens[]>(() => (ordered ? buildLenses(ordered, featured) : []), [ordered, featured]);
 
   if (!onboarded) return <Redirect href="/welcome" />;
 
@@ -192,8 +174,8 @@ export default function HomeScreen() {
     const next = all.map((d) => (d.id === id ? { ...d, favorite: !lens.favorite } : d));
     setAll(next);
     // The deck moves in the order; keep it under the shutter as it does.
-    // Mix is lens 0, so a deck's lens is its place in the order plus one.
-    setLensIndex(orderDecks(visibleDecks(next, familyMode), deckSort, plays, boosted).findIndex((d) => d.id === id) + 1);
+    const reordered = buildLenses(orderDecks(visibleDecks(next, familyMode), deckSort, plays, boosted), featured);
+    setLensIndex(Math.max(0, reordered.findIndex((l) => l.key === id)));
   };
 
   const chooseSort = () =>
@@ -265,16 +247,8 @@ export default function HomeScreen() {
             const id = lens.deckIds[0];
             if (id) router.push(`/decks/${id}`);
           }}
-          streak={stats?.streak ?? 0}
-          playedToday={stats?.playedToday ?? false}
           onMe={() => goTo(2)}
-          resume={
-            saved ? (
-              <ResumeBanner session={saved} onPress={() => void resume()} />
-            ) : tournament && !tournament.completedAt ? (
-              <TournamentBanner tournament={tournament} onPress={() => router.push('/tournament')} />
-            ) : null
-          }
+          resume={saved ? <ResumeBanner session={saved} onPress={() => void resume()} /> : null}
           starting={starting}
           bottomInset={bar}
           mode={quickMode}
@@ -334,26 +308,19 @@ export default function HomeScreen() {
   );
 }
 
-/** Between tournament matches there is no game to resume, but there is a bracket. */
-function TournamentBanner({ tournament, onPress }: { tournament: Tournament; onPress: () => void }) {
-  const match = nextMatch(tournament);
-  const pair = match ? matchTeams(tournament, match) : null;
-  const summary = pair ? t('tournament.home.summary', { a: pair[0].name, b: pair[1].name }) : t('tournament.bracket.title');
-
-  return (
-    <Tap onPress={onPress} squish={0.97} accessibilityLabel={t('tournament.home.a11y', { summary })} contentStyle={styles.banner}>
-      <View style={styles.bannerDot} />
-      <View style={styles.bannerCopy}>
-        <Text style={styles.bannerTitle}>{t('tournament.home.title')}</Text>
-        <Text variant="caption" style={styles.bannerSub} numberOfLines={1}>
-          {summary}
-        </Text>
-      </View>
-      <View style={styles.bannerButton}>
-        <Text style={styles.bannerButtonText}>{t('tournament.home.button')}</Text>
-      </View>
-    </Tap>
-  );
+/** The carousel: Mix first, then every deck in the chosen order. */
+function buildLenses(ordered: DeckSummary[], featured: ReadonlySet<string>): Lens[] {
+  const decks: Lens[] = ordered.map((d) => ({
+    key: d.id,
+    name: d.name,
+    accent: d.accentColor,
+    deckIds: [d.id],
+    cardCount: d.cardCount,
+    emoji: d.emoji ?? DEFAULT_DECK_EMOJI,
+    favorite: d.favorite,
+    inSeason: featured.has(d.id),
+  }));
+  return [mixLens(ordered), ...decks];
 }
 
 function ResumeBanner({ session, onPress }: { session: Session; onPress: () => void }) {

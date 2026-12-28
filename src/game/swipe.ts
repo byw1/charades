@@ -1,44 +1,17 @@
 import type { Outcome } from './types';
 
 /**
- * Touch input: swipe up anywhere for got it, down anywhere to pass.
+ * Touch input: drag the card and throw it. Up or right for got it, down or
+ * left to pass.
  *
- * Up and down rather than left and right on purpose. The holder's hand is on a
- * screen that faces away from them, so their left is the screen's right; up
- * stays up. It also matches tap, where the top half is got it.
- *
- * Swiping works in every input mode and either way up, so a finger is always
- * a way to answer, even in a tilt game. A swipe has to travel far enough and
- * be more vertical than sideways, so a palm resting on the screen, a sideways
- * brush or a tap does nothing.
+ * Throwing works in every input mode and either way up, so a finger is always
+ * a way to answer, even in a tilt game. A throw has to travel far enough or
+ * be flicked, so a palm resting on the screen or a tap does nothing.
  */
-
-/** How far a finger must travel, in points, to count. Short on purpose. */
-export const SWIPE_DISTANCE = 40;
-
-/** A fast flick counts sooner than a slow drag. Points per millisecond. */
-export const SWIPE_FLICK_SPEED = 0.5;
-export const SWIPE_FLICK_DISTANCE = 20;
 
 /** A touch that moves less than this, in points, and lifts quickly is a tap. */
 export const TAP_SLOP = 12;
 export const TAP_MAX_MS = 450;
-
-/**
- * The answer a finger has given so far, or null for none yet. Checked while
- * the finger is still moving, so a swipe answers the moment it has gone far
- * enough rather than waiting for the finger to lift.
- */
-export function swipeOutcome(dx: number, dy: number, vy = 0): Outcome | null {
-  // More sideways than up or down is not an answer.
-  if (Math.abs(dy) < Math.abs(dx)) return null;
-
-  const far = Math.abs(dy) >= SWIPE_DISTANCE;
-  const flicked = Math.abs(vy) >= SWIPE_FLICK_SPEED && Math.abs(dy) >= SWIPE_FLICK_DISTANCE;
-  if (!far && !flicked) return null;
-
-  return dy < 0 ? 'correct' : 'pass';
-}
 
 /**
  * Tap input: a quick touch on the top half is got it, the bottom half a pass.
@@ -47,4 +20,39 @@ export function swipeOutcome(dx: number, dy: number, vy = 0): Outcome | null {
 export function tapOutcome(dx: number, dy: number, ms: number, y: number, height: number): Outcome | null {
   if (Math.hypot(dx, dy) > TAP_SLOP || ms > TAP_MAX_MS || height <= 0) return null;
   return y < height / 2 ? 'correct' : 'pass';
+}
+
+/** Which way a dragged card was thrown. */
+export type ThrowDirection = 'up' | 'down' | 'left' | 'right';
+
+/** How far a dragged card has to go, in points, to be thrown rather than spring back. */
+export const THROW_DISTANCE = 70;
+/** A flick throws from a shorter drag. Points per millisecond. */
+export const THROW_FLICK_SPEED = 0.5;
+export const THROW_FLICK_DISTANCE = 24;
+
+/**
+ * Dragging the card like a dating-app profile: it follows the finger, and on
+ * letting go it is thrown if it went far enough or was flicked, or springs
+ * back if not. Up or right is got it, down or left is a pass, as the screen
+ * faces: right for yes, as on a dating app, and up as before.
+ *
+ * Whichever way the finger went further decides the direction.
+ */
+export function throwOutcome(
+  dx: number,
+  dy: number,
+  vx = 0,
+  vy = 0,
+): { outcome: Outcome; direction: ThrowDirection } | null {
+  const across = Math.abs(dx) > Math.abs(dy);
+  const distance = across ? Math.abs(dx) : Math.abs(dy);
+  const speed = across ? Math.abs(vx) : Math.abs(vy);
+  const far = distance >= THROW_DISTANCE;
+  const flicked = speed >= THROW_FLICK_SPEED && distance >= THROW_FLICK_DISTANCE;
+  if (!far && !flicked) return null;
+  // A flick against the drag (pulled right, flung back left) goes the way it was flung.
+  const along = across ? (flicked && Math.sign(vx) !== Math.sign(dx) && vx !== 0 ? vx : dx) : flicked && Math.sign(vy) !== Math.sign(dy) && vy !== 0 ? vy : dy;
+  if (across) return along > 0 ? { outcome: 'correct', direction: 'right' } : { outcome: 'pass', direction: 'left' };
+  return along < 0 ? { outcome: 'correct', direction: 'up' } : { outcome: 'pass', direction: 'down' };
 }

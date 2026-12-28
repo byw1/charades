@@ -17,9 +17,10 @@ export const round = {
     youreUp: "{name}, you’re up",
     /** big headline when players have no names */
     phoneOnForehead: "Phone on your forehead",
-    hintTilt: "Tip down if you got it, up to pass",
-    hintSwipe: "Swipe up if you got it, down to pass",
+    hintTilt: "Tip down if you got it, up to pass. Or throw the card: right got it, left pass",
+    hintSwipe: "Throw the card right if you got it, left to pass",
     hintTap: "Tap the top if you got it, the bottom to pass",
+    go: 'GO!',
     /** screen reader label; {who} is the headline above, {count} the 3-2-1 countdown number */
     countdownA11y: "{who}. Starting in {count}. Tap to start now.",
     tapWhenReady: "Tap when you’re ready",
@@ -59,7 +60,10 @@ export const round = {
     gotIt: "Got it",
     /** screen reader label for the bottom half of the screen (skip the card) */
     pass: "Pass",
-    swipeA11y: "Swipe up for got it, down to pass",
+    swipeA11y: "Throw the card up or right for got it, down or left to pass",
+    /** screen reader announcement near the end of a round */
+    secondsLeftA11y_one: "{count} second left",
+    secondsLeftA11y_other: "{count} seconds left",
     /** huge text when every card in the hat has been guessed; keep very short */
     hatEmpty: "Hat’s empty!",
     /** pill for the room in the moment after time runs out, while the card can still be got */
@@ -91,6 +95,8 @@ export const round = {
     clearedPhase: "🎩 That cleared the hat for this phase.",
     /** section overline above the list of cards, all caps */
     listLabelFix: "TAP ONE TO FIX A MIS-TAP",
+    /** the same, when some cards come from free decks and can be hidden by holding them */
+    listLabelFixHide: "TAP TO FIX A MIS-TAP · HOLD TO HIDE FOR GOOD",
     /** section overline above an empty list, all caps */
     listLabelEmpty: "THIS ROUND",
     /** headings over the two piles the cards drop into, all caps */
@@ -108,6 +114,11 @@ export const round = {
     /** {word} is the banned word someone said */
     statusBusted: "Busted: “{word}”",
     statusPassed: "Passed",
+    /** screen reader actions on a card from a free deck */
+    hideAction: "Hide this card for good",
+    unhideAction: "Bring this card back",
+    /** under a card marked to hide; it still plays out this game */
+    hiddenStatus: "🙈 Hidden from your next game",
     /** big headline after the round, by how many cards were guessed */
     verdict: {
       unreal: "Unreal 🔥",
@@ -116,6 +127,25 @@ export const round = {
       onTheBoard: "On the board",
       rough: "Rough one",
     },
+  },
+
+  winner: {
+    // The end-of-game picture made to be screenshotted. Overlines are short, in capitals.
+    overline: 'WINNERS',
+    tieOverline: 'IT’S A TIE',
+    soloOverline: 'GAME OVER',
+    soloPoints_one: '{count} point',
+    soloPoints_other: '{count} points',
+    soloGot_one: '{count} card guessed',
+    soloGot_other: '{count} cards guessed',
+    scoreLine: '{score} – {other}',
+    points_one: '{count} point',
+    points_other: '{count} points',
+    mvp: '⭐ MVP: {name} · {count}',
+    signature: 'Charades · {date}',
+    share: 'Share',
+    sharing: 'Saving…',
+    seeScores: 'See scores',
   },
 
   standings: {

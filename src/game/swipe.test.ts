@@ -1,34 +1,4 @@
-import { swipeOutcome, tapOutcome } from './swipe';
-
-describe('swipeOutcome', () => {
-  it('reads a swipe up as got it and down as a pass', () => {
-    expect(swipeOutcome(0, -120)).toBe('correct');
-    expect(swipeOutcome(5, 120)).toBe('pass');
-  });
-
-  it('counts a short, easy swipe', () => {
-    expect(swipeOutcome(0, -45)).toBe('correct');
-    expect(swipeOutcome(20, 42)).toBe('pass');
-  });
-
-  it('ignores a tap or a short nudge', () => {
-    expect(swipeOutcome(0, 0)).toBeNull();
-    expect(swipeOutcome(0, -15)).toBeNull();
-  });
-
-  it('ignores a mostly sideways brush', () => {
-    expect(swipeOutcome(150, -80)).toBeNull();
-  });
-
-  it('takes a diagonal that is still more up than across', () => {
-    expect(swipeOutcome(50, -60)).toBe('correct');
-  });
-
-  it('takes a short fast flick', () => {
-    expect(swipeOutcome(0, -25, -1.2)).toBe('correct');
-    expect(swipeOutcome(0, -25, -0.1)).toBeNull();
-  });
-});
+import { tapOutcome, throwOutcome } from './swipe';
 
 describe('tapOutcome', () => {
   it('reads the top half as got it and the bottom half as a pass', () => {
@@ -39,5 +9,26 @@ describe('tapOutcome', () => {
   it('ignores a touch that moved or lingered', () => {
     expect(tapOutcome(0, 30, 80, 100, 800)).toBeNull();
     expect(tapOutcome(0, 0, 900, 100, 800)).toBeNull();
+  });
+});
+
+describe('throwOutcome', () => {
+  it('throws right or up for got it, left or down to pass', () => {
+    expect(throwOutcome(120, 10)).toEqual({ outcome: 'correct', direction: 'right' });
+    expect(throwOutcome(-120, 10)).toEqual({ outcome: 'pass', direction: 'left' });
+    expect(throwOutcome(10, -120)).toEqual({ outcome: 'correct', direction: 'up' });
+    expect(throwOutcome(10, 120)).toEqual({ outcome: 'pass', direction: 'down' });
+  });
+
+  it('springs back from a short, slow drag', () => {
+    expect(throwOutcome(40, 10, 0.1, 0)).toBeNull();
+  });
+
+  it('throws on a short flick', () => {
+    expect(throwOutcome(30, 0, 0.9, 0)).toEqual({ outcome: 'correct', direction: 'right' });
+  });
+
+  it('goes the way a card was flung, not the way it was first pulled', () => {
+    expect(throwOutcome(40, 0, -1.2, 0)).toEqual({ outcome: 'pass', direction: 'left' });
   });
 });

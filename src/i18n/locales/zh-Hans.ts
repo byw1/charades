@@ -1,5 +1,5 @@
 import type { Messages } from '../en';
-import { tournamentZhHans } from './tournament';
+import { tvZhHans } from './tv';
 
 export const zhHans: Messages = {
   common: {
@@ -57,6 +57,7 @@ export const zhHans: Messages = {
       yours: '我做的',
       free: '免费卡组',
       inSeason: '应季卡组',
+      favourites: '收藏',
       makeDeck: '做一副卡组',
       makeDeckDetail: '手动输入、粘贴列表或添加照片',
       groupDeckLabel: '做一副关于你们这群人的卡组',
@@ -89,13 +90,14 @@ export const zhHans: Messages = {
       modeLabel: '{mode}模式',
       roundLengthLabel: '每轮 {seconds} 秒。点一下更改。',
       roundLengthShort: '{seconds}秒',
+      surprise: '随便来',
+      surpriseLabel: '随便来：随机转到一副卡组和一种模式',
+      surprised: '惊喜！就玩{mode}。点卡组开始',
       starting: '准备中…',
       needsCards_one: '还差 {count} 张卡 · 点开看看',
       needsCards_other: '还差 {count} 张卡 · 点开看看',
       playDeck: '玩{name}',
       yourStats: '我的数据',
-      streakLabel_one: '连续 {count} 天',
-      streakLabel_other: '连续 {count} 天',
       sortLabel: '卡组排序。当前：{sort}',
       teamsAndRules: '队伍和规则',
     },
@@ -116,14 +118,9 @@ export const zhHans: Messages = {
       title: '我的',
       settings: '设置',
       howToPlay: '玩法说明',
-      noGames: '还没玩过。玩第一局就开始连续记录 🔥',
-      streakZero: '连续记录归零了。今天玩一局重新开始吧。',
-      streakToday_one: '连续 {count} 天啦。明天老时间见？',
-      streakToday_other: '连续 {count} 天啦。明天老时间见？',
-      streakPending_one: '连续 {count} 天 ⏳ 今天玩一局才能续上',
-      streakPending_other: '连续 {count} 天 ⏳ 今天玩一局才能续上',
-      streakUnit_one: '连续天数',
-      streakUnit_other: '连续天数',
+      noGames: '还没玩过。叫上大家，来第一局吧 🎉',
+      played_one: '已经玩了 {count} 局。下一局谁来组？',
+      played_other: '已经玩了 {count} 局。下一局谁来组？',
       stats: {
         cardsGuessed: '猜中卡片',
         bestRound: '最佳一轮',
@@ -165,14 +162,19 @@ export const zhHans: Messages = {
     controls: {
       tilt: {
         caption: '猜中了就往下翻',
-        detail: '往上翻就跳过。时间到之前猜中最多的人赢。',
+        detail: '向上倾斜就是跳过，也可以甩卡：向右猜中，向左跳过。时间结束前猜中最多的人获胜。',
         tryIt: '试试看：竖起手机，然后向下倾斜',
         triedGot: '✅ 猜对了！这样就能得分',
         triedPass: '这是跳过。向下倾斜才能得分',
       },
       swipe: {
-        caption: '猜中了就往上滑',
-        detail: '往下滑就跳过，屏幕哪里都行。时间到之前猜中最多的人赢。',
+        caption: '猜中就把卡片甩向右边',
+        detail: '甩向左边就是跳过，屏幕任意位置都行。时间结束前猜中最多的人获胜。',
+        tryIt: '试试看：把卡片往右扔',
+        triedGot: '✅ 猜中了！这样就得分',
+        triedPass: '这是跳过。往右扔才得分',
+        card: '扔我',
+        cardA11y: '练习卡片。往右扔表示猜中，往左扔表示跳过',
       },
       tap: {
         caption: '猜中了就点上半屏',
@@ -200,7 +202,7 @@ export const zhHans: Messages = {
 
     reset: {
       title: '重置设置？',
-      message: '偏好设置会恢复默认。你的卡组、游戏记录、视频和连续记录都不受影响。',
+      message: '偏好设置会恢复默认。你的卡组、游戏记录和视频都不受影响。',
       cancel: '保留',
       confirm: '重置',
     },
@@ -211,12 +213,12 @@ export const zhHans: Messages = {
       tilt: {
         label: '倾斜',
         detail: '往下猜中，往上跳过',
-        note: '倾斜模式下整轮都不能点屏幕，这样手搭在屏幕上也不会误答。如果感应器没反应，会自动切换成点按。',
+        note: '倾斜模式下整轮都不能点屏幕，这样手搭在屏幕上也不会误答。如果感应器没反应，会自动切换成点按。用手指甩卡也可以。',
       },
       swipe: {
         label: '滑动',
-        detail: '上滑猜中，下滑跳过',
-        note: '在屏幕任意位置滑动：上滑算猜中，下滑算跳过。不用瞄准，手搭在上面也不会误触。',
+        detail: '右/上猜中，左/下跳过',
+        note: '拖动卡片再甩出去：向上或向右是猜中，向下或向左是跳过。不用瞄准，手放在屏幕上也不会误触。',
       },
       tap: {
         label: '点按',
@@ -242,6 +244,14 @@ export const zhHans: Messages = {
       hapticsDetail: '用震动告诉拿手机的人发生了什么。',
       brightness: '最高亮度',
       brightnessDetail: '暗的房间里也能看清卡片。',
+    },
+
+    access: {
+      heading: '辅助功能',
+      colorBlind: '色盲友好配色',
+      colorBlindDetail: '猜中闪蓝色，跳过闪琥珀色，队伍颜色也更容易区分。',
+      largerText: '更大的文字',
+      largerTextDetail: '菜单和按钮文字放大一级。卡片本来就占满屏幕。手机自身的文字大小设置依然有效。',
     },
 
     family: {
@@ -299,10 +309,7 @@ export const zhHans: Messages = {
       games_other: '{count} 局',
       rounds_one: '{count} 轮',
       rounds_other: '{count} 轮',
-      streak_one: '🔥 连续 {count} 天',
-      streak_other: '🔥 连续 {count} 天',
       summary: '{games} · {rounds}',
-      summaryWithStreak: '{games} · {rounds} · {streak}',
       aCard: '某张卡',
       mvp: 'MVP',
       bestRound: '最佳一轮',
@@ -541,7 +548,6 @@ export const zhHans: Messages = {
     badges: {
       first: { title: '初次上场', hint: '完成一轮' },
       ten: { title: '最强大脑', hint: '一轮猜中 10 张' },
-      streak3: { title: '手感正热', hint: '连续 3 天' },
       hundred: { title: '百张俱乐部', hint: '猜中 100 张卡' },
       regular: { title: '派对常客', hint: '玩 10 局' },
     },
@@ -570,9 +576,10 @@ export const zhHans: Messages = {
     intro: {
       youreUp: '{name}，轮到你了',
       phoneOnForehead: '手机贴额头',
-      hintTilt: '猜中往下翻，跳过往上翻',
-      hintSwipe: '猜中往上滑，跳过往下滑',
+      hintTilt: '猜中就向下倾斜，跳过就向上。也可以甩卡：向右猜中，向左跳过',
+      hintSwipe: '猜中就把卡片甩向右边，跳过就甩向左边',
       hintTap: '猜中点上面，跳过点下面',
+      go: '开始！',
       countdownA11y: '{who}。{count} 秒后开始。点一下立即开始。',
       tapWhenReady: '准备好就点一下',
       noticeA11y: '{overline}。{title}。{rule}。准备好就点一下。',
@@ -598,7 +605,9 @@ export const zhHans: Messages = {
       pause: '暂停',
       gotIt: '猜中',
       pass: '跳过',
-      swipeA11y: '上滑猜中，下滑跳过',
+      swipeA11y: '猜中就把卡片甩向上方或右边，跳过就甩向下方或左边',
+      secondsLeftA11y_one: '还剩 {count} 秒',
+      secondsLeftA11y_other: '还剩 {count} 秒',
       hatEmpty: '帽子空啦！',
       buzzerBadge: '⏰ 最后机会！',
       buzzerBeater: '压哨绝杀！',
@@ -619,6 +628,10 @@ export const zhHans: Messages = {
       clearedGameOver: '🎩 帽子清空了。游戏结束！',
       clearedPhase: '🎩 本阶段的帽子清空了。',
       listLabelFix: '点错了？点一下改回来',
+      listLabelFixHide: '点按修正 · 长按永久隐藏',
+      hideAction: '永久隐藏这张卡',
+      unhideAction: '恢复这张卡',
+      hiddenStatus: '🙈 下一局起不再出现',
       listLabelEmpty: '本轮',
       pileGot: '猜对',
       pilePassed: '跳过',
@@ -638,6 +651,24 @@ export const zhHans: Messages = {
         onTheBoard: '总算开张',
         rough: '有点惨',
       },
+    },
+
+    winner: {
+      overline: '冠军',
+      tieOverline: '平局',
+      soloOverline: '游戏结束',
+      soloPoints_one: '{count} 分',
+      soloPoints_other: '{count} 分',
+      soloGot_one: '猜中 {count} 张',
+      soloGot_other: '猜中 {count} 张',
+      scoreLine: '{score} – {other}',
+      points_one: '{count} 分',
+      points_other: '{count} 分',
+      mvp: '⭐ MVP：{name} · {count} 分',
+      signature: 'Charades · {date}',
+      share: '分享',
+      sharing: '正在保存…',
+      seeScores: '查看比分',
     },
 
     standings: {
@@ -1080,5 +1111,5 @@ export const zhHans: Messages = {
       migrationFailed: '卡组数据库更新失败（步骤 {step}，{name}）。',
     },
   },
-  tournament: tournamentZhHans,
+  tv: tvZhHans,
 };

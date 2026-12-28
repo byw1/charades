@@ -16,7 +16,7 @@ export const MAX_TEAMS = 6;
  * team name, so the Reds are red. Team colour is never shown on the card face,
  * so the green and orange here cannot be confused with the round's flashes.
  */
-export const TEAM_COLORS = [
+export const STANDARD_TEAM_COLORS = [
   '#FF3B47',
   '#2EA8FF',
   '#FFE500',
@@ -24,6 +24,31 @@ export const TEAM_COLORS = [
   '#2EE86F',
   '#FF6B2C',
 ] as const;
+
+/**
+ * With colour-blind colours on. Red, green and orange collapse into one
+ * muddy shade for red-green colour blindness, so these six were picked to
+ * stay apart for every common kind (src/ui/colorVision.test.ts checks). Each
+ * still leans toward its team's name: red, blue, yellow, a purple-pink, an
+ * aqua green and a pale orange. Team names are always shown beside the
+ * colour, so the colour is never the only clue.
+ */
+export const COLOR_BLIND_TEAM_COLORS = [
+  '#FF2A00',
+  '#6680FF',
+  '#E5FF66',
+  '#E619A1',
+  '#66FFFF',
+  '#FFBB99',
+] as const;
+
+/** The standard team colours, the default for every new team. */
+export const TEAM_COLORS: readonly string[] = STANDARD_TEAM_COLORS;
+
+/** The team colours to use, with or without the colour-blind setting. */
+export function teamPalette(colorBlind: boolean): readonly string[] {
+  return colorBlind ? COLOR_BLIND_TEAM_COLORS : STANDARD_TEAM_COLORS;
+}
 
 export const DEFAULT_TEAM_NAMES = [
   'Reds',

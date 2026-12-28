@@ -4,8 +4,10 @@ import {
   countDecks,
   deckExists,
   deleteDeck,
+  freeDeckIds,
   getDeck,
   getDeckSummary,
+  hideCards,
   listDeckSummaries,
   saveDeckChanges,
   searchDeckSummaries,
@@ -403,6 +405,43 @@ describe('deck repository', () => {
       await saveDeckChanges(db, deck.id, { hidden: [], mine: [] });
 
       expect((await getDeck(db, deck.id))?.cards.map((c) => c.text)).toEqual(['First', 'Second']);
+    });
+  });
+
+  describe('hiding a card from the recap', () => {
+    it('hides a free deck’s card for good, and the editor can bring it back', async () => {
+      const deck = makeDeck();
+      await save(deck, 'bundled');
+      await hideCards(db, [{ deckId: deck.id, cardId: deck.cards[0]!.id }]);
+
+      expect((await getDeck(db, deck.id))?.cards.map((c) => c.text)).toEqual(['Second']);
+      expect(await getDeckSummary(db, deck.id)).toMatchObject({ cardCount: 1, hiddenCount: 1 });
+
+      // An app update keeps it hidden.
+      await save({ ...deck, updatedAt: '2027-01-01T00:00:00Z' }, 'bundled');
+      expect((await getDeck(db, deck.id))?.cards.map((c) => c.text)).toEqual(['Second']);
+
+      // The free deck editor shows it, marked, and can unhide it.
+      const editing = await getDeck(db, deck.id, { withHidden: true });
+      expect(editing?.cards.find((c) => c.text === 'First')).toMatchObject({ hidden: true });
+      await saveDeckChanges(db, deck.id, { hidden: [], mine: [] });
+      expect((await getDeck(db, deck.id))?.cards.map((c) => c.text)).toEqual(['First', 'Second']);
+    });
+
+    it('never hides a card in a deck you made', async () => {
+      const deck = makeDeck();
+      await save(deck, 'custom');
+      await hideCards(db, [{ deckId: deck.id, cardId: deck.cards[0]!.id }]);
+      expect((await getDeck(db, deck.id))?.cards.map((c) => c.text)).toEqual(['First', 'Second']);
+    });
+
+    it('tells free decks from yours', async () => {
+      const free = makeDeck();
+      const mine = makeDeck();
+      await save(free, 'bundled');
+      await save(mine, 'custom');
+      expect(await freeDeckIds(db, [free.id, mine.id, 'dck_missing'])).toEqual(new Set([free.id]));
+      expect(await freeDeckIds(db, [])).toEqual(new Set());
     });
   });
 

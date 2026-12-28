@@ -8,13 +8,12 @@ import { canChangeDecks, rematch, sessionWinState, whoseTurn } from '@/game/sess
 import { isJustPlay } from '@/game/teams';
 import { nextRoundSeconds } from '@/game/types';
 import { hatProgress, phaseInfo } from '@/game/threeRounds';
-import { matchForSession, roundCount, withTiebreak } from '@/game/tournament';
+import { winnerCard } from '@/game/winner';
 import { useDatabase } from '@/hooks/useDatabase';
 import { useRoundScreenMode } from '@/hooks/useRoundScreenMode';
 import { useSessionStore } from '@/hooks/useSessionStore';
 import { useReviewPrompt } from '@/hooks/useReviewPrompt';
 import { useSounds } from '@/hooks/useSounds';
-import { useTournamentStore } from '@/hooks/useTournamentStore';
 import { t } from '@/i18n';
 import { forfeitText, phaseTitle, teamName } from '@/i18n/gameText';
 import { getDeck } from '@/storage/deckRepo';
@@ -31,6 +30,7 @@ import { SectionLabel } from '@/ui/Section';
 import { Avatar, ChatLine } from '@/ui/Social';
 import { StatTile } from '@/ui/StatTile';
 import { Text } from '@/ui/Text';
+import { WinnerScreen } from '@/ui/WinnerScreen';
 import { color, font, gutter, palette, radius, space } from '@/ui/tokens';
 
 /**
@@ -53,8 +53,6 @@ export default function StandingsScreen() {
   const completeSessionInStore = useSessionStore((s) => s.completeSession);
   const startSession = useSessionStore((s) => s.startSession);
   const reset = useSessionStore((s) => s.reset);
-  const tournament = useTournamentStore((s) => s.tournament);
-  const recordMatch = useTournamentStore((s) => s.recordMatch);
 
   const [busy, setBusy] = useState(false);
 
@@ -70,34 +68,26 @@ export default function StandingsScreen() {
 
   const table = useMemo(() => (session ? standings(session) : []), [session]);
   const players = useMemo(() => (session ? playerStandings(session) : []), [session]);
+  // The winner screen covers the table once, the moment the game ends.
+  const [winnerSeen, setWinnerSeen] = useState(false);
   const solo = session ? isJustPlay(session.teams) : false;
   const hat = useMemo(() => (session?.hat ? hatProgress(session) : null), [session]);
-
-  // A tournament match: the winner goes through, and a draw is played off.
-  const match = session && tournament ? matchForSession(tournament, session.id) : null;
-  const tiedMatch = match !== null && winState.over && winState.winners.length !== 1;
-  const isFinal = match !== null && tournament !== null && match.round === roundCount(tournament) - 1;
 
   // Stamp the session complete as soon as it is over, so quitting from here
   // does not leave a finished game offering to resume.
   // A fanfare as the final standings land.
   const sound = useSounds();
   useEffect(() => {
-    if (winState.over && !tiedMatch) sound('win');
-  }, [sound, winState.over, tiedMatch]);
+    if (winState.over) sound('win');
+  }, [sound, winState.over]);
 
   // A finished game counts toward asking for a rating, now and then.
   useReviewPrompt(winState.over);
 
   useEffect(() => {
-    if (match && winState.over && !tiedMatch && session) recordMatch(session, new Date().toISOString());
-  }, [match, winState.over, tiedMatch, session, recordMatch]);
-
-  useEffect(() => {
-    // A tied tournament match is not over: it goes to a tiebreak.
-    if (!winState.over || tiedMatch || !session || session.completedAt || database.status !== 'ready') return;
+    if (!winState.over || !session || session.completedAt || database.status !== 'ready') return;
     void completeSessionInStore(database.db, new Date().toISOString());
-  }, [winState.over, tiedMatch, session, database, completeSessionInStore]);
+  }, [winState.over, session, database, completeSessionInStore]);
 
   if (!session) {
     return (
@@ -114,6 +104,7 @@ export default function StandingsScreen() {
   const played = session.rounds.filter((r) => r.endedAt !== null).length;
   const loser = winState.over && session.settings.forfeits ? lastPlace(table, players, solo) : null;
   const nameOf = (name: string) => teamName({ name }, session.teams);
+  const trophyCard = winState.over ? winnerCard(table, winState.winners, players, solo) : null;
 
   const playAgain = async () => {
     if (database.status !== 'ready' || busy) return;
@@ -145,19 +136,6 @@ export default function StandingsScreen() {
     }
   };
 
-  const tiebreak = async () => {
-    if (database.status !== 'ready' || busy) return;
-    setBusy(true);
-    try {
-      const next = withTiebreak(session);
-      useSessionStore.setState({ session: next });
-      await saveSession(database.db, next);
-      router.replace('/round/intro');
-    } finally {
-      setBusy(false);
-    }
-  };
-
   const confirmRestart = () =>
     Alert.alert(t('round.standings.restartTitle'), t('round.standings.restartMessage'), [
       { text: t('round.standings.keepGoing'), style: 'cancel' },
@@ -171,11 +149,7 @@ export default function StandingsScreen() {
   };
 
   const headline = winState.over
-    ? match && winState.winners.length === 1
-      ? t(isFinal ? 'tournament.standings.champions' : 'tournament.standings.through', {
-          team: nameOf(winState.winners[0]!.teamName),
-        })
-      : solo
+    ? solo
       ? t('round.standings.headlineSolo')
       : winState.winners.length === 1
         ? t('round.standings.headlineWinner', { team: nameOf(winState.winners[0]!.teamName) })
@@ -183,13 +157,7 @@ export default function StandingsScreen() {
     : t('round.standings.headlineStandings');
 
   const bubble = winState.over
-    ? match
-      ? tiedMatch
-        ? t('tournament.standings.tiedBubble')
-        : isFinal
-          ? t('tournament.bracket.championBubble')
-          : t('tournament.standings.throughBubble')
-      : solo
+    ? solo
       ? t('round.standings.bubbleSolo', { count: table[0]?.score ?? 0 })
       : winState.winners.length === 1
         ? (table[0]?.score ?? 0) - (table[1]?.score ?? 0) <= 3
@@ -362,29 +330,7 @@ export default function StandingsScreen() {
       </ScrollView>
 
       <Footer>
-        {winState.over && match ? (
-          <>
-            {tiedMatch ? (
-              <Button
-                label={t('tournament.standings.tiebreak')}
-                variant="primary"
-                size="lg"
-                icon="play"
-                disabled={busy}
-                onPress={() => void tiebreak()}
-              />
-            ) : (
-              <Button
-                label={t('tournament.standings.backToBracket')}
-                variant="primary"
-                size="lg"
-                icon="trophy"
-                onPress={() => router.replace('/tournament')}
-              />
-            )}
-            <Button label={t('round.standings.home')} icon="home" onPress={goHome} />
-          </>
-        ) : winState.over ? (
+        {winState.over ? (
           <>
             <Button
               label={busy ? t('round.standings.starting') : t('round.standings.runItBack')}
@@ -410,7 +356,7 @@ export default function StandingsScreen() {
             />
             {/* Someone's miles ahead, or the decks are getting stale: fix it
                 without leaving the game. */}
-            {match ? null : short ? (
+            {short ? (
               // Sideways the footer is already a row, so these join it.
               <Button label={t('round.standings.startOver')} icon="reset" onPress={confirmRestart} />
             ) : (
@@ -429,7 +375,11 @@ export default function StandingsScreen() {
         )}
       </Footer>
 
-      {winState.over && !tiedMatch ? <Confetti /> : null}
+      {winState.over ? <Confetti /> : null}
+
+      {winState.over && !winnerSeen && trophyCard ? (
+        <WinnerScreen card={trophyCard} nameOf={nameOf} onClose={() => setWinnerSeen(true)} />
+      ) : null}
     </Screen>
   );
 }

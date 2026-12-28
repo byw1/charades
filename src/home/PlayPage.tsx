@@ -3,6 +3,7 @@ import { ScrollView, StyleSheet, Text as RNText, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { DEFAULT_DECK_EMOJI, MIN_PLAYABLE_CARDS } from '@/decks/types';
 import type { GameMode } from '@/game/types';
+import { useHaptics } from '@/hooks/useHaptics';
 import { t, type MessageKey } from '@/i18n';
 import { CircleButton } from '@/ui/CircleButton';
 import { cardTextOn } from '@/ui/contrast';
@@ -54,8 +55,6 @@ export type PlayPageProps = {
   onPlay: (lens: Lens) => void;
   onSetup: (lens: Lens) => void;
   onOpenDeck: (lens: Lens) => void;
-  streak: number;
-  playedToday: boolean;
   onMe: () => void;
   /** A banner for a half-played game, if there is one. */
   resume?: ReactNode;
@@ -85,6 +84,9 @@ export const MODES: readonly { mode: GameMode; label: MessageKey; hint: MessageK
   { mode: 'threeRounds', label: 'home.play.modes.threeRounds', hint: 'home.play.hints.threeRounds' },
 ];
 
+/** The pauses between hops as Surprise me spins the carousel: quick, then settling. */
+const SPIN_MS = [70, 80, 95, 115, 145, 190, 260];
+
 const LENS = 62;
 const GAP = 16;
 const STEP = LENS + GAP;
@@ -105,8 +107,6 @@ export function PlayPage({
   onPlay,
   onSetup,
   onOpenDeck,
-  streak,
-  playedToday,
   onMe,
   resume,
   starting,
@@ -132,6 +132,13 @@ export function PlayPage({
   // phone all take some away, so the title is fitted to what is really left
   // rather than to a share of the screen, which overflowed onto the controls.
   const [finder, setFinder] = useState(0);
+  const haptics = useHaptics();
+  // Surprise me: the lens it landed on, so the hint can say so until someone
+  // picks another deck themselves.
+  const [surprised, setSurprised] = useState<string | null>(null);
+  const [spinning, setSpinning] = useState(false);
+  const spin = useRef<ReturnType<typeof setTimeout>[]>([]);
+  useEffect(() => () => spin.current.forEach(clearTimeout), []);
 
   // Keep the carousel on the selected lens when the page first lays out,
   // when the rail changes size (turning the phone), and when the decks are
@@ -178,6 +185,43 @@ export function PlayPage({
   };
 
   const mix = lens.key === 'mix';
+
+  /**
+   * Surprise me: spins the carousel like a slot machine and lands on a random
+   * playable deck with a random mode. It stops short of starting, so the
+   * room gets a second to cheer or groan before the shutter.
+   */
+  const surprise = () => {
+    if (spinning) return;
+    const choices = lenses.flatMap((item, index) =>
+      item.key !== 'mix' && index !== selected && item.cardCount >= MIN_PLAYABLE_CARDS ? [index] : [],
+    );
+    if (choices.length === 0) return;
+    const target = choices[Math.floor(Math.random() * choices.length)]!;
+    const nextMode = MODES[Math.floor(Math.random() * MODES.length)]!.mode;
+    const hops = SPIN_MS.map((_, i) => (i === SPIN_MS.length - 1 ? target : choices[Math.floor(Math.random() * choices.length)]!));
+    setSurprised(null);
+    setSpinning(true);
+    let at = 0;
+    spin.current = hops.map((index, i) => {
+      at += SPIN_MS[i]!;
+      return setTimeout(() => {
+        carousel.current?.scrollTo({ x: index * STEP, animated: true });
+        onSelect(index);
+        if (i < hops.length - 1) {
+          haptics.select();
+          return;
+        }
+        onMode(nextMode);
+        haptics.correct();
+        setSurprised(lenses[index]?.key ?? null);
+        setSpinning(false);
+        spin.current = [];
+      }, at);
+    });
+  };
+  const surpriseHint =
+    surprised === lens.key ? t('home.play.surprised', { mode: t(MODES.find((m) => m.mode === mode)?.label ?? 'home.play.modes.classic') }) : null;
 
   const viewfinder = (
     <View
@@ -294,12 +338,28 @@ export function PlayPage({
             {t('home.play.roundLengthShort', { seconds: roundSeconds })}
           </RNText>
         </Tap>
+        <Tap
+          onPress={surprise}
+          disabled={starting}
+          squish={0.92}
+          accessibilityLabel={t('home.play.surpriseLabel')}
+          contentStyle={styles.timer}
+        >
+          <RNText style={styles.surpriseEmoji} allowFontScaling={false} accessible={false}>
+            🎲
+          </RNText>
+          <RNText style={styles.timerText} allowFontScaling={false}>
+            {t('home.play.surprise')}
+          </RNText>
+        </Tap>
       </View>
 
       <Text style={[styles.hint, { color: ink }]} numberOfLines={1} adjustsFontSizeToFit>
         {starting
           ? t('home.play.starting')
-          : playable
+          : surpriseHint && !spinning
+            ? surpriseHint
+            : playable
             ? t(MODES.find((m) => m.mode === mode)?.hint ?? 'home.play.hints.classic')
             : t('home.play.needsCards', { count: MIN_PLAYABLE_CARDS })}
       </Text>
@@ -361,16 +421,7 @@ export function PlayPage({
             <Mascot size={40} animated={false} />
           </Tap>
 
-          {streak > 0 ? (
-            <View style={styles.streak} accessible accessibilityLabel={t('home.play.streakLabel', { count: streak })}>
-              <RNText style={styles.streakText}>
-                🔥 {streak}
-                {playedToday ? '' : ' ⏳'}
-              </RNText>
-            </View>
-          ) : (
-            <View />
-          )}
+          <View />
 
           <View style={styles.topRight}>
             <Tap onPress={onSort} accessibilityLabel={t('home.play.sortLabel', { sort: sortLabel })} contentStyle={styles.sort}>
@@ -436,13 +487,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  streak: {
-    backgroundColor: color.scrim,
-    borderRadius: radius.pill,
-    paddingHorizontal: 14,
-    paddingVertical: 7,
-  },
-  streakText: { fontFamily: font.heavy, fontSize: 16, lineHeight: 20, color: color.bone },
   resume: { paddingHorizontal: gutter, paddingTop: space.md },
   body: { flex: 1 },
   bodySideways: { flexDirection: 'row' },
@@ -459,7 +503,16 @@ const styles = StyleSheet.create({
   meta: { fontFamily: font.bold, fontSize: 15, lineHeight: 20, opacity: 0.85 },
   bottom: { alignItems: 'center', gap: space.md, paddingBottom: space.md },
   hint: { fontFamily: font.heavy, fontSize: 15, lineHeight: 20, paddingHorizontal: gutter },
-  modeRow: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
+  // Sideways on a small phone the modes and the timer don't fit on one line:
+  // the timer goes under them rather than off the edge of the screen.
+  modeRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'center',
+    alignItems: 'center',
+    gap: space.sm,
+    paddingHorizontal: gutter,
+  },
   timer: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -470,6 +523,7 @@ const styles = StyleSheet.create({
     backgroundColor: color.scrim,
   },
   timerText: { fontFamily: font.heavy, fontSize: 14, lineHeight: 18, color: color.bone },
+  surpriseEmoji: { fontSize: 15, lineHeight: 19 },
   modes: {
     flexDirection: 'row',
     gap: 4,

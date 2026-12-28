@@ -25,10 +25,11 @@ export type Settings = {
   /** Sound effects: got it, pass, the countdown, time's up, a win. */
   sound: boolean;
   /**
-   * How the holder answers. Tilt is the default: tip the phone down for got
-   * it, up to pass, the way people expect a forehead game to work. Swipe
-   * (up for got it, down to pass, anywhere on the screen) and tap (top half,
-   * bottom half) are there for anyone who prefers them.
+   * How the holder answers. Swipe is the default: drag the card and throw it,
+   * right or up for got it, left or down to pass, like a dating app. Tilt
+   * (tip the phone down for got it, up to pass) and tap (top half, bottom
+   * half) are there for anyone who prefers them. A finger throw works in
+   * every mode.
    */
   inputMode: InputMode;
   /** Dark, light for daylight, or whatever the phone is set to. */
@@ -52,6 +53,13 @@ export type Settings = {
    * Your own decks are always shown.
    */
   familyMode: boolean;
+  /**
+   * Colour-blind colours: blue and amber for got it and pass, and team
+   * colours that stay apart for every kind of colour blindness.
+   */
+  colorBlind: boolean;
+  /** Menu text a size up, on top of the phone's own text size. */
+  largerText: boolean;
 };
 
 export type InputMode = 'tilt' | 'swipe' | 'tap';
@@ -61,7 +69,7 @@ const THEMES: readonly ThemeChoice[] = ['dark', 'light', 'system'];
 export const defaultAppSettings: Settings = {
   haptics: true,
   sound: true,
-  inputMode: 'tilt',
+  inputMode: 'swipe',
   theme: 'dark',
   deckSort: 'played',
   boostBrightness: true,
@@ -70,7 +78,16 @@ export const defaultAppSettings: Settings = {
   quickSeconds: 60,
   warmedUp: false,
   familyMode: false,
+  colorBlind: false,
+  largerText: false,
 };
+
+/**
+ * Settings every style is built from when the app loads (see
+ * src/ui/launchPrefs). Changing one saves straight away and reloads the app.
+ */
+export type LaunchSetting = 'theme' | 'colorBlind' | 'largerText';
+const LAUNCH_SETTINGS: readonly LaunchSetting[] = ['theme', 'colorBlind', 'largerText'];
 
 const SETTING_KEYS = Object.keys(defaultAppSettings) as (keyof Settings)[];
 
@@ -135,10 +152,12 @@ function load(): Settings {
 type SettingsStore = Settings & {
   set<K extends keyof Settings>(key: K, value: Settings[K]): void;
   /**
-   * Every style in the app is built for one theme when it loads, so a new
-   * theme is saved straight away and the app reloads into it. It takes about
-   * a second and nothing is lost: the game, decks and settings are all saved.
+   * Every style in the app is built for one theme, palette and text size when
+   * it loads, so a change to one of those is saved straight away and the app
+   * reloads into it. It takes about a second and nothing is lost: the game,
+   * decks and settings are all saved.
    */
+  setLaunch<K extends LaunchSetting>(key: K, value: Settings[K]): void;
   setTheme(theme: ThemeChoice): void;
   resetAll(): void;
 };
@@ -151,22 +170,38 @@ export const useSettingsStore = create<SettingsStore>((set, get) => ({
     persist(get());
   },
 
-  setTheme(theme) {
-    const next = { ...get(), theme };
-    set({ theme });
+  setLaunch(key, value) {
+    const next = { ...get(), [key]: value };
+    set({ [key]: value } as Pick<Settings, typeof key>);
     try {
       Storage.setItemSync(STORAGE_KEY, JSON.stringify(pick(next)));
     } catch {
       return;
     }
-    void reloadAppAsync('Theme changed').catch(() => undefined);
+    void reloadAppAsync('Look changed').catch(() => undefined);
+  },
+
+  setTheme(theme) {
+    get().setLaunch('theme', theme);
   },
 
   resetAll() {
     // Resetting preferences is not a reason to sit through the intro again.
-    const next = { ...defaultAppSettings, onboarded: get().onboarded, warmedUp: get().warmedUp };
+    const before = get();
+    const next = { ...defaultAppSettings, onboarded: before.onboarded, warmedUp: before.warmedUp };
     set(next);
-    persist(next);
+    // A reset look only shows once the styles are rebuilt, so it is saved
+    // before the reload rather than in the background.
+    if (!LAUNCH_SETTINGS.some((key) => before[key] !== next[key])) {
+      persist(next);
+      return;
+    }
+    try {
+      Storage.setItemSync(STORAGE_KEY, JSON.stringify(pick(next)));
+    } catch {
+      return;
+    }
+    void reloadAppAsync('Settings reset').catch(() => undefined);
   },
 }));
 
