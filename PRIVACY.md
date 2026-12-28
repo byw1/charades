@@ -18,7 +18,7 @@ test that fails the build if anything tries to.
 ## What stays on your phone
 
 The decks you make (including any photos you add to cards), your games, your
-scores and streak, and your settings are stored on your device only. Nobody
+scores and your settings are stored on your device only. Nobody
 else, including us, can see them. Deleting the app deletes them.
 
 If the app hits an error, a short technical note about it (what failed, the
