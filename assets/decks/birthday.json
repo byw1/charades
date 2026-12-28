@@ -1,0 +1,476 @@
+{
+  "schemaVersion": 1,
+  "id": "dck_0422d42c",
+  "name": "Birthday Party",
+  "description": "Candles, cake, piñatas and the present you pretend to love. For any age, from first to fortieth.",
+  "author": "Deckhead",
+  "language": "en",
+  "accentColor": "#7C4DFF",
+  "emoji": "🎂",
+  "tags": [
+    "party",
+    "occasion",
+    "birthday",
+    "family"
+  ],
+  "createdAt": "2026-12-25T00:00:00Z",
+  "updatedAt": "2026-12-25T00:00:00Z",
+  "cards": [
+    {
+      "id": "crd_07b5f7b9",
+      "text": "Blowing out the candles",
+      "note": null,
+      "taboo": [
+        "cake",
+        "wish",
+        "flame",
+        "puff"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_5992183c",
+      "text": "Making a wish",
+      "note": null,
+      "taboo": [
+        "eyes closed",
+        "candles",
+        "secret",
+        "hope"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_8ccc7e17",
+      "text": "Piñata",
+      "note": null,
+      "taboo": [
+        "stick",
+        "candy",
+        "blindfold",
+        "hit"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_f5a2479e",
+      "text": "Surprise party",
+      "note": null,
+      "taboo": [
+        "hide",
+        "lights",
+        "shout",
+        "secret"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_20c1acd7",
+      "text": "Opening presents",
+      "note": null,
+      "taboo": [
+        "gifts",
+        "unwrap",
+        "paper",
+        "bow"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_abb177f7",
+      "text": "Party hat",
+      "note": null,
+      "taboo": [
+        "cone",
+        "elastic",
+        "head",
+        "pointy"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_9e1d30d8",
+      "text": "Happy Birthday song",
+      "note": null,
+      "taboo": [
+        "sing",
+        "everyone",
+        "table",
+        "clap"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_8b256cd2",
+      "text": "Bouncy castle",
+      "note": null,
+      "taboo": [
+        "inflatable",
+        "jump",
+        "kids",
+        "shoes off"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_fa8d115d",
+      "text": "Musical chairs",
+      "note": null,
+      "taboo": [
+        "music stops",
+        "sit",
+        "game",
+        "circle"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_3c41295d",
+      "text": "Pin the tail on the donkey",
+      "note": null,
+      "taboo": [
+        "blindfold",
+        "poster",
+        "spin",
+        "game"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_7e6a6c59",
+      "text": "Balloon animal",
+      "note": null,
+      "taboo": [
+        "twist",
+        "clown",
+        "dog",
+        "squeak"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_dc330132",
+      "text": "Goodie bag",
+      "note": null,
+      "taboo": [
+        "take home",
+        "treats",
+        "guests",
+        "favors"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_092df81d",
+      "text": "Party blower",
+      "note": null,
+      "taboo": [
+        "toot",
+        "curl",
+        "noise",
+        "mouth"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_eb8caa86",
+      "text": "Ice cream cake",
+      "note": null,
+      "taboo": [
+        "frozen",
+        "slice",
+        "dessert",
+        "cold"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_0f36fe4e",
+      "text": "Face painting",
+      "note": null,
+      "taboo": [
+        "cheeks",
+        "butterfly",
+        "tiger",
+        "brush"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_fc9b1ecb",
+      "text": "Trick candles",
+      "note": null,
+      "taboo": [
+        "relight",
+        "again",
+        "blow",
+        "keep"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_6bf1ab1d",
+      "text": "Cupcakes",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_6fa70635",
+      "text": "Streamers",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_198895dd",
+      "text": "Confetti",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_c0890e1b",
+      "text": "Wrapping paper",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_68ef8d15",
+      "text": "Birthday card with money inside",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_c4a607ce",
+      "text": "Breakfast in bed",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_47233f87",
+      "text": "Sleepover",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_9a6edc46",
+      "text": "Bowling party",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_6fded38c",
+      "text": "Laser tag",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_501ad97d",
+      "text": "Treasure hunt",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_6208c7c3",
+      "text": "Freeze dance",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_b910ce12",
+      "text": "Magician",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_ad172a2f",
+      "text": "Clown",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_a6a84ca5",
+      "text": "A gift you didn’t want",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_e665ab5f",
+      "text": "Thank-you note",
+      "note": null,
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_6cdef887",
+      "text": "Sweet sixteen",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_a07826da",
+      "text": "Over the hill",
+      "note": null,
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_8d0619af",
+      "text": "Waiters singing at a restaurant",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_326622e2",
+      "text": "Turning one and smashing the cake",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_a02c8c10",
+      "text": "Counting the candles",
+      "note": null,
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_c7400e97",
+      "text": "Getting the biggest slice",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_78542317",
+      "text": "Shaking a present to guess it",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_b3c87248",
+      "text": "Birthday crown",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_00915e14",
+      "text": "Party planning",
+      "note": null,
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_e7f75b1e",
+      "text": "Number candles",
+      "note": null,
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_b05f5253",
+      "text": "Balloon arch",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_dad1f058",
+      "text": "Popping a balloon",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_43ea6cd2",
+      "text": "Helium voice",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_60278717",
+      "text": "Pizza party",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_526f32a8",
+      "text": "Chocolate fountain",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_4d5ee946",
+      "text": "Ball pit",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_b6f347ed",
+      "text": "Sack race",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_ec7b9b0b",
+      "text": "Egg-and-spoon race",
+      "note": null,
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_67d48645",
+      "text": "Hot potato",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_b35f3c54",
+      "text": "Puppet show",
+      "note": null,
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_18a843d2",
+      "text": "Bubble machine",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_baa9762c",
+      "text": "Cake that fell over",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_143dc6e2",
+      "text": "Writing a name on the cake",
+      "note": null,
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_39032b04",
+      "text": "Singing off-key",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_1491e26c",
+      "text": "Present bigger than the kid",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_ae32cd21",
+      "text": "Guest who shows up late",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_ecf0cb7a",
+      "text": "Cleaning up after the party",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_04d38604",
+      "text": "Turning 100",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_6c1345ca",
+      "text": "Party games",
+      "note": null,
+      "difficulty": "medium"
+    }
+  ]
+}

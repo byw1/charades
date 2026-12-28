@@ -2,6 +2,8 @@ import { useState, type ReactNode } from 'react';
 import {
   Animated,
   Pressable,
+  type AccessibilityActionEvent,
+  type AccessibilityActionInfo,
   type AccessibilityRole,
   type AccessibilityState,
   type StyleProp,
@@ -27,6 +29,9 @@ export type TapProps = {
   accessibilityLabel?: string;
   accessibilityHint?: string;
   accessibilityState?: AccessibilityState;
+  /** Extra screen reader actions, such as the one a long press does. */
+  accessibilityActions?: readonly AccessibilityActionInfo[];
+  onAccessibilityAction?: (event: AccessibilityActionEvent) => void;
   hitSlop?: number;
   testID?: string;
 };
@@ -51,6 +56,8 @@ export function Tap({
   accessibilityLabel,
   accessibilityHint,
   accessibilityState,
+  accessibilityActions,
+  onAccessibilityAction,
   hitSlop,
   testID,
 }: TapProps) {
@@ -80,6 +87,8 @@ export function Tap({
       accessibilityLabel={accessibilityLabel}
       accessibilityHint={accessibilityHint}
       accessibilityState={{ disabled, ...accessibilityState }}
+      accessibilityActions={accessibilityActions}
+      onAccessibilityAction={onAccessibilityAction}
       hitSlop={hitSlop}
       style={style}
       testID={testID}

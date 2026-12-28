@@ -503,6 +503,189 @@ Cofrinho	moedas	poupança	porquinho	dinheiro
 Post-it	amarelo	lembrete	papel	colar
 Extintor de incêndio	spray	vermelho	emergência	espuma
 Roteador de Wi-Fi	internet	senha	luzinhas piscando	sinal
+@dck_3c3e15f6	ac8c0da2	Chá de bebê	Carrinhos, charutinho, mamadas de madrugada e adivinhar a data. Para receber alguém bem pequenininho.
+Trocar fralda	lenço umedecido	bebê	cheiro	suja
+Mamadeira	leite	alimentar	bico	morna
+Chupeta	chupar	boca	bebê	acalmar
+Carrinho de bebê	empurrar	rodas	passeio	bebê
+Cadeira de balanço	frente	trás	quarto do bebê	balançar
+Chá revelação	rosa	azul	menino	menina
+Barriguinha	barriga	grávida	redonda	crescer
+Bolo de fraldas	torre	presente	enroladas	fita
+Fazer o bebê arrotar	tapinhas	costas	ombro	ar
+Charutinho	enrolar	manta	apertado	burrito
+Bebê conforto	afivelar	dirigir	segurança	cintos
+Ultrassom	imagem	coração	médica	tela
+Desejos de grávida	picles	sorvete	esquisito	comer
+Babá eletrônica	ouvir	câmera	noite	quarto
+Canção de ninar	cantar	dormir	embalar	suave
+Cegonha	pássaro	entrega	trouxinha	bico
+Macacãozinho
+Chocalho
+Babador
+Berço
+Hora do banho
+Primeiros passos
+Primeira palavra
+Cadê? Achou!
+Nascimento dos dentes
+Bebê de bruços
+Engatinhar
+Sapatinhos de bebê
+Escolher o nome
+Adivinhar a data do parto
+Adivinhe a papinha
+Bolsa de maternidade
+Noites sem dormir
+Andar como pato
+Enjoo matinal
+Móbile do berço
+Talco de bebê
+Arrumar a mala da maternidade
+Contrações
+Gêmeos
+Bebê chutando
+Ninar o bebê
+Livro de nomes de bebê
+Corrida da mamadeira
+Medir a barriga com barbante
+Pulseira da maternidade
+Pintar o quarto do bebê
+Montar o berço
+Golfada
+Fralda vazando
+Mamada da madrugada
+Ensinar o bebê a dormir
+Pai de primeira viagem nervoso
+Vovó tricotando
+Roupas herdadas
+Ursinho de pelúcia
+Blocos de montar
+Banho de espuma
+Risadinha de bebê
+Hora da soneca
+@dck_28b9ca18	72be4965	Despedida de solteira	Véus, faixas, karaokê e o discurso da madrinha. Clima de noitada, mas sem baixaria.
+Faixa de noiva	fita	ombro	casamento	usar
+Véu	casamento	cabeça	renda	noiva
+Madrinha	melhor amiga	discurso	noiva	casamento
+Daminhas e madrinhas	vestidos	iguais	cortejo	amigas
+Karaokê	cantar	microfone	música	palco
+Passeio de limusine	carro comprido	motorista	chique	luxo
+Tiara	coroa	princesa	brilho	cabeça
+Jogar o buquê	flores	pegar	arremessar	solteira
+Escolher o vestido de noiva	loja	espelho	provar	branco
+Dia de spa	massagem	relaxar	máscara facial	roupão
+Cabine de fotos	acessórios	tirinha	pose	fotos
+Anel de noivado	diamante	dedo	pedido	brilhar
+Medo de casar	nervosa	fugir	dúvida	altar
+Primeira dança	casamento	casal	lenta	música
+Save the date	cartão	casamento	convite	calendário
+Degustação de bolo	sabores	confeitaria	casamento	provar
+Camisetas iguais
+Pista de dança
+Selfie em grupo
+Selfie com o anel
+Festa do pijama
+Guerra de travesseiros
+Fim de semana na praia
+Viagem de carro
+Brunch
+Globo de espelhos
+Dança em linha
+Chapéu de cowgirl
+Batalha de dublagem
+Caça ao tesouro
+Jogo dos recém-casados
+Contar a história do casal
+Noiva neurótica
+Cerimonialista
+Algo velho, algo novo
+Se arrumar juntas
+Cabelo e maquiagem
+Lança-confete
+Câmera instantânea
+Chorar no discurso
+Bolo de casamento
+Entrar na igreja
+Trocar os votos
+Ensaio do casamento
+Abrir os presentes
+Jogar pétalas de rosa
+Pulseiras de neon
+Dançar de salto alto
+Pés doendo de tanto dançar
+Festa na cobertura
+Ensaio de fotos no pôr do sol
+Coroa de flores
+Pulseiras da amizade
+Piadas internas
+Verdade ou desafio
+Duas verdades e uma mentira
+Andar em câmera lenta
+Dormir até tarde
+Festa na piscina do hotel
+Pedir serviço de quarto
+@dck_0422d42c	60ebe6e6	Festa de aniversário	Velas, bolo, piñatas e o presente que você finge que amou. Para qualquer idade, do primeiro ao quadragésimo.
+Apagar as velinhas	bolo	desejo	chama	soprar
+Fazer um pedido	olhos fechados	velas	segredo	esperança
+Piñata	pau	doces	venda	bater
+Festa surpresa	esconder	luzes	gritar	segredo
+Abrir os presentes	embrulho	papel	laço	rasgar
+Chapeuzinho de festa	cone	elástico	cabeça	pontudo
+Parabéns pra você	cantar	todo mundo	mesa	palmas
+Pula-pula inflável	pular	crianças	sapatos	ar
+Dança das cadeiras	música	sentar	brincadeira	roda
+Rabo do burro	venda	cartaz	girar	brincadeira
+Bicho de bexiga	torcer	palhaço	cachorro	ranger
+Lembrancinha	levar	doces	convidados	saquinho
+Língua de sogra	soprar	enrolar	barulho	boca
+Bolo de sorvete	gelado	fatia	sobremesa	frio
+Pintura facial	bochechas	borboleta	tigre	pincel
+Velas mágicas	acender	de novo	soprar	pegadinha
+Cupcakes
+Serpentinas
+Confete
+Papel de presente
+Cartão com dinheiro dentro
+Café da manhã na cama
+Festa do pijama
+Festa no boliche
+Laser tag
+Caça ao tesouro
+Estátua
+Mágico
+Palhaço
+Um presente que você não queria
+Bilhete de agradecimento
+Festa de 15 anos
+Chegar aos 40
+Garçons cantando no restaurante
+Fazer um ano e destruir o bolo
+Contar as velas
+Pegar o maior pedaço
+Sacudir o presente para adivinhar
+Coroa de aniversário
+Planejar a festa
+Velas de número
+Arco de balões
+Estourar um balão
+Voz de gás hélio
+Festa da pizza
+Fonte de chocolate
+Piscina de bolinhas
+Corrida de saco
+Corrida do ovo na colher
+Batata quente
+Teatro de fantoches
+Máquina de bolhas
+Bolo que desabou
+Escrever o nome no bolo
+Cantar desafinado
+Presente maior que a criança
+Convidado que chega atrasado
+Arrumar a bagunça depois da festa
+Fazer 100 anos
+Brincadeiras de festa
 @dck_703a8f29	0d6ff4db	Famosos	Estrelas de cinema, humoristas, criadores e ícones. Faça a imitação; todo mundo vai saber.
 Zendaya	Euphoria	Homem-Aranha	Duna	Disney
 Timothée Chalamet	Duna	Wonka	Me Chame pelo Seu Nome	francês
@@ -604,6 +787,107 @@ Príncipe Harry	Meghan	O Que Sobra	ruivo	realeza
 Albert Einstein	E=mc²	gênio	cabelo maluco	relatividade
 Marilyn Monroe	vestido branco	loira	Happy Birthday Mr. President	ícone
 Leonardo da Vinci	Mona Lisa	pintor	inventor	Renascimento
+@dck_83d82a74	d2e33fe3	Na sala de aula	Provas surpresa, recreio, excursões e o professor substituto. Feito para jogar na escola.
+Levantar a mão	pergunta	braço	resposta	professora
+Prova surpresa	teste	perguntas	reclamar	inesperada
+Lição de casa	exercício	noite	folha	entregar
+Recreio	pátio	intervalo	lá fora	brincar
+Ônibus escolar	amarelo	viagem	motorista	ponto
+Excursão da escola	museu	autorização	ônibus	passeio
+Mostra e conta	trazer	mostrar	turma	objeto
+Concurso de soletrar	letras	palavra	competição	palco
+Feira de ciências	projeto	cartaz	experimento	jurados
+Simulado de incêndio	alarme	fila	lá fora	treino
+Apontador	ponta	girar	raspas	lápis
+Professor substituto	novo	falta	chamada	substituir
+Lancheira	sanduíche	cantina	lanche	levar
+Boletim	notas	pais	bimestre	assinar
+Dia de neve	cancelado	trenó	casa	inverno
+Experimento do vulcão	bicarbonato	vinagre	lava	erupção
+Mochila
+Livro da biblioteca
+Lousa
+Cola bastão
+Tesoura
+Régua
+Borracha
+Calculadora
+Microscópio
+Globo terrestre
+Foto da turma
+Educação física
+Queimada
+Aula de artes
+Tocar flauta doce
+Tabuada
+Fazer fila
+Pedir para ir ao banheiro
+Resumo de livro
+Queridinho da professora
+Sala de informática
+Último dia de aula
+Passar bilhetinhos
+Dormir na aula
+Grampeador
+Marca-texto
+Giz de cera
+Pincel
+Transferidor
+Livro didático
+Estojo
+Post-it
+Furador de papel
+Armário da escola
+Bebedouro
+Enfermaria da escola
+Sala da diretora
+Guarda de trânsito da escola
+Sinal da escola
+Fazer a chamada
+Trabalho em grupo
+Ler em voz alta
+Ditado
+Copiar a lição
+O cachorro comeu minha lição
+Hamster da turma
+Dia dos esportes
+Cabo de guerra
+Pular corda
+Amarelinha
+Trepa-trepa
+Pega-pega
+Aula de música
+Aula de história
+Prova de geografia
+Maquete do sistema solar
+Plantar sementes
+Ciclo de vida da borboleta
+Frações
+Conta de dividir
+Treinar caligrafia
+Escrever um poema
+Peça de teatro da escola
+Show de talentos
+Baile da escola
+Livro do ano
+Primeiro dia de aula
+Comprar material escolar
+Reunião no pátio
+Dia do pijama
+Dia do cabelo maluco
+Dia da foto
+Reunião de pais
+Escrever no quadro branco
+Estrelinha dourada
+Sentar na primeira fila
+Cochichar com um amigo
+Bibliotecária pedindo silêncio
+Achados e perdidos
+Guerra de comida no refeitório
+Lupa
+Fazer um aviãozinho de papel
+Rabiscar no caderno
+Esperar o sinal bater
 @dck_7f210d51	1b5e4ca2	Vida na Faculdade	República, prazos e bandejão. Todo mundo tem uma história pra pelo menos metade dessas.
 Alojamento estudantil	cama	colega de quarto	moradia	pequeno
 Colega de quarto	dividir	morar junto	quarto	convivência

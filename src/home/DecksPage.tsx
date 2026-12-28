@@ -42,8 +42,10 @@ export function gridColumns(available: number): number {
 }
 
 /**
- * Every deck, as a feed of cover tiles, two across upright and more sideways. Yours first — the decks you
- * made are the reason the app is worth keeping — then the free ones.
+ * Every deck, as a feed of cover tiles, two across upright and more sideways. Your favourites
+ * first, in a row of their own, then yours — the decks you made are the reason
+ * the app is worth keeping — then the free ones. A favourite shows once, in
+ * Favourites, rather than twice.
  */
 export function DecksPage({ decks, error, query, onQuery, onOpen, onNew, onImport, onGroup, bottomInset, featured }: DecksPageProps) {
   const { width, short } = useLayout();
@@ -54,14 +56,16 @@ export function DecksPage({ decks, error, query, onQuery, onOpen, onNew, onImpor
   const sides = { paddingLeft: insets.left, paddingRight: insets.right };
   const searching = query.trim().length > 0;
 
-  const { mine, seasonal, bundled } = useMemo(
-    () => ({
-      mine: (decks ?? []).filter((d) => d.source === 'custom'),
-      seasonal: (decks ?? []).filter((d) => d.source === 'bundled' && featured?.has(d.id)),
-      bundled: (decks ?? []).filter((d) => d.source === 'bundled' && !featured?.has(d.id)),
-    }),
-    [decks, featured],
-  );
+  const { favourites, mine, seasonal, bundled } = useMemo(() => {
+    const all = decks ?? [];
+    const rest = all.filter((d) => !d.favorite);
+    return {
+      favourites: all.filter((d) => d.favorite),
+      mine: rest.filter((d) => d.source === 'custom'),
+      seasonal: rest.filter((d) => d.source === 'bundled' && featured?.has(d.id)),
+      bundled: rest.filter((d) => d.source === 'bundled' && !featured?.has(d.id)),
+    };
+  }, [decks, featured]);
 
   return (
     <View style={[styles.page, sides, { width, paddingTop: insets.top }]}>
@@ -95,6 +99,17 @@ export function DecksPage({ decks, error, query, onQuery, onOpen, onNew, onImpor
         >
           {searching && decks.length === 0 ? (
             <EmptyState title={t('home.decks.noMatchesTitle')} body={t('home.decks.noMatchesBody', { query: query.trim() })} />
+          ) : null}
+
+          {favourites.length > 0 ? (
+            <View>
+              <SectionLabel>{t('home.decks.favourites')}</SectionLabel>
+              <View style={styles.grid}>
+                {favourites.map((deck) => (
+                  <DeckCard key={deck.id} deck={deck} onPress={() => onOpen(deck.id)} style={{ width: tile }} />
+                ))}
+              </View>
+            </View>
           ) : null}
 
           {seasonal.length > 0 ? (

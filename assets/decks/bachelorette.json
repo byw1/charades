@@ -1,0 +1,477 @@
+{
+  "schemaVersion": 1,
+  "id": "dck_28b9ca18",
+  "name": "Bachelorette Party",
+  "description": "Veils, sashes, karaoke and the maid of honor’s speech. Big night energy, kept clean.",
+  "author": "Deckhead",
+  "language": "en",
+  "accentColor": "#F06292",
+  "emoji": "👰",
+  "tags": [
+    "party",
+    "occasion",
+    "wedding",
+    "bachelorette",
+    "teen"
+  ],
+  "createdAt": "2026-12-25T00:00:00Z",
+  "updatedAt": "2026-12-25T00:00:00Z",
+  "cards": [
+    {
+      "id": "crd_4e13c4e3",
+      "text": "Bride-to-be sash",
+      "note": null,
+      "taboo": [
+        "ribbon",
+        "wear",
+        "shoulder",
+        "wedding"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_b3ed4501",
+      "text": "Veil",
+      "note": null,
+      "taboo": [
+        "wedding",
+        "head",
+        "lace",
+        "bride"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_9aaf3619",
+      "text": "Maid of honor",
+      "note": null,
+      "taboo": [
+        "best friend",
+        "speech",
+        "bride",
+        "wedding"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_8a76a370",
+      "text": "Bridesmaids",
+      "note": null,
+      "taboo": [
+        "dresses",
+        "matching",
+        "wedding party",
+        "friends"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_af30279c",
+      "text": "Karaoke",
+      "note": null,
+      "taboo": [
+        "sing",
+        "microphone",
+        "song",
+        "stage"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_39deb7ae",
+      "text": "Limo ride",
+      "note": null,
+      "taboo": [
+        "long car",
+        "driver",
+        "fancy",
+        "stretch"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_ee084c55",
+      "text": "Tiara",
+      "note": null,
+      "taboo": [
+        "crown",
+        "princess",
+        "sparkle",
+        "head"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_1c3aafc1",
+      "text": "Throwing the bouquet",
+      "note": null,
+      "taboo": [
+        "flowers",
+        "catch",
+        "toss",
+        "single"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_6b9c7fed",
+      "text": "Saying yes to the dress",
+      "note": null,
+      "taboo": [
+        "wedding gown",
+        "shop",
+        "mirror",
+        "try on"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_d6c30737",
+      "text": "Spa day",
+      "note": null,
+      "taboo": [
+        "massage",
+        "relax",
+        "face mask",
+        "robe"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_143fcd0c",
+      "text": "Photo booth",
+      "note": null,
+      "taboo": [
+        "props",
+        "pictures",
+        "strip",
+        "pose"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_0c72d984",
+      "text": "Engagement ring",
+      "note": null,
+      "taboo": [
+        "diamond",
+        "finger",
+        "propose",
+        "sparkle"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_33a592e2",
+      "text": "Cold feet",
+      "note": null,
+      "taboo": [
+        "nervous",
+        "wedding",
+        "run away",
+        "doubts"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_a7bb7843",
+      "text": "First dance",
+      "note": null,
+      "taboo": [
+        "wedding",
+        "couple",
+        "slow",
+        "song"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_e6130465",
+      "text": "Save the date",
+      "note": null,
+      "taboo": [
+        "card",
+        "wedding",
+        "invite",
+        "calendar"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_4d579878",
+      "text": "Cake tasting",
+      "note": null,
+      "taboo": [
+        "flavors",
+        "bakery",
+        "wedding",
+        "sample"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_43b41fef",
+      "text": "Matching T-shirts",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_f19319e2",
+      "text": "Dance floor",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_5b0def46",
+      "text": "Group selfie",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_5179c01c",
+      "text": "Ring selfie",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_90e75400",
+      "text": "Pajama party",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_3101403c",
+      "text": "Pillow fight",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_d2067b67",
+      "text": "Beach weekend",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_9db49be7",
+      "text": "Road trip",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_21dbdaa4",
+      "text": "Brunch",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_50a1a5a4",
+      "text": "Disco ball",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_29ba049f",
+      "text": "Line dancing",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_7009ba93",
+      "text": "Cowgirl hat",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_a2b024a4",
+      "text": "Lip sync battle",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_7a4bcecb",
+      "text": "Scavenger hunt",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_0a45c82a",
+      "text": "Newlywed game",
+      "note": null,
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_9339bd6e",
+      "text": "Telling the love story",
+      "note": null,
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_730159a1",
+      "text": "Bridezilla",
+      "note": null,
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_b16ed583",
+      "text": "Wedding planner",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_0669fff4",
+      "text": "Something old, something new",
+      "note": null,
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_61b76b03",
+      "text": "Getting ready together",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_d80c9bd4",
+      "text": "Hair and makeup",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_135394da",
+      "text": "Confetti cannon",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_b3985e88",
+      "text": "Instant camera",
+      "note": null,
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_bf6cc64a",
+      "text": "Crying at the speech",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_fd0f3dbd",
+      "text": "Wedding cake",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_6b64c18b",
+      "text": "Walking down the aisle",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_fc7609f8",
+      "text": "Exchanging vows",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_0b96d0e0",
+      "text": "Wedding rehearsal",
+      "note": null,
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_20a0a0e6",
+      "text": "Opening the gifts",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_f14dc81b",
+      "text": "Tossing rose petals",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_ed9f5101",
+      "text": "Glow sticks",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_a421febe",
+      "text": "Dancing in heels",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_b1c74f56",
+      "text": "Sore feet from dancing",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_cd1af790",
+      "text": "Rooftop party",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_4a5e0050",
+      "text": "Sunset photo shoot",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_32ec3666",
+      "text": "Flower crown",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_212e2e99",
+      "text": "Friendship bracelets",
+      "note": null,
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_b5dca0b4",
+      "text": "Inside jokes",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_23858180",
+      "text": "Truth or dare",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_b1735541",
+      "text": "Two truths and a lie",
+      "note": null,
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_681acce9",
+      "text": "Slow-motion walk",
+      "note": null,
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_681df5c2",
+      "text": "Sleeping in late",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_adece7d9",
+      "text": "Hotel pool party",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_b6dfce8d",
+      "text": "Ordering room service",
+      "note": null,
+      "difficulty": "medium"
+    }
+  ]
+}
