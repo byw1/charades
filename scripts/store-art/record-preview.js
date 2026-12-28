@@ -56,7 +56,7 @@ const out = process.argv[2];
   const btn = (name) => page.getByRole('button', { name }).first();
 
   // 1. Pick a deck.
-  await caption('Pick from 22 decks', 'top');
+  await caption('Pick from 26 decks', 'top');
   await rec(2.2);
   await btn('Play Mix it up').click({ force: true });
   cue('go');
@@ -69,13 +69,14 @@ const out = process.argv[2];
   await rec(2.2);
   await caption('');
   await rec(1.2);
-  // 3. Cards. Top half is got it, bottom half is pass, standing in for a tilt.
+  // 3. Cards, thrown like the default swipe: right for got it, left to pass.
+  const throwCard = async (got) => { await page.mouse.move(221, 480); await page.mouse.down(); for (let i = 1; i <= 5; i++) { await page.mouse.move(221 + (got ? 1 : -1) * i * 36, 480 - i * 4); await rec(1 / FPS); } await page.mouse.up(); };
   const plays = ['got', 'got', 'pass', 'got', 'got', 'pass', 'got'];
   for (const [i, kind] of plays.entries()) {
     const first = i === 0 || (kind === 'pass' && i === 2);
-    await caption(kind === 'got' ? (i === 0 ? 'Tip down: got it!' : i === 3 ? 'Or just swipe' : '') : i === 2 ? 'Tip up: pass' : '', 'bottom');
+    await caption(kind === 'got' ? (i === 0 ? 'Throw it right: got it!' : '') : i === 2 ? 'Throw it left: pass' : '', 'bottom');
     await rec(first ? 1.1 : 0.75);
-    await page.mouse.click(220, kind === 'got' ? 300 : 800);
+    await throwCard(kind === 'got');
     cue(kind === 'got' ? 'correct' : 'pass');
     await rec(0.55);
   }

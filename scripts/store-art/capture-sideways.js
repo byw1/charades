@@ -27,11 +27,12 @@ const out = process.argv[2];
   await wait(1200);
   await page.mouse.click(478, 220);
   await wait(3600);
-  // Top half is got it, bottom half pass: the tap stand-in for a tilt.
+  // Throw the card: right for got it, left to pass (swipe is the default).
+  const throwCard = async (got) => { await page.mouse.move(478, 220); await page.mouse.down(); for (let i = 1; i <= 6; i++) await page.mouse.move(478 + (got ? 1 : -1) * i * 35, 220, { steps: 2 }); await page.mouse.up(); };
   for (let i = 0; i < 4; i++) {
     await shot(`side-card-${i}`);
     const pass = i % 2 === 1;
-    await page.mouse.click(478, pass ? 400 : 60);
+    await throwCard(!pass);
     await wait(90);
     await shot(`side-flash-${i}-${pass ? 'pass' : 'got'}`);
     await wait(700);

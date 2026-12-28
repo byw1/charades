@@ -20,6 +20,8 @@ const V = { width: 440, height: Number(process.env.VH || 956) };
   const tab = (name) => page.getByLabel(name, { exact: true }).first();
   const step = async (label, fn) => { try { await fn(); } catch (e) { logs.push(`[step ${label}] ${e.message.split('\n')[0].slice(0, 200)}`); await page.screenshot({ path: `${out}/zz-${label}.png` }); } };
   const want = (k) => only === 'all' || only.split(',').includes(k);
+  // Swipe is the default way to answer: throw the card right for got it, left to pass.
+  const throwCard = async (got) => { const y = V.height * 0.5; await page.mouse.move(220, y); await page.mouse.down(); for (let i = 1; i <= 6; i++) await page.mouse.move(220 + (got ? 1 : -1) * i * 30, y, { steps: 2 }); await page.mouse.up(); };
 
   await page.goto('http://localhost:8089/', { waitUntil: 'networkidle' });
   await wait(1500);
@@ -75,7 +77,7 @@ const V = { width: 440, height: Number(process.env.VH || 956) };
       for (let i = 0; i < 8; i++) {
         await shot(`14-card-${i}`, 250);
         const pass = i === 2 || i === 5;
-        await page.mouse.click(220, pass ? 760 : 200);
+        await throwCard(!pass);
         await wait(90); await page.screenshot({ path: `${out}/15-flash-${i}-${pass ? 'pass' : 'got'}.png` });
         await wait(600);
       }
