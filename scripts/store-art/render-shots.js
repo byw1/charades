@@ -5,7 +5,7 @@ const path = require('path');
 const fs = require('fs');
 const { chromium } = require('playwright-core');
 
-const CHROME = process.env.CHROME || '/opt/pw-browsers/chromium-1194/chrome-linux/chrome';
+const CHROME = process.env.CHROME || undefined;
 const page = path.join(__dirname, 'shots.html');
 const out = path.join(__dirname, '..', '..', 'store', 'out', 'screenshots');
 const which = process.argv.slice(2).map(Number);
