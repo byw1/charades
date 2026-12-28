@@ -17,6 +17,7 @@ import { t } from '@/i18n';
 import { teamName, twistTitle } from '@/i18n/gameText';
 import { Button } from '@/ui/Button';
 import { Confetti } from '@/ui/Confetti';
+import { onCanvas } from '@/ui/contrast';
 import { Mascot, type MascotMood } from '@/ui/Mascot';
 import { PopIn } from '@/ui/motion';
 import { useLayout } from '@/ui/layout';
@@ -171,7 +172,7 @@ export default function RoundRecapScreen() {
             </PopIn>
             <View style={styles.heroCopy}>
               {who ? (
-                <Text variant="overline" style={{ color: showTeam && turn ? turn.team.color : color.textMuted }}>
+                <Text variant="overline" style={{ color: showTeam && turn ? onCanvas(turn.team.color) : color.textMuted }}>
                   {who.toUpperCase()}
                 </Text>
               ) : null}

@@ -8,7 +8,8 @@ import { color, gutter, radius, space } from './tokens';
 /** A small label above a group of controls. */
 export function SectionLabel({ children }: { children: string }) {
   return (
-    <Text variant="overline" tone="faint" style={styles.label}>
+    // Read in its own case: VoiceOver spells out some words in capitals.
+    <Text variant="overline" tone="faint" style={styles.label} accessibilityRole="header" accessibilityLabel={children}>
       {children.toUpperCase()}
     </Text>
   );

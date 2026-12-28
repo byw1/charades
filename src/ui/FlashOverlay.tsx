@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Animated, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { AccessibilityInfo, Animated, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import type { Outcome } from '@/game/types';
 import { fitCardText } from './fitText';
@@ -45,6 +45,11 @@ export function FlashOverlay({ outcome, busted }: FlashOverlayProps) {
   const fit = fitCardText(label, width - FLASH_PAD * 2, height * 0.5, { maxSize: 120, minSize: 40, maxLines: 2, lineHeight: 1.03 });
 
   const correct = outcome === 'correct';
+  const spoken = correct ? t('ui.flash.correctA11y') : busted ? t('ui.flash.bustedA11y', { word: busted }) : t('ui.flash.passA11y');
+  // iOS ignores live regions, so VoiceOver is told outright.
+  useEffect(() => {
+    AccessibilityInfo.announceForAccessibility(spoken);
+  }, [spoken]);
   const background = correct ? color.correct : busted ? color.danger : color.pass;
 
   return (
@@ -52,7 +57,7 @@ export function FlashOverlay({ outcome, busted }: FlashOverlayProps) {
       style={[styles.overlay, { backgroundColor: background }]}
       pointerEvents="none"
       accessibilityLiveRegion="assertive"
-      accessibilityLabel={correct ? t('ui.flash.correctA11y') : busted ? t('ui.flash.bustedA11y', { word: busted }) : t('ui.flash.passA11y')}
+      accessibilityLabel={spoken}
     >
       <Animated.View
         style={{

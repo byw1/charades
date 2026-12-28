@@ -1,7 +1,8 @@
 import { remainingMs, type RoundState } from '@/game/round';
 import { countOutcomes, playerStandings, roundScore, standings } from '@/game/scoring';
 import { sessionWinState, whoseTurn } from '@/game/session';
-import { isJustPlay, TEAM_COLORS } from '@/game/teams';
+import { isJustPlay, teamPalette } from '@/game/teams';
+import { launchPrefs } from '@/ui/launchPrefs';
 import type { Session } from '@/game/types';
 import { t } from '@/i18n';
 import { teamName } from '@/i18n/gameText';
@@ -42,6 +43,9 @@ export type TvInput = {
 /** A room can read about eight rows from the sofa. */
 const MAX_ROWS = 8;
 
+/** One colour per player when there are no teams, from the colour-blind set when that is on. */
+const PLAYER_COLORS = teamPalette(launchPrefs.colorBlind);
+
 export function formatClock(ms: number): string {
   const seconds = Math.ceil(ms / 1000);
   return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
@@ -80,7 +84,7 @@ function gamePayload(input: TvInput, session: Session): TvPayload {
   const rows: TvRow[] = solo && players.length > 0
     ? players.map((player, index) => ({
         name: player.playerName,
-        color: TEAM_COLORS[index % TEAM_COLORS.length]!,
+        color: PLAYER_COLORS[index % PLAYER_COLORS.length]!,
         score: player.score + (playing && playing.playerName === player.playerName ? livePoints : 0),
         active: playing?.playerName === player.playerName,
       }))
