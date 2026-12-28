@@ -1,5 +1,5 @@
 import type { Messages } from '../en';
-import { tournamentDe } from './tournament';
+import { tvDe } from './tv';
 
 export const de: Messages = {
   common: {
@@ -57,6 +57,7 @@ export const de: Messages = {
       yours: 'Deine',
       free: 'Gratis-Decks',
       inSeason: 'Saisonal',
+      favourites: 'Favoriten',
       makeDeck: 'Deck erstellen',
       makeDeckDetail: 'Karten tippen, Liste einfügen oder Fotos nehmen',
       groupDeckLabel: 'Erstelle ein Deck über eure Gruppe',
@@ -89,13 +90,14 @@ export const de: Messages = {
       modeLabel: 'Modus {mode}',
       roundLengthLabel: 'Rundenlänge {seconds} Sekunden. Tippen zum Ändern.',
       roundLengthShort: '{seconds} s',
+      surprise: 'Überrasch mich',
+      surpriseLabel: 'Überrasch mich: dreht zu einem zufälligen Deck und Modus',
+      surprised: 'Überraschung! Es wird {mode}. Tippe aufs Deck zum Spielen',
       starting: 'Geht los…',
       needsCards_one: 'Braucht {count} Karte · tippen zum Öffnen',
       needsCards_other: 'Braucht {count} Karten · tippen zum Öffnen',
       playDeck: '{name} spielen',
       yourStats: 'Deine Stats',
-      streakLabel_one: '{count} Tag in Folge',
-      streakLabel_other: '{count} Tage in Folge',
       sortLabel: 'Decks sortieren. Aktuell: {sort}',
       teamsAndRules: 'Teams und Regeln',
     },
@@ -116,14 +118,9 @@ export const de: Messages = {
       title: 'Du',
       settings: 'Einstellungen',
       howToPlay: 'So geht’s',
-      noGames: 'Noch keine Spiele. Dein erstes startet eine Serie 🔥',
-      streakZero: 'Deine Serie steht auf null. Spiel heute und starte eine neue.',
-      streakToday_one: '{count} Tag in Folge. Morgen wieder?',
-      streakToday_other: '{count} Tage in Folge. Morgen wieder?',
-      streakPending_one: '{count}-Tage-Serie ⏳ spiel heute, damit sie hält',
-      streakPending_other: '{count}-Tage-Serie ⏳ spiel heute, damit sie hält',
-      streakUnit_one: 'Tag in Folge',
-      streakUnit_other: 'Tage in Folge',
+      noGames: 'Noch keine Spiele. Holt alle zusammen und spielt euer erstes 🎉',
+      played_one: '{count} Spiel gespielt. Wer lädt zum nächsten ein?',
+      played_other: '{count} Spiele gespielt. Wer lädt zum nächsten ein?',
       stats: {
         cardsGuessed: 'Erratene Karten',
         bestRound: 'Beste Runde',
@@ -173,6 +170,11 @@ export const de: Messages = {
       swipe: {
         caption: 'Karte nach rechts werfen, wenn du’s hast',
         detail: 'Nach links werfen zum Passen, überall auf dem Bildschirm. Wer die meisten Karten schafft, gewinnt.',
+        tryIt: 'Probier’s: Karte nach rechts werfen',
+        triedGot: '✅ Erraten! So gibt’s Punkte',
+        triedPass: 'Das war Passen. Nach rechts werfen gibt Punkte',
+        card: 'Wirf mich',
+        cardA11y: 'Übungskarte. Nach rechts werfen für erraten, nach links zum Passen',
       },
       tap: {
         caption: 'Oben tippen, wenn du’s hast',
@@ -200,7 +202,7 @@ export const de: Messages = {
 
     reset: {
       title: 'Einstellungen zurücksetzen?',
-      message: 'Deine Einstellungen gehen auf Standard zurück. Decks, Spiele, Videos und Serie bleiben unberührt.',
+      message: 'Deine Einstellungen gehen auf Standard zurück. Decks, Spiele und Videos bleiben unberührt.',
       cancel: 'Behalten',
       confirm: 'Zurücksetzen',
     },
@@ -242,6 +244,14 @@ export const de: Messages = {
       hapticsDetail: 'Vibrationen sagen dir, was passiert ist.',
       brightness: 'Volle Helligkeit',
       brightnessDetail: 'Damit man die Karte auch im Dunkeln liest.',
+    },
+
+    access: {
+      heading: 'Bedienungshilfen',
+      colorBlind: 'Farben bei Farbenblindheit',
+      colorBlindDetail: '„Hab’s“ blinkt blau und Passen bernsteinfarben, und Teamfarben bleiben gut unterscheidbar.',
+      largerText: 'Größere Schrift',
+      largerTextDetail: 'Menüs und Buttons eine Stufe größer. Karten füllen schon den ganzen Bildschirm. Die Textgröße deines Handys gilt weiterhin.',
     },
 
     family: {
@@ -299,10 +309,7 @@ export const de: Messages = {
       games_other: '{count} Spiele',
       rounds_one: '{count} Runde',
       rounds_other: '{count} Runden',
-      streak_one: '🔥 {count}-Tage-Serie',
-      streak_other: '🔥 {count}-Tage-Serie',
       summary: '{games} · {rounds}',
-      summaryWithStreak: '{games} · {rounds} · {streak}',
       aCard: 'eine Karte',
       mvp: 'MVP',
       bestRound: 'Beste Runde',
@@ -541,7 +548,6 @@ export const de: Messages = {
     badges: {
       first: { title: 'Erstes Spiel', hint: 'Spiel eine Runde zu Ende' },
       ten: { title: 'Genie', hint: '10 in einer Runde' },
-      streak3: { title: 'Im Flow', hint: '3 Tage in Folge' },
       hundred: { title: 'Hunderter-Club', hint: '100 Karten erraten' },
       regular: { title: 'Partyprofi', hint: 'Spiel 10 Spiele' },
     },
@@ -573,6 +579,7 @@ export const de: Messages = {
       hintTilt: 'Runter kippen, wenn du’s hast, hoch zum Passen. Oder Karte werfen: rechts hab’s, links passen',
       hintSwipe: 'Karte nach rechts werfen, wenn du’s hast, nach links zum Passen',
       hintTap: 'Oben tippen, wenn du’s hast, unten zum Passen',
+      go: 'LOS!',
       countdownA11y: '{who}. Start in {count}. Tippen, um jetzt zu starten.',
       tapWhenReady: 'Tippen, wenn du bereit bist',
       noticeA11y: '{overline}. {title}. {rule}. Tippen, wenn bereit.',
@@ -600,6 +607,8 @@ export const de: Messages = {
       gotIt: 'Hab’s',
       pass: 'Passen',
       swipeA11y: 'Karte nach oben oder rechts werfen für „hab’s“, nach unten oder links zum Passen',
+      secondsLeftA11y_one: 'Noch {count} Sekunde',
+      secondsLeftA11y_other: 'Noch {count} Sekunden',
       hatEmpty: 'Hut ist leer!',
       buzzerBadge: '⏰ Letzte Chance!',
       buzzerBeater: 'Mit dem Schlusspfiff!',
@@ -620,6 +629,10 @@ export const de: Messages = {
       clearedGameOver: '🎩 Der Hut ist leer. Spiel vorbei!',
       clearedPhase: '🎩 Der Hut ist leer für diese Phase.',
       listLabelFix: 'FEHLTIPP? ZUM KORRIGIEREN ANTIPPEN',
+      listLabelFixHide: 'TIPPEN ZUM KORRIGIEREN · HALTEN ZUM AUSBLENDEN',
+      hideAction: 'Diese Karte für immer ausblenden',
+      unhideAction: 'Diese Karte zurückholen',
+      hiddenStatus: '🙈 Ab dem nächsten Spiel ausgeblendet',
       listLabelEmpty: 'DIESE RUNDE',
       pileGot: 'ERRATEN',
       pilePassed: 'GEPASST',
@@ -639,6 +652,24 @@ export const de: Messages = {
         onTheBoard: 'Immerhin was',
         rough: 'Harte Runde',
       },
+    },
+
+    winner: {
+      overline: 'GEWINNER',
+      tieOverline: 'UNENTSCHIEDEN',
+      soloOverline: 'SPIEL VORBEI',
+      soloPoints_one: '{count} Punkt',
+      soloPoints_other: '{count} Punkte',
+      soloGot_one: '{count} Karte erraten',
+      soloGot_other: '{count} Karten erraten',
+      scoreLine: '{score} – {other}',
+      points_one: '{count} Punkt',
+      points_other: '{count} Punkte',
+      mvp: '⭐ MVP: {name} · {count}',
+      signature: 'Charades · {date}',
+      share: 'Teilen',
+      sharing: 'Wird gespeichert…',
+      seeScores: 'Punkte ansehen',
     },
 
     standings: {
@@ -1085,5 +1116,5 @@ export const de: Messages = {
       migrationFailed: 'Die Deck-Datenbank konnte nicht aktualisiert werden (Schritt {step}, {name}).',
     },
   },
-  tournament: tournamentDe,
+  tv: tvDe,
 };

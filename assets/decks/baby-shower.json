@@ -1,0 +1,476 @@
+{
+  "schemaVersion": 1,
+  "id": "dck_3c3e15f6",
+  "name": "Baby Shower",
+  "description": "Strollers, swaddles, midnight feeds and guessing the due date. For welcoming someone very small.",
+  "author": "Deckhead",
+  "language": "en",
+  "accentColor": "#4FC3F7",
+  "emoji": "🍼",
+  "tags": [
+    "party",
+    "occasion",
+    "baby shower",
+    "family"
+  ],
+  "createdAt": "2026-12-25T00:00:00Z",
+  "updatedAt": "2026-12-25T00:00:00Z",
+  "cards": [
+    {
+      "id": "crd_7f8f6617",
+      "text": "Changing a diaper",
+      "note": null,
+      "taboo": [
+        "wipes",
+        "baby",
+        "smell",
+        "nappy"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_978d249d",
+      "text": "Baby bottle",
+      "note": null,
+      "taboo": [
+        "milk",
+        "feed",
+        "nipple",
+        "warm"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_04897bf9",
+      "text": "Pacifier",
+      "note": null,
+      "taboo": [
+        "dummy",
+        "suck",
+        "binky",
+        "mouth"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_7dfc5d4a",
+      "text": "Stroller",
+      "note": null,
+      "taboo": [
+        "push",
+        "wheels",
+        "walk",
+        "pram"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_ae5273d7",
+      "text": "Rocking chair",
+      "note": null,
+      "taboo": [
+        "back and forth",
+        "nursery",
+        "sit",
+        "sway"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_56f5d199",
+      "text": "Gender reveal",
+      "note": null,
+      "taboo": [
+        "pink",
+        "blue",
+        "boy",
+        "girl"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_9f4820d1",
+      "text": "Baby bump",
+      "note": null,
+      "taboo": [
+        "belly",
+        "pregnant",
+        "round",
+        "showing"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_472225aa",
+      "text": "Diaper cake",
+      "note": null,
+      "taboo": [
+        "tower",
+        "gift",
+        "rolled",
+        "ribbon"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_4921d33c",
+      "text": "Burping the baby",
+      "note": null,
+      "taboo": [
+        "pat",
+        "back",
+        "shoulder",
+        "gas"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_62e1a186",
+      "text": "Swaddling",
+      "note": null,
+      "taboo": [
+        "wrap",
+        "blanket",
+        "tight",
+        "burrito"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_2a8c6af8",
+      "text": "Car seat",
+      "note": null,
+      "taboo": [
+        "buckle",
+        "drive",
+        "safety",
+        "straps"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_bc77a7d8",
+      "text": "Ultrasound",
+      "note": null,
+      "taboo": [
+        "scan",
+        "picture",
+        "heartbeat",
+        "doctor"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_75a9c059",
+      "text": "Pickles and ice cream",
+      "note": null,
+      "taboo": [
+        "cravings",
+        "pregnant",
+        "weird",
+        "snack"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_a7eb41b2",
+      "text": "Baby monitor",
+      "note": null,
+      "taboo": [
+        "listen",
+        "camera",
+        "night",
+        "nursery"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_235317d0",
+      "text": "Lullaby",
+      "note": null,
+      "taboo": [
+        "sing",
+        "sleep",
+        "rock",
+        "gentle"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_e6a55ec1",
+      "text": "Stork",
+      "note": null,
+      "taboo": [
+        "bird",
+        "delivers",
+        "bundle",
+        "beak"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_87b2bc7f",
+      "text": "Onesie",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_16eaa59e",
+      "text": "Rattle",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_15a5434e",
+      "text": "Bib",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_56576023",
+      "text": "Crib",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_a237c584",
+      "text": "Bath time",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_13d751b9",
+      "text": "First steps",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_0743179d",
+      "text": "First word",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_51d3abc9",
+      "text": "Peekaboo",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_f0e5ade0",
+      "text": "Teething",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_5357793d",
+      "text": "Tummy time",
+      "note": null,
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_66c5d53a",
+      "text": "Crawling",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_bab00ea9",
+      "text": "Baby booties",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_ebc9fd22",
+      "text": "Picking a name",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_12223845",
+      "text": "Guessing the due date",
+      "note": null,
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_8f4979f8",
+      "text": "Guess the baby food",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_28056687",
+      "text": "Diaper bag",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_fa3555d1",
+      "text": "Sleepless nights",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_1e6b0d5c",
+      "text": "Waddling",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_745860e3",
+      "text": "Morning sickness",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_eb06404d",
+      "text": "Mobile over the crib",
+      "note": null,
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_0a4d0c56",
+      "text": "Baby powder",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_366290f6",
+      "text": "Packing the hospital bag",
+      "note": null,
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_c39cce24",
+      "text": "Contractions",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_fe8e0f9a",
+      "text": "Twins",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_96fa5ab8",
+      "text": "Baby kicking",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_fdd380dd",
+      "text": "Rocking the baby to sleep",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_5e5173b8",
+      "text": "Baby name book",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_c21ea26e",
+      "text": "Baby bottle race",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_98fc3b3b",
+      "text": "Measuring the bump with string",
+      "note": null,
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_03003731",
+      "text": "Hospital bracelet",
+      "note": null,
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_fd661f20",
+      "text": "Painting the nursery",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_7fea09f2",
+      "text": "Putting the crib together",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_38d7a34e",
+      "text": "Spit-up",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_d2e3d113",
+      "text": "Diaper blowout",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_99b88b78",
+      "text": "Midnight feeding",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_5b5f417a",
+      "text": "Sleep training",
+      "note": null,
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_24487f8e",
+      "text": "Nervous dad-to-be",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_07eeb41d",
+      "text": "Grandma knitting",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_51b72f0d",
+      "text": "Hand-me-downs",
+      "note": null,
+      "difficulty": "hard"
+    },
+    {
+      "id": "crd_4526b175",
+      "text": "Teddy bear",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_0ddc9edf",
+      "text": "Building blocks",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_79e71e88",
+      "text": "Bubble bath",
+      "note": null,
+      "difficulty": "medium"
+    },
+    {
+      "id": "crd_dc249ef6",
+      "text": "Baby giggles",
+      "note": null,
+      "difficulty": "easy"
+    },
+    {
+      "id": "crd_98c5702a",
+      "text": "Nap time",
+      "note": null,
+      "difficulty": "easy"
+    }
+  ]
+}

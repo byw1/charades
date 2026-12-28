@@ -292,6 +292,39 @@ export async function saveDeckChanges(
   });
 }
 
+/**
+ * Hides cards from free decks, as you play: the "never show me this one
+ * again" from a round's recap. Same mark as the free deck editor sets, so the
+ * editor can bring a card back, and an app update keeps it hidden.
+ *
+ * Only free decks' own cards are touched. A deck you made has no editor view
+ * of hidden cards, so hiding one there would lose it for good; you delete a
+ * card from your own deck instead.
+ */
+export async function hideCards(db: Sql, cards: readonly { deckId: string; cardId: string }[]): Promise<void> {
+  if (cards.length === 0) return;
+  await db.withTransactionAsync(async () => {
+    for (const { deckId, cardId } of cards) {
+      await db.runAsync(
+        `UPDATE cards SET hidden = 1
+         WHERE deckId = ? AND id = ? AND mine = 0
+           AND deckId IN (SELECT id FROM decks WHERE source = 'bundled')`,
+        [deckId, cardId],
+      );
+    }
+  });
+}
+
+/** Which of these decks came with the app, so their cards can be hidden. */
+export async function freeDeckIds(db: Sql, deckIds: readonly string[]): Promise<Set<string>> {
+  if (deckIds.length === 0) return new Set();
+  const rows = await db.getAllAsync<{ id: string }>(
+    `SELECT id FROM decks WHERE source = 'bundled' AND id IN (${deckIds.map(() => '?').join(', ')})`,
+    [...deckIds],
+  );
+  return new Set(rows.map((row) => row.id));
+}
+
 /** Stars or unstars a deck. Starred decks come first everywhere. */
 export async function setFavorite(db: Sql, deckId: string, favorite: boolean): Promise<void> {
   await db.runAsync('UPDATE decks SET favorite = ? WHERE id = ?', [favorite ? 1 : 0, deckId]);

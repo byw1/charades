@@ -303,16 +303,10 @@ function Story({ wrapped, deckNames, rows, k, pose }: Loaded & { rows: StoryRow[
         </View>
 
         <RNText style={[styles.sub, { fontSize: 14 * k, lineHeight: 19 * k }]} allowFontScaling={false}>
-          {wrapped.streak > 1
-            ? t('wrapped.story.summaryWithStreak', {
-                games: t('wrapped.story.games', { count: wrapped.games }),
-                rounds: t('wrapped.story.rounds', { count: wrapped.rounds }),
-                streak: t('wrapped.story.streak', { count: wrapped.streak }),
-              })
-            : t('wrapped.story.summary', {
-                games: t('wrapped.story.games', { count: wrapped.games }),
-                rounds: t('wrapped.story.rounds', { count: wrapped.rounds }),
-              })}
+          {t('wrapped.story.summary', {
+            games: t('wrapped.story.games', { count: wrapped.games }),
+            rounds: t('wrapped.story.rounds', { count: wrapped.rounds }),
+          })}
         </RNText>
 
         <View style={{ gap: 9 * k }}>

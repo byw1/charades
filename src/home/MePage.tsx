@@ -26,24 +26,17 @@ export type MePageProps = {
 };
 
 /**
- * You. The streak front and centre, then the numbers, then the badges — the
- * things worth screenshotting — and the settings tucked behind a gear.
+ * You. The numbers, then the badges — the things worth screenshotting — and
+ * the settings tucked behind a gear.
  */
 export function MePage({ stats, friends, rivalry, onWrapped, onSettings, onRules, bottomInset }: MePageProps) {
   const { width, short } = useLayout();
   const insets = useSafeAreaInsets();
-  const s = stats ?? { games: 0, rounds: 0, cardsGuessed: 0, bestRound: 0, streak: 0, playedToday: false };
+  const s = stats ?? { games: 0, rounds: 0, cardsGuessed: 0, bestRound: 0 };
   const list = badgesFor(s);
   const earned = list.filter((b) => b.earned).length;
 
-  const line =
-    s.games === 0
-      ? t('home.me.noGames')
-      : s.streak === 0
-        ? t('home.me.streakZero')
-        : s.playedToday
-          ? t('home.me.streakToday', { count: s.streak })
-          : t('home.me.streakPending', { count: s.streak });
+  const line = s.games === 0 ? t('home.me.noGames') : t('home.me.played', { count: s.games });
 
   return (
     <View style={[styles.page, { width, paddingTop: insets.top, paddingLeft: insets.left, paddingRight: insets.right }]}>
@@ -59,18 +52,9 @@ export function MePage({ stats, friends, rivalry, onWrapped, onSettings, onRules
         showsVerticalScrollIndicator={false}
       >
         <View style={styles.hero}>
-          <Mascot size={short ? 90 : 120} mood={s.streak > 0 ? 'excited' : 'happy'} poke />
-          <View style={styles.streakBlock}>
-            <RNText style={styles.streakNumber} allowFontScaling={false}>
-              🔥 {s.streak}
-            </RNText>
-            <Text variant="label" tone="muted">
-              {t('home.me.streakUnit', { count: s.streak })}
-            </Text>
-          </View>
+          <Mascot size={short ? 90 : 120} mood={s.games > 0 ? 'excited' : 'happy'} poke />
+          <ChatLine style={styles.grow}>{line}</ChatLine>
         </View>
-
-        <ChatLine style={styles.pad}>{line}</ChatLine>
 
         {/* Two by two upright; one row of four on a phone on its side. */}
         <View style={[styles.grid, short && styles.row]}>
@@ -227,8 +211,6 @@ const styles = StyleSheet.create({
   bodyShort: { width: '100%', maxWidth: READABLE_WIDTH, alignSelf: 'center' },
   pad: { paddingHorizontal: gutter },
   hero: { flexDirection: 'row', alignItems: 'center', gap: space.lg, paddingHorizontal: gutter },
-  streakBlock: { gap: 0 },
-  streakNumber: { fontFamily: font.display, fontSize: 56, lineHeight: 62, color: color.text, letterSpacing: -1.5 },
   grid: { gap: 10, paddingHorizontal: gutter },
   row: { flexDirection: 'row', gap: 10 },
   badges: { gap: 10, paddingHorizontal: gutter },

@@ -15,7 +15,7 @@ import { createTestDriver, type TestDriver } from './testDriver';
  */
 describe('bundled deck content', () => {
   it('ships twenty-two decks', () => {
-    expect(bundledDeckDocuments).toHaveLength(22);
+    expect(bundledDeckDocuments).toHaveLength(26);
   });
 
   /**
@@ -23,11 +23,13 @@ describe('bundled deck content', () => {
    * seasonal deck is featured for a few weeks and usually played alongside
    * others, so sixty is enough for it.
    */
-  it('gives every deck at least a hundred cards, or sixty for a seasonal deck', () => {
+  it('gives every deck at least a hundred cards, or sixty for a seasonal or one-occasion deck', () => {
     for (const document of bundledDeckDocuments) {
       const result = validateDeck(document);
       if (!result.ok) throw new Error('invalid deck');
-      const minimum = SEASONAL_DECK_IDS.has(result.deck.id) ? 60 : 100;
+      // A deck for one night (a birthday, a baby shower) plays like a seasonal one.
+      const oneNight = SEASONAL_DECK_IDS.has(result.deck.id) || result.deck.tags.includes('occasion');
+      const minimum = oneNight ? 60 : 100;
       expect(result.deck.cards.length).toBeGreaterThanOrEqual(minimum);
     }
   });

@@ -1,5 +1,5 @@
 import type { Messages } from '../en';
-import { tournamentEs } from './tournament';
+import { tvEs } from './tv';
 
 export const es: Messages = {
   common: {
@@ -57,6 +57,7 @@ export const es: Messages = {
       yours: 'Tuyos',
       free: 'Mazos gratis',
       inSeason: 'De temporada',
+      favourites: 'Favoritos',
       makeDeck: 'Crea un mazo',
       makeDeckDetail: 'Escribe cartas, pega una lista o añade fotos',
       groupDeckLabel: 'Crea un mazo sobre tu grupo',
@@ -89,13 +90,14 @@ export const es: Messages = {
       modeLabel: 'Modo {mode}',
       roundLengthLabel: 'Duración de la ronda: {seconds} segundos. Toca para cambiarla.',
       roundLengthShort: '{seconds}s',
+      surprise: 'Sorpréndeme',
+      surpriseLabel: 'Sorpréndeme: gira hasta un mazo y un modo al azar',
+      surprised: '¡Sorpresa! Toca {mode}. Toca el mazo para jugar',
       starting: 'Empezando…',
       needsCards_one: 'Falta {count} carta · toca para abrir',
       needsCards_other: 'Faltan {count} cartas · toca para abrir',
       playDeck: 'Jugar {name}',
       yourStats: 'Tus estadísticas',
-      streakLabel_one: 'Racha de {count} día',
-      streakLabel_other: 'Racha de {count} días',
       sortLabel: 'Ordenar mazos. Ahora: {sort}',
       teamsAndRules: 'Equipos y reglas',
     },
@@ -116,14 +118,9 @@ export const es: Messages = {
       title: 'Tú',
       settings: 'Ajustes',
       howToPlay: 'Cómo se juega',
-      noGames: 'Aún no hay partidas. La primera empieza tu racha 🔥',
-      streakZero: 'Tu racha está en cero. Juega hoy para empezar otra.',
-      streakToday_one: '{count} día seguido. ¿Mañana a la misma hora?',
-      streakToday_other: '{count} días seguidos. ¿Mañana a la misma hora?',
-      streakPending_one: 'Racha de {count} día ⏳ juega hoy para no perderla',
-      streakPending_other: 'Racha de {count} días ⏳ juega hoy para no perderla',
-      streakUnit_one: 'día de racha',
-      streakUnit_other: 'días de racha',
+      noGames: 'Aún no hay partidas. Junta a todos y jueguen la primera 🎉',
+      played_one: '{count} partida jugada. ¿Quién organiza la próxima?',
+      played_other: '{count} partidas jugadas. ¿Quién organiza la próxima?',
       stats: {
         cardsGuessed: 'Cartas acertadas',
         bestRound: 'Mejor ronda',
@@ -173,6 +170,11 @@ export const es: Messages = {
       swipe: {
         caption: 'Lanza la carta a la derecha si la adivinaste',
         detail: 'Lánzala a la izquierda para pasar, en cualquier parte de la pantalla. Gana quien adivine más cartas antes de que se acabe el tiempo.',
+        tryIt: 'Pruébalo: lanza la carta a la derecha',
+        triedGot: '✅ ¡Adivinada! Así se suman puntos',
+        triedPass: 'Eso es pasar. Lánzala a la derecha para sumar',
+        card: 'Lánzame',
+        cardA11y: 'Carta de práctica. Lánzala a la derecha si la adivinaste, a la izquierda para pasar',
       },
       tap: {
         caption: 'Toca arriba si aciertas',
@@ -200,7 +202,7 @@ export const es: Messages = {
 
     reset: {
       title: '¿Restablecer ajustes?',
-      message: 'Tus preferencias vuelven a los valores por defecto. Tus mazos, partidas, videos y racha no se tocan.',
+      message: 'Tus preferencias vuelven a los valores por defecto. Tus mazos, partidas y videos no se tocan.',
       cancel: 'Conservar',
       confirm: 'Restablecer',
     },
@@ -242,6 +244,14 @@ export const es: Messages = {
       hapticsDetail: 'Las vibraciones le dicen a quien sostiene el teléfono qué pasó.',
       brightness: 'Brillo máximo',
       brightnessDetail: 'Para leer la carta en un cuarto oscuro.',
+    },
+
+    access: {
+      heading: 'Accesibilidad',
+      colorBlind: 'Colores para daltonismo',
+      colorBlindDetail: 'Acertar parpadea en azul y pasar en ámbar, y los colores de los equipos se distinguen fácilmente.',
+      largerText: 'Texto más grande',
+      largerTextDetail: 'Menús y botones un tamaño más grandes. Las cartas ya llenan la pantalla. El tamaño de texto de tu teléfono se sigue aplicando.',
     },
 
     family: {
@@ -299,10 +309,7 @@ export const es: Messages = {
       games_other: '{count} partidas',
       rounds_one: '{count} ronda',
       rounds_other: '{count} rondas',
-      streak_one: '🔥 racha de {count} día',
-      streak_other: '🔥 racha de {count} días',
       summary: '{games} · {rounds}',
-      summaryWithStreak: '{games} · {rounds} · {streak}',
       aCard: 'una carta',
       mvp: 'MVP',
       bestRound: 'Mejor ronda',
@@ -541,7 +548,6 @@ export const es: Messages = {
     badges: {
       first: { title: 'Primera partida', hint: 'Termina una ronda' },
       ten: { title: 'Cerebrito', hint: '10 en una ronda' },
-      streak3: { title: 'En racha', hint: 'Racha de 3 días' },
       hundred: { title: 'Club de los 100', hint: '100 cartas acertadas' },
       regular: { title: 'Fiestero fijo', hint: 'Juega 10 partidas' },
     },
@@ -573,6 +579,7 @@ export const es: Messages = {
       hintTilt: 'Inclina hacia abajo si la adivinaste, hacia arriba para pasar. O lanza la carta: derecha la tienes, izquierda pasas',
       hintSwipe: 'Lanza la carta a la derecha si la adivinaste, a la izquierda para pasar',
       hintTap: 'Toca arriba si aciertas, abajo para pasar',
+      go: '¡YA!',
       countdownA11y: '{who}. Empieza en {count}. Toca para empezar ya.',
       tapWhenReady: 'Toca cuando estés listo',
       noticeA11y: '{overline}. {title}. {rule}. Toca cuando estés listo.',
@@ -600,6 +607,8 @@ export const es: Messages = {
       gotIt: 'Acierto',
       pass: 'Paso',
       swipeA11y: 'Lanza la carta hacia arriba o a la derecha si la adivinaste, hacia abajo o a la izquierda para pasar',
+      secondsLeftA11y_one: 'Queda {count} segundo',
+      secondsLeftA11y_other: 'Quedan {count} segundos',
       hatEmpty: '¡Sombrero vacío!',
       buzzerBadge: '⏰ ¡Última oportunidad!',
       buzzerBeater: '¡Sobre la bocina!',
@@ -620,6 +629,10 @@ export const es: Messages = {
       clearedGameOver: '🎩 Sombrero vacío. ¡Fin de la partida!',
       clearedPhase: '🎩 Sombrero vacío en esta fase.',
       listLabelFix: 'TOCA UNA PARA CORREGIR UN ERROR',
+      listLabelFixHide: 'TOCA PARA CORREGIR · MANTÉN PARA OCULTARLA',
+      hideAction: 'Ocultar esta carta para siempre',
+      unhideAction: 'Recuperar esta carta',
+      hiddenStatus: '🙈 Oculta desde la próxima partida',
       listLabelEmpty: 'ESTA RONDA',
       pileGot: 'ACERTADAS',
       pilePassed: 'PASADAS',
@@ -639,6 +652,24 @@ export const es: Messages = {
         onTheBoard: 'Algo es algo',
         rough: 'Ronda dura',
       },
+    },
+
+    winner: {
+      overline: 'GANADORES',
+      tieOverline: 'EMPATE',
+      soloOverline: 'FIN DEL JUEGO',
+      soloPoints_one: '{count} punto',
+      soloPoints_other: '{count} puntos',
+      soloGot_one: '{count} carta adivinada',
+      soloGot_other: '{count} cartas adivinadas',
+      scoreLine: '{score} – {other}',
+      points_one: '{count} punto',
+      points_other: '{count} puntos',
+      mvp: '⭐ MVP: {name} · {count}',
+      signature: 'Charades · {date}',
+      share: 'Compartir',
+      sharing: 'Guardando…',
+      seeScores: 'Ver puntos',
     },
 
     standings: {
@@ -1085,5 +1116,5 @@ export const es: Messages = {
       migrationFailed: 'No se pudo actualizar la base de datos de mazos (paso {step}, {name}).',
     },
   },
-  tournament: tournamentEs,
+  tv: tvEs,
 };

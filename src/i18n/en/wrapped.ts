@@ -44,11 +44,8 @@ export const wrapped = {
     games_other: '{count} games',
     rounds_one: '{count} round',
     rounds_other: '{count} rounds',
-    streak_one: '🔥 {count}-day streak',
-    streak_other: '🔥 {count}-day streak',
-    // {games}, {rounds} and {streak} are the three phrases above.
+    // {games} and {rounds} are the two phrases above.
     summary: '{games} · {rounds}',
-    summaryWithStreak: '{games} · {rounds} · {streak}',
     // Stand-in when a card's text can't be found.
     aCard: 'a card',
     // Row titles, shown in capitals.

@@ -1,7 +1,5 @@
 import type { PoolCard } from '@/game/cardDrawer';
 import { createRound, start, resolveCard } from '@/game/round';
-import { seededRandom } from '@/game/random';
-import { beginMatch, createTournament, nextMatch, matchTeams } from '@/game/tournament';
 import { beginRound, completeRound, createSession } from '@/game/session';
 import { makeJustPlayTeam, makeTeams } from '@/game/teams';
 import { defaultSettings, type RoundResult, type Session } from '@/game/types';
@@ -33,8 +31,6 @@ const input = (over: Partial<TvInput>): TvInput => ({
   session: null,
   roundState: idleRound,
   poolExhausted: false,
-  tournament: null,
-  onBracket: false,
   now: 0,
   ...over,
 });
@@ -116,35 +112,4 @@ describe('buildTvPayload', () => {
     expect(payload.rows.map((r) => r.score)).toEqual([4]);
   });
 
-  describe('in a tournament', () => {
-    const tournament = createTournament({
-      id: 'trn_1',
-      teams: makeTeams(4),
-      deckIds: ['dk_a'],
-      settings: { ...defaultSettings, winCondition: { kind: 'rounds', count: 1 } },
-      now: NOW,
-      random: seededRandom(7),
-    });
-
-    it('shows the next match on the bracket', () => {
-      const pair = matchTeams(tournament, nextMatch(tournament)!)!;
-      const payload = buildTvPayload(input({ tournament, onBracket: true }));
-      expect(payload.title).toBe('Semi-finals · Match 1 of 3');
-      expect(payload.headline).toBe(`Next match: ${pair[0].name} v ${pair[1].name}`);
-    });
-
-    it('names the stage during a match and who goes through', () => {
-      const match = nextMatch(tournament)!;
-      const pair = matchTeams(tournament, match)!;
-      let session = createSession({ id: 'ses_m1', deckIds: ['dk_a'], teams: pair, settings: tournament.settings, now: NOW });
-      for (const score of [4, 1]) {
-        session = beginRound(session, `rnd_${score}`, NOW);
-        session = completeRound(session, { results: got(score), seenCardIds: [], now: NOW });
-      }
-      const linked = beginMatch(tournament, match.id, session.id);
-      const payload = buildTvPayload(input({ session, tournament: linked }));
-      expect(payload.title).toBe('Semi-finals · Match 1 of 3');
-      expect(payload.headline).toBe(`${pair[0].name} go through!`);
-    });
-  });
 });

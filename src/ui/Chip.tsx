@@ -53,11 +53,12 @@ export function Chip({
         tall ? styles.faceTall : styles.facePill,
         { backgroundColor: face },
         grow && styles.fill,
+        grow && !tall && styles.faceShared,
       ]}
     >
       <View style={styles.row}>
         {emoji ? <Text style={styles.emoji}>{emoji}</Text> : null}
-        <Text style={[styles.label, { color: ink }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>
+        <Text style={[styles.label, { color: ink }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6}>
           {label}
         </Text>
       </View>
@@ -65,7 +66,9 @@ export function Chip({
         <Text
           variant="caption"
           align="center"
-          numberOfLines={2}
+          numberOfLines={3}
+          adjustsFontSizeToFit
+          minimumFontScale={0.8}
           style={{ color: selected ? ink : color.textMuted, opacity: selected ? 0.7 : 1 }}
         >
           {detail}
@@ -86,6 +89,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: space.md,
   },
   facePill: { borderRadius: radius.pill, paddingVertical: space.sm },
+  // Sharing a row, a pill gives more of its width to the words.
+  faceShared: { paddingHorizontal: space.sm + 2 },
   // Three of these share a row upright, so they give the width to the words.
   faceTall: { borderRadius: radius.md, paddingVertical: space.md - 2, paddingHorizontal: space.sm, gap: 2 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 6, maxWidth: '100%' },

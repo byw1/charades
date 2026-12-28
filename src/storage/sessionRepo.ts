@@ -78,7 +78,7 @@ export async function listSessionSummaries(db: Sql, limit = 50): Promise<Session
 
 /**
  * Full sessions, newest first, for lifetime stats. Unreadable rows are skipped
- * rather than failing the whole list: one bad game should not zero a streak.
+ * rather than failing the whole list: one bad game should not wipe out the stats.
  */
 export async function listSessions(db: Sql, limit = 1000): Promise<Session[]> {
   const rows = await db.getAllAsync<SessionRow>('SELECT * FROM sessions ORDER BY createdAt DESC LIMIT ?', [limit]);

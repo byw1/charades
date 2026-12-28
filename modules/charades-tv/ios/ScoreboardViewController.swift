@@ -12,7 +12,7 @@ struct TvPayload: Decodable, Equatable {
     let winner: Bool?
   }
 
-  /** Small line at the top: the app name, or where a tournament stands. */
+  /** Small line at the top: the app name. */
   let title: String
   let headline: String
   let detail: String?

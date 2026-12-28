@@ -1,7 +1,5 @@
-import { usePathname } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { useSessionStore } from '@/hooks/useSessionStore';
-import { useTournamentStore } from '@/hooks/useTournamentStore';
 import { CharadesTv } from './native';
 import { buildTvPayload } from './scoreboard';
 
@@ -30,9 +28,6 @@ export function TvScoreboard(): null {
   const session = useSessionStore((s) => s.session);
   const roundState = useSessionStore((s) => s.roundState);
   const poolExhausted = useSessionStore((s) => s.poolExhausted);
-  const tournament = useTournamentStore((s) => s.tournament);
-  const pathname = usePathname();
-  const onBracket = pathname === '/tournament';
 
   const [now, setNow] = useState(() => Date.now());
   const sent = useRef<string | null>(null);
@@ -53,12 +48,12 @@ export function TvScoreboard(): null {
   useEffect(() => {
     if (!CharadesTv || !connected) return;
     const json = JSON.stringify(
-      buildTvPayload({ session, roundState, poolExhausted, tournament, onBracket, now: running ? now : Date.now() }),
+      buildTvPayload({ session, roundState, poolExhausted, now: running ? now : Date.now() }),
     );
     if (json === sent.current) return;
     sent.current = json;
     CharadesTv.update(json);
-  }, [connected, session, roundState, poolExhausted, tournament, onBracket, now, running]);
+  }, [connected, session, roundState, poolExhausted, now, running]);
 
   return null;
 }

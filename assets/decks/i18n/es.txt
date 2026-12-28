@@ -503,6 +503,189 @@ Alcancía	monedas	ahorros	cerdito	dinero
 Notas adhesivas	Post-it	amarillo	recordatorio	papel
 Extintor	rociar	rojo	emergencia	espuma
 Router de Wi-Fi	internet	contraseña	lucecitas	señal
+@dck_3c3e15f6	ac8c0da2	Baby shower	Carriolas, cobijitas, tomas de madrugada y adivinar la fecha. Para darle la bienvenida a alguien muy pequeñito.
+Cambiar un pañal	toallitas	bebé	olor	sucio
+Biberón	leche	alimentar	mamila	tibio
+Chupón	chupete	chupar	boca	bebé
+Carriola	empujar	ruedas	paseo	bebé
+Mecedora	adelante	atrás	cuarto del bebé	sentarse
+Revelación del sexo	rosa	azul	niño	niña
+Pancita de embarazo	barriga	embarazada	redonda	crecer
+Pastel de pañales	torre	regalo	enrollados	listón
+Sacarle el aire al bebé	palmaditas	espalda	hombro	eructo
+Envolver al bebé	cobija	apretado	burrito	dormir
+Silla para el auto	abrochar	manejar	seguridad	cinturones
+Ultrasonido	imagen	latido	doctor	pantalla
+Antojos raros	pepinillos	helado	embarazada	comer
+Monitor de bebé	escuchar	cámara	noche	cuarto
+Canción de cuna	cantar	dormir	arrullar	suave
+Cigüeña	ave	entrega	bulto	pico
+Mameluco
+Sonaja
+Babero
+Cuna
+Hora del baño
+Primeros pasos
+Primera palabra
+¿Dónde está el bebé? ¡Aquí está!
+Salida de los dientes
+Tiempo boca abajo
+Gatear
+Zapatitos de bebé
+Elegir el nombre
+Adivinar la fecha de parto
+Adivina la papilla
+Pañalera
+Noches sin dormir
+Caminar como pato
+Náuseas del embarazo
+Móvil de la cuna
+Talco para bebé
+Preparar la maleta del hospital
+Contracciones
+Gemelos
+Patadas del bebé
+Arrullar al bebé para dormir
+Libro de nombres de bebé
+Carrera de biberones
+Medir la panza con un listón
+Pulsera del hospital
+Pintar el cuarto del bebé
+Armar la cuna
+Vómito del bebé
+Pañal desbordado
+Toma de medianoche
+Enseñarle a dormir
+Papá primerizo nervioso
+Abuela tejiendo
+Ropa heredada
+Osito de peluche
+Bloques de construcción
+Baño de burbujas
+Risitas de bebé
+Hora de la siesta
+@dck_28b9ca18	72be4965	Despedida de soltera	Velos, bandas, karaoke y el discurso de la dama de honor. Energía de gran noche, siempre limpia.
+Banda de futura novia	listón	hombro	boda	usar
+Velo	boda	cabeza	encaje	novia
+Dama de honor	mejor amiga	discurso	novia	boda
+Damas de la novia	vestidos	iguales	cortejo	amigas
+Karaoke	cantar	micrófono	canción	escenario
+Paseo en limusina	carro largo	chofer	elegante	lujo
+Tiara	corona	princesa	brillo	cabeza
+Lanzar el ramo	flores	atrapar	aventar	soltera
+Elegir el vestido de novia	tienda	espejo	probar	blanco
+Día de spa	masaje	relajarse	mascarilla	bata
+Cabina de fotos	accesorios	tira	posar	disfraces
+Anillo de compromiso	diamante	dedo	propuesta	brillar
+Miedo a casarse	nervios	huir	dudas	altar
+Primer baile	boda	pareja	lento	canción
+Reserva la fecha	tarjeta	boda	invitación	calendario
+Prueba de pasteles	sabores	pastelería	boda	probar
+Camisetas iguales
+Pista de baile
+Selfie grupal
+Selfie con el anillo
+Pijamada
+Guerra de almohadas
+Fin de semana en la playa
+Viaje por carretera
+Brunch
+Bola disco
+Baile en línea
+Sombrero vaquero
+Batalla de lip sync
+Búsqueda del tesoro
+Juego de los recién casados
+Contar la historia de amor
+Novia histérica
+Organizadora de bodas
+Algo viejo, algo nuevo
+Arreglarse juntas
+Peinado y maquillaje
+Cañón de confeti
+Cámara instantánea
+Llorar con el discurso
+Pastel de bodas
+Caminar hacia el altar
+Intercambiar votos
+Ensayo de la boda
+Abrir los regalos
+Lanzar pétalos de rosa
+Pulseras luminosas
+Bailar con tacones
+Pies adoloridos de tanto bailar
+Fiesta en la azotea
+Sesión de fotos al atardecer
+Corona de flores
+Pulseras de la amistad
+Chistes internos
+Verdad o reto
+Dos verdades y una mentira
+Caminar en cámara lenta
+Dormir hasta tarde
+Fiesta en la alberca del hotel
+Pedir servicio a la habitación
+@dck_0422d42c	60ebe6e6	Fiesta de cumpleaños	Velas, pastel, piñatas y el regalo que finges que te encanta. Para cualquier edad, del primero al cuadragésimo.
+Soplar las velas	pastel	deseo	llama	aire
+Pedir un deseo	ojos cerrados	velas	secreto	esperanza
+Piñata	palo	dulces	venda	pegar
+Fiesta sorpresa	esconderse	luces	gritar	secreto
+Abrir los regalos	obsequios	desenvolver	papel	moño
+Gorrito de fiesta	cono	elástico	cabeza	picudo
+Las mañanitas	cantar	todos	mesa	aplaudir
+Brincolín	inflable	saltar	niños	zapatos
+Las sillas musicales	música	sentarse	juego	círculo
+Ponerle la cola al burro	venda	póster	girar	juego
+Animal de globo	torcer	payaso	perro	rechinar
+Bolsita de dulces	llevar	invitados	sorpresas	recuerdo
+Espantasuegras	soplar	enrollar	ruido	boca
+Pastel de helado	congelado	rebanada	postre	frío
+Pintacaritas	mejillas	mariposa	tigre	pincel
+Velas mágicas	otra vez	soplar	encender	broma
+Cupcakes
+Serpentinas
+Confeti
+Papel de regalo
+Tarjeta con dinero adentro
+Desayuno en la cama
+Pijamada
+Fiesta en el boliche
+Láser tag
+Búsqueda del tesoro
+Baile congelado
+Mago
+Payaso
+Un regalo que no querías
+Nota de agradecimiento
+Quinceañera
+Llegar a los cuarenta
+Meseros cantando en el restaurante
+Cumplir un año y aplastar el pastel
+Contar las velas
+Quedarse con la rebanada más grande
+Agitar un regalo para adivinarlo
+Corona de cumpleaños
+Organizar la fiesta
+Velas de número
+Arco de globos
+Reventar un globo
+Voz de helio
+Fiesta de pizza
+Fuente de chocolate
+Alberca de pelotas
+Carrera de costales
+Carrera del huevo en la cuchara
+Papa caliente
+Show de títeres
+Máquina de burbujas
+Pastel que se cayó
+Escribir el nombre en el pastel
+Cantar desafinado
+Regalo más grande que el niño
+Invitado que llega tarde
+Limpiar después de la fiesta
+Cumplir cien años
+Juegos de fiesta
 @dck_703a8f29	0d6ff4db	Celebridades	Estrellas de cine, comediantes, creadores e íconos. Haz la imitación; todos van a adivinar.
 Zendaya	Euphoria	Spider-Man	Duna	Disney
 Timothée Chalamet	Duna	Wonka	Llámame por tu nombre	francés
@@ -604,6 +787,107 @@ Príncipe Harry	Meghan	En la sombra	pelirrojo	realeza
 Albert Einstein	E=mc²	genio	pelo alborotado	relatividad
 Marilyn Monroe	vestido blanco	rubia	Happy Birthday Mr. President	ícono
 Leonardo da Vinci	Mona Lisa	pintor	inventor	Renacimiento
+@dck_83d82a74	d2e33fe3	En el salón de clases	Exámenes sorpresa, recreo, excursiones y el maestro suplente. Para jugar en la escuela.
+Levantar la mano	pregunta	brazo	respuesta	maestra
+Examen sorpresa	prueba	preguntas	quejarse	inesperado
+Tarea	ejercicios	noche	hoja	entregar
+Recreo	patio	descanso	afuera	jugar
+Autobús escolar	amarillo	viaje	chofer	parada
+Excursión escolar	museo	permiso	autobús	salida
+Mostrar y contar	traer	compartir	clase	objeto
+Concurso de deletreo	letras	palabra	competencia	escenario
+Feria de ciencias	proyecto	cartel	experimento	jueces
+Simulacro de incendio	alarma	formarse	afuera	práctica
+Sacapuntas	punta	girar	virutas	lápiz
+Maestro suplente	nuevo	reemplazo	lista	sustituto
+Lonchera	sándwich	cafetería	refrigerio	comida
+Boleta de calificaciones	notas	papás	bimestre	firmar
+Día de nieve	cancelado	trineo	casa	invierno
+Experimento del volcán	bicarbonato	vinagre	lava	erupción
+Mochila
+Libro de la biblioteca
+Pizarrón
+Barra de pegamento
+Tijeras
+Regla
+Goma de borrar
+Calculadora
+Microscopio
+Globo terráqueo
+Foto del grupo
+Clase de educación física
+Quemados
+Clase de arte
+Tocar la flauta
+Tablas de multiplicar
+Hacer fila
+Pase para salir al baño
+Reporte de lectura
+El consentido del maestro
+Sala de computación
+Último día de clases
+Pasarse papelitos
+Dormirse en clase
+Engrapadora
+Marcatextos
+Crayolas
+Pincel
+Transportador
+Libro de texto
+Estuche de lápices
+Notas adhesivas
+Perforadora
+Casillero
+Bebedero
+Enfermería de la escuela
+Oficina del director
+Policía de crucero escolar
+Timbre de la escuela
+Pasar lista
+Trabajo en equipo
+Leer en voz alta
+Examen de ortografía
+Copiar la tarea
+El perro se comió mi tarea
+Hámster del salón
+Día del deporte
+Jalar la cuerda
+Saltar la cuerda
+Avioncito
+Pasamanos
+Jugar a las traes
+Clase de música
+Clase de historia
+Examen de geografía
+Maqueta del sistema solar
+Sembrar semillas
+Ciclo de vida de la mariposa
+Fracciones
+Divisiones largas
+Practicar caligrafía
+Escribir un poema
+Obra de teatro escolar
+Concurso de talentos
+Baile escolar
+Anuario
+Primer día de clases
+Comprar útiles escolares
+Ceremonia escolar
+Día de pijamas
+Día de peinados locos
+Día de la foto
+Junta de padres
+Escribir en el pizarrón blanco
+Estrellita dorada
+Sentarse en primera fila
+Susurrarle a un amigo
+La bibliotecaria pidiendo silencio
+Objetos perdidos
+Guerra de comida en la cafetería
+Lupa
+Hacer un avión de papel
+Garabatear en el cuaderno
+Esperar el timbre
 @dck_7f210d51	1b5e4ca2	Vida universitaria	Residencias, entregas y la cafetería. Todos tienen una historia para al menos la mitad de estas.
 Cuarto de residencia	cama	compañero	estudiantes	pequeño
 Roomie	compartir	cuarto	vivir con	residencia

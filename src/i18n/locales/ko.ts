@@ -1,5 +1,5 @@
 import type { Messages } from '../en';
-import { tournamentKo } from './tournament';
+import { tvKo } from './tv';
 
 export const ko: Messages = {
   common: {
@@ -57,6 +57,7 @@ export const ko: Messages = {
       yours: '내 덱',
       free: '무료 덱',
       inSeason: '시즌 덱',
+      favourites: '즐겨찾기',
       makeDeck: '덱 만들기',
       makeDeckDetail: '카드를 입력하거나, 목록을 붙여넣거나, 사진을 추가해요',
       groupDeckLabel: '우리 모임 덱 만들기',
@@ -89,13 +90,14 @@ export const ko: Messages = {
       modeLabel: '{mode} 모드',
       roundLengthLabel: '라운드 시간 {seconds}초. 탭해서 변경.',
       roundLengthShort: '{seconds}초',
+      surprise: '랜덤 뽑기',
+      surpriseLabel: '랜덤 뽑기: 덱과 모드를 무작위로 골라요',
+      surprised: '짜잔! {mode}(으)로 결정. 덱을 탭해서 시작하세요',
       starting: '시작하는 중…',
       needsCards_one: '카드 {count}장 더 필요 · 탭해서 열기',
       needsCards_other: '카드 {count}장 더 필요 · 탭해서 열기',
       playDeck: '{name} 플레이',
       yourStats: '내 기록',
-      streakLabel_one: '{count}일 연속',
-      streakLabel_other: '{count}일 연속',
       sortLabel: '덱 정렬. 현재: {sort}',
       teamsAndRules: '팀과 규칙',
     },
@@ -116,14 +118,9 @@ export const ko: Messages = {
       title: '나',
       settings: '설정',
       howToPlay: '게임 방법',
-      noGames: '아직 게임 기록이 없어요. 첫 게임으로 연속 기록을 시작해요 🔥',
-      streakZero: '연속 기록이 0이에요. 오늘 플레이해서 새로 시작해요.',
-      streakToday_one: '{count}일 연속! 내일 또 만나요?',
-      streakToday_other: '{count}일 연속! 내일 또 만나요?',
-      streakPending_one: '{count}일 연속 ⏳ 오늘 플레이해야 기록이 이어져요',
-      streakPending_other: '{count}일 연속 ⏳ 오늘 플레이해야 기록이 이어져요',
-      streakUnit_one: '일 연속',
-      streakUnit_other: '일 연속',
+      noGames: '아직 게임 기록이 없어요. 다 같이 모여서 첫 게임을 해 봐요 🎉',
+      played_one: '{count}게임 했어요. 다음 판은 누가 모을래요?',
+      played_other: '{count}게임 했어요. 다음 판은 누가 모을래요?',
       stats: {
         cardsGuessed: '맞힌 카드',
         bestRound: '최고 라운드',
@@ -173,6 +170,11 @@ export const ko: Messages = {
       swipe: {
         caption: '맞히면 카드를 오른쪽으로 던지세요',
         detail: '패스는 왼쪽으로 던지세요. 화면 어디서든 돼요. 시간 안에 가장 많이 맞힌 사람이 이겨요.',
+        tryIt: '해 보세요: 카드를 오른쪽으로 던지세요',
+        triedGot: '✅ 정답! 이렇게 점수를 얻어요',
+        triedPass: '그건 패스예요. 오른쪽으로 던지면 점수',
+        card: '던져 주세요',
+        cardA11y: '연습 카드. 오른쪽으로 던지면 정답, 왼쪽은 패스',
       },
       tap: {
         caption: '맞혔으면 위쪽을 탭',
@@ -200,7 +202,7 @@ export const ko: Messages = {
 
     reset: {
       title: '설정을 초기화할까요?',
-      message: '환경설정이 기본값으로 돌아가요. 덱, 게임, 영상, 연속 기록은 그대로예요.',
+      message: '환경설정이 기본값으로 돌아가요. 덱, 게임, 영상은 그대로예요.',
       cancel: '유지',
       confirm: '초기화',
     },
@@ -242,6 +244,14 @@ export const ko: Messages = {
       hapticsDetail: '진동으로 폰을 든 사람에게 결과를 알려줘요.',
       brightness: '최대 밝기',
       brightnessDetail: '어두운 방에서도 카드가 잘 보이게.',
+    },
+
+    access: {
+      heading: '손쉬운 사용',
+      colorBlind: '색각 이상 배려 색상',
+      colorBlindDetail: '맞히면 파란색, 패스하면 호박색으로 깜박이고, 팀 색상도 쉽게 구분돼요.',
+      largerText: '더 큰 글씨',
+      largerTextDetail: '메뉴와 버튼 글씨를 한 단계 크게 해요. 카드는 원래 화면을 가득 채워요. 휴대폰의 글자 크기 설정도 그대로 적용돼요.',
     },
 
     family: {
@@ -299,10 +309,7 @@ export const ko: Messages = {
       games_other: '{count}게임',
       rounds_one: '{count}라운드',
       rounds_other: '{count}라운드',
-      streak_one: '🔥 {count}일 연속',
-      streak_other: '🔥 {count}일 연속',
       summary: '{games} · {rounds}',
-      summaryWithStreak: '{games} · {rounds} · {streak}',
       aCard: '어떤 카드',
       mvp: 'MVP',
       bestRound: '최고 라운드',
@@ -541,7 +548,6 @@ export const ko: Messages = {
     badges: {
       first: { title: '첫 게임', hint: '라운드 하나 끝내기' },
       ten: { title: '천재', hint: '한 라운드에 10장' },
-      streak3: { title: '상승세', hint: '3일 연속' },
       hundred: { title: '100장 클럽', hint: '카드 100장 맞히기' },
       regular: { title: '파티 단골', hint: '게임 10번 하기' },
     },
@@ -573,6 +579,7 @@ export const ko: Messages = {
       hintTilt: '맞히면 아래로, 패스는 위로 기울이세요. 카드를 던져도 돼요: 오른쪽 정답, 왼쪽 패스',
       hintSwipe: '맞히면 카드를 오른쪽으로, 패스는 왼쪽으로 던지세요',
       hintTap: '맞혔으면 위쪽, 패스는 아래쪽을 탭',
+      go: '시작!',
       countdownA11y: '{who}. {count}초 후 시작. 탭하면 바로 시작해요.',
       tapWhenReady: '준비되면 탭하세요',
       noticeA11y: '{overline}. {title}. {rule}. 준비되면 탭하세요.',
@@ -600,6 +607,8 @@ export const ko: Messages = {
       gotIt: '정답',
       pass: '패스',
       swipeA11y: '맞히면 카드를 위나 오른쪽으로, 패스는 아래나 왼쪽으로 던지세요',
+      secondsLeftA11y_one: '{count}초 남음',
+      secondsLeftA11y_other: '{count}초 남음',
       hatEmpty: '모자가 비었어요!',
       buzzerBadge: '⏰ 마지막 기회!',
       buzzerBeater: '버저비터!',
@@ -620,6 +629,10 @@ export const ko: Messages = {
       clearedGameOver: '🎩 모자가 비었어요. 게임 끝!',
       clearedPhase: '🎩 이번 단계의 모자가 비었어요.',
       listLabelFix: '잘못 눌렀다면 탭해서 고치기',
+      listLabelFixHide: '탭해서 수정 · 길게 눌러 숨기기',
+      hideAction: '이 카드 다시 안 보기',
+      unhideAction: '이 카드 되돌리기',
+      hiddenStatus: '🙈 다음 게임부터 숨김',
       listLabelEmpty: '이번 라운드',
       pileGot: '맞힘',
       pilePassed: '패스',
@@ -639,6 +652,24 @@ export const ko: Messages = {
         onTheBoard: '점수 획득',
         rough: '아쉬운 판',
       },
+    },
+
+    winner: {
+      overline: '우승',
+      tieOverline: '무승부',
+      soloOverline: '게임 끝',
+      soloPoints_one: '{count}점',
+      soloPoints_other: '{count}점',
+      soloGot_one: '{count}장 맞힘',
+      soloGot_other: '{count}장 맞힘',
+      scoreLine: '{score} – {other}',
+      points_one: '{count}점',
+      points_other: '{count}점',
+      mvp: '⭐ MVP: {name} · {count}점',
+      signature: 'Charades · {date}',
+      share: '공유',
+      sharing: '저장 중…',
+      seeScores: '점수 보기',
     },
 
     standings: {
@@ -1085,5 +1116,5 @@ export const ko: Messages = {
       migrationFailed: '덱 데이터베이스를 업데이트하지 못했어요({step}단계, {name}).',
     },
   },
-  tournament: tournamentKo,
+  tv: tvKo,
 };
