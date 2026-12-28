@@ -711,9 +711,11 @@ referee is shown as "coming soon" and switched off in rounds
 
 The original call was no sound: a ding tells the guesser they got it, and it
 leaks. The product owner wants the party feel, and the room already shouts
-when someone gets it, so it is on by default. Seven sounds are synthesised by
-spec/generate-sounds.js (no downloaded or licensed audio) and bundled, so they
-play offline. They mix with music and respect the silent switch.
+when someone gets it, so it is on by default. The eight sounds are bundled so
+they play offline, mix with music and play on silent (the Settings switch turns
+them off). They started as tones synthesised in code; in December 2026 they
+were replaced with richer ones made with ElevenLabs sound effects on the owner's
+paid plan (commercial use allowed), trimmed and peak normalised to WAV.
 
 ### Editing a free deck without forking it
 

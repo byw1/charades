@@ -3,8 +3,9 @@ import { createAudioPlayer, setAudioModeAsync, type AudioPlayer } from 'expo-aud
 /**
  * Sound effects.
  *
- * Eight short sounds, synthesised by spec/generate-sounds.js and bundled with
- * the app, so they play offline and instantly. Each gets one player, loaded
+ * Eight short sounds, made with ElevenLabs sound effects (trimmed, peak
+ * normalised, mono 32 kHz WAV) and bundled with the app, so they play offline
+ * and instantly. Each gets one player, loaded
  * once and rewound to replay. Sounds mix with whatever music is playing.
  *
  * They play with the ring/silent switch on silent too. Most phones at a party
