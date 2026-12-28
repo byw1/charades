@@ -25,6 +25,11 @@ concurrency:
 jobs:
   ios:
     # Expo SDK 57 packages need Swift 6.2, which ships with Xcode 26.
+    # Store builds on Expo use Xcode 27 (see eas.json), which Apple requires
+    # from April 2027. GitHub's free macOS machines don't offer Xcode 27 yet,
+    # so this test stays on 26; it still checks the app's scene life cycle
+    # (enableSceneSupport in app.json), which is the change Xcode 27 needs.
+    # Move this to '27' once GitHub's macos-26 image lists it.
     runs-on: macos-26
     timeout-minutes: 75
     steps:
