@@ -138,20 +138,7 @@ export default function HomeScreen() {
     [found, familyMode, deckSort, plays, boosted],
   );
 
-  const lenses = useMemo<Lens[]>(() => {
-    if (!ordered) return [];
-    const decks = ordered.map((d) => ({
-      key: d.id,
-      name: d.name,
-      accent: d.accentColor,
-      deckIds: [d.id],
-      cardCount: d.cardCount,
-      emoji: d.emoji ?? DEFAULT_DECK_EMOJI,
-      favorite: d.favorite,
-      inSeason: featured.has(d.id),
-    }));
-    return [mixLens(ordered), ...decks];
-  }, [ordered, featured]);
+  const lenses = useMemo<Lens[]>(() => (ordered ? buildLenses(ordered, featured) : []), [ordered, featured]);
 
   if (!onboarded) return <Redirect href="/welcome" />;
 
@@ -187,8 +174,8 @@ export default function HomeScreen() {
     const next = all.map((d) => (d.id === id ? { ...d, favorite: !lens.favorite } : d));
     setAll(next);
     // The deck moves in the order; keep it under the shutter as it does.
-    // Mix is lens 0, so a deck's lens is its place in the order plus one.
-    setLensIndex(orderDecks(visibleDecks(next, familyMode), deckSort, plays, boosted).findIndex((d) => d.id === id) + 1);
+    const reordered = buildLenses(orderDecks(visibleDecks(next, familyMode), deckSort, plays, boosted), featured);
+    setLensIndex(Math.max(0, reordered.findIndex((l) => l.key === id)));
   };
 
   const chooseSort = () =>
@@ -319,6 +306,21 @@ export default function HomeScreen() {
       />
     </View>
   );
+}
+
+/** The carousel: Mix first, then every deck in the chosen order. */
+function buildLenses(ordered: DeckSummary[], featured: ReadonlySet<string>): Lens[] {
+  const decks: Lens[] = ordered.map((d) => ({
+    key: d.id,
+    name: d.name,
+    accent: d.accentColor,
+    deckIds: [d.id],
+    cardCount: d.cardCount,
+    emoji: d.emoji ?? DEFAULT_DECK_EMOJI,
+    favorite: d.favorite,
+    inSeason: featured.has(d.id),
+  }));
+  return [mixLens(ordered), ...decks];
 }
 
 function ResumeBanner({ session, onPress }: { session: Session; onPress: () => void }) {

@@ -20,6 +20,7 @@ export const round = {
     hintTilt: "Tip down if you got it, up to pass. Or throw the card: right got it, left pass",
     hintSwipe: "Throw the card right if you got it, left to pass",
     hintTap: "Tap the top if you got it, the bottom to pass",
+    go: 'GO!',
     /** screen reader label; {who} is the headline above, {count} the 3-2-1 countdown number */
     countdownA11y: "{who}. Starting in {count}. Tap to start now.",
     tapWhenReady: "Tap when you’re ready",
@@ -116,6 +117,25 @@ export const round = {
       onTheBoard: "On the board",
       rough: "Rough one",
     },
+  },
+
+  winner: {
+    // The end-of-game picture made to be screenshotted. Overlines are short, in capitals.
+    overline: 'WINNERS',
+    tieOverline: 'IT’S A TIE',
+    soloOverline: 'GAME OVER',
+    soloPoints_one: '{count} point',
+    soloPoints_other: '{count} points',
+    soloGot_one: '{count} card guessed',
+    soloGot_other: '{count} cards guessed',
+    scoreLine: '{score} – {other}',
+    points_one: '{count} point',
+    points_other: '{count} points',
+    mvp: '⭐ MVP: {name} · {count}',
+    signature: 'Charades · {date}',
+    share: 'Share',
+    sharing: 'Saving…',
+    seeScores: 'See scores',
   },
 
   standings: {

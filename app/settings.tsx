@@ -185,21 +185,21 @@ export default function SettingsScreen() {
   );
 }
 
-// Copy below is message keys, translated on render.
+// Copy below is message keys, translated on render. Swipe, the default, comes first.
 const ANSWER_MODES: readonly { key: InputMode; emoji: string; label: MessageKey; detail: MessageKey; note: MessageKey }[] = [
-  {
-    key: 'tilt',
-    emoji: '🙃',
-    label: 'settings.answer.tilt.label',
-    detail: 'settings.answer.tilt.detail',
-    note: 'settings.answer.tilt.note',
-  },
   {
     key: 'swipe',
     emoji: '☝️',
     label: 'settings.answer.swipe.label',
     detail: 'settings.answer.swipe.detail',
     note: 'settings.answer.swipe.note',
+  },
+  {
+    key: 'tilt',
+    emoji: '🙃',
+    label: 'settings.answer.tilt.label',
+    detail: 'settings.answer.tilt.detail',
+    note: 'settings.answer.tilt.note',
   },
   {
     key: 'tap',

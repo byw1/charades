@@ -25,10 +25,11 @@ export type Settings = {
   /** Sound effects: got it, pass, the countdown, time's up, a win. */
   sound: boolean;
   /**
-   * How the holder answers. Tilt is the default: tip the phone down for got
-   * it, up to pass, the way people expect a forehead game to work. Swipe
-   * (up for got it, down to pass, anywhere on the screen) and tap (top half,
-   * bottom half) are there for anyone who prefers them.
+   * How the holder answers. Swipe is the default: drag the card and throw it,
+   * right or up for got it, left or down to pass, like a dating app. Tilt
+   * (tip the phone down for got it, up to pass) and tap (top half, bottom
+   * half) are there for anyone who prefers them. A finger throw works in
+   * every mode.
    */
   inputMode: InputMode;
   /** Dark, light for daylight, or whatever the phone is set to. */
@@ -61,7 +62,7 @@ const THEMES: readonly ThemeChoice[] = ['dark', 'light', 'system'];
 export const defaultAppSettings: Settings = {
   haptics: true,
   sound: true,
-  inputMode: 'tilt',
+  inputMode: 'swipe',
   theme: 'dark',
   deckSort: 'played',
   boostBrightness: true,

@@ -10,9 +10,12 @@
  *    picks it in Settings and it sticks.
  * 3: sound effects arrived, on by default. The old "sound" switch never did
  *    anything and every saved blob says off, so it is switched on once.
+ * 4: swipe became the default. Throwing the card like a dating-app swipe
+ *    reads better than tilt in a loud room, so every phone still on tilt is
+ *    moved to swipe once. Tilt stays one tap away in Settings and sticks.
  */
 
-export const DEFAULTS_VERSION = 3;
+export const DEFAULTS_VERSION = 4;
 
 type Upgradable = { inputMode: 'tap' | 'tilt' | 'swipe'; sound: boolean };
 
@@ -20,6 +23,7 @@ export function upgradeSettings<T extends Upgradable>(settings: T, savedVersion:
   let next = settings;
   if (savedVersion < 2) next = { ...next, inputMode: 'tilt' };
   if (savedVersion < 3) next = { ...next, sound: true };
+  if (savedVersion < 4 && next.inputMode === 'tilt') next = { ...next, inputMode: 'swipe' };
   return next;
 }
 
